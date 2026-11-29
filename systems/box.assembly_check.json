@@ -207,66 +207,66 @@
   {
    "a": "box_scout_v4_scout_v4_frame",
    "b": "box_scout_v4_scout_v4_receiver_bolts",
-   "mm3": 4.25,
+   "mm3": 5.76,
    "limit_mm3": 6.0,
    "contact": "the M3 x 5.7 heat-set inserts (drawn with the bolts) melted into the yokes' insert holes (systems/scout_v4.assembly.json)",
    "ok": true,
    "pieces": [
     {
-     "mm3": 0.29,
+     "mm3": 0.49,
      "at": [
-      -28.0,
-      123.0,
+      -28.4,
+      210.1,
+      232.8
+     ],
+     "extent_mm": [
+      0.2,
+      1.6,
+      5.7
+     ],
+     "depth_mm": 0.22
+    },
+    {
+     "mm3": 0.41,
+     "at": [
+      26.2,
+      122.3,
+      232.8
+     ],
+     "extent_mm": [
+      1.2,
+      0.3,
+      5.7
+     ],
+     "depth_mm": 0.27
+    },
+    {
+     "mm3": 0.4,
+     "at": [
+      28.1,
+      211.1,
       232.8
      ],
      "extent_mm": [
       0.8,
-      1.0,
+      1.2,
       5.7
      ],
-     "depth_mm": 0.85
+     "depth_mm": 0.82
     },
     {
-     "mm3": 0.25,
+     "mm3": 0.36,
      "at": [
-      27.5,
-      211.7,
+      -27.6,
+      208.5,
       232.8
      ],
      "extent_mm": [
-      1.0,
-      0.6,
-      5.7
-     ],
-     "depth_mm": 0.55
-    },
-    {
-     "mm3": 0.24,
-     "at": [
-      27.7,
-      125.7,
-      232.8
-     ],
-     "extent_mm": [
-      0.9,
+      1.1,
       0.7,
       5.7
      ],
-     "depth_mm": 0.7
-    },
-    {
-     "mm3": 0.24,
-     "at": [
-      26.4,
-      126.0,
-      232.8
-     ],
-     "extent_mm": [
-      1.5,
-      0.3,
-      5.7
-     ],
-     "depth_mm": 0.26
+     "depth_mm": 0.69
     }
    ]
   },
@@ -289,7 +289,7 @@
   {
    "a": "box_latch7_scout_receiver",
    "b": "box_scout_v4_scout_v4_frame",
-   "mm3": 0.01,
+   "mm3": 0.06,
    "limit_mm3": 0.5,
    "contact": null,
    "ok": true
@@ -766,6 +766,6 @@
   ]
  },
  "would_block": {},
- "seconds": 10.7,
+ "seconds": 13.0,
  "placed": {}
 }
