@@ -267,6 +267,7 @@ def export_cleanup(P, part, log=print, pitch=0.25, erode_mm=0.9, core_mm3=10.0, 
     lo = PT.bounds[0] - 2 * pitch; hi = PT.bounds[1] + 2 * pitch
     shape = tuple(int(np.ceil((hi[k] - lo[k]) / pitch)) for k in range(3))
     V = SC.voxels(PT, pitch, lo, shape)
+    del PT; _trim()                                            # the mesh and its ray tree are not held under the gate's transforms
     st = ndi.generate_binary_structure(3, 1)
     rep = dict(pitch=pitch, erode_mm=erode_mm, core_limit_mm3=core_mm3, specks_mm3=[], slivers=[], kept_walls=[], removed_mm3=0.0)
     rm = np.zeros(shape, bool)
@@ -737,10 +738,12 @@ def _trim():
 
 
 def _build_fit(P, layout, faces, log, when):
-    from .audit import build_fit
+    from .audit import build_fit, peak_reset
     _trim()
     b = np.asarray(P.bounding_box(), float)
-    return build_fit(b[:3], b[3:], layout.s.mem_limit_gb, faces=faces, log=log, hard=layout.s.audit != "off", when=when)
+    rep = build_fit(b[:3], b[3:], layout.s.mem_limit_gb, faces=faces, log=log, hard=layout.s.audit != "off", when=when)
+    peak_reset()                                                # the steps' own peak from here (audit.build_measured)
+    return rep
 
 
 def build_and_check(layout, out_dir, name, clip_margin=0.5, pitch=None, log=print, extra=None):
@@ -755,9 +758,16 @@ def build_and_check(layout, out_dir, name, clip_margin=0.5, pitch=None, log=prin
     try:
         # memory of the steps on the gate grid (export cleanup, solid check) before they start (10 Nov: scout_v4_frame, the
         # runner killed twice right after the export): over Settings.mem_limit_gb the result says so (status mem_refused)
+        # the cleanup's gate grid and the export never stand at once (24 Nov: their sum refused the frame with the probe base
+        # twice, 15.2 GB, where each alone is under 9): the grid is freed and the heap trimmed before the export, the export's
+        # garbage before the solid check, and the measured peak of each step goes into the result beside its estimate
+        from .audit import build_measured
         mem = [_build_fit(P, layout, nf, log, "before the export cleanup")]
         P, cleanup = export_cleanup(P, part, log=log)
+        _trim()
+        mem[0]["cleanup_gb"] = build_measured(dict(mem[0]), log=lambda s_: None).get("measured_gb")
         PT, export = export_mesh(P, log=log)
+        build_measured(mem[0], log=log)                                             # the peak of the cleanup and the export
         if PT is not None and len(PT.faces):
             mem.append(_build_fit(P, layout, 0, log, "before the solid check"))     # the export is done: the gate grid is what is left
     except MemoryRefused as e:
@@ -786,6 +796,8 @@ def build_and_check(layout, out_dir, name, clip_margin=0.5, pitch=None, log=prin
         return res, None
     drawn_fin = tm(part.drawn_m - part.cuts_m)
     ok_solid, solid = solid_check(PT, [drawn_fin], thin_ok=[tm(m - part.cuts_m) for m in getattr(part, "thin_ok", [])])
+    from .audit import build_measured as _bm
+    _bm(mem[-1], log=log)
     log(f"solid check: {'PASS' if ok_solid else 'FAIL'} {json.dumps(solid)[:600]}")
     fc = function_check(P, part, layout)
     log(f"function check: {fc}")

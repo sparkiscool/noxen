@@ -67,8 +67,9 @@ Checks (hard = raises, soft = logged + in the report):
                        warm start per case) + the per-case element energies + one block of right-hand sides; after the first
                        iteration the measured peak (ru_maxrss) is checked too. The reason goes to result.json (status
                        "mem_refused"). Coarsen h, trim the envelope (fewer active dofs), or merge drawn bodies (fewer tie cases).
-                       The build and gate after the layout too (build_fit: held + GATE_BYTES a cell of the 0.25 mm gate grid over
-                       the part's box + the export's mesh), from the envelope's box before the first solve and from the part's
+                       The build and gate after the layout too (build_fit: held + the larger of GATE_BYTES a cell of the 0.25 mm
+                       gate grid over the part's box and the export's mesh: the two steps run one after the other, trimmed
+                       between, and each result carries the measured peak), from the envelope's box before the first solve and from the part's
                        before the export cleanup and before the solid check (10 Nov: the frame was killed twice right after the
                        export): a part over it ends with status mem_refused and the reason (split it: the grid is its box).
   bed            hard where the setup asks (part.bed_min_mm2), reported for every part: the flat the DRAWN solid lays on the bed, i.e. its
@@ -250,14 +251,43 @@ def gate_voxels(lo, hi, pitch=GATE_PITCH):
     return int(np.prod([np.ceil((hi[k] - lo[k] + 2 * GATE_MARGIN * pitch) / pitch) for k in range(3)]))
 
 
+def peak_reset():
+    """start a new peak: the kernel's high-water mark of this process (VmHWM) back to what it holds now, so build_measured reads
+    the peak of one step (Linux; a no-op elsewhere)"""
+    try:
+        with open("/proc/self/clear_refs", "w") as f:
+            f.write("5")
+    except OSError:
+        pass
+
+
+def build_measured(rep, log=print):
+    """the measured peak (VmHWM since peak_reset) of the steps a build_fit report estimated, written into it (measured_gb): every
+    result carries the estimate and what the steps really took, so GATE_BYTES and MESH_BYTES are checked by each run"""
+    try:
+        with open("/proc/self/status") as f:
+            hwm = [int(l.split()[1]) / 1048576.0 for l in f if l.startswith("VmHWM")]
+    except OSError:
+        hwm = []
+    if hwm:
+        rep["measured_gb"] = round(hwm[0], 2)
+        log(f"audit: memory: build {rep.get('when')}: measured peak {hwm[0]:.2f} GB (estimate {rep.get('estimate_gb')} GB)")
+    return rep
+
+
 def build_estimate(lo, hi, faces=0, held_gb=None):
-    """(total GB, parts, gate cells) of the build: what the process holds + the gate grid (export cleanup and solid check,
-    GATE_BYTES a cell at GATE_PITCH over the part's bounds) + the export of a surface of `faces` faces still to come. 10 Nov: scout_v4_frame (180 x 180 x 44 mm, 94 M
-    gate cells, 838 k faces) was killed on the 16 GB runner right after the export, the gate's distance transforms at ~5 GB each."""
+    """(total GB, parts, gate cells) of the build: what the process holds + the LARGER of its two steps, which never run at once:
+    the gate grid (export cleanup, solid check: GATE_BYTES a cell at GATE_PITCH over the part's bounds) and the export of a
+    surface of `faces` faces (MESH_BYTES a face). 10 Nov: scout_v4_frame (180 x 180 x 44 mm, 94 M gate cells, 838 k faces) was
+    killed on the 16 GB runner right after the export, the gate's distance transforms at ~5 GB each on top of the export's
+    garbage. 24 Nov: the frame with the probe base (177 x 176 x 76 mm, 155 M cells, 1.24 M faces) was refused twice at 15.2 GB
+    by the SUM of the two (gate 6.5 + mesh 6.93), a peak the build never has: the cleanup's grids are freed before the export
+    starts and the export's garbage is collected before the gate (topo/build.py build_and_check trims between the steps), so
+    the peak is held + max(gate, mesh), 8.7 GB there."""
     n = gate_voxels(lo, hi)
     GB = 1024.0 ** 3
     parts = dict(held=_rss_gb() if held_gb is None else float(held_gb), gate=GATE_BYTES * n / GB, mesh=MESH_BYTES * faces / GB)
-    return sum(parts.values()), {k: round(v, 2) for k, v in parts.items()}, n
+    return parts["held"] + max(parts["gate"], parts["mesh"]), {k: round(v, 2) for k, v in parts.items()}, n
 
 
 def build_fit(lo, hi, limit_gb, faces=0, held_gb=None, log=print, hard=True, when="before the gate"):
@@ -267,7 +297,8 @@ def build_fit(lo, hi, limit_gb, faces=0, held_gb=None, log=print, hard=True, whe
     size = np.round(np.asarray(hi, float) - np.asarray(lo, float), 1).tolist()
     rep = dict(estimate_gb=round(tot, 2), parts=parts, limit_gb=limit_gb, gate_cells=n, bounds_mm=size, faces=int(faces), when=when)
     msg = (f"memory: build {when}: estimated peak {tot:.1f} GB ({', '.join(f'{k} {v}' for k, v in parts.items())}) for a "
-           f"{' x '.join(str(x) for x in size)} mm part ({n / 1e6:.0f} M gate cells at {GATE_PITCH} mm{f', {faces:,} faces' if faces else ''})")
+           f"{' x '.join(str(x) for x in size)} mm part ({n / 1e6:.0f} M gate cells at {GATE_PITCH} mm{f', {faces:,} faces' if faces else ''}; "
+           f"held + the larger of gate and mesh, one after the other)")
     if tot > limit_gb:
         why = (f"{msg}: over the {limit_gb:.0f} GB limit (the runner has 16 GB and kills a run over it with no result). Split the part "
                f"(the gate grid grows with its bounding box), or trim the envelope.")

@@ -1779,7 +1779,8 @@ def t_build_memory_gate():
         out2 = tempfile.mkdtemp(prefix="topo_bmem2_")
         res2 = optimise(lambda h: _mini_part(h=h), 1.0, 0.6, out2, "mini_bmem2", settings=so, coarse=False, maxit=1, log=lambda s_: None)
         mb = res2.get("memory_build") or []
-        ok_d = res2.get("status") is None and len(mb) == 2 and all("fail" not in m for m in mb) and mb[0]["faces"] > 0
+        ok_d = res2.get("status") is None and len(mb) == 2 and all("fail" not in m for m in mb) and mb[0]["faces"] > 0 \
+            and (not os.path.exists("/proc/self/clear_refs") or all(m.get("measured_gb", 0) > 0 for m in mb))
         check("build memory gate: estimate by the gate grid, refused before the solve or before the gate with status mem_refused",
               ok_a and fits and pre and ok_c and ok_d,
               f"(a) {n1:,} -> {n2:,} cells, {t1:.2f} -> {t2:.1f} GB; fits {fits}; (b) refused before the solve {pre}; (c) result.json "
@@ -1826,6 +1827,43 @@ def _arms_part(arms=((45, 1), (-45, 1), (135, 1), (-135, 1)), h=2.0, sockets=(16
         p.load(f"socket {j} tension", sk, (0, 40.0, 600.0), cls="crash")
         p.load(f"socket {j} compression", sk, (0, -40.0, -600.0), cls="crash")
     return p
+
+
+def t_build_memory_tall():
+    """memory of a tall part's build (24 Nov: scout_v4_frame with the probe base, 177.5 x 176.4 x 75.5 mm, 155 M gate cells, 1.24 M
+    faces, refused twice at 15.2 GB by gate + mesh summed; a coarser build pitch changed nothing, the surface was already capped
+    at 60 M samples). (a) the estimate is held + the larger of the gate grid and the export, pinned for that part: 8.7 GB, under
+    the 14 GB limit, and its envelope's box (178.6 x 178.6 x 86) fits too; (b) the gate is not loosened: a part whose gate grid
+    alone is over the limit (180 cube) is still refused, and one whose export alone is; (c) the steps' peak is measured per step
+    (peak_reset / build_measured): a block held and freed in one step shows in that step's measure and not in the next."""
+    from . import audit
+    try:
+        t, parts, n = audit.build_estimate((0, 0, 0), (177.5, 176.4, 75.5), faces=1_239_668, held_gb=1.75)
+        te, pe, ne = audit.build_estimate((0, 0, 0), (178.6, 178.6, 86.0), faces=1_239_668, held_gb=1.75)
+        ok_a = (parts == dict(held=1.75, gate=6.5, mesh=6.93) and abs(t - 8.68) < 0.02 and n == 155_123_640
+                and abs(te - (1.75 + pe["gate"])) < 0.01 and 9.0 < te < 9.5 and te < 14.0
+                and "fail" not in audit.build_fit((0, 0, 0), (177.5, 176.4, 75.5), 14.0, faces=1_239_668, held_gb=1.75, log=lambda s_: None))
+        ref = []
+        for hi, faces in (((180, 180, 180), 0), ((60, 60, 20), 2_400_000)):
+            try:
+                audit.build_fit((0, 0, 0), hi, 14.0, faces=faces, held_gb=1.75, log=lambda s_: None); ref.append(False)
+            except audit.MemoryRefused as e:
+                ref.append("fail" in e.info)
+        ok_b = all(ref)
+        r1, r2 = dict(when="a"), dict(when="b")
+        audit.peak_reset(); base = audit._rss_gb()
+        blk = np.ones(40_000_000, np.float64); blk[::4096] = 2.0; del blk
+        audit.build_measured(r1, log=lambda s_: None)
+        audit.peak_reset()
+        audit.build_measured(r2, log=lambda s_: None)
+        lin = "measured_gb" in r1                                # /proc: Linux (the runner); elsewhere the measure is absent
+        ok_c = (not lin) or (r1["measured_gb"] > base + 0.25 and r2["measured_gb"] < r1["measured_gb"] - 0.2)
+        check("build memory, tall part: held + max(gate, mesh), the frame with the probe base 8.7 GB of 14; over-size still refused; peak per step",
+              ok_a and ok_b and ok_c, f"(a) {t:.2f} GB {parts}, {n:,} cells; envelope {te:.2f} GB; (b) refused {ref}; "
+              f"(c) {r1.get('measured_gb')} then {r2.get('measured_gb')} GB (held {base:.2f})")
+    except Exception as e:
+        traceback.print_exc()
+        check("build memory, tall part", False, f"{type(e).__name__}: {e}")
 
 
 def t_built_hold():
@@ -2091,7 +2129,7 @@ def t_assembly_riders():
 def main():
     quick = "--quick" in sys.argv
     t0 = time.time()
-    for t in (t_ke, t_voxelise, t_matvec, t_transfer, t_galerkin, t_mg_vs_direct, t_mma, t_calibration, t_gradients, t_masked_neck, t_gate_ties, t_neck, t_skin_core, t_near_symmetry, t_gate_specks, t_export_cleanup, t_organic_drawn_walls, t_audit_drawn_wall_large, t_gate_drawn_body, t_gate_thin_ok, t_export_mesh, t_export_fallback, t_export_pinch, t_setup_sha, t_setup_reads, t_early_check, t_strength_floating, t_floating_load, t_audit_plate, t_audit_block_measure, t_audit_drawn_thin, t_audit_parity, t_audit_env_neck, t_audit_lone_post, t_audit_load_room, t_audit_held_load, t_audit_interface_case, t_audit_cell_thick, t_audit_solid_ok, t_design_hash, t_coarse_setup_fails, t_audit_room_full, t_audit_bed, t_memory_gate, t_gate_memory, t_build_memory_gate, t_built_hold, t_released_check, t_no_cavity, t_audit_path, t_audit_path_riders, t_audit_neighbours, t_audit_fit, t_path_sweep_gap):
+    for t in (t_ke, t_voxelise, t_matvec, t_transfer, t_galerkin, t_mg_vs_direct, t_mma, t_calibration, t_gradients, t_masked_neck, t_gate_ties, t_neck, t_skin_core, t_near_symmetry, t_gate_specks, t_export_cleanup, t_organic_drawn_walls, t_audit_drawn_wall_large, t_gate_drawn_body, t_gate_thin_ok, t_export_mesh, t_export_fallback, t_export_pinch, t_setup_sha, t_setup_reads, t_early_check, t_strength_floating, t_floating_load, t_audit_plate, t_audit_block_measure, t_audit_drawn_thin, t_audit_parity, t_audit_env_neck, t_audit_lone_post, t_audit_load_room, t_audit_held_load, t_audit_interface_case, t_audit_cell_thick, t_audit_solid_ok, t_design_hash, t_coarse_setup_fails, t_audit_room_full, t_audit_bed, t_memory_gate, t_gate_memory, t_build_memory_gate, t_build_memory_tall, t_built_hold, t_released_check, t_no_cavity, t_audit_path, t_audit_path_riders, t_audit_neighbours, t_audit_fit, t_path_sweep_gap):
         t()
     t_assembly_riders()
     if not quick:
