@@ -7,7 +7,7 @@
   "specks_plain": 0,
   "bodies_eroded": 1,
   "eroded_volumes_mm3": [
-   140183.2
+   135775.6
   ],
   "sealed_voids": [],
   "inner_shells": [],
@@ -15,14 +15,14 @@
   "drawn_not_in_main": [],
   "thin_walls": [],
   "thin_allowed": [],
-  "acute_edges": 23,
+  "acute_edges": 25,
   "ok": true
  },
  "function_check": {
   "skin_mm3": 12209.8,
   "skin_missing_mm3": 2.37,
   "in_cuts_mm3": 0.0,
-  "outside_env_mm3": -0.0,
+  "outside_env_mm3": 0.0,
   "ok": true
  },
  "strength": {
@@ -30,41 +30,41 @@
    {
     "case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.254,
-    "across": 0.192,
+    "inlayer": 0.327,
+    "across": 0.24,
     "at": [
-     54.0,
-     -58.6,
-     15.0
+     51.8,
+     -56.4,
+     17.3
     ]
    },
    {
     "case": "motor 1: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.066,
-    "across": 0.054,
+    "inlayer": 0.083,
+    "across": 0.063,
     "at": [
-     56.4,
-     -67.8,
-     21.9
+     70.1,
+     -56.4,
+     15.0
     ]
    },
    {
     "case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.072,
-    "across": 0.067,
+    "inlayer": 0.099,
+    "across": 0.096,
     "at": [
-     51.8,
+     49.4,
      -56.4,
-     12.7
+     17.3
     ]
    },
    {
     "case": "motor 1: prop strike -1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.061,
-    "across": 0.045,
+    "inlayer": 0.065,
+    "across": 0.046,
     "at": [
      77.0,
      -58.6,
@@ -74,30 +74,30 @@
    {
     "case": "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.219,
-    "across": 0.212,
+    "inlayer": 0.295,
+    "across": 0.233,
     "at": [
-     -47.2,
-     58.6,
-     17.3
+     -49.4,
+     60.9,
+     19.6
     ]
    },
    {
     "case": "motor 2: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.057,
-    "across": 0.047,
+    "inlayer": 0.067,
+    "across": 0.045,
     "at": [
-     -58.6,
-     72.4,
-     21.9
+     -67.8,
+     58.6,
+     15.0
     ]
    },
    {
     "case": "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.098,
-    "across": 0.096,
+    "inlayer": 0.1,
+    "across": 0.098,
     "at": [
      -54.0,
      40.2,
@@ -107,8 +107,8 @@
    {
     "case": "motor 2: prop strike -1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.065,
-    "across": 0.044,
+    "inlayer": 0.064,
+    "across": 0.048,
     "at": [
      -77.0,
      58.6,
@@ -118,8 +118,8 @@
    {
     "case": "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.185,
-    "across": 0.146,
+    "inlayer": 0.186,
+    "across": 0.144,
     "at": [
      67.8,
      49.4,
@@ -129,8 +129,8 @@
    {
     "case": "motor 3: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.058,
-    "across": 0.042,
+    "inlayer": 0.065,
+    "across": 0.044,
     "at": [
      77.0,
      58.6,
@@ -140,30 +140,30 @@
    {
     "case": "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.107,
-    "across": 0.091,
+    "inlayer": 0.101,
+    "across": 0.105,
     "at": [
-     51.8,
+     54.0,
      60.9,
-     17.3
+     15.0
     ]
    },
    {
     "case": "motor 3: prop strike -1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.067,
-    "across": 0.055,
+    "inlayer": 0.061,
+    "across": 0.063,
     "at": [
-     70.1,
-     58.6,
-     15.0
+     54.0,
+     63.2,
+     17.3
     ]
    },
    {
     "case": "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.199,
-    "across": 0.119,
+    "inlayer": 0.209,
+    "across": 0.141,
     "at": [
      -58.6,
      -40.3,
@@ -173,8 +173,8 @@
    {
     "case": "motor 4: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.053,
-    "across": 0.039,
+    "inlayer": 0.056,
+    "across": 0.047,
     "at": [
      -61.0,
      -42.6,
@@ -184,30 +184,30 @@
    {
     "case": "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.107,
-    "across": 0.078,
+    "inlayer": 0.13,
+    "across": 0.1,
     "at": [
-     -42.6,
-     -58.6,
-     15.0
+     -44.8,
+     -61.0,
+     17.3
     ]
    },
    {
     "case": "motor 4: prop strike -1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.056,
-    "across": 0.039,
+    "inlayer": 0.057,
+    "across": 0.046,
     "at": [
      -67.8,
-     -54.0,
-     12.7
+     -56.4,
+     15.0
     ]
    },
    {
     "case": "crash 0 (35 g [1.0, 0.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.041,
-    "across": 0.06,
+    "inlayer": 0.036,
+    "across": 0.051,
     "at": [
      24.1,
      10.3,
@@ -217,8 +217,8 @@
    {
     "case": "crash 1 (35 g [-1.0, 0.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.041,
-    "across": 0.06,
+    "inlayer": 0.036,
+    "across": 0.049,
     "at": [
      -15.0,
      17.2,
@@ -228,7 +228,7 @@
    {
     "case": "crash 2 (35 g [0.0, 1.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.018,
+    "inlayer": 0.021,
     "across": 0.04,
     "at": [
      -10.4,
@@ -239,10 +239,10 @@
    {
     "case": "crash 3 (35 g [0.0, -1.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.018,
-    "across": 0.029,
+    "inlayer": 0.021,
+    "across": 0.034,
     "at": [
-     -8.1,
+     -10.4,
      -19.6,
      49.6
     ]
@@ -250,19 +250,19 @@
    {
     "case": "crash 4 (35 g [0.0, 0.0, 1.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.031,
-    "across": 0.033,
+    "inlayer": 0.03,
+    "across": 0.027,
     "at": [
-     28.7,
-     19.5,
-     24.2
+     -42.6,
+     35.6,
+     5.8
     ]
    },
    {
     "case": "crash 5 (35 g [0.0, 0.0, -1.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.031,
-    "across": 0.048,
+    "inlayer": 0.03,
+    "across": 0.038,
     "at": [
      24.1,
      10.3,
@@ -272,19 +272,19 @@
    {
     "case": "crash 6 (35 g [0.58, 0.58, 0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.024,
-    "across": 0.021,
+    "inlayer": 0.031,
+    "across": 0.024,
     "at": [
-     -65.6,
-     -42.6,
-     10.4
+     49.4,
+     -56.4,
+     17.3
     ]
    },
    {
     "case": "crash 7 (35 g [0.58, 0.58, -0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.048,
-    "across": 0.075,
+    "inlayer": 0.045,
+    "across": 0.068,
     "at": [
      24.1,
      10.3,
@@ -297,38 +297,38 @@
     "inlayer": 0.026,
     "across": 0.021,
     "at": [
-     51.8,
-     60.9,
+     54.0,
+     63.2,
      17.3
     ]
    },
    {
     "case": "crash 9 (35 g [0.58, -0.58, -0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.034,
-    "across": 0.049,
+    "inlayer": 0.039,
+    "across": 0.052,
     "at": [
      24.1,
-     10.3,
+     -10.4,
      28.8
     ]
    },
    {
     "case": "crash 10 (35 g [-0.58, 0.58, 0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.034,
-    "across": 0.045,
+    "inlayer": 0.039,
+    "across": 0.041,
     "at": [
-     -10.4,
-     24.1,
-     28.8
+     28.7,
+     -19.6,
+     24.2
     ]
    },
    {
     "case": "crash 11 (35 g [-0.58, 0.58, -0.58]): every carried mass",
     "cls": "crash",
     "inlayer": 0.026,
-    "across": 0.057,
+    "across": 0.058,
     "at": [
      -10.4,
      24.1,
@@ -338,19 +338,19 @@
    {
     "case": "crash 12 (35 g [-0.58, -0.58, 0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.048,
-    "across": 0.048,
+    "inlayer": 0.045,
+    "across": 0.045,
     "at": [
-     31.0,
-     21.8,
-     21.9
+     28.7,
+     19.5,
+     24.2
     ]
    },
    {
     "case": "crash 13 (35 g [-0.58, -0.58, -0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.024,
-    "across": 0.049,
+    "inlayer": 0.031,
+    "across": 0.053,
     "at": [
      -10.4,
      -24.2,
@@ -361,18 +361,18 @@
     "case": "flight 4 g: every carried mass",
     "cls": "flight",
     "inlayer": 0.013,
-    "across": 0.014,
+    "across": 0.011,
     "at": [
-     28.7,
-     19.5,
-     24.2
+     -42.6,
+     35.6,
+     5.8
     ]
    },
    {
     "case": "flight 2 g x: every carried mass",
     "cls": "flight",
-    "inlayer": 0.006,
-    "across": 0.008,
+    "inlayer": 0.005,
+    "across": 0.007,
     "at": [
      24.1,
      10.3,
@@ -394,51 +394,51 @@
     "case": "landing 6 g: every carried mass",
     "cls": "flight",
     "inlayer": 0.019,
-    "across": 0.02,
+    "across": 0.017,
     "at": [
-     28.7,
-     19.5,
-     24.2
+     -42.6,
+     35.6,
+     5.8
     ]
    },
    {
     "case": "landing 6 g on the nose bolts only (one end on the box's keys): every carried mass",
     "cls": "flight",
-    "inlayer": 0.282,
-    "across": 0.255,
+    "inlayer": 0.217,
+    "across": 0.224,
     "at": [
-     31.0,
-     21.8,
-     21.9
+     28.7,
+     -21.9,
+     24.2
     ]
    },
    {
     "case": "landing 6 g on the tail bolts only (one end on the box's keys): every carried mass",
     "cls": "flight",
-    "inlayer": 0.158,
-    "across": 0.122,
+    "inlayer": 0.146,
+    "across": 0.148,
     "at": [
-     -17.2,
-     -38.0,
-     12.7
+     -26.4,
+     24.1,
+     24.2
     ]
    },
    {
     "case": "ground hit on the receiver's feet (81 g on all the bolts carry)",
     "cls": "crash",
-    "inlayer": 0.071,
-    "across": 0.075,
+    "inlayer": 0.07,
+    "across": 0.063,
     "at": [
-     28.7,
-     19.5,
-     24.2
+     -42.6,
+     35.6,
+     5.8
     ]
    },
    {
     "case": "head-first crash: 260 N down the throat",
     "cls": "crash",
-    "inlayer": 0.184,
-    "across": 0.197,
+    "inlayer": 0.157,
+    "across": 0.171,
     "at": [
      28.7,
      19.5,
@@ -448,11 +448,11 @@
    {
     "case": "the mast's fold moment 0.6 N m at the throat ((1, 0))",
     "cls": "misuse",
-    "inlayer": 0.046,
-    "across": 0.074,
+    "inlayer": 0.04,
+    "across": 0.062,
     "at": [
-     -15.0,
-     17.2,
+     -10.4,
+     -24.2,
      28.8
     ]
    },
@@ -462,16 +462,16 @@
     "inlayer": 0.0,
     "across": 0.0,
     "at": [
-     -15.0,
-     17.2,
+     -10.4,
+     -24.2,
      28.8
     ]
    },
    {
     "case": "the mast's fold moment 0.6 N m at the throat ((-1, 0))",
     "cls": "misuse",
-    "inlayer": 0.046,
-    "across": 0.08,
+    "inlayer": 0.04,
+    "across": 0.068,
     "at": [
      24.1,
      10.3,
@@ -492,8 +492,8 @@
    {
     "case": "the mast's fold moment 1.2 N m at the throat ((0, 1))",
     "cls": "misuse",
-    "inlayer": 0.051,
-    "across": 0.079,
+    "inlayer": 0.049,
+    "across": 0.086,
     "at": [
      -10.4,
      -24.2,
@@ -514,8 +514,8 @@
    {
     "case": "the mast's fold moment 1.2 N m at the throat ((0, -1))",
     "cls": "misuse",
-    "inlayer": 0.051,
-    "across": 0.108,
+    "inlayer": 0.049,
+    "across": 0.109,
     "at": [
      -10.4,
      24.1,
@@ -547,19 +547,19 @@
    {
     "case": "the N20's stall, winding in on the parked head: tape 44 N, gear mesh 38 N across + 14 N apart",
     "cls": "flight",
-    "inlayer": 0.065,
-    "across": 0.104,
+    "inlayer": 0.079,
+    "across": 0.107,
     "at": [
-     -12.7,
-     19.5,
-     47.2
+     8.0,
+     17.2,
+     33.4
     ]
    },
    {
     "case": "the N20's stall, paying out against a ceiling: tape 44 N, gear mesh 38 N across + 14 N apart",
     "cls": "flight",
-    "inlayer": 0.099,
-    "across": 0.094,
+    "inlayer": 0.087,
+    "across": 0.081,
     "at": [
      31.0,
      21.8,
@@ -569,19 +569,19 @@
    {
     "case": "the roller's leaf on the full coil (40 N)",
     "cls": "flight",
-    "inlayer": 0.062,
-    "across": 0.08,
+    "inlayer": 0.059,
+    "across": 0.093,
     "at": [
-     26.4,
-     -5.8,
-     38.0
+     31.0,
+     3.4,
+     35.7
     ]
    },
    {
     "case": "SA0-S0 tension 138 N + side 18 N + end moment 1938 N mm",
     "cls": "crash",
-    "inlayer": 0.091,
-    "across": 0.069,
+    "inlayer": 0.092,
+    "across": 0.074,
     "at": [
      47.1,
      40.2,
@@ -591,8 +591,8 @@
    {
     "case": "SA0-S0 compression 138 N + side 18 N + end moment 1938 N mm",
     "cls": "crash",
-    "inlayer": 0.091,
-    "across": 0.059,
+    "inlayer": 0.092,
+    "across": 0.06,
     "at": [
      47.1,
      40.2,
@@ -602,8 +602,8 @@
    {
     "case": "SB0-S0 tension 184 N + side 30 N + end moment 2489 N mm",
     "cls": "crash",
-    "inlayer": 0.103,
-    "across": 0.121,
+    "inlayer": 0.111,
+    "across": 0.115,
     "at": [
      -35.7,
      47.1,
@@ -613,19 +613,19 @@
    {
     "case": "SB0-S0 compression 184 N + side 30 N + end moment 2489 N mm",
     "cls": "crash",
-    "inlayer": 0.103,
-    "across": 0.107,
+    "inlayer": 0.111,
+    "across": 0.102,
     "at": [
-     -35.7,
-     47.1,
+     -33.4,
+     42.5,
      19.6
     ]
    },
    {
     "case": "SA1-S1 tension 138 N + side 18 N + end moment 1948 N mm",
     "cls": "crash",
-    "inlayer": 0.081,
-    "across": 0.066,
+    "inlayer": 0.089,
+    "across": 0.067,
     "at": [
      47.1,
      -38.0,
@@ -635,8 +635,8 @@
    {
     "case": "SA1-S1 compression 138 N + side 18 N + end moment 1948 N mm",
     "cls": "crash",
-    "inlayer": 0.081,
-    "across": 0.059,
+    "inlayer": 0.089,
+    "across": 0.058,
     "at": [
      47.1,
      -38.0,
@@ -646,19 +646,19 @@
    {
     "case": "SB1-S1 tension 141 N + side 31 N + end moment 2506 N mm",
     "cls": "crash",
-    "inlayer": 0.1,
-    "across": 0.131,
+    "inlayer": 0.099,
+    "across": 0.125,
     "at": [
      -26.4,
-     -44.8,
-     10.4
+     -42.6,
+     12.7
     ]
    },
    {
     "case": "SB1-S1 compression 141 N + side 31 N + end moment 2506 N mm",
     "cls": "crash",
-    "inlayer": 0.1,
-    "across": 0.094,
+    "inlayer": 0.099,
+    "across": 0.102,
     "at": [
      -33.4,
      -44.8,
@@ -668,8 +668,8 @@
    {
     "case": "BN0-NB tension 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.106,
-    "across": 0.074,
+    "inlayer": 0.111,
+    "across": 0.081,
     "at": [
      60.9,
      24.1,
@@ -679,8 +679,8 @@
    {
     "case": "BN0-NB compression 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.106,
-    "across": 0.05,
+    "inlayer": 0.111,
+    "across": 0.072,
     "at": [
      60.9,
      24.1,
@@ -690,8 +690,8 @@
    {
     "case": "BN1-NB tension 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.104,
-    "across": 0.071,
+    "inlayer": 0.108,
+    "across": 0.083,
     "at": [
      60.9,
      -24.2,
@@ -701,7 +701,7 @@
    {
     "case": "BN1-NB compression 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.104,
+    "inlayer": 0.108,
     "across": 0.046,
     "at": [
      60.9,
@@ -712,8 +712,8 @@
    {
     "case": "BT0-TB tension 196 N + side 53 N + end moment 2996 N mm",
     "cls": "crash",
-    "inlayer": 0.24,
-    "across": 0.107,
+    "inlayer": 0.234,
+    "across": 0.095,
     "at": [
      -56.4,
      21.8,
@@ -723,8 +723,8 @@
    {
     "case": "BT0-TB compression 196 N + side 53 N + end moment 2996 N mm",
     "cls": "crash",
-    "inlayer": 0.24,
-    "across": 0.166,
+    "inlayer": 0.234,
+    "across": 0.169,
     "at": [
      -56.4,
      21.8,
@@ -734,8 +734,8 @@
    {
     "case": "BT1-TB tension 196 N + side 53 N + end moment 3012 N mm",
     "cls": "crash",
-    "inlayer": 0.15,
-    "across": 0.092,
+    "inlayer": 0.144,
+    "across": 0.108,
     "at": [
      -58.6,
      -24.2,
@@ -745,8 +745,8 @@
    {
     "case": "BT1-TB compression 196 N + side 53 N + end moment 3012 N mm",
     "cls": "crash",
-    "inlayer": 0.15,
-    "across": 0.103,
+    "inlayer": 0.144,
+    "across": 0.106,
     "at": [
      -58.6,
      -24.2,
@@ -756,8 +756,8 @@
    {
     "case": "RF-RM tension 18 N + side 9 N + end moment 572 N mm",
     "cls": "crash",
-    "inlayer": 0.044,
-    "across": 0.059,
+    "inlayer": 0.042,
+    "across": 0.05,
     "at": [
      -15.0,
      17.2,
@@ -767,41 +767,41 @@
    {
     "case": "RF-RM compression 18 N + side 9 N + end moment 572 N mm",
     "cls": "crash",
-    "inlayer": 0.044,
-    "across": 0.033,
+    "inlayer": 0.042,
+    "across": 0.039,
     "at": [
-     26.4,
+     21.8,
      8.0,
-     63.4
+     65.6
     ]
    },
    {
     "case": "RM-RB tension 67 N + side 21 N + end moment 1469 N mm",
     "cls": "crash",
-    "inlayer": 0.121,
-    "across": 0.131,
+    "inlayer": 0.131,
+    "across": 0.115,
     "at": [
-     24.1,
-     10.3,
-     28.8
+     -19.6,
+     -10.4,
+     58.8
     ]
    },
    {
     "case": "RM-RB compression 67 N + side 21 N + end moment 1469 N mm",
     "cls": "crash",
-    "inlayer": 0.121,
-    "across": 0.174,
+    "inlayer": 0.131,
+    "across": 0.17,
     "at": [
-     -15.0,
-     17.2,
-     28.8
+     -10.4,
+     -19.6,
+     49.6
     ]
    },
    {
     "case": "RM-RS0 tension 44 N + side 18 N + end moment 1540 N mm",
     "cls": "crash",
-    "inlayer": 0.068,
-    "across": 0.056,
+    "inlayer": 0.071,
+    "across": 0.069,
     "at": [
      -5.8,
      26.4,
@@ -811,8 +811,8 @@
    {
     "case": "RM-RS0 compression 44 N + side 18 N + end moment 1540 N mm",
     "cls": "crash",
-    "inlayer": 0.068,
-    "across": 0.142,
+    "inlayer": 0.071,
+    "across": 0.149,
     "at": [
      -5.8,
      26.4,
@@ -822,8 +822,8 @@
    {
     "case": "RM-RS1 tension 45 N + side 19 N + end moment 1554 N mm",
     "cls": "crash",
-    "inlayer": 0.079,
-    "across": 0.07,
+    "inlayer": 0.088,
+    "across": 0.069,
     "at": [
      8.0,
      -21.9,
@@ -833,19 +833,19 @@
    {
     "case": "RM-RS1 compression 45 N + side 19 N + end moment 1554 N mm",
     "cls": "crash",
-    "inlayer": 0.079,
-    "across": 0.137,
+    "inlayer": 0.088,
+    "across": 0.122,
     "at": [
-     -5.8,
-     -28.8,
-     40.3
+     -3.5,
+     -31.1,
+     51.8
     ]
    },
    {
     "case": "handling: 10 N up on the flow sensor's pod (a hand)",
     "cls": "misuse",
     "inlayer": 0.015,
-    "across": 0.011,
+    "across": 0.01,
     "at": [
      56.4,
      -21.9,
@@ -855,19 +855,30 @@
    {
     "case": "handling: 10 N side on the flow sensor's pod (a hand)",
     "cls": "misuse",
-    "inlayer": 0.01,
-    "across": 0.008,
+    "inlayer": 0.008,
+    "across": 0.007,
     "at": [
      65.5,
-     -33.4,
-     5.8
+     33.3,
+     3.5
     ]
    },
    {
     "case": "handling: insert at [23.8, -12.8, 25.5] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.023,
-    "across": 0.035,
+    "inlayer": 0.029,
+    "across": 0.033,
+    "at": [
+     28.7,
+     -19.6,
+     24.2
+    ]
+   },
+   {
+    "case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
+    "cls": "crash",
+    "inlayer": 0.043,
+    "across": 0.058,
     "at": [
      24.1,
      -10.4,
@@ -875,21 +886,10 @@
     ]
    },
    {
-    "case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
-    "cls": "crash",
-    "inlayer": 0.345,
-    "across": 0.542,
-    "at": [
-     24.1,
-     10.3,
-     28.8
-    ]
-   },
-   {
     "case": "handling: insert at [23.8, 12.8, 25.5] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.031,
-    "across": 0.035,
+    "inlayer": 0.029,
+    "across": 0.033,
     "at": [
      28.7,
      19.5,
@@ -899,41 +899,41 @@
    {
     "case": "handling: insert at [23.8, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
     "cls": "crash",
-    "inlayer": 0.453,
-    "across": 0.655,
+    "inlayer": 0.035,
+    "across": 0.063,
     "at": [
-     28.7,
-     21.8,
-     24.2
+     24.1,
+     10.3,
+     28.8
     ]
    },
    {
     "case": "handling: insert at [49.2, -12.8, 25.5] install (30 N)",
     "cls": "crash",
     "inlayer": 0.034,
-    "across": 0.034,
+    "across": 0.035,
     "at": [
      56.4,
-     -10.4,
+     -12.7,
      17.3
     ]
    },
    {
     "case": "handling: insert at [49.2, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
     "cls": "crash",
-    "inlayer": 0.49,
-    "across": 0.87,
+    "inlayer": 0.042,
+    "across": 0.018,
     "at": [
-     47.1,
-     -21.9,
-     19.6
+     56.4,
+     -12.7,
+     21.9
     ]
    },
    {
     "case": "handling: insert at [49.2, 12.8, 25.5] install (30 N)",
     "cls": "crash",
     "inlayer": 0.033,
-    "across": 0.033,
+    "across": 0.034,
     "at": [
      56.4,
      12.6,
@@ -943,63 +943,63 @@
    {
     "case": "handling: insert at [49.2, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
     "cls": "crash",
-    "inlayer": 0.496,
-    "across": 0.829,
+    "inlayer": 0.049,
+    "across": 0.018,
     "at": [
-     47.1,
-     21.8,
-     19.6
+     56.4,
+     12.6,
+     21.9
     ]
    },
    {
     "case": "handling: insert at [-12.4, 10.6, 14.8] install (30 N)",
     "cls": "crash",
     "inlayer": 0.02,
-    "across": 0.023,
+    "across": 0.025,
     "at": [
-     -5.8,
-     26.4,
-     38.0
+     -10.4,
+     24.1,
+     28.8
     ]
    },
    {
     "case": "handling: insert at [-12.4, 10.6, 14.8] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.223,
-    "across": 0.271,
+    "inlayer": 0.023,
+    "across": 0.013,
     "at": [
-     -10.4,
+     -8.1,
      17.2,
-     26.6
+     17.3
     ]
    },
    {
     "case": "handling: insert at [-12.5, -12.2, 14.8] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.03,
-    "across": 0.026,
+    "inlayer": 0.027,
+    "across": 0.03,
     "at": [
-     -15.0,
-     -5.8,
-     24.2
+     -24.2,
+     -24.2,
+     15.0
     ]
    },
    {
     "case": "handling: insert at [-12.5, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.327,
-    "across": 0.378,
+    "inlayer": 0.03,
+    "across": 0.018,
     "at": [
      -10.4,
-     -17.2,
-     28.8
+     -5.8,
+     19.6
     ]
    },
    {
     "case": "handling: insert at [-70.3, 10.6, 25.5] install (30 N)",
     "cls": "crash",
     "inlayer": 0.031,
-    "across": 0.023,
+    "across": 0.025,
     "at": [
      -44.8,
      37.9,
@@ -1009,18 +1009,18 @@
    {
     "case": "handling: insert at [-70.3, 10.6, 25.5] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.34,
-    "across": 0.356,
+    "inlayer": 0.032,
+    "across": 0.027,
     "at": [
-     -58.6,
-     33.3,
-     12.7
+     -74.8,
+     5.7,
+     21.9
     ]
    },
    {
     "case": "handling: insert at [-70.3, -12.2, 14.8] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.028,
+    "inlayer": 0.027,
     "across": 0.034,
     "at": [
      -77.0,
@@ -1031,81 +1031,79 @@
    {
     "case": "handling: insert at [-70.3, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.302,
-    "across": 0.299,
+    "inlayer": 0.023,
+    "across": 0.017,
     "at": [
-     -72.4,
-     -3.5,
-     21.9
+     -77.0,
+     -12.7,
+     17.3
     ]
    }
   ],
-  "worst": 0.87,
-  "worst_case": "handling: insert at [49.2, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
+  "worst": 0.327,
+  "worst_case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
   "worst_at": [
-   47.1,
-   -21.9,
-   19.6
+   51.8,
+   -56.4,
+   17.3
   ],
   "ok": true
  },
- "mass_g": 236.3,
+ "mass_g": 230.87,
  "watertight": true,
  "export": {
-  "faces_in": 816084,
+  "faces_in": 823396,
   "degenerate": 0,
   "folded": 0,
-  "caps_split": 2,
+  "caps_split": 3,
   "pinch_vertices": 0,
   "caps_left": 0,
   "dropped_shells": [],
   "n_dropped_shells": 0,
   "bodies": 1,
   "open_kept": [],
-  "faces": 816084,
+  "faces": 823396,
   "boundary_edges": 0,
   "nonmanifold_edges": 0,
   "watertight": true,
   "simplified": true,
   "first_pass": {
-   "degenerate": 938,
-   "folded": 34,
-   "caps_split": 68,
-   "caps_left": 8,
+   "degenerate": 958,
+   "folded": 28,
+   "caps_split": 75,
+   "caps_left": 6,
    "watertight": true,
-   "faces": 1120888,
+   "faces": 1122398,
    "n_dropped_shells": 0,
    "dropped_shells": []
   },
-  "volume_mm3": 192113.0,
-  "exact_mm3": 192114.7
+  "volume_mm3": 187698.1,
+  "exact_mm3": 187699.6
  },
  "bodies": {
-  "bodies_raw": 2,
-  "dropped_specks_mm3": [],
+  "bodies_raw": 3,
+  "dropped_specks_mm3": [
+   0.02
+  ],
   "cavities_mm3": [
    0.0
   ],
   "bodies": 1
  },
- "volume_mm3": 192114.7,
+ "volume_mm3": 187699.6,
  "drawn_g": 41.64,
  "export_cleanup": {
   "pitch": 0.25,
   "erode_mm": 0.9,
   "core_limit_mm3": 10.0,
   "specks_mm3": [
-   0.25,
    0.031,
-   0.031,
-   0.031,
-   0.016,
-   0.016
+   0.031
   ],
   "slivers": [],
   "kept_walls": [],
-  "removed_mm3": 0.21,
-  "specks": 6
+  "removed_mm3": 0.07,
+  "specks": 2
  },
  "memory_build": [
   {
@@ -1113,7 +1111,7 @@
    "parts": {
     "held": 1.74,
     "gate": 6.5,
-    "mesh": 6.78
+    "mesh": 6.79
    },
    "limit_gb": 14.0,
    "gate_cells": 155123640,
@@ -1122,7 +1120,7 @@
     176.4,
     75.5
    ],
-   "faces": 1213480,
+   "faces": 1214732,
    "when": "before the export cleanup",
    "cleanup_gb": 5.96,
    "measured_gb": 5.96
@@ -1143,7 +1141,7 @@
    ],
    "faces": 0,
    "when": "before the solid check",
-   "measured_gb": 8.03
+   "measured_gb": 8.61
   }
  ],
  "stl": "scout_v4_frame.stl",
@@ -1237,130 +1235,130 @@
   "n_real": 92,
   "n_ties": 462,
   "backend": "direct",
-  "iterations": 105,
+  "iterations": 106,
   "stopped": "max_stage",
   "checks": [
    {
     "it": 27,
     "beta": 4.0,
-    "worst": 0.8,
-    "worst_case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)"
+    "worst": 0.249,
+    "worst_case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm"
    },
    {
-    "it": 45,
+    "it": 46,
     "beta": 8.0,
-    "worst": 0.807,
-    "worst_case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)"
+    "worst": 0.223,
+    "worst_case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm"
    },
    {
-    "it": 55,
+    "it": 56,
     "beta": 16.0,
-    "worst": 0.802,
-    "worst_case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)"
+    "worst": 0.224,
+    "worst_case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm"
    }
   ],
   "hold": {
    "started_it": 27,
    "beta": 4.0,
-   "index": 0.8,
-   "ref_built": 0.8,
+   "index": 0.249,
+   "ref_built": 0.234,
    "cases": {
-    "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.261,
-    "motor 1: prop strike +1.0 N m + 17 N blow + thrust 11.8 N": 0.06,
-    "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.068,
-    "motor 1: prop strike -1.0 N m + 17 N blow + thrust 11.8 N": 0.061,
-    "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.245,
-    "motor 2: prop strike +1.0 N m + 17 N blow + thrust 11.8 N": 0.058,
-    "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.09,
-    "motor 2: prop strike -1.0 N m + 17 N blow + thrust 11.8 N": 0.058,
-    "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.147,
+    "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.249,
+    "motor 1: prop strike +1.0 N m + 17 N blow + thrust 11.8 N": 0.055,
+    "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.085,
+    "motor 1: prop strike -1.0 N m + 17 N blow + thrust 11.8 N": 0.06,
+    "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.23,
+    "motor 2: prop strike +1.0 N m + 17 N blow + thrust 11.8 N": 0.06,
+    "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.087,
+    "motor 2: prop strike -1.0 N m + 17 N blow + thrust 11.8 N": 0.06,
+    "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.143,
     "motor 3: prop strike +1.0 N m + 17 N blow + thrust 11.8 N": 0.06,
-    "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.113,
-    "motor 3: prop strike -1.0 N m + 17 N blow + thrust 11.8 N": 0.057,
-    "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.187,
-    "motor 4: prop strike +1.0 N m + 17 N blow + thrust 11.8 N": 0.057,
-    "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.109,
+    "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.083,
+    "motor 3: prop strike -1.0 N m + 17 N blow + thrust 11.8 N": 0.06,
+    "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm": 0.19,
+    "motor 4: prop strike +1.0 N m + 17 N blow + thrust 11.8 N": 0.058,
+    "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm": 0.108,
     "motor 4: prop strike -1.0 N m + 17 N blow + thrust 11.8 N": 0.059,
-    "crash 0 (35 g [1.0, 0.0, 0.0]): every carried mass": 0.084,
-    "crash 1 (35 g [-1.0, 0.0, 0.0]): every carried mass": 0.056,
-    "crash 2 (35 g [0.0, 1.0, 0.0]): every carried mass": 0.045,
-    "crash 3 (35 g [0.0, -1.0, 0.0]): every carried mass": 0.031,
-    "crash 4 (35 g [0.0, 0.0, 1.0]): every carried mass": 0.032,
-    "crash 5 (35 g [0.0, 0.0, -1.0]): every carried mass": 0.072,
-    "crash 6 (35 g [0.58, 0.58, 0.58]): every carried mass": 0.032,
-    "crash 7 (35 g [0.58, 0.58, -0.58]): every carried mass": 0.115,
-    "crash 8 (35 g [0.58, -0.58, 0.58]): every carried mass": 0.022,
-    "crash 9 (35 g [0.58, -0.58, -0.58]): every carried mass": 0.065,
-    "crash 10 (35 g [-0.58, 0.58, 0.58]): every carried mass": 0.045,
-    "crash 11 (35 g [-0.58, 0.58, -0.58]): every carried mass": 0.049,
-    "crash 12 (35 g [-0.58, -0.58, 0.58]): every carried mass": 0.051,
-    "crash 13 (35 g [-0.58, -0.58, -0.58]): every carried mass": 0.038,
-    "flight 4 g: every carried mass": 0.013,
-    "flight 2 g x: every carried mass": 0.01,
+    "crash 0 (35 g [1.0, 0.0, 0.0]): every carried mass": 0.063,
+    "crash 1 (35 g [-1.0, 0.0, 0.0]): every carried mass": 0.048,
+    "crash 2 (35 g [0.0, 1.0, 0.0]): every carried mass": 0.057,
+    "crash 3 (35 g [0.0, -1.0, 0.0]): every carried mass": 0.033,
+    "crash 4 (35 g [0.0, 0.0, 1.0]): every carried mass": 0.025,
+    "crash 5 (35 g [0.0, 0.0, -1.0]): every carried mass": 0.053,
+    "crash 6 (35 g [0.58, 0.58, 0.58]): every carried mass": 0.038,
+    "crash 7 (35 g [0.58, 0.58, -0.58]): every carried mass": 0.099,
+    "crash 8 (35 g [0.58, -0.58, 0.58]): every carried mass": 0.02,
+    "crash 9 (35 g [0.58, -0.58, -0.58]): every carried mass": 0.045,
+    "crash 10 (35 g [-0.58, 0.58, 0.58]): every carried mass": 0.042,
+    "crash 11 (35 g [-0.58, 0.58, -0.58]): every carried mass": 0.047,
+    "crash 12 (35 g [-0.58, -0.58, 0.58]): every carried mass": 0.044,
+    "crash 13 (35 g [-0.58, -0.58, -0.58]): every carried mass": 0.039,
+    "flight 4 g: every carried mass": 0.01,
+    "flight 2 g x: every carried mass": 0.008,
     "flight 2 g y: every carried mass": 0.006,
-    "landing 6 g: every carried mass": 0.02,
-    "landing 6 g on the nose bolts only (one end on the box's keys): every carried mass": 0.238,
-    "landing 6 g on the tail bolts only (one end on the box's keys): every carried mass": 0.13,
-    "ground hit on the receiver's feet (81 g on all the bolts carry)": 0.073,
-    "head-first crash: 260 N down the throat": 0.245,
-    "the mast's fold moment 0.6 N m at the throat ((1, 0))": 0.071,
+    "landing 6 g: every carried mass": 0.015,
+    "landing 6 g on the nose bolts only (one end on the box's keys): every carried mass": 0.201,
+    "landing 6 g on the tail bolts only (one end on the box's keys): every carried mass": 0.131,
+    "ground hit on the receiver's feet (81 g on all the bolts carry)": 0.057,
+    "head-first crash: 260 N down the throat": 0.194,
+    "the mast's fold moment 0.6 N m at the throat ((1, 0))": 0.059,
     "35 g side crash on the parked head ((1, 0)): 0 N at its CG, its moment on the throat 0.00 N m (of 0.00: the mast folds at 0.6)": 0.0,
-    "the mast's fold moment 0.6 N m at the throat ((-1, 0))": 0.12,
+    "the mast's fold moment 0.6 N m at the throat ((-1, 0))": 0.09,
     "35 g side crash on the parked head ((-1, 0)): 0 N at its CG, its moment on the throat 0.00 N m (of 0.00: the mast folds at 0.6)": 0.0,
-    "the mast's fold moment 1.2 N m at the throat ((0, 1))": 0.07,
+    "the mast's fold moment 1.2 N m at the throat ((0, 1))": 0.068,
     "35 g side crash on the parked head ((0, 1)): 0 N at its CG, its moment on the throat 0.00 N m (of 0.00: the mast folds at 1.2)": 0.0,
-    "the mast's fold moment 1.2 N m at the throat ((0, -1))": 0.141,
+    "the mast's fold moment 1.2 N m at the throat ((0, -1))": 0.164,
     "35 g side crash on the parked head ((0, -1)): 0 N at its CG, its moment on the throat 0.00 N m (of 0.00: the mast folds at 1.2)": 0.0,
-    "assembly: the N20's shaft pressed through the pinion (50 N on the tip bearing's boss, the pinion against it)": 0.016,
-    "the N20's stall, winding in on the parked head: tape 44 N, gear mesh 38 N across + 14 N apart": 0.147,
-    "the N20's stall, paying out against a ceiling: tape 44 N, gear mesh 38 N across + 14 N apart": 0.115,
-    "the roller's leaf on the full coil (40 N)": 0.086,
-    "SA0-S0 tension 138 N + side 18 N + end moment 1938 N mm": 0.066,
-    "SA0-S0 compression 138 N + side 18 N + end moment 1938 N mm": 0.066,
-    "SB0-S0 tension 184 N + side 30 N + end moment 2489 N mm": 0.127,
-    "SB0-S0 compression 184 N + side 30 N + end moment 2489 N mm": 0.102,
-    "SA1-S1 tension 138 N + side 18 N + end moment 1948 N mm": 0.073,
-    "SA1-S1 compression 138 N + side 18 N + end moment 1948 N mm": 0.073,
-    "SB1-S1 tension 141 N + side 31 N + end moment 2506 N mm": 0.114,
-    "SB1-S1 compression 141 N + side 31 N + end moment 2506 N mm": 0.099,
-    "BN0-NB tension 170 N + side 16 N + end moment 906 N mm": 0.088,
-    "BN0-NB compression 170 N + side 16 N + end moment 906 N mm": 0.088,
-    "BN1-NB tension 170 N + side 16 N + end moment 906 N mm": 0.081,
-    "BN1-NB compression 170 N + side 16 N + end moment 906 N mm": 0.081,
-    "BT0-TB tension 196 N + side 53 N + end moment 2996 N mm": 0.143,
-    "BT0-TB compression 196 N + side 53 N + end moment 2996 N mm": 0.146,
-    "BT1-TB tension 196 N + side 53 N + end moment 3012 N mm": 0.113,
-    "BT1-TB compression 196 N + side 53 N + end moment 3012 N mm": 0.113,
-    "RF-RM tension 18 N + side 9 N + end moment 572 N mm": 0.053,
-    "RF-RM compression 18 N + side 9 N + end moment 572 N mm": 0.044,
-    "RM-RB tension 67 N + side 21 N + end moment 1469 N mm": 0.188,
-    "RM-RB compression 67 N + side 21 N + end moment 1469 N mm": 0.157,
-    "RM-RS0 tension 44 N + side 18 N + end moment 1540 N mm": 0.065,
-    "RM-RS0 compression 44 N + side 18 N + end moment 1540 N mm": 0.146,
-    "RM-RS1 tension 45 N + side 19 N + end moment 1554 N mm": 0.094,
-    "RM-RS1 compression 45 N + side 19 N + end moment 1554 N mm": 0.164,
-    "handling: 10 N up on the flow sensor's pod (a hand)": 0.012,
+    "assembly: the N20's shaft pressed through the pinion (50 N on the tip bearing's boss, the pinion against it)": 0.014,
+    "the N20's stall, winding in on the parked head: tape 44 N, gear mesh 38 N across + 14 N apart": 0.142,
+    "the N20's stall, paying out against a ceiling: tape 44 N, gear mesh 38 N across + 14 N apart": 0.131,
+    "the roller's leaf on the full coil (40 N)": 0.085,
+    "SA0-S0 tension 138 N + side 18 N + end moment 1938 N mm": 0.073,
+    "SA0-S0 compression 138 N + side 18 N + end moment 1938 N mm": 0.073,
+    "SB0-S0 tension 184 N + side 30 N + end moment 2489 N mm": 0.135,
+    "SB0-S0 compression 184 N + side 30 N + end moment 2489 N mm": 0.105,
+    "SA1-S1 tension 138 N + side 18 N + end moment 1948 N mm": 0.07,
+    "SA1-S1 compression 138 N + side 18 N + end moment 1948 N mm": 0.068,
+    "SB1-S1 tension 141 N + side 31 N + end moment 2506 N mm": 0.137,
+    "SB1-S1 compression 141 N + side 31 N + end moment 2506 N mm": 0.107,
+    "BN0-NB tension 170 N + side 16 N + end moment 906 N mm": 0.101,
+    "BN0-NB compression 170 N + side 16 N + end moment 906 N mm": 0.101,
+    "BN1-NB tension 170 N + side 16 N + end moment 906 N mm": 0.088,
+    "BN1-NB compression 170 N + side 16 N + end moment 906 N mm": 0.088,
+    "BT0-TB tension 196 N + side 53 N + end moment 2996 N mm": 0.144,
+    "BT0-TB compression 196 N + side 53 N + end moment 2996 N mm": 0.148,
+    "BT1-TB tension 196 N + side 53 N + end moment 3012 N mm": 0.109,
+    "BT1-TB compression 196 N + side 53 N + end moment 3012 N mm": 0.109,
+    "RF-RM tension 18 N + side 9 N + end moment 572 N mm": 0.046,
+    "RF-RM compression 18 N + side 9 N + end moment 572 N mm": 0.043,
+    "RM-RB tension 67 N + side 21 N + end moment 1469 N mm": 0.146,
+    "RM-RB compression 67 N + side 21 N + end moment 1469 N mm": 0.162,
+    "RM-RS0 tension 44 N + side 18 N + end moment 1540 N mm": 0.078,
+    "RM-RS0 compression 44 N + side 18 N + end moment 1540 N mm": 0.173,
+    "RM-RS1 tension 45 N + side 19 N + end moment 1554 N mm": 0.108,
+    "RM-RS1 compression 45 N + side 19 N + end moment 1554 N mm": 0.152,
+    "handling: 10 N up on the flow sensor's pod (a hand)": 0.011,
     "handling: 10 N side on the flow sensor's pod (a hand)": 0.007,
-    "handling: insert at [23.8, -12.8, 25.5] install (30 N)": 0.045,
-    "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.8,
-    "handling: insert at [23.8, 12.8, 25.5] install (30 N)": 0.03,
-    "handling: insert at [23.8, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.483,
+    "handling: insert at [23.8, -12.8, 25.5] install (30 N)": 0.028,
+    "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.056,
+    "handling: insert at [23.8, 12.8, 25.5] install (30 N)": 0.027,
+    "handling: insert at [23.8, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.057,
     "handling: insert at [49.2, -12.8, 25.5] install (30 N)": 0.027,
-    "handling: insert at [49.2, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.542,
-    "handling: insert at [49.2, 12.8, 25.5] install (30 N)": 0.026,
-    "handling: insert at [49.2, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.456,
-    "handling: insert at [-12.4, 10.6, 14.8] install (30 N)": 0.018,
-    "handling: insert at [-12.4, 10.6, 14.8] tighten M2.5 (0.25 N m, 333 N)": 0.242,
-    "handling: insert at [-12.5, -12.2, 14.8] install (30 N)": 0.03,
-    "handling: insert at [-12.5, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)": 0.498,
-    "handling: insert at [-70.3, 10.6, 25.5] install (30 N)": 0.025,
-    "handling: insert at [-70.3, 10.6, 25.5] tighten M2.5 (0.25 N m, 333 N)": 0.319,
-    "handling: insert at [-70.3, -12.2, 14.8] install (30 N)": 0.027,
-    "handling: insert at [-70.3, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)": 0.236
+    "handling: insert at [49.2, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.034,
+    "handling: insert at [49.2, 12.8, 25.5] install (30 N)": 0.027,
+    "handling: insert at [49.2, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)": 0.037,
+    "handling: insert at [-12.4, 10.6, 14.8] install (30 N)": 0.019,
+    "handling: insert at [-12.4, 10.6, 14.8] tighten M2.5 (0.25 N m, 333 N)": 0.023,
+    "handling: insert at [-12.5, -12.2, 14.8] install (30 N)": 0.028,
+    "handling: insert at [-12.5, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)": 0.027,
+    "handling: insert at [-70.3, 10.6, 25.5] install (30 N)": 0.023,
+    "handling: insert at [-70.3, 10.6, 25.5] tighten M2.5 (0.25 N m, 333 N)": 0.031,
+    "handling: insert at [-70.3, -12.2, 14.8] install (30 N)": 0.023,
+    "handling: insert at [-70.3, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)": 0.023
    }
   },
   "cavity": {
-   "last": 2.9698084032534635,
+   "last": 3.0338171310793403,
    "ratio": 5.0,
    "T0": 23.815709723686705,
    "row": true
@@ -1482,13 +1480,13 @@
    "tail"
   ]
  },
- "build_s": 703.2,
- "layout_s": 10309,
- "peak_gb": 4.919584,
+ "build_s": 716.0,
+ "layout_s": 11963,
+ "peak_gb": 4.889808,
  "memory": {
-  "estimate_gb": 5.66,
+  "estimate_gb": 5.65,
   "parts": {
-   "held": 1.54,
+   "held": 1.53,
    "factor": 1.4,
    "assembly": 0.38,
    "block": 0.68,
@@ -1500,9 +1498,9 @@
   "backend": "direct",
   "block": 41,
   "build": {
-   "estimate_gb": 9.08,
+   "estimate_gb": 9.07,
    "parts": {
-    "held": 1.54,
+    "held": 1.53,
     "gate": 7.54,
     "mesh": 0.0
    },
@@ -1516,26 +1514,26 @@
    "faces": 0,
    "when": "from the envelope"
   },
-  "peak_it1_gb": 4.4
+  "peak_it1_gb": 4.39
  },
  "early": {
   "rows": [
    {
     "case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.261,
-    "across": 0.167,
+    "inlayer": 0.214,
+    "across": 0.249,
     "at": [
-     54.0,
-     -61.0,
-     15.0
+     51.8,
+     -56.4,
+     17.3
     ]
    },
    {
     "case": "motor 1: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.06,
-    "across": 0.043,
+    "inlayer": 0.055,
+    "across": 0.049,
     "at": [
      60.9,
      -77.0,
@@ -1545,19 +1543,19 @@
    {
     "case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.065,
-    "across": 0.068,
+    "inlayer": 0.076,
+    "across": 0.085,
     "at": [
      51.8,
-     -33.4,
-     15.0
+     -56.4,
+     17.3
     ]
    },
    {
     "case": "motor 1: prop strike -1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.061,
-    "across": 0.029,
+    "inlayer": 0.06,
+    "across": 0.033,
     "at": [
      77.0,
      -61.0,
@@ -1567,8 +1565,8 @@
    {
     "case": "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.245,
-    "across": 0.231,
+    "inlayer": 0.23,
+    "across": 0.221,
     "at": [
      -47.2,
      60.9,
@@ -1578,8 +1576,8 @@
    {
     "case": "motor 2: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.058,
-    "across": 0.043,
+    "inlayer": 0.06,
+    "across": 0.039,
     "at": [
      -61.0,
      74.8,
@@ -1589,19 +1587,19 @@
    {
     "case": "motor 2: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.075,
-    "across": 0.09,
+    "inlayer": 0.073,
+    "across": 0.087,
     "at": [
-     -40.3,
-     54.0,
-     12.7
+     -44.8,
+     58.6,
+     17.3
     ]
    },
    {
     "case": "motor 2: prop strike -1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.058,
-    "across": 0.037,
+    "inlayer": 0.06,
+    "across": 0.034,
     "at": [
      -77.0,
      60.9,
@@ -1611,8 +1609,8 @@
    {
     "case": "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.147,
-    "across": 0.136,
+    "inlayer": 0.143,
+    "across": 0.134,
     "at": [
      65.5,
      40.2,
@@ -1623,7 +1621,7 @@
     "case": "motor 3: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
     "inlayer": 0.06,
-    "across": 0.028,
+    "across": 0.029,
     "at": [
      77.0,
      60.9,
@@ -1633,19 +1631,19 @@
    {
     "case": "motor 3: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.082,
-    "across": 0.113,
+    "inlayer": 0.083,
+    "across": 0.074,
     "at": [
      51.8,
-     58.6,
-     15.0
+     56.4,
+     12.7
     ]
    },
    {
     "case": "motor 3: prop strike -1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.057,
-    "across": 0.055,
+    "inlayer": 0.06,
+    "across": 0.049,
     "at": [
      60.9,
      77.0,
@@ -1655,8 +1653,8 @@
    {
     "case": "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
     "cls": "flight",
-    "inlayer": 0.187,
-    "across": 0.131,
+    "inlayer": 0.19,
+    "across": 0.113,
     "at": [
      -58.6,
      -40.3,
@@ -1666,7 +1664,7 @@
    {
     "case": "motor 4: prop strike +1.0 N m + 17 N blow + thrust 11.8 N",
     "cls": "crash",
-    "inlayer": 0.057,
+    "inlayer": 0.058,
     "across": 0.033,
     "at": [
      -77.0,
@@ -1677,8 +1675,8 @@
    {
     "case": "motor 4: thrust 17.7 N (1.20 kg x 1.5) + torque -0.13 N m + imbalance 11 N along the arm",
     "cls": "flight",
-    "inlayer": 0.109,
-    "across": 0.077,
+    "inlayer": 0.108,
+    "across": 0.079,
     "at": [
      -42.6,
      -56.4,
@@ -1699,8 +1697,8 @@
    {
     "case": "crash 0 (35 g [1.0, 0.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.04,
-    "across": 0.084,
+    "inlayer": 0.036,
+    "across": 0.063,
     "at": [
      21.8,
      10.3,
@@ -1710,8 +1708,8 @@
    {
     "case": "crash 1 (35 g [-1.0, 0.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.04,
-    "across": 0.056,
+    "inlayer": 0.036,
+    "across": 0.048,
     "at": [
      -15.0,
      19.5,
@@ -1721,8 +1719,8 @@
    {
     "case": "crash 2 (35 g [0.0, 1.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.02,
-    "across": 0.045,
+    "inlayer": 0.024,
+    "across": 0.057,
     "at": [
      21.8,
      10.3,
@@ -1732,8 +1730,8 @@
    {
     "case": "crash 3 (35 g [0.0, -1.0, 0.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.02,
-    "across": 0.031,
+    "inlayer": 0.024,
+    "across": 0.033,
     "at": [
      -10.4,
      -19.6,
@@ -1743,19 +1741,19 @@
    {
     "case": "crash 4 (35 g [0.0, 0.0, 1.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.032,
-    "across": 0.029,
+    "inlayer": 0.025,
+    "across": 0.023,
     "at": [
-     21.8,
-     10.3,
-     35.7
+     -44.8,
+     35.6,
+     8.1
     ]
    },
    {
     "case": "crash 5 (35 g [0.0, 0.0, -1.0]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.032,
-    "across": 0.072,
+    "inlayer": 0.025,
+    "across": 0.053,
     "at": [
      21.8,
      10.3,
@@ -1765,8 +1763,8 @@
    {
     "case": "crash 6 (35 g [0.58, 0.58, 0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.023,
-    "across": 0.032,
+    "inlayer": 0.02,
+    "across": 0.038,
     "at": [
      21.8,
      10.3,
@@ -1776,8 +1774,8 @@
    {
     "case": "crash 7 (35 g [0.58, 0.58, -0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.051,
-    "across": 0.115,
+    "inlayer": 0.044,
+    "across": 0.099,
     "at": [
      21.8,
      10.3,
@@ -1787,52 +1785,52 @@
    {
     "case": "crash 8 (35 g [0.58, -0.58, 0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.022,
-    "across": 0.021,
+    "inlayer": 0.02,
+    "across": 0.019,
     "at": [
-     -15.0,
-     19.5,
-     28.8
+     -44.8,
+     -24.2,
+     10.4
     ]
    },
    {
     "case": "crash 9 (35 g [0.58, -0.58, -0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.032,
-    "across": 0.065,
+    "inlayer": 0.042,
+    "across": 0.045,
     "at": [
      21.8,
-     10.3,
+     -10.4,
      35.7
     ]
    },
    {
     "case": "crash 10 (35 g [-0.58, 0.58, 0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.032,
-    "across": 0.045,
+    "inlayer": 0.042,
+    "across": 0.037,
     "at": [
-     -15.0,
-     19.5,
-     28.8
+     31.0,
+     -19.6,
+     24.2
     ]
    },
    {
     "case": "crash 11 (35 g [-0.58, 0.58, -0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.022,
-    "across": 0.049,
+    "inlayer": 0.02,
+    "across": 0.047,
     "at": [
-     -15.0,
-     19.5,
+     -12.7,
+     21.8,
      28.8
     ]
    },
    {
     "case": "crash 12 (35 g [-0.58, -0.58, 0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.051,
-    "across": 0.042,
+    "inlayer": 0.044,
+    "across": 0.037,
     "at": [
      21.8,
      10.3,
@@ -1842,30 +1840,30 @@
    {
     "case": "crash 13 (35 g [-0.58, -0.58, -0.58]): every carried mass",
     "cls": "crash",
-    "inlayer": 0.023,
-    "across": 0.038,
+    "inlayer": 0.02,
+    "across": 0.039,
     "at": [
-     -12.7,
-     -21.9,
+     -10.4,
+     -24.2,
      28.8
     ]
    },
    {
     "case": "flight 4 g: every carried mass",
     "cls": "flight",
-    "inlayer": 0.013,
-    "across": 0.012,
+    "inlayer": 0.01,
+    "across": 0.01,
     "at": [
-     21.8,
-     10.3,
-     35.7
+     -44.8,
+     35.6,
+     8.1
     ]
    },
    {
     "case": "flight 2 g x: every carried mass",
     "cls": "flight",
     "inlayer": 0.005,
-    "across": 0.01,
+    "across": 0.008,
     "at": [
      21.8,
      10.3,
@@ -1878,27 +1876,27 @@
     "inlayer": 0.006,
     "across": 0.006,
     "at": [
-     -10.4,
-     24.1,
-     28.8
-    ]
-   },
-   {
-    "case": "landing 6 g: every carried mass",
-    "cls": "flight",
-    "inlayer": 0.02,
-    "across": 0.018,
-    "at": [
      21.8,
      10.3,
      35.7
     ]
    },
    {
+    "case": "landing 6 g: every carried mass",
+    "cls": "flight",
+    "inlayer": 0.015,
+    "across": 0.015,
+    "at": [
+     -44.8,
+     35.6,
+     8.1
+    ]
+   },
+   {
     "case": "landing 6 g on the nose bolts only (one end on the box's keys): every carried mass",
     "cls": "flight",
-    "inlayer": 0.238,
-    "across": 0.128,
+    "inlayer": 0.201,
+    "across": 0.119,
     "at": [
      33.3,
      21.8,
@@ -1908,10 +1906,10 @@
    {
     "case": "landing 6 g on the tail bolts only (one end on the box's keys): every carried mass",
     "cls": "flight",
-    "inlayer": 0.13,
-    "across": 0.097,
+    "inlayer": 0.131,
+    "across": 0.093,
     "at": [
-     -17.2,
+     -19.6,
      -38.0,
      12.7
     ]
@@ -1919,19 +1917,19 @@
    {
     "case": "ground hit on the receiver's feet (81 g on all the bolts carry)",
     "cls": "crash",
-    "inlayer": 0.073,
-    "across": 0.068,
+    "inlayer": 0.057,
+    "across": 0.054,
     "at": [
-     21.8,
-     10.3,
-     35.7
+     -44.8,
+     35.6,
+     8.1
     ]
    },
    {
     "case": "head-first crash: 260 N down the throat",
     "cls": "crash",
-    "inlayer": 0.245,
-    "across": 0.179,
+    "inlayer": 0.194,
+    "across": 0.142,
     "at": [
      21.8,
      10.3,
@@ -1941,8 +1939,8 @@
    {
     "case": "the mast's fold moment 0.6 N m at the throat ((1, 0))",
     "cls": "misuse",
-    "inlayer": 0.054,
-    "across": 0.071,
+    "inlayer": 0.041,
+    "across": 0.059,
     "at": [
      -15.0,
      19.5,
@@ -1963,8 +1961,8 @@
    {
     "case": "the mast's fold moment 0.6 N m at the throat ((-1, 0))",
     "cls": "misuse",
-    "inlayer": 0.054,
-    "across": 0.12,
+    "inlayer": 0.041,
+    "across": 0.09,
     "at": [
      21.8,
      10.3,
@@ -1985,8 +1983,8 @@
    {
     "case": "the mast's fold moment 1.2 N m at the throat ((0, 1))",
     "cls": "misuse",
-    "inlayer": 0.057,
-    "across": 0.07,
+    "inlayer": 0.067,
+    "across": 0.068,
     "at": [
      -5.8,
      -31.1,
@@ -2007,8 +2005,8 @@
    {
     "case": "the mast's fold moment 1.2 N m at the throat ((0, -1))",
     "cls": "misuse",
-    "inlayer": 0.057,
-    "across": 0.141,
+    "inlayer": 0.067,
+    "across": 0.164,
     "at": [
      21.8,
      10.3,
@@ -2029,8 +2027,8 @@
    {
     "case": "assembly: the N20's shaft pressed through the pinion (50 N on the tip bearing's boss, the pinion against it)",
     "cls": "crash",
-    "inlayer": 0.016,
-    "across": 0.007,
+    "inlayer": 0.014,
+    "across": 0.008,
     "at": [
      -8.1,
      12.6,
@@ -2040,30 +2038,30 @@
    {
     "case": "the N20's stall, winding in on the parked head: tape 44 N, gear mesh 38 N across + 14 N apart",
     "cls": "flight",
-    "inlayer": 0.107,
-    "across": 0.147,
+    "inlayer": 0.1,
+    "across": 0.142,
     "at": [
-     8.0,
+     5.7,
      17.2,
-     31.2
+     33.4
     ]
    },
    {
     "case": "the N20's stall, paying out against a ceiling: tape 44 N, gear mesh 38 N across + 14 N apart",
     "cls": "flight",
-    "inlayer": 0.115,
-    "across": 0.093,
+    "inlayer": 0.131,
+    "across": 0.104,
     "at": [
      10.3,
-     19.5,
+     17.2,
      28.8
     ]
    },
    {
     "case": "the roller's leaf on the full coil (40 N)",
     "cls": "flight",
-    "inlayer": 0.068,
-    "across": 0.086,
+    "inlayer": 0.075,
+    "across": 0.085,
     "at": [
      26.4,
      -5.8,
@@ -2073,30 +2071,30 @@
    {
     "case": "SA0-S0 tension 138 N + side 18 N + end moment 1938 N mm",
     "cls": "crash",
-    "inlayer": 0.066,
-    "across": 0.064,
+    "inlayer": 0.073,
+    "across": 0.065,
     "at": [
-     49.4,
+     47.1,
      37.9,
-     24.2
+     21.9
     ]
    },
    {
     "case": "SA0-S0 compression 138 N + side 18 N + end moment 1938 N mm",
     "cls": "crash",
-    "inlayer": 0.066,
-    "across": 0.066,
+    "inlayer": 0.073,
+    "across": 0.069,
     "at": [
-     49.4,
+     47.1,
      37.9,
-     24.2
+     21.9
     ]
    },
    {
     "case": "SB0-S0 tension 184 N + side 30 N + end moment 2489 N mm",
     "cls": "crash",
-    "inlayer": 0.098,
-    "across": 0.127,
+    "inlayer": 0.101,
+    "across": 0.135,
     "at": [
      -35.7,
      49.4,
@@ -2106,8 +2104,8 @@
    {
     "case": "SB0-S0 compression 184 N + side 30 N + end moment 2489 N mm",
     "cls": "crash",
-    "inlayer": 0.098,
-    "across": 0.102,
+    "inlayer": 0.101,
+    "across": 0.105,
     "at": [
      -35.7,
      47.1,
@@ -2117,41 +2115,41 @@
    {
     "case": "SA1-S1 tension 138 N + side 18 N + end moment 1948 N mm",
     "cls": "crash",
-    "inlayer": 0.073,
-    "across": 0.061,
+    "inlayer": 0.068,
+    "across": 0.07,
     "at": [
-     47.1,
-     -38.0,
-     21.9
+     51.8,
+     -49.4,
+     17.3
     ]
    },
    {
     "case": "SA1-S1 compression 138 N + side 18 N + end moment 1948 N mm",
     "cls": "crash",
-    "inlayer": 0.073,
-    "across": 0.063,
+    "inlayer": 0.068,
+    "across": 0.064,
     "at": [
-     47.1,
+     49.4,
      -38.0,
-     21.9
+     24.2
     ]
    },
    {
     "case": "SB1-S1 tension 141 N + side 31 N + end moment 2506 N mm",
     "cls": "crash",
-    "inlayer": 0.099,
-    "across": 0.114,
+    "inlayer": 0.102,
+    "across": 0.137,
     "at": [
-     -35.7,
-     -49.4,
-     19.6
+     -28.8,
+     -42.6,
+     17.3
     ]
    },
    {
     "case": "SB1-S1 compression 141 N + side 31 N + end moment 2506 N mm",
     "cls": "crash",
-    "inlayer": 0.099,
-    "across": 0.098,
+    "inlayer": 0.102,
+    "across": 0.107,
     "at": [
      -33.4,
      -44.8,
@@ -2161,30 +2159,30 @@
    {
     "case": "BN0-NB tension 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.088,
-    "across": 0.066,
+    "inlayer": 0.101,
+    "across": 0.088,
     "at": [
-     60.9,
-     24.1,
+     70.1,
+     19.5,
      15.0
     ]
    },
    {
     "case": "BN0-NB compression 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.088,
-    "across": 0.056,
+    "inlayer": 0.101,
+    "across": 0.068,
     "at": [
-     60.9,
-     24.1,
+     70.1,
+     19.5,
      15.0
     ]
    },
    {
     "case": "BN1-NB tension 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.081,
-    "across": 0.057,
+    "inlayer": 0.088,
+    "across": 0.061,
     "at": [
      67.8,
      -17.2,
@@ -2194,8 +2192,8 @@
    {
     "case": "BN1-NB compression 170 N + side 16 N + end moment 906 N mm",
     "cls": "crash",
-    "inlayer": 0.081,
-    "across": 0.047,
+    "inlayer": 0.088,
+    "across": 0.052,
     "at": [
      67.8,
      -17.2,
@@ -2205,8 +2203,8 @@
    {
     "case": "BT0-TB tension 196 N + side 53 N + end moment 2996 N mm",
     "cls": "crash",
-    "inlayer": 0.143,
-    "across": 0.113,
+    "inlayer": 0.144,
+    "across": 0.109,
     "at": [
      -56.4,
      21.8,
@@ -2216,8 +2214,8 @@
    {
     "case": "BT0-TB compression 196 N + side 53 N + end moment 2996 N mm",
     "cls": "crash",
-    "inlayer": 0.143,
-    "across": 0.146,
+    "inlayer": 0.144,
+    "across": 0.148,
     "at": [
      -42.6,
      28.7,
@@ -2227,30 +2225,30 @@
    {
     "case": "BT1-TB tension 196 N + side 53 N + end moment 3012 N mm",
     "cls": "crash",
-    "inlayer": 0.113,
-    "across": 0.093,
+    "inlayer": 0.109,
+    "across": 0.097,
     "at": [
      -77.0,
-     -28.8,
-     17.3
+     -26.4,
+     19.6
     ]
    },
    {
     "case": "BT1-TB compression 196 N + side 53 N + end moment 3012 N mm",
     "cls": "crash",
-    "inlayer": 0.113,
-    "across": 0.096,
+    "inlayer": 0.109,
+    "across": 0.101,
     "at": [
      -77.0,
-     -28.8,
-     17.3
+     -26.4,
+     19.6
     ]
    },
    {
     "case": "RF-RM tension 18 N + side 9 N + end moment 572 N mm",
     "cls": "crash",
-    "inlayer": 0.044,
-    "across": 0.053,
+    "inlayer": 0.037,
+    "across": 0.046,
     "at": [
      -15.0,
      19.5,
@@ -2260,19 +2258,19 @@
    {
     "case": "RF-RM compression 18 N + side 9 N + end moment 572 N mm",
     "cls": "crash",
-    "inlayer": 0.044,
-    "across": 0.04,
+    "inlayer": 0.037,
+    "across": 0.043,
     "at": [
-     24.1,
-     8.0,
-     65.6
+     26.4,
+     -5.8,
+     54.1
     ]
    },
    {
     "case": "RM-RB tension 67 N + side 21 N + end moment 1469 N mm",
     "cls": "crash",
-    "inlayer": 0.143,
-    "across": 0.188,
+    "inlayer": 0.129,
+    "across": 0.146,
     "at": [
      21.8,
      10.3,
@@ -2282,8 +2280,8 @@
    {
     "case": "RM-RB compression 67 N + side 21 N + end moment 1469 N mm",
     "cls": "crash",
-    "inlayer": 0.143,
-    "across": 0.157,
+    "inlayer": 0.129,
+    "across": 0.162,
     "at": [
      -10.4,
      -19.6,
@@ -2293,19 +2291,19 @@
    {
     "case": "RM-RS0 tension 44 N + side 18 N + end moment 1540 N mm",
     "cls": "crash",
-    "inlayer": 0.064,
-    "across": 0.065,
+    "inlayer": 0.078,
+    "across": 0.067,
     "at": [
-     -10.4,
-     -19.6,
-     49.6
+     -5.8,
+     24.1,
+     42.6
     ]
    },
    {
     "case": "RM-RS0 compression 44 N + side 18 N + end moment 1540 N mm",
     "cls": "crash",
-    "inlayer": 0.064,
-    "across": 0.146,
+    "inlayer": 0.078,
+    "across": 0.173,
     "at": [
      -5.8,
      24.1,
@@ -2315,8 +2313,8 @@
    {
     "case": "RM-RS1 tension 45 N + side 19 N + end moment 1554 N mm",
     "cls": "crash",
-    "inlayer": 0.088,
-    "across": 0.094,
+    "inlayer": 0.085,
+    "across": 0.108,
     "at": [
      21.8,
      10.3,
@@ -2326,8 +2324,8 @@
    {
     "case": "RM-RS1 compression 45 N + side 19 N + end moment 1554 N mm",
     "cls": "crash",
-    "inlayer": 0.088,
-    "across": 0.164,
+    "inlayer": 0.085,
+    "across": 0.152,
     "at": [
      -5.8,
      -26.4,
@@ -2337,8 +2335,8 @@
    {
     "case": "handling: 10 N up on the flow sensor's pod (a hand)",
     "cls": "misuse",
-    "inlayer": 0.012,
-    "across": 0.011,
+    "inlayer": 0.011,
+    "across": 0.01,
     "at": [
      56.4,
      21.8,
@@ -2351,38 +2349,38 @@
     "inlayer": 0.007,
     "across": 0.007,
     "at": [
-     60.9,
+     63.2,
      14.9,
-     12.7
+     10.4
     ]
    },
    {
     "case": "handling: insert at [23.8, -12.8, 25.5] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.025,
-    "across": 0.045,
+    "inlayer": 0.028,
+    "across": 0.028,
     "at": [
-     21.8,
-     -10.4,
-     35.7
+     31.0,
+     -19.6,
+     24.2
     ]
    },
    {
     "case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
     "cls": "crash",
-    "inlayer": 0.365,
-    "across": 0.8,
+    "inlayer": 0.042,
+    "across": 0.056,
     "at": [
      21.8,
-     10.3,
-     35.7
+     -12.7,
+     28.8
     ]
    },
    {
     "case": "handling: insert at [23.8, 12.8, 25.5] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.027,
-    "across": 0.03,
+    "inlayer": 0.024,
+    "across": 0.027,
     "at": [
      31.0,
      19.5,
@@ -2392,19 +2390,19 @@
    {
     "case": "handling: insert at [23.8, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
     "cls": "crash",
-    "inlayer": 0.4,
-    "across": 0.483,
+    "inlayer": 0.032,
+    "across": 0.057,
     "at": [
-     31.0,
      21.8,
-     21.9
+     12.6,
+     28.8
     ]
    },
    {
     "case": "handling: insert at [49.2, -12.8, 25.5] install (30 N)",
     "cls": "crash",
     "inlayer": 0.027,
-    "across": 0.021,
+    "across": 0.018,
     "at": [
      56.4,
      -3.5,
@@ -2414,18 +2412,18 @@
    {
     "case": "handling: insert at [49.2, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
     "cls": "crash",
-    "inlayer": 0.422,
-    "across": 0.542,
+    "inlayer": 0.034,
+    "across": 0.021,
     "at": [
-     49.4,
-     -21.9,
-     19.6
+     44.8,
+     -19.6,
+     24.2
     ]
    },
    {
     "case": "handling: insert at [49.2, 12.8, 25.5] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.026,
+    "inlayer": 0.027,
     "across": 0.02,
     "at": [
      56.4,
@@ -2436,19 +2434,19 @@
    {
     "case": "handling: insert at [49.2, 12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
     "cls": "crash",
-    "inlayer": 0.375,
-    "across": 0.456,
+    "inlayer": 0.037,
+    "across": 0.02,
     "at": [
-     49.4,
-     21.8,
-     19.6
+     54.0,
+     5.7,
+     24.2
     ]
    },
    {
     "case": "handling: insert at [-12.4, 10.6, 14.8] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.016,
-    "across": 0.018,
+    "inlayer": 0.017,
+    "across": 0.019,
     "at": [
      -10.4,
      24.1,
@@ -2458,19 +2456,19 @@
    {
     "case": "handling: insert at [-12.4, 10.6, 14.8] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.175,
-    "across": 0.242,
+    "inlayer": 0.023,
+    "across": 0.013,
     "at": [
-     -10.4,
+     -8.1,
      17.2,
-     28.8
+     17.3
     ]
    },
    {
     "case": "handling: insert at [-12.5, -12.2, 14.8] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.03,
-    "across": 0.027,
+    "inlayer": 0.028,
+    "across": 0.022,
     "at": [
      -15.0,
      -8.1,
@@ -2480,65 +2478,65 @@
    {
     "case": "handling: insert at [-12.5, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.326,
-    "across": 0.498,
+    "inlayer": 0.027,
+    "across": 0.021,
     "at": [
      -10.4,
-     -15.0,
-     26.6
+     -5.8,
+     21.9
     ]
    },
    {
     "case": "handling: insert at [-70.3, 10.6, 25.5] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.025,
-    "across": 0.017,
+    "inlayer": 0.023,
+    "across": 0.016,
     "at": [
      -44.8,
      35.6,
-     5.8
+     8.1
     ]
    },
    {
     "case": "handling: insert at [-70.3, 10.6, 25.5] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.278,
-    "across": 0.319,
+    "inlayer": 0.026,
+    "across": 0.031,
     "at": [
-     -70.2,
-     19.5,
-     17.3
+     -74.8,
+     10.3,
+     10.4
     ]
    },
    {
     "case": "handling: insert at [-70.3, -12.2, 14.8] install (30 N)",
     "cls": "crash",
-    "inlayer": 0.021,
-    "across": 0.027,
+    "inlayer": 0.023,
+    "across": 0.022,
     "at": [
-     -67.8,
-     -19.6,
-     17.3
+     -44.8,
+     -26.4,
+     10.4
     ]
    },
    {
     "case": "handling: insert at [-70.3, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)",
     "cls": "crash",
-    "inlayer": 0.232,
-    "across": 0.236,
+    "inlayer": 0.023,
+    "across": 0.02,
     "at": [
-     -54.0,
-     -26.4,
-     15.0
+     -77.0,
+     -12.7,
+     17.3
     ]
    }
   ],
-  "worst": 0.8,
-  "worst_case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
+  "worst": 0.249,
+  "worst_case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
   "worst_at": [
-   21.8,
-   10.3,
-   35.7
+   51.8,
+   -56.4,
+   17.3
   ],
   "ok": true,
   "beta": 4.0,
@@ -2547,15 +2545,15 @@
   "k": 3.0
  },
  "field": {
-  "worst": 0.808,
-  "worst_case": "handling: insert at [23.8, -12.8, 25.5] tighten M3 (0.40 N m, 444 N)",
+  "worst": 0.237,
+  "worst_case": "motor 1: thrust 17.7 N (1.20 kg x 1.5) + torque +0.13 N m + imbalance 11 N across the arm",
   "worst_at": [
-   21.8,
-   10.3,
-   35.7
+   51.8,
+   -56.4,
+   17.3
   ],
   "beta": 32.0,
-  "iteration": 105
+  "iteration": 106
  },
  "gen_cm3": 160.0,
  "h": 2.3,
@@ -3647,46 +3645,47 @@
   "supports": 3,
   "fails": [],
   "room_full": {
-   "worst": 0.291,
-   "worst_case": "handling: insert at [-12.5, -12.2, 14.8] tighten M2.5 (0.25 N m, 333 N)",
+   "worst": 0.121,
+   "worst_case": "landing 6 g on the nose bolts only (one end on the box's keys): every carried mass",
    "worst_at": [
-    -10.4,
-    -12.7,
-    21.9
+    24.1,
+    -21.9,
+    10.4
    ],
    "budget_share": 0.373,
-   "thinned": 0.78,
+   "thinned": 0.32,
    "max_worst": 0.3,
    "fin_cells": 1135,
-   "worst_in_fin": false
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 11,
+    "lo": [
+     18.4,
+     -23.0,
+     9.3
+    ],
+    "hi": [
+     32.2,
+     -20.7,
+     16.2
+    ]
+   }
   }
  },
  "baseline": null,
- "total_s": 11012,
+ "total_s": 12679,
  "part_sha": "5cd8b479a5e0",
- "lib_sha": "c31e13c4f207",
- "setup_sha": "ae12638b912d28cb",
+ "lib_sha": "9d0473f8b523",
+ "setup_sha": "2ecb218897dac449",
  "max_worst": 0.3,
  "strength_ok": false,
  "print_stl": {
   "url": "https://github.com/sparkiscool/noxen/releases/download/meshes/scout_v4_frame.stl",
-  "sha256": "50a37a3660c5eb9e12b2f2d14704edc99ce542845eeae83073d13eb12fcbc37e",
-  "bytes": 40804284,
-  "faces": 816084,
+  "sha256": "78385f549a8efd942f21b275adab126d562d0e34727dd7073c41501733d659e9",
+  "bytes": 41169884,
+  "faces": 823396,
   "view_faces": 60000,
-  "view_sha256": "448c9f5a00e0a0f306e5ed41dd6caa11c33ef06138541801fda1d18a7fda9e35",
-  "at": "2026-11-29 08:50"
- },
- "assembly": {
-  "drone": "scout_v4",
-  "ok": false,
-  "why": [
-   "tight on the path 'pinion up into its bay' (gap 0.14 of 0.20 4.5 mm out)",
-   "tight on the path 'N20's shaft down behind its seat' (gap 0.17 of 0.25 5.5 mm out)",
-   "tight on the path 'roller in from behind' (gap 0.07 of 0.10 0.5 mm out)",
-   "tight on the path 'spool in from behind' (gap 0.12 of 0.20 6.1 mm out)",
-   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in it (15.5 mm3, 0 mm from the head)",
-   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in scout_v4_frame (15.5 mm3, 0 mm from the head)"
-  ]
+  "view_sha256": "5a8b3e263bddb1ccac59c72b0447bf4ef79e0adbe119e2cf2b6d38b27ab42482",
+  "at": "2026-11-29 10:16"
  }
 }
