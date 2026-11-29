@@ -1414,7 +1414,7 @@
    "cartridge": {
     "down": "-y",
     "bed_mm2": 894.0,
-    "support_mm2": 1956.0,
+    "support_mm2": 2139.0,
     "size_mm": [
      40.0,
      45.6,
@@ -1962,7 +1962,7 @@
  "mass_g": {
   "latch7_carrier": 6.18,
   "latch7_carrier_cap": 5.85,
-  "latch7_cartridge": 39.3,
+  "latch7_cartridge": 35.67,
   "latch7_slider": 3.71,
   "latch7_stop_bar": 0.15,
   "latch7_plug_collar": 0.76,
@@ -3415,23 +3415,313 @@
    }
   ]
  },
- "make": {
-  "sha": {
-   "parts/latch5/battery_latch_v4.py": "f55aaf78bdf7",
-   "parts/latch7/make.py": "3ee20169a07e",
-   "parts/latch7_recv_lib.py": "1b5a38b50c5a",
-   "tools/build_site.py": "84afdaadc851",
-   "tools/seat_check.py": "5acab205ab60",
-   "tools/seat_envelope.py": "fe96ec54e18a"
+ "trim": {
+  "date": "29 Nov 2026",
+  "rows": [
+   {
+    "part": "receiver",
+    "feature": "landing feet: pads, hold-down blocks and notches, gussets",
+    "what": "stand on the funnel seat's side ledges 0.3 from the end walls' feet; the notches take the funnel's four 3 x 3 hold-down keys (106.6 N every swap)",
+    "who": "funnel",
+    "before_g": 17.32,
+    "after_g": 4.72
+   },
+   {
+    "part": "receiver",
+    "feature": "mount bolt columns above the head seats (4, o 10, head ring o 12.4)",
+    "what": "clamped by the 4 M3 x 35 from below into the frame's inserts; the tops are the faces the frame's yokes sit on",
+    "who": "Scout frame mount",
+    "before_g": 11.52,
+    "after_g": 11.26
+   },
+   {
+    "part": "receiver",
+    "feature": "mount bolt columns below the head seats (driver tubes)",
+    "what": "line the driver's way to each head; the feet's gussets root in them",
+    "who": "Scout frame mount, funnel",
+    "before_g": 4.5,
+    "after_g": 4.5
+   },
+   {
+    "part": "receiver",
+    "feature": "bolt pocket blocks (2): shelf, 20 deg ramp, back wall, 35 deg lead-in",
+    "what": "the cartridge's two bolts land and lock here: the pack hangs on them (76 N in a 35 g crash, 57 N plug pull)",
+    "who": "battery",
+    "before_g": 9.55,
+    "after_g": 9.31
+   },
+   {
+    "part": "receiver",
+    "feature": "top face on the mount plane: wall and end wall tops, tab-line rib, carrier rib",
+    "what": "the flat the print stands on and the frame bears on; the carrier rib locates the plug carrier's cap along the pack",
+    "who": "Scout frame mount, battery (plug)",
+    "before_g": 6.58,
+    "after_g": 6.58
+   },
+   {
+    "part": "receiver",
+    "feature": "deck (3.0) with the two seat-strip seats and their keys",
+    "what": "the TPU seat strips the cartridge stops on (106.6 N every swap); ties the walls; carries a side push to the ends",
+    "who": "battery",
+    "before_g": 14.64,
+    "after_g": 10.07
+   },
+   {
+    "part": "receiver",
+    "feature": "tail end wall",
+    "what": "top band: holds the cartridge along the pack, its 3.0 lead-in; lower 3 mm: ties the walls' feet at the mouth",
+    "who": "battery",
+    "before_g": 6.07,
+    "after_g": 4.72
+   },
+   {
+    "part": "receiver",
+    "feature": "lead end wall (plug slot, lead channel, carrier notch)",
+    "what": "as the tail's; the slot passes the cartridge's set-screw boss, the channel the 12 AWG leads; the notch seats the plug carrier",
+    "who": "battery (plug)",
+    "before_g": 5.22,
+    "after_g": 5.22
+   },
+   {
+    "part": "receiver",
+    "feature": "side walls: lead-in chord (y < 10)",
+    "what": "the 3.0 capture that centres a cartridge arriving off line (the arm's 2.1 mm worst)",
+    "who": "battery (swap error tolerance)",
+    "before_g": 1.75,
+    "after_g": 1.7
+   },
+   {
+    "part": "receiver",
+    "feature": "side walls above the chord",
+    "what": "the faces the cartridge's rails ride all the way in and bear on (side pads at the tab line and corners); hang the pockets and feet from the deck and bosses",
+    "who": "battery, funnel",
+    "before_g": 30.6,
+    "after_g": 18.19
+   },
+   {
+    "part": "receiver",
+    "feature": "(rest)",
+    "what": "",
+    "who": "",
+    "before_g": 0.0,
+    "after_g": 0.0
+   },
+   {
+    "part": "cartridge",
+    "feature": "rib feet (2, wall to wall): the hooks' wedge seats",
+    "what": "the arm's four hooks pull the cartridge down by them (175 N on the hooks at the XT60W's 57 N)",
+    "who": "swap arm",
+    "before_g": 1.08,
+    "after_g": 1.07
+   },
+   {
+    "part": "cartridge",
+    "feature": "centre rib web, gussets, corner shelves, stop-bar notch",
+    "what": "the bolts' springs bear on it and it stops the bolts' travel; shelves carry the bolts' inner ends; holds the feet",
+    "who": "battery (latch), swap arm",
+    "before_g": 2.87,
+    "after_g": 2.87
+   },
+   {
+    "part": "cartridge",
+    "feature": "two cross walls (6.0) under the pack, heel pad zones underneath",
+    "what": "fix the rib's ends into the side walls (index 0.48 at the hooks' pull); the arm's heel pads press on their undersides",
+    "who": "swap arm, battery (latch)",
+    "before_g": 6.36,
+    "after_g": 6.37
+   },
+   {
+    "part": "cartridge",
+    "feature": "latch-zone side walls with the bolts' wall holes and push-boss notches",
+    "what": "guide the two bolts; their top edges carry the pack onto the bolts",
+    "who": "battery (latch)",
+    "before_g": 1.26,
+    "after_g": 1.25
+   },
+   {
+    "part": "cartridge",
+    "feature": "lead end: end stop, plug pocket with its D-key, shelf, cross wall, peg slots and bosses, end wall, set-screw boss",
+    "what": "holds the pack's XT60W-F square and keyed (2 x M3 set screws) against the 57 N pull; the slots take the carrier's two guide pegs before the contacts meet; the stop keeps the pack off the plug",
+    "who": "battery (pack, plug)",
+    "before_g": 10.81,
+    "after_g": 10.81
+   },
+   {
+    "part": "cartridge",
+    "feature": "closed end wall",
+    "what": "the pack's stop at the tail (57 N in a 35 g crash); ties the side walls",
+    "who": "battery (pack)",
+    "before_g": 3.09,
+    "after_g": 3.09
+   },
+   {
+    "part": "cartridge",
+    "feature": "floor plate and bottom rim",
+    "what": "the pack sits on it (2.0); the rim is the cartridge's flat bottom and outline through the funnel hole",
+    "who": "battery (pack), funnel",
+    "before_g": 1.25,
+    "after_g": 1.25
+   },
+   {
+    "part": "cartridge",
+    "feature": "pack side walls (2.0), rails, keeper lips",
+    "what": "hold the pack sideways and down (0.6 lips); the rails are the x datum on the receiver's walls",
+    "who": "battery (pack)",
+    "before_g": 12.58,
+    "after_g": 8.96
+   },
+   {
+    "part": "bolt (x2)",
+    "feature": "push boss with its crowned pad, magnet pocket",
+    "what": "the arm's blade pushes the bolt in on it; the head's hall sensor reads the magnet (bolt in / out)",
+    "who": "swap arm",
+    "before_g": 0.08,
+    "after_g": 0.08
+   },
+   {
+    "part": "bolt (x2)",
+    "feature": "bar, printed nose, spring slots, stop-bar chamber",
+    "what": "the latch itself: 3.0 into the receiver's pocket, flat on its 20 deg ramp",
+    "who": "battery (latch)",
+    "before_g": 3.63,
+    "after_g": 3.63
+   },
+   {
+    "part": "plug carrier",
+    "feature": "two guide pegs",
+    "what": "enter the cartridge's slots 1.7 before the plug's contacts: the plug never takes the alignment",
+    "who": "battery (plug)",
+    "before_g": 0.81,
+    "after_g": 0.81
+   },
+   {
+    "part": "plug carrier",
+    "feature": "ears onto the lead-end bosses",
+    "what": "clamped under the two lead M3 x 35: the XT60W's 57 N pull-out goes through them",
+    "who": "battery (plug), Scout frame mount",
+    "before_g": 2.15,
+    "after_g": 2.15
+   },
+   {
+    "part": "plug carrier",
+    "feature": "float pocket and pull lips",
+    "what": "the XT60W-M in its collar floats +-0.5 here and is pulled back by the lips",
+    "who": "battery (plug)",
+    "before_g": 3.22,
+    "after_g": 3.22
+   },
+   {
+    "part": "plug carrier cap",
+    "feature": "plate between the two lead bolts with the float's ceiling pads",
+    "what": "takes the plug's 60 N insertion push (hand model: 0.85 at its ceiling edge, nothing to give)",
+    "who": "battery (plug)",
+    "before_g": 5.85,
+    "after_g": 5.85
+   }
+  ],
+  "cuts": {
+   "receiver": {
+    "feet: leg room printed solid (hull, web, gusset top)": 12.6,
+    "side walls: outer 1.4 of 5.0 above the lead-in chord": 8.63,
+    "side walls: two windows a side": 4.32,
+    "deck: open over the pack": 4.57,
+    "tail end wall: window in its lower 3 mm": 1.36
+   },
+   "cartridge": {
+    "pack walls: four more windows": 3.62
+   }
   },
-  "rc": 0,
-  "s": 8.1,
-  "at": "2026-11-15 08:13",
-  "commit": "8e58aaec",
-  "solid": {
-   "ok": true,
-   "files": [],
-   "why": "a generator: no print file of its own in this run (its parts carry their own records)"
+  "grams": {
+   "receiver": [
+    107.75,
+    76.27
+   ],
+   "cartridge": [
+    39.3,
+    35.67
+   ],
+   "carrier_and_cap": [
+    12.03,
+    12.03
+   ],
+   "total": [
+    159.08,
+    123.97
+   ]
+  },
+  "arm_only_g": {
+   "rib_feet": 1.08,
+   "push_bosses_two_bolts": 0.16
+  },
+  "fit_as_printed": {
+   "rests_at_mm": -0.0,
+   "seat_gap_mm": {
+    "nose": -2.11,
+    "tail": 0.3,
+    "side": 0.4
+   },
+   "seated_mm3": {
+    "receiver": 0.0,
+    "cartridge": 0.0
+   },
+   "landing_mm3": {
+    "worst": 0.0,
+    "at": null,
+    "states": 65,
+    "walls": "parked 2.5 out",
+    "ends_on_the_keys": 9
+   },
+   "swap_path_mm3": {
+    "cartridge": 0.0,
+    "at_mm_down": null,
+    "grabber_heel_and_blades": 0.0
+   },
+   "free_play_mm": {
+    "to_nose": 0.52,
+    "to_tail": 0.52,
+    "across": 0.63
+   },
+   "touches_at": {
+    "x": [
+     -55.0,
+     54.0
+    ],
+    "y_abs": [
+     34.0,
+     34.0
+    ],
+    "z": [
+     -44.6,
+     -44.3
+    ]
+   },
+   "ok": true
+  },
+  "slant_as_printed": {
+   "window_mm": 1.5,
+   "seat_strip_mm": 26.0,
+   "roll_ok_deg": 0.74,
+   "pitch_ok_deg": 2.0,
+   "arm_worst_both_ok": true,
+   "latched": "19 of 19"
+  },
+  "pack_in_cartridge_mm3": 0.0,
+  "plug_mm3": {
+   "female_vs_cartridge": 0.0,
+   "male_vs_female": 0.0
+  },
+  "pieces": {
+   "receiver": 1,
+   "cartridge": 1
+  },
+  "cartridge_print": {
+   "solid_check": "PASS",
+   "pose": "-y",
+   "size_mm": [
+    40.0,
+    96.0,
+    45.6
+   ]
   }
  }
 }

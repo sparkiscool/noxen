@@ -545,6 +545,74 @@ def seat_keys(r):
     return U(*out)
 
 
+# ---- the trim (29 Nov, Spark: "stuff off to the side that really serves no purpose ... needs to be optimised", the rule: compatible with the battery and the funnel).
+#      Print parts only: B["recv"] (the engine's room, both design hashes) is not touched; receiver_proto() takes scout_trim()'s cuts, build() the cartridge's.
+#      Allowables (topo/material.py, PCTG E): flight in-layer 9.78 / across the layers 4.89 MPa, misuse 15.64 / 7.82, crash 35.5 / 17.8. Target index 0.5. Receiver prints mount
+#      plane down (layers across y), the cartridge -y down. Loads: ARM over_N 106.6 (every swap, flight) and stall_N 118 (misuse) on the seats, back down through the four
+#      hold-down notches (24.9 / 27.7 N each, less the drone's 7.2 N); 6 g landing 43 N on four pads (10.8 N) or two keys (21.5 N); crash 35 g x 221 g = 76 N; XT60W pull 57 N.
+#        feet      were the engine's leg ROOM printed solid (a hull from each pad to its corner boss + a web, 10.8 g of nothing). Kept: pad, hold-down block (12 long, FE 0.375
+#                  at its notch, run 4d3d93cf), and the gusset into the boss tube as a triangle (full 4.8 wide, 13.0 at the pad's end up to 27.5 at the bolt: 51 deg, it prints
+#                  as the block's own support). Root (the plane where the block leaves the tube, 5.6 from the bolt: 4.8 x 20.5): M = 27.7 x 5.2 = 143 Nmm on Z 336: 0.43 MPa, 0.03.
+#        walls     5.0 -> 3.6 (the engine setup's pads are 3.0, SKIN; at 3.0 the solid check read the 6 mm lead end wall as a blob on a neck, 167 of 169 mm2) from y 10 to the deck, inner face whole (the rails ride it all the way in); the bottom chord with the
+#                  3.0 lead-in capture, the pocket blocks and the corners stay 5. Vertical: 76 N crash on 2 x 3.6 x 99: 0.11 MPa across (0.01). Two windows a side below the rail
+#                  band between the corner pads, the tab pad and the pocket block. Top chord over a window (wall 3.6 x 13.5 + deck flange 15.3 x 3, I 2,380 mm4, c 10.8): hold-down
+#                  53.3 N a side at the tab line between bosses 85.9 apart, M at the window's inner end 26.65 x 28 = 746 Nmm: 3.4 MPa in-layer, 0.35 (flight).
+#        deck      a lid over the pack between the seats: open |x| <= 10 either side of the tab-line rib (a 6.0 tie stays under it). Across 43.5 N (flight) at the tab pad as two
+#                  edge flanges 15.3 x 3 on 85.9: M 934 Nmm on 2 x Z 117: 4.0 MPa, 0.41 (the worst kept section; case: swap across 43.5 N); 35 g side hit 76 N: 7.0 MPa, crash, 0.20.
+#        tail wall its lower 3 mm (set back from the cartridge, it only ties the walls' feet) windowed, a 4.3 tie stays at the mouth: across 43.5 N / 2 in tension on 3 x 4.3: 1.7 MPa, 0.17.
+#        cartridge walls over the latch zone were plain 2.0 plates: two more windows a side (the row v5 already has beside them), 6.0 post at the tab line, 4.0 to the old window.
+#                  35 g side hit, the pack's 56.6 N on one wall (0.025 MPa): a post 6 x 2 on 19.6 carries 24 wide: M 29 Nmm on Z 4.0: 7.2 MPa across the layers, crash, 0.41.
+#      Not thinned: the latch module (nub 0.44, cross walls 0.48, blade 0.29, rib 0.27: at the index already, and frozen for the arm); the bolt pockets (3.0 walls, the engine's
+#      attachment); the mount bosses and head seats (frozen: the frame's yokes); the plug carrier and cap (the cap's plate reads 0.85 at the 60 N insert by OV_CLAMP's own model: no material to give).
+TRIM = dict(wall=3.6, wall_y0=10.0, win_y=(19.0, 33.6), win_ch=4.0, deck_hx=10.0, tie=3.0, tail=dict(hx=14.0, y=(4.5, 32.0), ch=6.0), foot_y=13.0,
+            cart=dict(y=(14.0, 33.6), z=((-22.57, -3.0), (3.0, 22.63)), ch=4.0))
+
+
+def cart_trim(g):
+    """the Scout cartridge's extra wall windows (name -> cut), cartridge coords"""
+    c = TRIM["cart"]; zt = g["Z_T"]; (y0, y1), ch = c["y"], c["ch"]; out = {}
+    for i, (a, b) in enumerate(c["z"]):
+        za, zb = zt + a, zt + b
+        out[f"pack wall window {i}"] = bl.prism_zy([(za, y0), (zb, y0), (zb, y1 - ch), (zb - ch, y1), (za + ch, y1), (za, y1 - ch)], -g["X_OUT"] - 3.0, g["X_OUT"] + 3.0) - box(-g["X_IN"] + 0.01, g["X_IN"] - 0.01, -1, 100, -100, 300)
+    return out
+
+
+def feet_keep(B):
+    """what stays of each Scout foot: its pad, its hold-down block, and the gusset as a triangle up into the boss tube"""
+    r = B["r"]; bolts = r["MOUNT"]; T = TRIM; keep = []
+    for p_, hb, gs in zip(B["foot_pads"], B["hold_blocks"], B["foot_gussets"]):
+        bb = gs.bounding_box(); sx = 1 if bb[0] > 0 else -1; zc = (p_.bounding_box()[2] + p_.bounding_box()[5]) / 2
+        bz = min((z for _, z in bolts), key=lambda z: abs(z - zc)); zo = bb[2] if abs(bb[2] - bz) > abs(bb[5] - bz) else bb[5]      # the pad's outer end
+        tri = bl.prism_zy([(zo, T["foot_y"] - 0.01), (bz, T["foot_y"] - 0.01), (bz, bl.HEAD_Y + 3.0)], *sorted((sx * FOOT_PAD["x"][0], sx * FOOT_PAD["x"][1])))
+        keep += [p_, hb, gs ^ (tri + box(-100, 100, -1, T["foot_y"], -100, 300))]
+    return keep
+
+
+def scout_trim(B):
+    """what the Scout's printed receiver loses (name -> cut manifold, cartridge coords), in the order receiver_proto() takes them"""
+    g, r = B["g"], B["r"]; rf, xw, zt, ym = r["RF"], r["XW"], r["Z_T"], r["Y_M"]; T = TRIM; out = {}
+    keep = feet_keep(B)
+    out["feet: leg room printed solid (hull, web, gusset top)"] = B["feet"] - B["recv_bay"] - U(*keep)
+    cols = U(*[c for bx, bz in r["MOUNT"] for c in (cyl("y", bx, bz, bl.BOSS_R, 0.0, ym), cyl("y", bx, bz, bl.HEAD_R + 3.0, 0.0, bl.HEAD_Y + 3.0))])
+    w = []
+    for s in (1, -1):
+        X = lambda a, b: sorted((s * a, s * b))
+        cut = bl.prism_xy([(s * (rf + T["wall"]), T["wall_y0"]), (s * xw, T["wall_y0"] - (xw - rf - T["wall"])), (s * (xw + 0.01), T["wall_y0"] - (xw - rf - T["wall"])), (s * (xw + 0.01), r["Y_DK0"]), (s * (rf + T["wall"]), r["Y_DK0"])], r["Z_E0"], r["Z_E1"])
+        px = rf + r["PK_D"] + bl.PK_WALL; py = r["PK_Y1"] + bl.PK_WALL; pz = r["PK_HZ"] + bl.PK_WALL
+        blk = bl.prism_xy([(s * rf, 0.0), (s * px, 0.0), (s * px, py), (s * (rf + T["wall"]), py + px - rf - T["wall"]), (s * rf, py + px - rf - T["wall"])], zt - pz, zt + pz)   # the pocket block and a 45 deg haunch over it
+        w.append(cut - blk)
+    out["side walls: outer 1.4 of 5.0 above the lead-in chord"] = U(*w) - cols - U(*keep)
+    (y0, y1), ch = T["win_y"], T["win_ch"]; wins = []
+    for za, zb in ((r["Z_E0"] + 14.0, zt - SEAT_HZ - 2.0), (zt + SEAT_HZ + 2.0, r["Z_E1"] - 14.0)):
+        wins.append(bl.prism_zy([(za, y1), (zb, y1), (zb, y0 + ch), (zb - ch, y0), (za + ch, y0), (za, y0 + ch)], -xw - 2.0, xw + 2.0) - box(-rf + 0.01, rf - 0.01, -1, 100, -100, 300))
+    out["side walls: two windows a side"] = U(*wins) - cols
+    hz = bl.RIB2 / 2 + 1.0; zc = r["Z_X"] - bl.CARRIER_HZ - bl.FIT - bl.RIB2
+    out["deck: open over the pack"] = U(box(-T["deck_hx"], T["deck_hx"], r["Y_DK0"] - 1.0, r["Y_DK1"] + 0.01, r["Z_E0"] + T["tie"], zt - hz), box(-T["deck_hx"], T["deck_hx"], r["Y_DK0"] - 1.0, r["Y_DK1"] + 0.01, zt + hz, zc - 1.0))
+    t = T["tail"]; z0 = r["Z_E0"] - r["END_T"]
+    out["tail end wall: window in its lower 3 mm"] = bl.prism_xy([(-t["hx"], t["y"][1]), (t["hx"], t["y"][1]), (t["hx"], t["y"][0] + t["ch"]), (t["hx"] - t["ch"], t["y"][0]), (-t["hx"] + t["ch"], t["y"][0]), (-t["hx"], t["y"][0] + t["ch"])], z0 - 1.0, r["Z_E0"] - bl.CAP + 0.01)
+    return out
+
+
 def build(pack="scout"):
     bl._CACHE.clear()
     B = m6.build(pack); set_pack(B["g"])
@@ -578,6 +646,8 @@ def build(pack="scout"):
     hb, hn, B["hold_where"] = hold_down(B); B["hold_notch"] = U(*hn)
     B["hold_blocks"] = [b_ - B["hold_notch"] for b_ in hb]
     B["recv"] = B["recv"] + U(*hb) - B["hold_notch"]
+    if pack == "scout":                      # 29 Nov trim: after everything that reads the cartridge's mass (the swap CG and the engine receivers' loads keep the untrimmed, heavier one)
+        B["cart_untrimmed"] = B["cart"]; B["cart_trim"] = cart_trim(B["g"]); B["cart"] = B["cart"] - U(*B["cart_trim"].values())
     return B
 
 
@@ -959,6 +1029,8 @@ def assembly_block(pack, suffix=""):
     if pack == "overseer":
         up = [0, 0, 1]                                                          # page z = cartridge y, toward the drone
         out["paths"] = [
+            dict(name="plug into the carrier", part=v("xt60_male"), order=5, out=up, length_mm=30, fit="mate", against=[v("carrier")],
+                 why="29 Nov (the riders rule): the XT60W-M glued in its collar is laid into the carrier's float pocket from above, its mating end down through the carrier's slot, before the carrier goes into the notch"),
             dict(name="carrier into the lead notch", part=v("carrier"), **{"with": [v("xt60_male")]}, order=10, out=up, length_mm=30, fit="mate",
                  against=[v("receiver"), v("receiver_strips")], why="the XT60W-M in its collar laid in the carrier, the carrier down into the notch (0.2 a side in x and z), its ears on the seat; the cartridge out"),
             dict(name="cap onto the carrier", part=v("carrier_cap"), order=20, out=up, length_mm=30, fit="mate", against=[v("receiver"), v("receiver_strips"), v("carrier"), v("xt60_male")],
@@ -1266,7 +1338,7 @@ def appendix_overseer(ro, rs):
 BED = 180.0                            # Bambu A1 mini
 
 
-def printability(m, near=0.0):
+def printability(m, near=0.0, force=None):
     """the best of the six flat-down poses on the A1 mini: least area that overhangs past 45 deg (needs support), then most bed contact.
     near > 0 (the print kit): among the poses within near mm2 (or 10 %) of the least support, the one with the largest face on the bed (CLAUDE.md: largest flat face down)."""
     t = bl.tm(m); n = t.face_normals; ar = t.area_faces; c = t.triangles_center
@@ -1286,6 +1358,7 @@ def printability(m, near=0.0):
             row["diag_spare_mm"] = round(BED - (a_ + b_) / math.sqrt(2), 1) if diag else None
             rows.append(row)
             if best is None or (not row["fits_bed"], row["support_mm2"], -row["bed_mm2"]) < (not best["fits_bed"], best["support_mm2"], -best["bed_mm2"]): best = row
+    if force: return next(r_ for r_ in rows if r_["down"] == force)
     if near > 0:
         ok = [r_ for r_ in rows if r_["fits_bed"] == best["fits_bed"] and r_["support_mm2"] <= best["support_mm2"] + max(near, 0.1 * best["support_mm2"])]
         best = max(ok, key=lambda r_: r_["bed_mm2"])
@@ -1625,7 +1698,8 @@ def receiver_proto(B):
     the Scout's boss tops clear of the frame's yokes (scout_yoke_trim)"""
     R = B["recv"]; bh = bay_heads(B); g, r = B["g"], B["r"]
     if bh is None:
-        tr = scout_yoke_trim(B); R = R - peg_way(B)
+        tr = scout_yoke_trim(B); cuts = list(scout_trim(B).values())                   # 29 Nov: the trim (TRIM). The feet are built up from the bay receiver (what they keep),
+        R = B["recv_bay"] + U(*feet_keep(B)) - B["hold_notch"] - peg_way(B) - U(*cuts[1:])   # not cut out of the solid legs: that left zero-thickness fins on the cut faces
         return R if tr is None else R - tr
     yt = r["Y_M"] - OV_TOP["depth"]
     pads = U(*[m_ for bx, bz in r["MOUNT"] if abs(bz - g["Z_X"]) > 1e-6 for s in (np.sign(bx),)
@@ -1715,6 +1789,133 @@ def proto():
                               "9 the receiver onto the drone: 4 x M3 x 35 from below, heads on the seats at 24.5 (the lead pair through carrier and cap)"]
     json.dump(out, open(kj, "w"), indent=1)
     return out
+
+
+def trim():
+    """29 Nov (python parts/latch7/make.py --trim): the Scout set's feature table (grams by taking each feature off the part, in order), before and after the trim; the fit,
+    landing and slant checks rerun on the receiver AS PRINTED; kit/scout_latch_trim.png; result.json "trim"."""
+    B = apply_clamp(build("scout")); g, r = B["g"], B["r"]; G = lambda m: round(vol(m) * 1.23e-3, 2)
+    rf, xw, zt, ym = r["RF"], r["XW"], r["Z_T"], r["Y_M"]; BIG = 400.0
+    tr = scout_yoke_trim(B); R0 = B["recv"] - peg_way(B); R0 = R0 if tr is None else R0 - tr; R1 = B["recv_print"]
+    C0, C1 = B["cart_untrimmed"], B["cart"]
+    sym = lambda a, b_, y0, y1, za, zb: U(box(a, b_, y0, y1, za, zb), box(-b_, -a, y0, y1, za, zb))
+    cols = lambda y0, y1, rr: U(*[cyl("y", bx, bz, rr, y0, y1) for bx, bz in r["MOUNT"]])
+    zc = r["Z_X"] - bl.CARRIER_HZ - bl.FIT - bl.RIB2; pz = r["PK_HZ"] + bl.PK_WALL
+    FR = [  # (feature, region, what it is for, who needs it): taken off in this order, so each gram is counted once
+        ("landing feet: pads, hold-down blocks and notches, gussets", B["feet"] + U(*[b_ + B["hold_notch"] for b_ in B["hold_blocks"]]) - B["recv_bay"], "stand on the funnel seat's side ledges 0.3 from the end walls' feet; the notches take the funnel's four 3 x 3 hold-down keys (106.6 N every swap)", "funnel"),
+        ("mount bolt columns above the head seats (4, o 10, head ring o 12.4)", cols(bl.HEAD_Y, ym, bl.HEAD_R + 3.01), "clamped by the 4 M3 x 35 from below into the frame's inserts; the tops are the faces the frame's yokes sit on", "Scout frame mount"),
+        ("mount bolt columns below the head seats (driver tubes)", cols(0, bl.HEAD_Y, bl.HEAD_R + 3.01), "line the driver's way to each head; the feet's gussets root in them", "Scout frame mount, funnel"),
+        ("bolt pocket blocks (2): shelf, 20 deg ramp, back wall, 35 deg lead-in", sym(rf, rf + r["PK_D"] + bl.PK_WALL + 0.01, 0, r["PK_Y1"] + bl.PK_WALL + r["PK_D"] + 0.01, zt - pz, zt + pz), "the cartridge's two bolts land and lock here: the pack hangs on them (76 N in a 35 g crash, 57 N plug pull)", "battery"),
+        ("top face on the mount plane: wall and end wall tops, tab-line rib, carrier rib", box(-BIG, BIG, r["Y_DK1"], ym + 1, -BIG, BIG), "the flat the print stands on and the frame bears on; the carrier rib locates the plug carrier's cap along the pack", "Scout frame mount, battery (plug)"),
+        ("deck (3.0) with the two seat-strip seats and their keys", box(-BIG, BIG, r["Y_DK0"], r["Y_DK1"], -BIG, BIG), "the TPU seat strips the cartridge stops on (106.6 N every swap); ties the walls; carries a side push to the ends", "battery"),
+        ("tail end wall", box(-BIG, BIG, 0, ym, -BIG, r["Z_E0"]), "top band: holds the cartridge along the pack, its 3.0 lead-in; lower 3 mm: ties the walls' feet at the mouth", "battery"),
+        ("lead end wall (plug slot, lead channel, carrier notch)", box(-BIG, BIG, 0, ym, r["Z_E1"], BIG), "as the tail's; the slot passes the cartridge's set-screw boss, the channel the 12 AWG leads; the notch seats the plug carrier", "battery (plug)"),
+        ("side walls: lead-in chord (y < 10)", sym(rf, BIG, 0, TRIM["wall_y0"], -BIG, BIG), "the 3.0 capture that centres a cartridge arriving off line (the arm's 2.1 mm worst)", "battery (swap error tolerance)"),
+        ("side walls above the chord", sym(rf, BIG, TRIM["wall_y0"], r["Y_DK0"], -BIG, BIG), "the faces the cartridge's rails ride all the way in and bear on (side pads at the tab line and corners); hang the pockets and feet from the deck and bosses", "battery, funnel"),
+    ]
+    rows = []; a0, a1 = R0, R1
+    cutg = {}; x = R0
+    for k, c in scout_trim(B).items(): y = x - c; cutg[k] = round(G(x) - G(y), 2); x = y
+    for nm, reg, what, who in FR:
+        b0, b1 = a0 - reg, a1 - reg; rows.append(dict(part="receiver", feature=nm, what=what, who=who, before_g=round(G(a0) - G(b0), 2), after_g=round(G(a1) - G(b1), 2))); a0, a1 = b0, b1
+    rows.append(dict(part="receiver", feature="(rest)", what="", who="", before_g=G(a0), after_g=G(a1)))
+    xi, xo = g["X_IN"], g["X_OUT"]; RZ = bl.REC_Z
+    CR = [
+        ("rib feet (2, wall to wall): the hooks' wedge seats", sym(bl.RIB_HX, m6.FOOT_X1 + 0.01, -1, 3.6, zt - RZ, zt + RZ), "the arm's four hooks pull the cartridge down by them (175 N on the hooks at the XT60W's 57 N)", "swap arm"),
+        ("centre rib web, gussets, corner shelves, stop-bar notch", box(-xi + 0.01, xi - 0.01, -1, bl.Y_FL1, zt - RZ, zt + RZ), "the bolts' springs bear on it and it stops the bolts' travel; shelves carry the bolts' inner ends; holds the feet", "battery (latch), swap arm"),
+        ("two cross walls (6.0) under the pack, heel pad zones underneath", box(-BIG, BIG, -1, bl.Y_FL1, zt - RZ - bl.RIB_POST, zt + RZ + bl.RIB_POST) - box(-BIG, BIG, -1, 50, zt - RZ, zt + RZ), "fix the rib's ends into the side walls (index 0.48 at the hooks' pull); the arm's heel pads press on their undersides", "swap arm, battery (latch)"),
+        ("latch-zone side walls with the bolts' wall holes and push-boss notches", sym(xi - 0.01, BIG, -1, bl.Y_FL1, zt - RZ, zt + RZ), "guide the two bolts; their top edges carry the pack onto the bolts", "battery (latch)"),
+        ("lead end: end stop, plug pocket with its D-key, shelf, cross wall, peg slots and bosses, end wall, set-screw boss", box(-BIG, BIG, -1, 100, g["Z_P1"] - 0.01, BIG), "holds the pack's XT60W-F square and keyed (2 x M3 set screws) against the 57 N pull; the slots take the carrier's two guide pegs before the contacts meet; the stop keeps the pack off the plug", "battery (pack, plug)"),
+        ("closed end wall", box(-BIG, BIG, -1, 100, -BIG, g["Z_P0"]), "the pack's stop at the tail (57 N in a 35 g crash); ties the side walls", "battery (pack)"),
+        ("floor plate and bottom rim", box(-BIG, BIG, -1, bl.Y_FL1, -BIG, BIG), "the pack sits on it (2.0); the rim is the cartridge's flat bottom and outline through the funnel hole", "battery (pack), funnel"),
+        ("pack side walls (2.0), rails, keeper lips", box(-BIG, BIG, bl.Y_FL1, 100, -BIG, BIG), "hold the pack sideways and down (0.6 lips); the rails are the x datum on the receiver's walls", "battery (pack)"),
+    ]
+    a0, a1 = C0, C1
+    for nm, reg, what, who in CR:
+        b0, b1 = a0 - reg, a1 - reg; rows.append(dict(part="cartridge", feature=nm, what=what, who=who, before_g=round(G(a0) - G(b0), 2), after_g=round(G(a1) - G(b1), 2))); a0, a1 = b0, b1
+    if G(a0) > 0.01: rows.append(dict(part="cartridge", feature="(rest)", what="", who="", before_g=G(a0), after_g=G(a1)))
+    S = slider(g, 0, 1); boss = box(bl.TAB_IN - 0.01, bl.TAB_OUT + 0.01, 0, bl.BOLT_Y0, -BIG, BIG)
+    rows.append(dict(part="bolt (x2)", feature="push boss with its crowned pad, magnet pocket", what="the arm's blade pushes the bolt in on it; the head's hall sensor reads the magnet (bolt in / out)", who="swap arm", before_g=round(G(S) - G(S - boss), 2), after_g=round(G(S) - G(S - boss), 2)))
+    rows.append(dict(part="bolt (x2)", feature="bar, printed nose, spring slots, stop-bar chamber", what="the latch itself: 3.0 into the receiver's pocket, flat on its 20 deg ramp", who="battery (latch)", before_g=G(S - boss), after_g=G(S - boss)))
+    pg = U(*B["poles"]); ears = sym(r["PKX_XW"] + 2.0, BIG, -1, 100, -BIG, BIG)
+    for nm, m, feats in (("plug carrier", B["carrier"], [("two guide pegs", pg, "enter the cartridge's slots 1.7 before the plug's contacts: the plug never takes the alignment", "battery (plug)"),
+                                                           ("ears onto the lead-end bosses", ears, "clamped under the two lead M3 x 35: the XT60W's 57 N pull-out goes through them", "battery (plug), Scout frame mount"),
+                                                           ("float pocket and pull lips", box(-BIG, BIG, -1, 100, -BIG, BIG), "the XT60W-M in its collar floats +-0.5 here and is pulled back by the lips", "battery (plug)")]),
+                          ("plug carrier cap", B["cap"], [("plate between the two lead bolts with the float's ceiling pads", box(-BIG, BIG, -1, 100, -BIG, BIG), "takes the plug's 60 N insertion push (hand model: 0.85 at its ceiling edge, nothing to give)", "battery (plug)")])):
+        a0 = m
+        for fn, reg, what, who in feats:
+            b0 = a0 - reg; rows.append(dict(part=nm, feature=fn, what=what, who=who, before_g=round(G(a0) - G(b0), 2), after_g=round(G(a0) - G(b0), 2))); a0 = b0
+    cutc = {k: G(c ^ C0) for k, c in B["cart_trim"].items()}
+    tot = lambda rcv, crt: round(rcv + crt + G(B["carrier"]) + G(B["cap"]), 2)
+    out = dict(date="29 Nov 2026", rows=rows, cuts=dict(receiver=cutg, cartridge={"pack walls: four more windows": round(sum(cutc.values()), 2)}),
+               grams=dict(receiver=[G(R0), G(R1)], cartridge=[G(C0), G(C1)], carrier_and_cap=[round(G(B["carrier"]) + G(B["cap"]), 2)] * 2, total=[tot(G(R0), G(C0)), tot(G(R1), G(C1))]),
+               arm_only_g=dict(rib_feet=rows[len(FR) + 1]["before_g"], push_bosses_two_bolts=round(2 * rows[-6]["before_g"], 2)))
+    # the checks on what is printed
+    Bp = dict(B); Bp["recv"] = R1
+    ff = funnel_fit(Bp); sl = slant(Bp)
+    out["fit_as_printed"] = {k: ff[k] for k in ("rests_at_mm", "seat_gap_mm", "seated_mm3", "landing_mm3", "swap_path_mm3", "free_play_mm", "touches_at", "ok")}
+    out["slant_as_printed"] = {k: v for k, v in sl.items() if k != "rows"}; out["slant_as_printed"]["latched"] = "%d of %d" % (sum(r_["latched"] for r_ in sl["rows"]), len(sl["rows"]))
+    pack = bl.pack_body(g)
+    out["pack_in_cartridge_mm3"] = round(vol(pack ^ C1), 3); out["plug_mm3"] = dict(female_vs_cartridge=round(vol(B["female"] ^ C1), 3), male_vs_female=round(vol(_xt60w_male(g, collar=False) ^ B["female"]), 3))
+    out["pieces"] = dict(receiver=len(R1.decompose()), cartridge=len(C1.decompose()))
+    # pose: -y down as printed since 13 Nov (the rib, the hooks' feet and the cross walls bend in the layers; the new windows' top edges are chamfered 4.0 for it)
+    # the cartridge's print file, its kit picture and kit.json entry (kit() would rebuild every entry; only this one changed)
+    sys.path.insert(0, os.path.join(ROOT, "tools")); import solid_check as sc, trimesh
+    from topo.build import render
+    pr = printability(C1, force="-y"); t = _on_bed(C1, pr["down"]); pf = os.path.join(ROOT, "print", "latch7_cartridge.stl"); t.export(pf)
+    ok, info = sc.solid_check(trimesh.load(pf, force="mesh")); ext = [round(float(v), 1) for v in t.extents]
+    render(t, os.path.join(HERE, "kit", "latch7_cartridge.png"), title=f"latch7_cartridge.stl on its bed ({pr['down']} face down)", info=f"PCTG | {ext[0]} x {ext[1]} x {ext[2]} mm | {G(C1)} g | solid check {'PASS' if ok else 'FAIL'}")
+    kj = os.path.join(HERE, "kit.json"); kit_ = json.load(open(kj))
+    for f_ in kit_["files"]:
+        if f_.get("file") == "print/latch7_cartridge.stl":
+            f_.update(solid_check="PASS" if ok else "FAIL", thin_walls=len(info.get("thin_walls", [])), pose=f"the part's {pr['down']} face on the bed", size_on_bed_mm=ext, grams_each=G(C1),
+                      supports=("none" if pr["support_mm2"] < 5.0 else "yes: %d mm2 overhangs past 45 deg (tree supports, touching the bed only where they can)" % pr["support_mm2"]),
+                      note="on the pack; 29 Nov trim: two more windows in each pack wall (39.3 -> %.1f g), replaces the file of 15 Nov" % G(C1))
+        if f_.get("file") == "print/latch7_receiver.stl":
+            f_["note"] = "drawn (make.receiver_proto); 29 Nov trim (make.py TRIM, its hand calculation: worst kept section 0.41, the deck's edge flanges at the swap's 43.5 N across): %.1f -> %.1f g; one per drone" % (G(R0), G(R1))
+    json.dump(kit_, open(kj, "w"), indent=1)
+    bl.tm(C1).export(os.path.join(ROOT, "parts", "latch7_cartridge", "part.stl"))
+    out["cartridge_print"] = dict(solid_check="PASS" if ok else "FAIL", pose=pr["down"], size_mm=ext)
+    f = os.path.join(HERE, "result.json"); res = json.load(open(f)); res["trim"] = out; res.setdefault("mass_g", {})["latch7_cartridge"] = G(C1); json.dump(res, open(f, "w"), indent=1)
+    trim_picture(B, R0, R1, C0, C1, out, os.path.join(HERE, "kit", "scout_latch_trim.png"))
+    return out
+
+
+def trim_picture(B, R0, R1, C0, C1, out, png):
+    """before | after, the same three views, the drone's way up (mouth and feet down); what the trim takes is orange on the before"""
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    import trimesh
+    def tm(m, col):
+        mm = m.to_mesh(); v = np.asarray(mm.vert_properties)[:, :3]; t = trimesh.Trimesh(v[:, [0, 2, 1]] * [1, -1, 1], np.asarray(mm.tri_verts), process=False)      # (x, -z, y): y up, a rotation
+        t.visual.face_colors = np.tile(list(col) + [255], (len(t.faces), 1)); return t
+    grey, blue, org = (205, 205, 200), (150, 175, 205), (240, 95, 30)
+    cc = U(B["carrier"], B["cap"])
+    sets = [("receiver + plug carrier and cap, BEFORE: %.1f g + %.1f g" % (out["grams"]["receiver"][0], out["grams"]["carrier_and_cap"][0]), [tm(R1, grey), tm(R0 - R1, org), tm(cc, blue)]),
+            ("AFTER: %.1f g + %.1f g" % (out["grams"]["receiver"][1], out["grams"]["carrier_and_cap"][1]), [tm(R1, grey), tm(cc, blue)]),
+            ("cartridge, BEFORE: %.1f g" % out["grams"]["cartridge"][0], [tm(C1, grey), tm(C0 - C1, org)]),
+            ("AFTER: %.1f g" % out["grams"]["cartridge"][1], [tm(C1, grey)])]
+    views = [(24, -58, "iso"), (4, 0, "side"), (-42, -58, "underside")]
+    fig = plt.figure(figsize=(22, 15.5), dpi=100)
+    for j, (ttl, ms) in enumerate(sets):
+        allm = trimesh.util.concatenate(sets[j - j % 2][1]); lo, hi = allm.bounds; c, r_ = (lo + hi) / 2, (hi - lo).max() / 2
+        for i, (el, az, vn) in enumerate(views):
+            ax = fig.add_subplot(3, 4, i * 4 + j + 1, projection="3d"); a, e = np.radians(az), np.radians(el)
+            cam = np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
+            for m in ms:
+                if not len(m.faces): continue
+                sh = 0.45 + 0.55 * np.abs(m.face_normals @ cam); col = np.clip(m.visual.face_colors[:, :3] / 255.0 * sh[:, None], 0, 1)
+                ax.add_collection3d(Poly3DCollection(m.triangles, facecolors=col, edgecolors=col, linewidths=0.05))
+            ax.set_xlim(c[0] - r_, c[0] + r_); ax.set_ylim(c[1] - r_, c[1] + r_); ax.set_zlim(c[2] - r_, c[2] + r_); ax.view_init(el, az); ax.set_axis_off()
+            try: ax.set_box_aspect((1, 1, 1), zoom=1.45)
+            except Exception: pass
+            ax.set_title((ttl + "\n" if i == 0 else "") + vn, fontsize=12 if i == 0 else 10, fontweight="bold" if i == 0 else "normal")
+    gm = out["grams"]; cr = out["cuts"]["receiver"]
+    fig.suptitle("Scout battery latch v7, the trim of 29 Nov: %.1f g -> %.1f g (receiver %.1f -> %.1f, cartridge %.1f -> %.1f, plug carrier + cap %.1f unchanged). Orange = cut.\n" % (
+        gm["total"][0], gm["total"][1], gm["receiver"][0], gm["receiver"][1], gm["cartridge"][0], gm["cartridge"][1], gm["carrier_and_cap"][0]) +
+        "Receiver: " + "; ".join("%s %.1f g" % (k, v) for k, v in list(cr.items())[:3]) + ";\n" + "; ".join("%s %.1f g" % (k, v) for k, v in list(cr.items())[3:]) +
+        ".  Cartridge: four more pack-wall windows %.1f g.  (On the receiver's walls the orange is a 1.4 mm outer skin, not the wall.)" % list(out["cuts"]["cartridge"].values())[0], fontsize=13)
+    plt.tight_layout(rect=(0, 0, 1, 0.93)); plt.savefig(png); plt.close(fig)
 
 
 def clamp_kit():
@@ -1827,6 +2028,8 @@ if __name__ == "__main__":
         kit_receivers(); sys.exit(0)
     if "--proto" in sys.argv:
         proto(); sys.exit(0)
+    if "--trim" in sys.argv:
+        t_ = trim(); print(json.dumps({k: v for k, v in t_.items() if k != "rows"}, indent=1)); [print("%-10s %-90s %6.2f -> %6.2f" % (r_["part"], r_["feature"][:90], r_["before_g"], r_["after_g"])) for r_ in t_["rows"]]; sys.exit(0)
     pk = "overseer" if "--overseer" in sys.argv else "scout"
     if "--kit" in sys.argv:
         kit(); sys.exit(0)

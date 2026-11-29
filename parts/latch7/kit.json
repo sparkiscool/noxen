@@ -14,10 +14,10 @@
     45.6
    ],
    "fits_bed": true,
-   "supports": "yes: 1956 mm2 overhangs past 45 deg (tree supports, touching the bed only where they can)",
+   "supports": "yes: 2139 mm2 overhangs past 45 deg (tree supports, touching the bed only where they can)",
    "material": "PCTG",
-   "grams_each": 39.3,
-   "note": "on the pack",
+   "grams_each": 35.67,
+   "note": "on the pack; 29 Nov trim: two more windows in each pack wall (39.3 -> 35.7 g), replaces the file of 15 Nov",
    "used_by": {
     "scout": 1
    }
@@ -329,18 +329,18 @@
    "thin_walls": 0,
    "pose": "mount plane (the drone's face) on the bed, the cartridge's mouth up",
    "on_the_diagonal": false,
-   "bed_mm2": 1277,
+   "bed_mm2": 1275,
    "size_on_bed_mm": [
     68.0,
     111.4,
     53.9
    ],
    "fits_bed": true,
-   "supports": "yes: 4556 mm2 overhangs past 45 deg (tree supports, touching the bed only where they can)",
+   "supports": "yes: 3337 mm2 overhangs past 45 deg (tree supports, touching the bed only where they can)",
    "material": "PCTG",
-   "grams_each": 107.7,
-   "print_line": "print/latch7_receiver.stl, mount plane down, tree supports (touching the bed only), PCTG at PETG settings + 10 C, 0.2 layers, 4 walls, 30 % gyroid, ~9.0 h (E)",
-   "note": "drawn (make.receiver_proto; hand calculation in make.py PROTOTYPE, least margin 5, the lead end wall in a 35 g crash along the pack); one per drone",
+   "grams_each": 76.3,
+   "print_line": "print/latch7_receiver.stl, mount plane down, tree supports (touching the bed only), PCTG at PETG settings + 10 C, 0.2 layers, 4 walls, 30 % gyroid, ~6.4 h (E)",
+   "note": "drawn (make.receiver_proto); 29 Nov trim (make.py TRIM, its hand calculation: worst kept section 0.41, the deck's edge flanges at the swap's 43.5 N across): 107.8 -> 76.3 g; one per drone",
    "used_by": {
     "scout": 1
    }
