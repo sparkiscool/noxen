@@ -1517,7 +1517,9 @@ def t_audit_fit():
     """fit (topo/audit.py fit_sizes; systems/fit_table.json the only source of mating sizes, 15 Nov): a part dir whose part.py declares a
     3 mm rod through the table (fit.bore(3.0, "bond") = 3.2) and draws its bore from it passes; the same part drawing a 3.25 bore by hand
     beside it is refused; a part that declares nothing is not held (nothing to hold it to). The setup's handling feature (an insert boss
-    declared by its helper, topo/handling.py) adds its install and tighten cases on the main support, the torque a pure twist."""
+    declared by its helper, topo/handling.py) adds its install and tighten cases on the main support, the torque a pure twist and the
+    clamp internal to the joint (15 Nov, the Scout v4 frame's 0.50: the insert's pull-out was an external load reacted at the support):
+    the mouth layer pressed in by the clamp, the depth behind it pulled out by it, no net force, no moment but the driver's torque."""
     try:
         import os, tempfile, textwrap
         from .run import load_part_dir
@@ -1558,12 +1560,17 @@ def t_audit_fit():
         F = tq[0].F.reshape(-1, 3) if tq else None
         net = F.sum(0) if F is not None else None
         clamp = handling.clamp_n("M3")
-        ok_h = (len(p_ins.cases) == 3 and any("install" in n for n in names) and tq and abs(net[2] - clamp) < 1e-6 * clamp
-                and abs(net[0]) < 1e-6 and abs(net[1]) < 1e-6 and tq[0].cls == "crash" and tq[0].support == "default")
+        Pn = handling._node_xyz(p_ins, np.arange(len(F))); ld = np.abs(F).max(1) > 0
+        mom = np.cross(Pn[ld] - np.array([20.0, 5.0, 10.0]), F[ld]).sum(0)          # about the insert's mouth: the torque about -z alone
+        top = ld & (Pn[:, 2] > 9.5)                                                   # the mouth layer (the seat), pressed in along -z
+        ok_h = (len(p_ins.cases) == 3 and any("install" in n for n in names) and tq and np.abs(net).max() < 1e-6 * clamp
+                and abs(F[top, 2].sum() + clamp) < 1e-3 * clamp and abs(F[ld & ~top, 2].sum() - clamp) < 1e-3 * clamp
+                and np.abs(mom[:2]).max() < 1e-6 * clamp and abs(mom[2] + handling.TORQUE_NM["M3"] * 1000.0) < 1e-6 * clamp
+                and tq[0].cls == "crash" and tq[0].support == "default")
         ok = not f_ok and len(f_bad) == 1 and "3.25" in f_bad[0] and not f_none and not f_ins and ok_h
         check("audit fit: a bore from the table passes, a 3.25 by hand beside a declared 3 mm rod is refused; a declared insert boss gets "
               "its install and tighten cases", bool(ok), f"table {f_ok}; by hand {f_bad[:1]}; undeclared {f_none}; insert {f_ins} cases {names} "
-              f"net {None if net is None else np.round(net, 3).tolist()} (clamp {clamp:.0f} N)")
+              f"net {None if net is None else np.round(net, 3).tolist()} moment {np.round(mom, 1).tolist()} seat {F[top, 2].sum():.0f} (clamp {clamp:.0f} N)")
     except Exception as e:
         traceback.print_exc()
         check("audit fit", False, repr(e)[:200])

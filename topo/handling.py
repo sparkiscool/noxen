@@ -3,9 +3,13 @@ part had passed its flight and crash cases, none had a case for being put togeth
 through a shared helper (or declares it on the Part) gets its cases without writing them:
 
   screw   a screw boss or post (a self-tapper, or a bolt through it with a nut or into the part behind): "tighten" = the hand driver's
-          torque about the screw axis on the boss + the clamp that torque gives, along the axis (one case: they come together)
-  insert  a heat-set insert boss: "install" = the iron's push into the hole; "tighten" = the screw's torque + its clamp pulling the
-          insert out of the boss (the pull-out a tightened screw puts on it)
+          torque about the screw axis on the boss + the clamp that torque gives (one case: they come together)
+  insert  a heat-set insert boss: "install" = the iron's push into the hole; "tighten" = the screw's torque + its clamp
+  The clamp is internal to the bolted joint (15 Nov, the Scout v4 frame: 333 / 444 N pulled out of each insert boss and reacted at the
+  receiver bolts read 0.50, the deck bending as a plate under a pull no screw can give; the room filled solid read 0.29 of 0.3): what is
+  clamped presses the boss's mouth face in with the same force the thread pulls out with, so the pair goes on the boss alone (the mouth
+  layer of the region pressed in, the rest of its depth pulled out: no net force, no net moment) and only the torque reaches the support.
+  A joint whose clamped part seats somewhere else than the boss's mouth is not this case: the setup writes its own.
   clip    a snap clip: "deflect" = the hand's snap force at its tip, along the way it flexes
   hand    a hand-held part (SPEC["hand_held"] = True, or Part.hand_held()): "push" and "lever" = a hand's push at each end of its longest
           extent, along that extent (inward) and across it (its weakest bending direction)
@@ -55,6 +59,25 @@ def _torque_F(part, nd, at, axis, T_nmm):
     return np.cross(axis, r) * (T_nmm / s)
 
 
+def _clamp_F(part, nd, at, axis, C):
+    """nodal forces of a clamp C (N) internal to the joint: the region's mouth layer (its nodes nearest `at` along the axis: the seat the
+    clamped part or the screw's head bears on) pressed in, its deeper nodes (the thread's or the insert's grip) pulled out by the same
+    force; the couple left when the two groups' centres are off each other (a half-ring foot) is taken out as a rigid twist of the loaded
+    nodes, so the case puts no force and no moment on the support. A region one node layer deep has nothing between seat and thread: zeros."""
+    P = _node_xyz(part, nd)
+    d = (P - at) @ axis
+    seat = d <= d.min() + 0.5 * part.h
+    F = np.zeros((len(nd), 3))
+    if seat.all():
+        return F
+    F[seat] = C * axis / seat.sum(); F[~seat] = -C * axis / (~seat).sum()
+    r = P - P.mean(0)
+    M = np.cross(r, F).sum(0)
+    J = (r * r).sum() * np.eye(3) - r.T @ r
+    w = np.linalg.lstsq(J, -M, rcond=None)[0]
+    return F + np.cross(w, r)
+
+
 def _node_xyz(part, nd):
     nx, ny, nz = part.shape
     i, rem = np.divmod(nd, (ny + 1) * (nz + 1)); j, k = np.divmod(rem, nz + 1)
@@ -86,7 +109,7 @@ def apply(part, features, hand_held=False, log=print):
             if f["kind"] == "insert":
                 _case(part, f"handling: {f['name']} install ({INSTALL_N:.0f} N)", nd, INSTALL_N * ax, sup)
                 rows.append(dict(case=f"{f['name']} install", N=INSTALL_N, src=SRC["install"]))
-            F = _torque_F(part, nd, f["at"], ax, T) + (-C if f["kind"] == "insert" else C) * ax / len(nd)   # an insert is pulled out, a boss pressed
+            F = _torque_F(part, nd, f["at"], ax, T) + _clamp_F(part, nd, f["at"], ax, C)   # the torque on the support, the clamp inside the boss
             _case(part, f"handling: {f['name']} tighten {f['thread']} ({T / 1000:.2f} N m, {C:.0f} N)", nd, F, sup)
             rows.append(dict(case=f"{f['name']} tighten", Nm=T / 1000, N=round(C), src=SRC["torque"] + "; " + SRC["clamp"]))
         elif f["kind"] == "clip":
