@@ -5,6 +5,7 @@ parts/*/*_view.stl
 # the engine writes <name>.stl and copies it to part.stl; only part.stl is kept
 parts/*/*.stl
 !parts/*/part.stl
+!parts/*/placeholder.stl
 site/meshes/
 site/assembly.json
 site/*.html

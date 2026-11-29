@@ -17,6 +17,13 @@ Status is computed, never stored (tools/make_parts.py part_state, the one rule t
   stale    the setup or the files the make read changed since (a run is due)
   pending  part.py exists, no result.json yet; unchecked: a make.py that CI has not run and checked yet
   placed   neither: shown as is
+  placeholder  a generated part with no mesh of its current setup (no run yet, a stale result, or a run that ended with no result:
+           mem_refused, early_fail) is drawn from parts/<name>/placeholder.stl when that file is of the current setup: the setup's
+           drawn attachments, solid amber, inside its room (where generated material may go) as an amber ghost, every cut removed
+           (python tools/build_site.py --placeholder <part> ... writes it; its header carries the setup_sha, so it is ignored once
+           the setup moves or a result with a mesh lands). Page only: named a placeholder, weighs nothing, never print-ready; the print gate and the assembly
+           check never read it (29 Nov, Spark: the merged frame's run was refused twice and the page kept the last mesh, the roof
+           rods ending in nothing where the turret base and RM now are).
   print-ready  its own gates pass (done / drawn) and the drone's assembly check names it in no failing pair, mate or path. A
            generated part whose line names a "prototype" replaces the drawn prototype on the page only when it is print-ready.
 Nothing here is ever read by Claude; CI runs it.
@@ -154,6 +161,8 @@ def parts_html(S):
         if q.get("stage") not in ("optimised", "prototype") or q.get("role") == "bought":
             continue
         own = {"done": "PASS", "drawn": "PASS (solid)", "failed": "FAIL"}.get(q["status"], q["status"]) if q["status"] != "unfit" else ("PASS (solid)" if q["stage"] == "prototype" else "PASS")
+        if q.get("placeholder"):
+            own = f"{own}; {q['placeholder']}"
         asm = "PASS" if q.get("assembly_ok") else ("FAIL: " + "; ".join(q.get("assembly_why", [])[:2]) if q.get("assembly_ok") is False else "not run")
         rows.append(f"<tr><td>{H.escape(q['name'][:70])}</td><td>{STAGE[q['stage']]}</td><td>{H.escape(own)}</td><td>{H.escape(asm[:160])}</td>"
                     f"<td>{'yes' if q.get('print_ready') else 'no'}</td></tr>")
@@ -254,6 +263,7 @@ def artifact_page(a, S, meshes, commit, path, fitrep=None):
     sub += f"; built from {os.environ.get('GITHUB_REPOSITORY', 'sparkiscool/noxen')} @ {commit}"
     s = Scene(S["title"], sub, material="PCTG")        # every printed part is PCTG (Spark 8 Nov); the TPU feet are a few grams
     by_id = {p["id"]: p for p in S["parts"]}; segs = rod_segments()
+    shown = {}                                         # assembly name -> the name on the page, where they differ (a placeholder)
     for p in a["parts"]:
         pid = p.get("id") or p["name"]; q = by_id[pid]
         nt = note(p, q.get("_result"))
@@ -261,9 +271,21 @@ def artifact_page(a, S, meshes, commit, path, fitrep=None):
             nt = f"{STAGE[q['stage']]}, {ready_text(q)}; {nt}"
         if q.get("prototype_why"):
             nt += f"; the generated part is not on the drone yet ({q['prototype_why']})"
-        s.part(p["name"], meshes[pid], group=p.get("group", "part"), color=p.get("color"), opacity=p.get("opacity"),
+        nm, col, op, url = p["name"], p.get("color"), p.get("opacity"), q.get("print_url")
+        if q.get("placeholder"):                    # the setup, not a result: named so in the list and the pick panel, its own look, no mass, no print file
+            fail = ((q.get("_result") or {}).get("fail") or "").split(":")[0:3]
+            nt = (f"{q['placeholder']}. NOT print-ready. Shown: the current setup's drawn attachments (solid) and the room the generated "
+                  f"material may fill (ghost), every cut removed; the optimised shape joins the attachments inside the room"
+                  + (f". The run: {':'.join(fail)[:160]}" if fail and fail[0] else ""))
+            nm, col, op, url = f"[{q['placeholder']}] {nm}", PH_COLOR, PH_ROOM_OPACITY, None
+            room = f"[placeholder: the room generated material may fill] {p['name']}"
+            shown[p["name"]] = (nm, room)
+            s.part(nm, q["_drawn"], group=p.get("group", "part"), color=col, printed=True, note=nt, weigh=False)
+            s.part(room, meshes[pid], group=p.get("group", "part"), color=col, opacity=op, printed=True, note=nt, weigh=False)
+            continue
+        s.part(nm, meshes[pid], group=p.get("group", "part"), color=col, opacity=op,
                printed=p.get("material") in ("PETG", "PCTG", "TPU") and p.get("role") != "bought", note=nt, segs=segs.get(pid),
-               print_url=q.get("print_url"))
+               print_url=url)
     for nm, m, col, op in overlays(a.get("overlays", {})):
         s.part(nm, m, group="views", color=col, printed=False, opacity=op)
     names = [p["name"] for p in s.parts]
@@ -273,7 +295,7 @@ def artifact_page(a, S, meshes, commit, path, fitrep=None):
         mod, fn = a["timeline"].rsplit(":", 1)
         sp = importlib.util.spec_from_file_location("tl_" + os.path.basename(mod)[:-3], os.path.join(ROOT, mod)); tm = importlib.util.module_from_spec(sp); sp.loader.exec_module(tm)
         poses, dur, series = getattr(tm, fn)(a)
-        s.timeline(poses, duration_s=dur, fps=a.get("fps", 24))
+        s.timeline((lambda t: {n: v for k, v in poses(t).items() for n in shown.get(k, (k,))}) if shown and callable(poses) else poses, duration_s=dur, fps=a.get("fps", 24))
         for nm, vals, unit, *kw in series:                                          # an optional dict: bad_below / bad_above
             s.series(nm, vals, unit, **(kw[0] if kw else {}))
     else:
@@ -305,6 +327,87 @@ def artifact_page(a, S, meshes, commit, path, fitrep=None):
         page = open(path).read(); frag = open(os.path.join(ROOT, a["appendix"])).read()
         i = page.rfind("</body>")
         open(path, "w").write(page[:i] + frag + "\n" + page[i:] if i >= 0 else page + frag)
+
+
+PH_NAME, PH_COLOR, PH_ROOM_OPACITY = "placeholder.stl", "#f2a93b", 0.22
+PH_REC = np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])      # a binary STL triangle; a = 1: a drawn attachment, 0: the room
+
+
+def placeholder_meta(f):
+    """{setup_sha, part_sha} from a placeholder.stl's 80-byte header, {} when it is not one"""
+    try:
+        return dict(re.findall(r"(setup_sha|part_sha)=(\w+)", open(f, "rb").read(80).decode("ascii", "replace")))
+    except OSError:
+        return {}
+
+
+def no_mesh_why(ps):
+    """why a generated part has no mesh of its current setup (the word the page shows), or None: no run yet, a result of another
+    setup, or a run that ended with no result (result.json status mem_refused, early_fail: mass_g null, part.stl still the last run's)"""
+    if ps["stage"] != "optimised":
+        return None
+    r = ps["result"]
+    if r is None or ps["status"] == "stale":
+        return ps["status"]                                   # pending / stale
+    if r.get("status") is not None and r.get("mass_g") is None:
+        return str(r["status"])
+    return None
+
+
+def setup_placeholder(src, ps):
+    """(file, label) when the page draws parts/<src>/placeholder.stl for a generated part, else None: only when the part has no mesh
+    of its current setup and the file was written from that setup"""
+    why = no_mesh_why(ps); f = os.path.join(ROOT, "parts", src, PH_NAME)
+    if not os.path.exists(f):
+        return None
+    if why is None:
+        print(f"site: {src}: its result has a mesh, {PH_NAME} is not used any more (delete it)"); return None
+    from part_sha import setup_sha
+    if placeholder_meta(f).get("setup_sha") != setup_sha(os.path.join(ROOT, "parts", src, "part.py")):
+        print(f"site: {src}: {PH_NAME} is of another setup, not used (python tools/build_site.py --placeholder {src})"); return None
+    return f, f"placeholder: setup, not optimised; run has no result ({why})"
+
+
+def write_placeholder(src):
+    """parts/<src>/placeholder.stl from the setup part.py builds now at its SPEC h (the build the --maxit 1 audit starts from), the exact
+    bodies, not the voxels: the drawn attachments (drawn - cuts, each triangle's attribute 1) and the room (the envelope with the drawn
+    bodies, Part.env_m, minus every cut; attribute 0). Either alone was tried on the Scout v4 frame: the drawn bodies are loose pads
+    and sockets, the rods' sockets floating again; the room alone is a block that hides them. Binary STL, the setup in its header."""
+    sys.path.insert(0, ROOT)
+    from topo.run import load_part_dir
+    from part_sha import setup_sha, part_sha
+    d = os.path.join(ROOT, "parts", src); py = os.path.join(d, "part.py")
+    head = f"noxen placeholder setup_sha={setup_sha(py)} part_sha={part_sha(py)}".encode()   # the STL header's 80 bytes
+    assert len(head) <= 80, head
+    spec = load_part_dir(d)
+    p = spec["setup"](spec["h"])
+    recs = []
+    for tag, body in ((1, p.drawn_m - p.cuts_m), (0, p.env_m - p.cuts_m)):
+        me = body.to_mesh()
+        tri = np.asarray(me.vert_properties, np.float32)[:, :3][np.asarray(me.tri_verts)]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+        rec = np.zeros(len(tri), PH_REC); rec["n"], rec["v"], rec["a"] = n, tri, tag
+        recs.append(rec)
+        print(f"placeholder: {src}: {'drawn attachments' if tag else 'room'} {len(tri)} faces, {body.volume() / 1000:.1f} cm3")
+    rec = np.concatenate(recs); f = os.path.join(d, PH_NAME)
+    with open(f, "wb") as o:
+        o.write(head.ljust(80)); o.write(np.uint32(len(rec)).tobytes()); o.write(rec.tobytes())
+    print(f"placeholder: {os.path.relpath(f, ROOT)} h {spec['h']}, {placeholder_meta(f)}; page only, not a result")
+    return f
+
+
+def load_placeholder(f):
+    """(drawn attachments, room) of a placeholder.stl as trimeshes; the slivers the float32 export leaves loose are dropped"""
+    rec = np.frombuffer(open(f, "rb").read()[84:], PH_REC)
+    out = []
+    for tag in (1, 0):
+        v = rec["v"][rec["a"] == tag].reshape(-1, 3)
+        m = trimesh.Trimesh(v, np.arange(len(v)).reshape(-1, 3), process=True)
+        m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
+        lab = trimesh.graph.connected_component_labels(m.face_adjacency, node_count=len(m.faces))
+        m.update_faces(np.bincount(lab)[lab] > 3); m.remove_unreferenced_vertices()
+        out.append(m)
+    return out
 
 
 def status(pid):
@@ -370,7 +473,10 @@ def build(inline=False, offline=False):
             st, r, ps = status(src)
             mesh = None
             cand = os.path.join(ROOT, "parts", src, "part.stl")
-            if p.get("as_printed") and os.path.exists(os.path.join(ROOT, p["mesh"])):   # the version on the drone, not the design on main (14 Nov, Spark: the glued base)
+            ph = None if p.get("as_printed") else setup_placeholder(src, ps)   # no mesh of the current setup: the setup itself, marked
+            if ph:
+                mesh = ph[0]
+            elif p.get("as_printed") and os.path.exists(os.path.join(ROOT, p["mesh"])):   # the version on the drone, not the design on main (14 Nov, Spark: the glued base)
                 mesh = os.path.join(ROOT, p["mesh"])
             elif ps["stage"] == "prototype" and "mesh" in p and os.path.exists(os.path.join(ROOT, p["mesh"])):   # a drawn part's line may name the mesh its make wrote
                 mesh = os.path.join(ROOT, p["mesh"])
@@ -383,7 +489,12 @@ def build(inline=False, offline=False):
             if mesh and mesh.startswith(os.path.join(ROOT, "parts", src) + os.sep) and owners.setdefault(src, own) != own:
                 sys.exit(f"build_site: parts/{src} is placed by both {owners[src]} and {own}: a folder belongs to one drone "
                          f"(3 Nov: the Scout page drew the Overseer's cage, motors and props from shared folders). Give each its own folder.")
-            if mesh:
+            ph_drawn = None
+            if ph:                                  # the setup's two bodies: the room is the part's mesh here, the drawn attachments ride with it
+                ph_drawn, m = load_placeholder(mesh)
+                ph_drawn.apply_transform(pose_matrix(p.get("pose")))
+                kind = "setup placeholder"
+            elif mesh:
                 m = view_mesh(trimesh.load(mesh, force="mesh"), pid, p.get("max_faces"))
                 kind = "mesh"
             else:
@@ -393,7 +504,7 @@ def build(inline=False, offline=False):
                     m = trimesh.creation.box(extents=[20, 20, 20]);
             m.apply_transform(pose_matrix(p.get("pose")))
             glb = os.path.join(SITE, "meshes", f"{sysname}__{pid}.glb")
-            m.export(glb)
+            (trimesh.util.concatenate([ph_drawn, m]) if ph else m).export(glb)
             if inline:
                 meshes[pid] = m
             prev = os.path.join(ROOT, "parts", src, "preview.png")
@@ -421,17 +532,24 @@ def build(inline=False, offline=False):
             if fitwhy and st in ("done", "drawn"):
                 S["parts"][-1]["status"] = "unfit"           # passed its own gates, does not go together with the drone: not print-ready
             S["parts"][-1]["_result"] = r
+            S["parts"][-1]["placeholder"] = ph[1] if ph else None
+            if ph:
+                S["parts"][-1].update(mass_g=None, print_ready=False, _drawn=ph_drawn)
         out["systems"].append(S)
         if inline:
             artifact_page(a, S, meshes, out["commit"], os.path.join(SITE, f"{sysname}.html"), fitrep)
             meshes.clear()
     for s in out["systems"]:
         for p in s["parts"]:
-            p.pop("_result", None)
+            p.pop("_result", None); p.pop("_drawn", None)
     json.dump(out, open(os.path.join(SITE, "assembly.json"), "w"), indent=1)
     n = sum(len(s["parts"]) for s in out["systems"])
     print(f"site: {len(out['systems'])} systems, {n} parts, meshes {sum(os.path.getsize(os.path.join(SITE,'meshes',x)) for x in os.listdir(os.path.join(SITE,'meshes')))/1e6:.1f} MB")
 
 
 if __name__ == "__main__":
+    if "--placeholder" in sys.argv:                 # write parts/<part>/placeholder.stl from each named part's current setup (minutes each)
+        for src in sys.argv[sys.argv.index("--placeholder") + 1:]:
+            write_placeholder(src)
+        sys.exit(0)
     build(inline="--inline" in sys.argv, offline="--offline" in sys.argv)
