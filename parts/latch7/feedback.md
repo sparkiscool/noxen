@@ -1,6 +1,7 @@
 # Latch v7, both packs (parts/latch7/make.py builds every piece): notes
 
 ## Spark
+- 29 Nov (by voice, through Noxy): "This battery mechanism does not look does not really make sense to me at all There seems to be like just stuff off to the side that really serves no purpose Is this optimized The only rule we have is it needs to be compatible with the design of the battery and it needs to be compatible with the landing funnel that we have designed But other than that it needs to be [optimised, not wasting material]". Asked for: every feature of the Scout receiver and cartridge with what it is for, anything with no job cut, weight before and after in grams, with a picture.
 - 13 Nov: "do a full optimization run over the whole design and build the arm as well make sure things all are compatable and get it ready to print"
 - 13 Nov: "isnt the latch a little to small? if the battery lands slightly slanted it might now latch properly" (answered the same day: window 1.5, seat strips at the latch line; `slant()` in make.py is the check, keep it passing)
 - 12 Nov: no metal rods, printed parts instead. 10 Nov: latches and fingers the same on both packs, strong enough for the larger pack; as few bought parts as possible; XT60W (Amazon B0DZ288QD2) stays.
