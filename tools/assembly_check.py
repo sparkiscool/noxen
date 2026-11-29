@@ -20,7 +20,20 @@ caught only by hand. Every part had passed its own gates.) The gate on the parts
                 bonded, wound on, screwed on) to one of them, with how and why, and after it the parts it must come `before`.
                 Neither: FAILS. A rider's own path is swept through its carrier and the riders that went in before it, whatever
                 its `against` says.
-  print-ready   a printed part named in any failing pair, mate or path is not print-ready (the page says so on its line and in the
+  tools         (29 Nov, Spark: "check that every part can really be fitted and assembled, with room for hands, tools and bolts"; the
+                bench guide's 24 Nov find, M1.6 screws with no driver line, was caught by hand.) Every fastener (`fasteners`: a screw, a
+                nut, a heat-set insert, a part a finger holds or pushes while it is made fast) has a tool (TOOLS, by its `kind`: KIND)
+                and the way the tool comes (`approach`, from the head out). The tool's whole body (shaft and handle, a hex key's swung
+                arm, the iron's tip and grip), its tip on the head (`at`), is set against every part in place at that step (`order`:
+                the parts whose first path, or `order`, is not later; `against` for a step done in hand; `moved` for parts in another
+                pose then, a head nodded). Standing in a part over the tolerance: FAILS, with where along the tool (shaft / handle).
+                `ways` lists alternatives (from above or from below, a nut driver or pliers): one clear way passes.
+                A drone with paths and no fasteners is reported (tool access unchecked), not failed.
+  setup room    a generated part with no mesh of its current setup (a run pending or refused) is checked as its setup's room, the
+                page's placeholder (parts/<p>/placeholder.stl, tools/build_site.py: everything the run may fill, less every cut),
+                not as the last run's mesh of an older setup; the report's "setup_room" says so. Where a tool passes, a skin of the
+                room under ROOM_SKIN thick (two cuts a hair apart) is no material.
+  print-ready   a printed part named in any failing pair, mate, path or fastener is not print-ready (the page says so on its line and in the
                 drone's assembly report; tools/build_site.py), whatever its own gates say.
 
 Format (systems/<drone>.assembly.json, top level):
@@ -29,8 +42,13 @@ Format (systems/<drone>.assembly.json, top level):
                "mates":    [{"a": id, "b": id, "fit": "slide", "why": "..."}],
                "paths":    [ see topo/paths.py ],
                "fixed":    [{"part": id, "to": id | [ids], "how": "pressed on in place", "why": "...", "order": n, "before": [ids]}],
+               "fasteners":[{"name": "...", "part": id (what it makes fast), "kind": one of KIND, "order": n, "at": [x, y, z] (the
+                             head's top, a nut's seat, an insert hole's mouth, where the finger rests), "approach": [ux, uy, uz] (from
+                             the head out, the way the tool comes), "tool": one of TOOLS (default by kind), "len_mm": the length driven
+                             (the tool starts that far out), "against": [ids], "ignore": [ids], "moved": [{"parts": [ids], "turn":
+                             {"axis", "at", "deg"} | "out": [..], "length_mm": n}], "ways": [{at, approach, tool, moved, ...}], "why"}]
                "order":    {"<id or fnmatch pattern>": n}       # when a part with no path of its own goes in (default 0: placed first)
-               "generate": ["tools/<file>.py:<function>"]     # function(assembly dict) -> {"paths": [...], "contacts": [...], "mates": [...]}
+               "generate": ["tools/<file>.py:<function>"]     # function(assembly dict) -> {"paths", "contacts", "mates", "fasteners": [...], "order": {...}}
               }
   a part line may carry "fit_mesh": "tools/<file>.py:<function>" (function(line) -> trimesh, world frame): the geometry the check
   uses instead of the page's mesh (the Scout v4 rods: cut to their socket floors, the page draws them node to node).
@@ -123,6 +141,147 @@ def pieces(I, n=4):
     return out
 
 
+# ---- tools and hands (29 Nov) ------------------------------------------------------------------------------------------------------
+# a tool's body from its tip out along its approach: (from mm, to mm, diameter) per length of it, the name of that length; "swing": a
+# hex key's short arm turned round the screw (a disc). Sizes: Spark's brief of 29 Nov (PH0 / PH1 shaft O3-4 x 75 and an O25 handle,
+# nut driver O10 x 60, iron tip O6 x 40 and an O20 grip), ISO 2936 L-keys (long arm x short arm, across corners), a fingertip (E)
+TOOLS = {
+    "ph0":    dict(what="PH0 screwdriver", body=[(0, 75, 3.0, "shaft"), (75, 175, 25.0, "handle")]),
+    "ph1":    dict(what="PH1 screwdriver", body=[(0, 75, 4.0, "shaft"), (75, 175, 25.0, "handle")]),
+    "hex1.5": dict(what="1.5 mm hex key", body=[(0, 45, 1.8, "long arm")], swing=(43.5, 45, 14.0)),
+    "hex2":   dict(what="2 mm hex key", body=[(0, 50, 2.3, "long arm")], swing=(48, 50, 16.0)),
+    "hex2.5": dict(what="2.5 mm hex key", body=[(0, 56, 2.9, "long arm")], swing=(53.5, 56, 18.0)),
+    "hex2.5d": dict(what="2.5 mm hex driver", body=[(0, 75, 4.0, "shaft"), (75, 175, 25.0, "handle")]),
+    "nut5.5": dict(what="5.5 mm nut driver", body=[(0, 60, 10.0, "socket"), (60, 160, 25.0, "handle")]),
+    "nut7":   dict(what="7 mm nut driver", body=[(0, 60, 10.0, "socket"), (60, 160, 25.0, "handle")]),
+    "nut8":   dict(what="8 mm nut driver", body=[(0, 60, 12.0, "socket"), (60, 160, 25.0, "handle")]),
+    "pliers": dict(what="needle-nose pliers", body=[(0, 40, 8.0, "jaws"), (40, 140, 30.0, "grips")]),
+    "iron":   dict(what="insert iron", body=[(0, 40, 6.0, "tip"), (40, 140, 20.0, "grip")]),
+    "finger": dict(what="a finger", body=[(0, 15, 10.0, "fingertip"), (15, 70, 16.0, "finger")]),
+}
+KIND = {"M1.6 screw": "ph0", "M2 screw": "ph0", "M2 self-tapper": "ph0", "M2 cap": "hex1.5", "M2.5 screw": "ph1", "M2.5 cap": "hex2", "M3 screw": "ph1",
+        "M3 cap": "hex2.5", "M2 nut": "pliers", "M2.5 nut": "pliers", "M3 nut": "nut5.5", "M3 nyloc": "nut5.5", "M4 nut": "nut7", "M4 nyloc": "nut7",
+        "M5 nyloc": "nut8", "M2 insert": "iron", "M2.5 insert": "iron", "M3 insert": "iron", "hold": "finger", "push": "finger"}
+
+
+def _unit(v):
+    v = np.asarray(v, float); return v / np.linalg.norm(v)
+
+
+def _zto(u, at):
+    """3 x 4: local z onto u, the origin onto `at`"""
+    u = _unit(u); a = np.array([1.0, 0, 0]) if abs(u[0]) < 0.9 else np.array([0, 1.0, 0])
+    x = _unit(np.cross(a, u)); y = np.cross(u, x)
+    T = np.eye(4); T[:3, 0], T[:3, 1], T[:3, 2], T[:3, 3] = x, y, u, np.asarray(at, float)
+    return T[:3, :].tolist()
+
+
+def tool_body(tool, at, approach, len_mm=0.0, off=0.05):
+    """the tool as a manifold, its tip `off` clear of `at` (resting on a head is no clash), its body out along `approach`; the handle
+    end longer by the length driven (the tool starts that far out, on the same line)"""
+    import manifold3d as mf
+    t = TOOLS[tool]; segs = list(t["body"]); pcs = []
+    for k, (s0, s1, d, _) in enumerate(segs):
+        s1 = s1 + (float(len_mm) if k == len(segs) - 1 else 0.0)
+        pcs.append(mf.Manifold.cylinder(s1 - s0 - (off if k == 0 else 0.0), d / 2, d / 2, 48).translate([0, 0, s0 + (off if k == 0 else 0.0)]))
+    if t.get("swing"):
+        s0, s1, r = t["swing"]
+        pcs.append(mf.Manifold.cylinder(s1 - s0 + float(len_mm), r, r, 64).translate([0, 0, s0]))
+    return mf.Manifold.batch_boolean(pcs, mf.OpType.Add).transform(_zto(approach, at))
+
+
+def _seg_name(tool, s):
+    t = TOOLS[tool]
+    if t.get("swing") and s >= t["swing"][0] - 1e-6:
+        return "swung arm"
+    for s0, s1, d, nm in t["body"]:
+        if s <= s1 + 1e-6:
+            return nm
+    return t["body"][-1][3]
+
+
+def _moved(mv):
+    """4 x 4 of a `moved` entry: a turn about an axis, or a pull along `out`"""
+    if "turn" in mv:
+        t = mv["turn"]; return PATHS._rot(t["axis"], t["at"], float(t["deg"]))
+    T = np.eye(4); T[:3, 3] = _unit(mv["out"]) * float(mv["length_mm"]); return T
+
+
+ROOM_SKIN = 0.5          # mm: a piece of a setup's room thinner than this where a tool passes is no material (two cuts a hair apart; a run's floor is 2 mm)
+
+
+def fasteners(A, M, MM, first, tol, bad, rooms=()):
+    """the tools rule: a row per fastener, ok when one of its ways is clear of every part in place at its step"""
+    import manifold3d as mf
+    rows = []
+    for f in A.get("fasteners", []):
+        order = f.get("order", 0)
+        ways = f.get("ways") or [{}]
+        row = dict(name=f["name"], part=f.get("part"), kind=f.get("kind"), order=order, ok=False, ways=[], why=f.get("why"))
+        for w in ways:
+            w = dict({k: v for k, v in f.items() if k != "ways"}, **w)
+            tool = w.get("tool") or KIND.get(w.get("kind"))
+            wr = dict(tool=tool, what=TOOLS.get(tool, {}).get("what"), at=w.get("at"), approach=w.get("approach"), blocked_by=[])
+            row["ways"].append(wr)
+            if tool not in TOOLS or w.get("at") is None or w.get("approach") is None:
+                wr["why"] = f"no tool for kind {w.get('kind')!r}" if tool not in TOOLS else "no at or approach"; wr["ok"] = False
+                continue
+            u = _unit(w["approach"]); at = np.asarray(w["at"], float)
+            body = tool_body(tool, at, u, w.get("len_mm", 0.0))
+            bb = np.asarray(body.bounding_box(), float)
+            present = [i for i in M if first.get(i, -1e9) <= order] if w.get("against") is None else [i for i in w["against"] if i in M]
+            mv = {i: _moved(m_) for m_ in w.get("moved", []) for i in m_["parts"]}
+            for i in present:
+                if i in w.get("ignore", []):
+                    continue
+                Pm = MM[i].transform(mv[i][:3, :].tolist()) if i in mv else MM[i]
+                bi = np.asarray(Pm.bounding_box(), float)
+                if np.any(np.minimum(bi[3:], bb[3:]) <= np.maximum(bi[:3], bb[:3])):
+                    continue
+                I = body ^ Pm; v = float(I.volume())
+                if v > tol and i in rooms:
+                    keep = [q for q in I.decompose() if float((np.asarray(q.bounding_box(), float)[3:] - np.asarray(q.bounding_box(), float)[:3]).min()) >= ROOM_SKIN]
+                    I = mf.Manifold.batch_boolean(keep, mf.OpType.Add) if keep else mf.Manifold(); v = float(I.volume()) if keep else 0.0
+                if v <= tol:
+                    continue
+                V = np.asarray(I.to_mesh().vert_properties, float)[:, :3]
+                s = float(((V - at) @ u).min())
+                wr["blocked_by"].append(dict(part=i, mm3=round(v, 2), from_mm=round(s, 1), on=_seg_name(tool, s), pieces=pieces(I, 2)))
+            wr["ok"] = not wr["blocked_by"]
+        row["ok"] = any(w_.get("ok") for w_ in row["ways"])
+        if not row["ok"]:
+            w0 = row["ways"][0]
+            for b_ in w0["blocked_by"]:
+                msg = f"fastener '{f['name']}': the {w0['what']}'s {b_['on']} stands in {{}} ({b_['mm3']:.1f} mm3, {b_['from_mm']:.0f} mm from the head)"
+                bad(b_["part"], msg.format("it")); bad(f.get("part"), msg.format(b_["part"]))
+            if not w0["blocked_by"]:
+                bad(f.get("part"), f"fastener '{f['name']}': {w0.get('why')}")
+        rows.append(row)
+    return rows
+
+
+def setup_room(src):
+    """(trimesh, manifold, label) of a generated part's setup room when the page draws its placeholder (tools/build_site.py
+    setup_placeholder: no mesh of its current setup, and placeholder.stl is of that setup), else None"""
+    f = os.path.join(ROOT, "parts", src, "placeholder.stl")
+    if not os.path.exists(f) or not os.path.exists(os.path.join(ROOT, "parts", src, "part.py")):
+        return None
+    import manifold3d as mf
+    import build_site as SITE
+    use = SITE.setup_placeholder(src, MAKE.part_state(src))
+    if not use:
+        return None
+    rec = np.frombuffer(open(f, "rb").read()[84:], SITE.PH_REC)
+    v = rec["v"][rec["a"] == 0].reshape(-1, 3).astype(float)                # the room: the envelope with the drawn bodies, less every cut
+    m = trimesh.Trimesh(v, np.arange(len(v)).reshape(-1, 3), process=False)
+    m.merge_vertices(digits_vertex=4); m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
+    me = mf.Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32)); me.merge()
+    mm = mf.Manifold(me)
+    if mm.status() != mf.Error.NoError or mm.is_empty():
+        return None
+    return m, mm, use[1]
+
+
 def riders(A):
     """the riders rule on an "assembly" block (no meshes): (rows, own) with a row per part that rides on a path, ok or not and why;
     own: each part's first own path's order (when it goes onto its carrier)"""
@@ -163,8 +322,10 @@ def run(drone, log=print, _proto=None):
     A = dict(a.get("assembly") or {})
     for g in A.get("generate", []):
         extra = _fn(g)(a)
-        for k in ("paths", "contacts", "mates"):
+        for k in ("paths", "contacts", "mates", "fasteners"):
             A[k] = list(A.get(k, [])) + list(extra.get(k, []))
+        if extra.get("order"):
+            A["order"] = dict(A.get("order") or {}, **extra["order"])
     tol = float(A.get("fit_tol_mm3", 0.5))
     t0 = time.time()
     lines = [p for p in a["parts"] if p.get("role") != "placeholder" and (p.get("id") or p["name"]) not in A.get("exclude", [])]
@@ -181,9 +342,14 @@ def run(drone, log=print, _proto=None):
             stage_of[i] = dict(src=gen, stage="optimised", why=None)
     ids = [p.get("id") or p["name"] for p in lines]
     by = dict(zip(ids, lines))
-    M, MM, skipped = {}, {}, []
+    M, MM, skipped, rooms = {}, {}, [], {}
     for i, p in zip(ids, lines):
         try:
+            sr = setup_room(p.get("part", i)) if not p.get("fit_mesh") else None
+            if sr is not None:                                     # no mesh of its current setup: its setup's room stands for it
+                T = pose_matrix(p.get("pose"))
+                M[i] = sr[0].copy().apply_transform(T); MM[i] = sr[1].transform(T[:3, :].tolist()); rooms[i] = sr[2]
+                continue
             m = load_mesh(p)
             if m is None:
                 skipped.append(dict(part=i, why="no mesh")); continue
@@ -327,10 +493,24 @@ def run(drone, log=print, _proto=None):
         for b_ in tight:
             bad(b_["part"], f"tight on the path '{nm}' (gap {b_['gap_mm']:.2f} of {g:.2f} {b_['along']})"); bad(mv, f"path '{nm}' tight on {b_['part']} (gap {b_['gap_mm']:.2f} of {g:.2f} {b_['along']})")
 
-    ok = all(r["ok"] for r in pairs) and all(r["ok"] for r in mrows) and all(r["ok"] for r in prow) and all(r["ok"] for r in rrows)
+    # tools and hands
+    first = {}                                                     # when each part is first in place: its earliest path (its own or its carrier's), else the "order" map's
+    for i in M:
+        for pat, o in (A.get("order") or {}).items():
+            if fnmatch.fnmatch(i, pat):
+                first[i] = o
+    seen = set()
+    for p in plist:
+        for r in [p["part"]] + list(p.get("with", [])):
+            first[r] = p.get("order", 0) if r not in seen else min(first[r], p.get("order", 0)); seen.add(r)
+    frows = fasteners(A, M, MM, first, tol, bad, rooms)
+
+    ok = (all(r["ok"] for r in pairs) and all(r["ok"] for r in mrows) and all(r["ok"] for r in prow) and all(r["ok"] for r in rrows)
+          and all(r["ok"] for r in frows))
     gate = not a.get("archived")                              # every live drone gates (design chat 15 Nov: project-wide); archived ones only report
     rep = dict(drone=drone, ok=bool(ok), gate=gate, fit_tol_mm3=tol, fit_table=FIT.table(), grow_mm=FIT.GROW, parts_checked=len(M), printed=sorted(printed),
-               skipped=skipped, pairs=sorted(pairs, key=lambda r: (r["ok"], -r["mm3"])), mates=mrows, paths=prow, riders=rrows,
+               skipped=skipped, pairs=sorted(pairs, key=lambda r: (r["ok"], -r["mm3"])), mates=mrows, paths=prow, riders=rrows, fasteners=frows,
+               setup_room=rooms, tools_unchecked=bool(A.get("paths")) and not A.get("fasteners"),
                not_print_ready={k: v for k, v in sorted(blame.items())} if gate else {},
                would_block={} if gate else {k: v for k, v in sorted(blame.items())}, seconds=round(time.time() - t0, 1), placed=stage_of)
     back = {i: blame[i] for i, v in stage_of.items() if v["stage"] == "optimised" and i in blame}
@@ -363,9 +543,20 @@ def summary(rep):
     for r in rep.get("riders", []):
         if not r["ok"]:
             L.append(f"  RIDER {r['part']}: {r['why']}")
-    n = sum(1 for r in rep["paths"] if r["ok"])
+    for r in rep.get("fasteners", []):
+        if not r["ok"]:
+            for w in r["ways"]:
+                for b in w["blocked_by"]:
+                    L.append(f"  TOOL  '{r['name']}' ({r['part']}): {w['what']} along {[round(float(x), 2) for x in w['approach']]}, its {b['on']} in {b['part']}: "
+                             f"{b['mm3']} mm3, {b['from_mm']} mm from the head, at {(b['pieces'] or [{}])[0].get('at')}")
+                if not w["blocked_by"]:
+                    L.append(f"  TOOL  '{r['name']}' ({r['part']}): {w.get('why')}")
+    for i, why in (rep.get("setup_room") or {}).items():
+        L.append(f"  {i}: checked as its setup's room ({why})")
+    n = sum(1 for r in rep["paths"] if r["ok"]); fr = rep.get("fasteners", [])
     L.append(f"  paths {n} / {len(rep['paths'])} clear, mates {sum(1 for r in rep['mates'] if r['ok'])} / {len(rep['mates'])}, "
-             f"not print-ready: {', '.join(rep['not_print_ready']) or 'none'}")
+             + (f"tools reach {sum(1 for r in fr if r['ok'])} / {len(fr)} fasteners, " if fr else "fasteners: none declared (tool access unchecked), " if rep.get("tools_unchecked") else "")
+             + f"not print-ready: {', '.join(rep['not_print_ready']) or 'none'}")
     for s in rep["skipped"]:
         L.append(f"  skipped {s['part']}: {s['why']}")
     return "\n".join(L)

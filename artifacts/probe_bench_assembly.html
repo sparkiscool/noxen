@@ -81,7 +81,7 @@ pre#out{font:400 .85rem/1.5 var(--mono);background:var(--panel);border:1px solid
   <span class="tag">Scout v4 · ceiling probe</span>
   <h1>Probe bench build</h1>
   <p class="lede">Assemble the probe's mast mechanism on the bench base, then run the four tests and copy the results back to the design chat. Tick each step as you go; your ticks stay in this browser.</p>
-  <div class="meta"><span>parts: release <span class="code">meshes</span></span><span>material: PCTG</span><span>stroke: 150 mm</span><span>no bearings</span></div>
+  <div class="meta"><span>parts: release <span class="code">meshes</span></span><span>material: PCTG</span><span>stroke: 150 mm</span><span>no bearings</span><span>guide: 29 Nov</span></div>
 </header>
 
 <section>
@@ -94,7 +94,7 @@ pre#out{font:400 .85rem/1.5 var(--mono);background:var(--panel);border:1px solid
       <li><span class="qty">2×</span>pinion (one spare)</li>
       <li><span class="qty">2×</span>roller tube (the roller file, printed twice)</li>
       <li><span class="qty">3</span>roller saddles S1, S2, S3 (one each)</li>
-      <li><span class="qty">1×</span>head frame</li>
+      <li><span class="qty">1×</span>head frame (the 29 Nov file: servo saddle open on top, blade slot open below)</li>
       <li><span class="qty">1×</span>cradle (the sleeve)</li>
     </ul></div>
     <div class="box"><h3>Bought</h3><ul class="plain">
@@ -115,6 +115,7 @@ pre#out{font:400 .85rem/1.5 var(--mono);background:var(--panel);border:1px solid
       <li><span class="qty">1×</span>M2 × 6 + nut (blade B)</li>
       <li><span class="qty">—</span>5-min epoxy, CA, kapton, light oil</li>
       <li><span class="qty">tool</span>PH1 screwdriver, shaft 75 mm or longer</li>
+      <li><span class="qty">tool</span>PH0 screwdriver, 2.5 mm hex key, 5.5 mm nut driver, small pliers, soldering iron</li>
     </ul></div>
   </div>
 </section>
@@ -225,16 +226,17 @@ pre#out{font:400 .85rem/1.5 var(--mono);background:var(--panel);border:1px solid
       <label><input type="checkbox" id="s8"><h3>Head frame</h3></label>
       <ul><li>Slide the head frame's sleeve over the blade tips. Mark A through the top screw hole and B through the middle of the slot. Take it off.</li>
       <li>Drill or punch a 2.2 mm hole at each mark.</li>
-      <li>Refit the sleeve: A on the M2 × 4 through its fixed hole, B on the M2 × 6 and nut through the slot, so B can slide.</li>
+      <li>With the sleeve still off, spread the two tips and put the M2 × 6 through B's hole from its curved-in face. Run the nut on from the outside and tighten it on the blade (PH0 on the head, pliers on the nut). The nut cannot be reached once the sleeve is on.</li>
+      <li>Refit the sleeve: slide it down over the tips so the screw's end runs up the slot from its open bottom edge and the nut up the channel inside the wall. B slides on that pin. Then fix A with the M2 × 4 through its hole.</li>
       <li>Leave the ribbon a 4 mm slack loop at the head, its end up through the slot in the plate.</li>
-      <li>Heat-set one insert into the hole in the bracket on the frame's idler side (the small upright plate opposite the servo's ring).</li></ul>
+      <li>Heat-set one insert into the hole in the bracket on the frame's idler side (the small upright plate opposite the servo's saddle).</li></ul>
       <span class="uses">head frame · M2 × 4 · M2 × 6 + nut · 1 insert</span></li>
 
     <li class="step"><span class="n"></span>
       <label><input type="checkbox" id="s9"><h3>Servo into the head frame</h3></label>
       <ul><li>Push the arm horn onto the SG90's spline with its centre screw, then turn the output by hand until the arm points straight up.</li>
-      <li>Slide the SG90 into the frame's closed ring from the open side, where the cradle will go, until its tabs stop on the ring's face. The horn ends up facing the bracket.</li>
-      <li>Drive its two tab screws through the tabs into the ring's pilot holes with the long PH1, reaching past the bracket. Stop when snug; PCTG strips if you keep turning.</li></ul>
+      <li>Lower the SG90 into the frame's saddle from above, horn facing the bracket, its tabs against the saddle's face on the bracket's side. Its lead drops into the notch in the post at that end and leaves sideways.</li>
+      <li>Drive its two tab screws through the tabs into the posts' pilot holes with the long PH1, reaching past the bracket. Stop when snug; PCTG strips if you keep turning.</li></ul>
       <span class="uses">head frame · SG90 + horn · centre screw · 2 tab screws</span></li>
 
     <li class="step"><span class="n"></span>

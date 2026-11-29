@@ -7,7 +7,7 @@ topology engine in `topo/` lightens a design the tests froze). The page at the r
 ## Commands
 ```
 python parts/<name>/make.py                                       # a drawn part: writes its viewing mesh and print/<name>.stl
-python tools/assembly_check.py <drone>                            # interference, fit-table clearances, assembly paths (CI runs it)
+python tools/assembly_check.py <drone>                            # interference, fit-table clearances, assembly paths, a tool and a hand to every fastener (CI runs it)
 python tools/solid_check.py $(python tools/print_mesh.py fetch <name>)   # the print gate (CI runs it), on the print mesh
 python -m topo.run parts/<name> --h <SPEC h> --maxit 1 --no-coarse  # OPTIMISE only: the setup audit in a minute (never a full run here)
 python tools/dim.py <section>                                     # one section of systems/dimensions.md, never the whole file

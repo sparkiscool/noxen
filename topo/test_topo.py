@@ -2126,12 +2126,61 @@ def t_assembly_riders():
         check("assembly riders", False, repr(e)[:200])
 
 
+def t_assembly_tool_access():
+    """tools (tools/assembly_check.py; 24 Nov, the bench turret's M1.6 screws with no driver line; 29 Nov, Spark: "room for hands, tools
+    and bolts"). A plate with a screw head on its top and a roof 30 over it: the PH0's shaft stands in the roof: FAILS, and the plate is
+    not print-ready. A O5 driver hole through the roof: passes. The same roof 80 up (the handle's height): the O25 handle FAILS in the
+    O5 hole. The roof going on after the screw (order): passes. A second way (from the side): passes. A nut 3 from a wall: the O10
+    nut driver FAILS; with the wall moved off at that step (`moved`): passes. No tool for its kind: FAILS. Paths and no fasteners:
+    reported unchecked, not failed."""
+    try:
+        import json as _j, os, tempfile, trimesh
+        import manifold3d as mf
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+        import assembly_check as AC
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "systems"))
+        cube = lambda x0, x1, y0, y1, z0, z1: mf.Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
+        hole = mf.Manifold.cylinder(200, 2.5, 2.5, 48).translate([0, 0, -50])
+        shapes = {"plate": cube(-20, 20, -20, 20, -4, 0), "roof": cube(-20, 20, -20, 20, 30, 34), "roof_h": cube(-20, 20, -20, 20, 30, 34) - hole,
+                  "high_h": cube(-20, 20, -20, 20, 80, 84) - hole, "wall": cube(3, 6, -20, 20, 0, 20)}
+        for nm, m in shapes.items():
+            os.makedirs(os.path.join(d, "parts", nm))
+            trimesh.Trimesh(np.asarray(m.to_mesh().vert_properties)[:, :3], np.asarray(m.to_mesh().tri_verts)).export(os.path.join(d, "parts", nm, "part.stl"))
+        scr = {"name": "screw", "part": "plate", "kind": "M2 screw", "order": 5, "at": [0, 0, 1.5], "approach": [0, 0, 1], "len_mm": 6}
+        root, AC.ROOT = AC.ROOT, d
+        try:
+            def go(parts, fasteners, order=None, paths=()):
+                _j.dump({"parts": [{"id": k, "mesh": f"parts/{k}/part.stl", "role": "structure"} for k in parts],
+                         "assembly": {"fasteners": fasteners, "order": order or {}, "paths": list(paths)}}, open(os.path.join(d, "systems", "t.assembly.json"), "w"))
+                return AC.run("t", log=lambda s_: None)
+            r0 = go(["plate", "roof"], [scr]); r1 = go(["plate", "roof_h"], [scr]); r2 = go(["plate", "high_h"], [scr])
+            r3 = go(["plate", "roof"], [scr], {"roof": 9})
+            r4 = go(["plate", "roof"], [dict(scr, ways=[{}, {"at": [-20.5, 0, -2], "approach": [-1, 0, 0]}])])
+            nut = {"name": "nut", "part": "plate", "kind": "M3 nyloc", "order": 5, "at": [0, 0, 0], "approach": [0, 0, 1]}
+            r5 = go(["plate", "wall"], [nut]); r6 = go(["plate", "wall"], [dict(nut, moved=[{"parts": ["wall"], "out": [1, 0, 0], "length_mm": 4}])])
+            r7 = go(["plate"], [dict(scr, kind="rivet")])
+            r8 = go(["plate", "roof"], [], paths=[{"name": "roof on", "part": "roof", "order": 9, "out": [0, 0, 1], "length_mm": 10, "fit": "mate"}])
+        finally:
+            AC.ROOT = root
+        on = lambda r: [b["on"] for f in r["fasteners"] for w in f["ways"] for b in w["blocked_by"]]
+        ok = (not r0["ok"] and on(r0) == ["shaft"] and "plate" in r0["not_print_ready"] and "roof" in r0["not_print_ready"] and r1["ok"]
+              and not r2["ok"] and on(r2) == ["handle"] and r3["ok"] and r4["ok"] and on(r4) == ["shaft"] and not r5["ok"] and on(r5) == ["socket"]
+              and r6["ok"] and not r7["ok"] and r8["ok"] and r8["tools_unchecked"] and "TOOL" in AC.summary(r0) and "unchecked" in AC.summary(r8))
+        check("assembly tool access: a driver's shaft or handle, a nut driver's socket standing in a part in place at the fastener's step fails; a "
+              "driver hole, a later order, another way or a part moved off passes; a kind with no tool fails",
+              bool(ok), f"{[r['ok'] for r in (r0, r1, r2, r3, r4, r5, r6, r7, r8)]} on {on(r0)} {on(r2)} {on(r5)}")
+    except Exception as e:
+        traceback.print_exc()
+        check("assembly tool access", False, repr(e)[:200])
+
+
 def main():
     quick = "--quick" in sys.argv
     t0 = time.time()
     for t in (t_ke, t_voxelise, t_matvec, t_transfer, t_galerkin, t_mg_vs_direct, t_mma, t_calibration, t_gradients, t_masked_neck, t_gate_ties, t_neck, t_skin_core, t_near_symmetry, t_gate_specks, t_export_cleanup, t_organic_drawn_walls, t_audit_drawn_wall_large, t_gate_drawn_body, t_gate_thin_ok, t_export_mesh, t_export_fallback, t_export_pinch, t_setup_sha, t_setup_reads, t_early_check, t_strength_floating, t_floating_load, t_audit_plate, t_audit_block_measure, t_audit_drawn_thin, t_audit_parity, t_audit_env_neck, t_audit_lone_post, t_audit_load_room, t_audit_held_load, t_audit_interface_case, t_audit_cell_thick, t_audit_solid_ok, t_design_hash, t_coarse_setup_fails, t_audit_room_full, t_audit_bed, t_memory_gate, t_gate_memory, t_build_memory_gate, t_build_memory_tall, t_built_hold, t_released_check, t_no_cavity, t_audit_path, t_audit_path_riders, t_audit_neighbours, t_audit_fit, t_path_sweep_gap):
         t()
     t_assembly_riders()
+    t_assembly_tool_access()
     if not quick:
         t_end_to_end()
         t_slender_arm_gap()

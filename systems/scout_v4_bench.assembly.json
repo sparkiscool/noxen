@@ -112,6 +112,9 @@
 ],
 "assembly": {
 "fit_tol_mm3": 0.5,
+"generate": [
+"tools/scout_v4_fit.py:bench_fasteners"
+],
 "order": {
 "scout_v4_head_frame": 55
 },
@@ -405,20 +408,18 @@
 "why": "the two blades' tips (the lens, 2 x 2.78 thick, 19 wide) slide up into the head frame's 14 mm clip"
 },
 {
-"name": "SG90 into the head frame's ring",
+"name": "SG90 down into the head frame's saddle",
 "part": "scout_v4_probe_servo",
 "order": 70,
-"out": [
-0,
--1,
-0
+"moves": [
+{"out": [0, -1, 0], "length_mm": 0.5},
+{"out": [0, 0, 1], "length_mm": 30}
 ],
-"length_mm": 30,
 "fit": "slide",
 "into": [
 "scout_v4_head_frame"
 ],
-"why": "step 2 (parts/scout_v4_head_lib.py): the SG90 with its horn slid +y into the frame's closed ring from the cradle's room, its tabs stop on the ring's face",
+"why": "step 2 (parts/scout_v4_head_lib.py; 29 Nov: its lead could not pass the closed ring it slid +y into): the SG90 with its horn lowered into the frame's saddle, open upward, its tabs 0.5 off the ring's face on the way down, its lead down a column's relief; the tab screws draw the tabs onto the face",
 "with": [
 "scout_v4_probe_horn"
 ]

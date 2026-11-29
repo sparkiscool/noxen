@@ -13,8 +13,9 @@ turning it -d about y and moving it to tools/scout_v4_shape.AXIS (d = TILT, 15 d
        bracket from -Y_BRK, an M3 insert in it, the M3 x 10 screw's shank turning in the cradle's A1 3.3 bore (coupon A: slides free).
 Assembly (each step's path is checked on the meshes):
   1. the horn on the SG90's spline with its own centre screw (on the bench), its arm along the servo's long side, then turned to point up;
-  2. the SG90 slid +y into the frame's closed ring from the cradle's room (the ring's hole takes the body, the tabs stop on its face),
-     its two mounting self-tappers driven +y through the tabs into the ring's arms (a PH1 driver, shaft >= 75 mm, past the bracket);
+  2. the SG90 lowered into the frame's saddle from above (29 Nov: open upward; its lead could not pass the closed ring it slid +y
+     into), its tabs down the ring's face, its lead down a column's relief; its two mounting self-tappers driven +y through the tabs
+     into the columns (a PH1 driver, shaft >= 75 mm, past the bracket);
   3. the camera slid into the cradle from behind until its front meets the lip, its own two side screws through the slots; the
      two LED bars stuck on the case's top and bottom fronts through their windows;
   4. the cradle lowered straight down between the bracket and the horn (nod 0), the horn's hub, centre screw and arm entering the
