@@ -157,13 +157,55 @@
   {
    "a": "scout_v4_frame",
    "b": "scout_v4_receiver_bolts",
-   "mm3": 5.76,
+   "mm3": 5.67,
    "limit_mm3": 6.0,
    "contact": "the M3 x 5.7 heat-set inserts (drawn with the bolts) melted into the yokes' insert holes",
    "ok": true,
    "pieces": [
     {
-     "mm3": 0.49,
+     "mm3": 0.44,
+     "at": [
+      51.3,
+      -27.3,
+      12.5
+     ],
+     "extent_mm": [
+      0.6,
+      1.5,
+      5.7
+     ],
+     "depth_mm": 0.63
+    },
+    {
+     "mm3": 0.38,
+     "at": [
+      -34.4,
+      26.7,
+      12.5
+     ],
+     "extent_mm": [
+      0.2,
+      1.4,
+      5.7
+     ],
+     "depth_mm": 0.19
+    },
+    {
+     "mm3": 0.35,
+     "at": [
+      49.6,
+      -28.4,
+      12.5
+     ],
+     "extent_mm": [
+      1.8,
+      0.3,
+      5.7
+     ],
+     "depth_mm": 0.28
+    },
+    {
+     "mm3": 0.34,
      "at": [
       -36.3,
       -28.4,
@@ -174,49 +216,7 @@
       0.2,
       5.7
      ],
-     "depth_mm": 0.22
-    },
-    {
-     "mm3": 0.41,
-     "at": [
-      51.4,
-      26.2,
-      12.5
-     ],
-     "extent_mm": [
-      0.3,
-      1.2,
-      5.7
-     ],
-     "depth_mm": 0.27
-    },
-    {
-     "mm3": 0.4,
-     "at": [
-      -37.4,
-      28.1,
-      12.5
-     ],
-     "extent_mm": [
-      1.2,
-      0.8,
-      5.7
-     ],
-     "depth_mm": 0.82
-    },
-    {
-     "mm3": 0.36,
-     "at": [
-      -34.8,
-      -27.6,
-      12.5
-     ],
-     "extent_mm": [
-      0.7,
-      1.1,
-      5.7
-     ],
-     "depth_mm": 0.69
+     "depth_mm": 0.2
     }
    ]
   },
@@ -276,24 +276,16 @@
   },
   {
    "a": "scout_v4_frame",
+   "b": "scout_v4_cage_rods",
+   "mm3": 0.02,
+   "limit_mm3": 0.5,
+   "contact": null,
+   "ok": true
+  },
+  {
+   "a": "scout_v4_frame",
    "b": "scout_v4_motor_1",
    "mm3": 0.01,
-   "limit_mm3": 0.5,
-   "contact": null,
-   "ok": true
-  },
-  {
-   "a": "scout_v4_frame",
-   "b": "scout_v4_cage_rods",
-   "mm3": 0.01,
-   "limit_mm3": 0.5,
-   "contact": null,
-   "ok": true
-  },
-  {
-   "a": "scout_v4_frame",
-   "b": "scout_v4_motor_3",
-   "mm3": 0.0,
    "limit_mm3": 0.5,
    "contact": null,
    "ok": true
@@ -349,7 +341,7 @@
    "b": "scout_v4_frame",
    "fit": "mate",
    "need_mm": 0.2,
-   "gap_mm": 0.499,
+   "gap_mm": 0.497,
    "overlap_mm3": 0.0,
    "ok": true,
    "why": "the spool turns between the frame's two axle bosses (the probe's base is the frame, 24 Nov)"
@@ -516,7 +508,7 @@
    "tight": [
     {
      "part": "scout_v4_frame",
-     "gap_mm": 0.14,
+     "gap_mm": 0.108,
      "need_mm": 0.2,
      "at_step": 9,
      "of_steps": 65,
@@ -652,7 +644,7 @@
    "tight": [
     {
      "part": "scout_v4_frame",
-     "gap_mm": 0.07,
+     "gap_mm": 0.067,
      "need_mm": 0.1,
      "at_step": 1,
      "of_steps": 146,
@@ -697,7 +689,7 @@
    "tight": [
     {
      "part": "scout_v4_frame",
-     "gap_mm": 0.122,
+     "gap_mm": 0.116,
      "need_mm": 0.2,
      "at_step": 13,
      "of_steps": 136,
@@ -2827,35 +2819,35 @@
      "blocked_by": [
       {
        "part": "scout_v4_frame",
-       "mm3": 468.2,
+       "mm3": 465.6,
        "from_mm": 0.0,
        "on": "tip",
        "pieces": [
         {
-         "mm3": 239.87,
+         "mm3": 236.08,
          "at": [
-          20.7,
-          -9.2,
+          20.6,
+          -9.1,
           68.8
          ],
          "extent_mm": [
-          13.8,
-          12.9,
+          13.7,
+          12.8,
           8.5
          ],
          "depth_mm": 8.5
         },
         {
-         "mm3": 228.33,
+         "mm3": 229.52,
          "at": [
           23.8,
           -12.8,
-          41.9
+          41.5
          ],
          "extent_mm": [
           6.0,
           6.0,
-          34.6
+          34.0
          ],
          "depth_mm": 6.0
         }
@@ -2906,23 +2898,37 @@
      "blocked_by": [
       {
        "part": "scout_v4_frame",
-       "mm3": 718.58,
+       "mm3": 587.24,
        "from_mm": 0.0,
        "on": "tip",
        "pieces": [
         {
-         "mm3": 718.58,
+         "mm3": 345.03,
          "at": [
-          21.9,
-          9.8,
-          48.8
+          21.3,
+          9.3,
+          68.8
          ],
          "extent_mm": [
-          16.3,
-          14.1,
-          48.5
+          15.1,
+          13.1,
+          8.5
          ],
-         "depth_mm": 14.09
+         "depth_mm": 8.5
+        },
+        {
+         "mm3": 242.21,
+         "at": [
+          23.8,
+          12.8,
+          43.5
+         ],
+         "extent_mm": [
+          6.0,
+          6.0,
+          38.0
+         ],
+         "depth_mm": 6.0
         }
        ]
       }
@@ -3055,26 +3061,26 @@
      "blocked_by": [
       {
        "part": "scout_v4_frame",
-       "mm3": 604.19,
+       "mm3": 558.76,
        "from_mm": 0.0,
        "on": "tip",
        "pieces": [
         {
-         "mm3": 581.21,
+         "mm3": 535.92,
          "at": [
-          -12.3,
-          9.9,
+          -12.0,
+          9.7,
           61.8
          ],
          "extent_mm": [
-          19.6,
-          18.5,
+          19.2,
+          18.2,
           10.4
          ],
-         "depth_mm": 10.42
+         "depth_mm": 10.43
         },
         {
-         "mm3": 22.98,
+         "mm3": 22.85,
          "at": [
           -12.4,
           10.7,
@@ -3085,7 +3091,7 @@
           5.9,
           1.3
          ],
-         "depth_mm": 1.35
+         "depth_mm": 1.33
         }
        ]
       }
@@ -3134,26 +3140,26 @@
      "blocked_by": [
       {
        "part": "scout_v4_frame",
-       "mm3": 607.68,
+       "mm3": 601.67,
        "from_mm": 0.0,
        "on": "tip",
        "pieces": [
         {
-         "mm3": 519.04,
+         "mm3": 516.28,
          "at": [
-          -11.7,
-          -10.6,
+          -11.0,
+          -11.1,
           59.1
          ],
          "extent_mm": [
-          18.4,
-          16.9,
+          17.1,
+          17.8,
           15.3
          ],
          "depth_mm": 15.31
         },
         {
-         "mm3": 88.64,
+         "mm3": 85.39,
          "at": [
           -12.5,
           -12.2,
@@ -3162,7 +3168,7 @@
          "extent_mm": [
           6.0,
           6.0,
-          7.1
+          7.2
          ],
          "depth_mm": 5.96
         }
@@ -3947,12 +3953,12 @@
      "blocked_by": [
       {
        "part": "scout_v4_frame",
-       "mm3": 1284.06,
+       "mm3": 1277.19,
        "from_mm": 11.3,
        "on": "fingertip",
        "pieces": [
         {
-         "mm3": 1284.06,
+         "mm3": 1277.19,
          "at": [
           0.0,
           -34.4,
@@ -4054,23 +4060,23 @@
      "blocked_by": [
       {
        "part": "scout_v4_frame",
-       "mm3": 15.46,
+       "mm3": 15.16,
        "from_mm": 0.0,
        "on": "socket",
        "pieces": [
         {
-         "mm3": 15.46,
+         "mm3": 15.16,
          "at": [
-          0.0,
-          22.0,
+          -0.0,
+          21.8,
           41.0
          ],
          "extent_mm": [
           10.0,
-          7.0,
+          6.4,
           10.0
          ],
-         "depth_mm": 6.95
+         "depth_mm": 6.44
         }
        ]
       }
@@ -4773,21 +4779,21 @@
    "path 'battery receiver up onto the yokes' blocked by scout_v4_receiver_bolts (169.7 mm3 26.0 mm out)"
   ],
   "scout_v4_frame": [
-   "tight on the path 'pinion up into its bay' (gap 0.14 of 0.20 4.5 mm out)",
+   "tight on the path 'pinion up into its bay' (gap 0.11 of 0.20 4.5 mm out)",
    "tight on the path 'N20's shaft down behind its seat' (gap 0.17 of 0.25 5.5 mm out)",
    "tight on the path 'roller in from behind' (gap 0.07 of 0.10 0.5 mm out)",
    "tight on the path 'spool in from behind' (gap 0.12 of 0.20 6.1 mm out)",
-   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in it (15.5 mm3, 0 mm from the head)",
-   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in scout_v4_frame (15.5 mm3, 0 mm from the head)"
+   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in it (15.2 mm3, 0 mm from the head)",
+   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in scout_v4_frame (15.2 mm3, 0 mm from the head)"
   ],
   "scout_v4_probe_pinion": [
-   "path 'pinion up into its bay' tight on scout_v4_frame (gap 0.14 of 0.20 4.5 mm out)"
+   "path 'pinion up into its bay' tight on scout_v4_frame (gap 0.11 of 0.20 4.5 mm out)"
   ],
   "scout_v4_probe_spool": [
    "path 'spool in from behind' tight on scout_v4_frame (gap 0.12 of 0.20 6.1 mm out)"
   ]
  },
  "would_block": {},
- "seconds": 9.3,
+ "seconds": 9.5,
  "placed": {}
 }
