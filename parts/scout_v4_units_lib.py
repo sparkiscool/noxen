@@ -1,7 +1,7 @@
 """Scout v4 generated parts (9 Nov, Spark: "generate everything with topology"): the shared pieces of the frame, the two base units and
 the probe's turret, head frame and camera cradle. Geometry comes from tools/scout_v4_shape.py (the design every check runs on); the
 rod sockets' loads from its frame model (systems/scout_v4.cage_loads.json); masses from systems/scout_v4.assembly.json and the battery
-set (BATTERY_SET, not drawn: it mounts on the 4 M3 bolts).
+set (BATTERY_SET: it mounts on the 4 M3 bolts; its drawn rows, marked battery_set, are not counted again).
 
 Rules (CLAUDE.md): draw only attachments (pads, bosses, socket collars, seats, lands); everything between them is generated; bolts,
 inserts, rods and tool paths cut through the whole envelope; supports are the faces a part really bolts to; loads are the carried
@@ -20,7 +20,7 @@ import scout_v4_shape as S                                   # noqa: E402
 
 NL4 = json.load(open(os.path.join(ROOT, "systems", "scout_v4.cage_loads.json")))["node_loads"]
 ASM = {p["id"]: p for p in json.load(open(os.path.join(ROOT, "systems", "scout_v4.assembly.json")))["parts"]}
-DRONE_G = sum(p["mass_g"] for p in ASM.values()) + S.BATTERY_SET[0]
+DRONE_G = sum(p["mass_g"] for p in ASM.values() if not p.get("battery_set")) + S.BATTERY_SET[0]   # the drawn battery rows are BATTERY_SET
 HIT_N = round(2 * DRONE_G * G * 600.0 / 15.0, -1)            # ground hit (the Overseer's rule: 2 m g h / 15 mm from 0.6 m): the battery mechanism's feet take it into its 4 bolts
 M3_INS, M3_CLR, M2_INS, M25_INS = (fit.insert("M3") / 2, 6.0), fit.bore(3.0, "screw") / 2, (fit.insert("M2") / 2, 4.5), (fit.insert("M2.5") / 2, 4.5)   # heat-set insert holes (r, depth): M3 x 5.7 O4 x 6; M3 clearance r; M2 O3.2; M2.5 O3.5
 BOSS_R = 5.0                                                  # O10 boss round an M3 insert (wall 3)

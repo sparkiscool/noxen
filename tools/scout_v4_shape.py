@@ -286,8 +286,52 @@ REC_BOLTS = [(48.28, 26.55), (48.28, -26.55), (-37.65, 26.55), (-37.65, -26.55)]
 assert all(abs(FORK_X[i] - (REC_BOLTS[2 * i][0] + BX)) < 0.01 for i in (0, 1)), "the side forks sit at the receiver bolts' x"
 REC_TOP = 9.6                                                                       # the receiver's top: the base's yokes sit on it
 BATTERY_SET = (266.5, (-3.47, -0.01, -15.93))                                       # 9 Nov (Spark: "get rid of the battery mechanism, leave 4 bolts for it to mount
-                                                                                    # to"): the receiver 60, cartridge 30, pack 165, XT60 10, feet and pads 1.5 are not drawn;
-                                                                                    # they fly on the 4 bolts, so their mass at their CG (x + BX) stays in the balance and frame model
+                                                                                    # to"): the receiver 60, cartridge 30, pack 165, XT60 10, feet and pads 1.5 fly on the 4
+                                                                                    # bolts, so their mass at their CG (x + BX) stays in the balance and frame model. 29 Nov: latch
+                                                                                    # v7's set is drawn on the page (battery_rows, 343 g); the models keep this figure until the
+                                                                                    # frame's loads are next set (its rows are marked battery_set: counted here, not twice)
+
+
+def battery_rows():
+    """latch v7's Scout set as it flies (29 Nov, Spark: "draw the battery mechanism in the Scout v4 artifact"), from the meshes latch v7 made, placed by
+    parts/latch7/result.json "scout_keepout" (cartridge coords -> this frame; the tab line at x 6.65, the mount plane REC_TOP, its 4 bolts
+    REC_BOLTS + BX): the printed PROTOTYPE receiver with its plug carrier, cap, seat strips and XT60W-M (the box page's seated mesh, tab line at
+    x 0), the cartridge, its two latch bolts at rest (out, in the receiver's pockets) and stop bar, the pack as its box. Masses: parts/latch7/kit.json
+    grams_each (C), the pack and its plug systems/dimensions.md (P). Each row is marked battery_set: the frame model and the units lib carry
+    the set as BATTERY_SET, so these rows are not counted again there. Names keep "latch" / "pack" (tools/seat_envelope.SKIP: the box seats
+    the Scout on its own latch v7 bodies)."""
+    k = json.load(open(os.path.join(ROOT, "parts", "latch7", "result.json")))
+    K, g = k["scout_keepout"], k["geom"]
+    assert abs(K["mount_plane_z"] - REC_TOP) < 1e-6 and all(min(abs(bx - (x + BX)) + abs(by - y) for x, y in REC_BOLTS) < 0.05 for bx, by in K["mount_bolts_xy"]), "latch v7's receiver is on REC_BOLTS"
+    P = np.vstack([np.array(K["pose_of_cartridge_coords"], float), [0, 0, 0, 1.0]])                 # cartridge coords (x across, y up, z along the pack) -> drone frame
+    seat = np.eye(4); seat[0, 3] = K["tab_line_x"]                                                  # the seat frame (the tab line at x 0) -> drone frame
+    half = np.array([[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, -1, 2 * g["Z_T"]], [0, 0, 0, 1.0]])         # the second bolt: the same print turned half round about the tab line
+    kit = {os.path.basename(f_["file"])[:-4]: f_["grams_each"] for f_ in json.load(open(os.path.join(ROOT, "parts", "latch7", "kit.json")))["files"] if f_["file"].startswith("print/")}
+    rec_g = kit["latch7_receiver"] + kit["latch7_plug_carrier"] + kit["latch7_plug_carrier_cap"] + 2 * kit["latch7_seat_strip"] + kit["latch7_plug_collar"]
+    z0 = (g["Z_P0"] + g["Z_P1"] - g["L"]) / 2                                                       # the pack centred in its pocket along the cartridge
+    lo = P[:3, :3] @ [-g["W"] / 2, 12.0, z0] + P[:3, 3]; hi = P[:3, :3] @ [g["W"] / 2, 12.0 + g["H"], z0 + g["L"]] + P[:3, 3]
+    row = lambda i, name, role, color, mass, tag, note, **kw: dict(id=f"scout_v4_battery_{i}", name=name, role=role, group="battery", color=color, mass_g=mass, tag=tag,
+                                                                   owner="battery latch", version="latch v7 (15 Nov)", source="parts/latch7/make.py, placed by tools/scout_v4_shape.py battery_rows", note=note, battery_set=True, **kw)
+    return [
+        row("receiver", "battery receiver, latch v7 (drawn prototype, print/latch7_receiver.stl) with its plug carrier, cap, two TPU seat strips and the XT60W-M", "structure", "#9fb4cc", round(rec_g, 1), "C",
+            f"hangs under the base's yokes (its top at z {REC_TOP}, its landing feet down to z -44.3) on the 4 M3 x 35 from below; receiver {kit['latch7_receiver']} g, carrier {kit['latch7_plug_carrier']}, cap {kit['latch7_plug_carrier_cap']}, "
+            f"strips 2 x {kit['latch7_seat_strip']} (TPU 95A), plug collar {kit['latch7_plug_collar']}; the Amass XT60W-M (ELFCULB pair, B0DZ288QD2) and the 12 AWG leads not weighed; "
+            "print: mount plane down, tree supports, PCTG", mesh="parts/box_latch7_scout_receiver/part.stl", pose=seat.round(4).tolist(), material="PCTG"),
+        row("cartridge", "battery cartridge, latch v7 (print/latch7_cartridge.stl), on the pack", "structure", "#2f4fbf", kit["latch7_cartridge"], "C",
+            "slides up into the receiver from below and latches on its two bolts; the swapper pulls it straight down (150 clear); printed on its -y face, tree supports, PCTG",
+            mesh="parts/latch7_cartridge/part.stl", pose=P.round(4).tolist(), material="PCTG"),
+        row("latch_bolt_p", "latch bolt +y (print/latch7_bolt.stl)", "structure", "#d9822b", kit["latch7_bolt"], "C",
+            "drawn at rest: out, in the receiver's pocket, on two PATIKIL 0.3 x 3 x 30 springs (B0DKCRCBV2) with printed guide pins and a 2 x 2 N52 magnet (B08YPBKNTS), not drawn; PCTG",
+            mesh="parts/latch7_slider/part.stl", pose=P.round(4).tolist(), material="PCTG"),
+        row("latch_bolt_n", "latch bolt -y (the same print, turned half round)", "structure", "#d9822b", kit["latch7_bolt"], "C",
+            "as the +y one", mesh="parts/latch7_slider/part.stl", pose=(P @ half).round(4).tolist(), material="PCTG"),
+        row("latch_stop_bar", "latch stop bar (print/latch7_stop_bar.stl)", "structure", "#a85f10", kit["latch7_stop_bar"], "C",
+            "dropped across the cartridge's rib into both bolts: it stops them at rest; PCTG", mesh="parts/latch7_stop_bar/part.stl", pose=P.round(4).tolist(), material="PCTG"),
+        row("pack", f"battery pack 4S 1500 LiPo ({g['L']:.0f} x {g['W']:.0f} x {g['H']:.0f}, {g['m']:.0f} g) with its XT60W-F and lead ({g['m_plug']:.0f} g E)", "bought", "#3a3f47", g["m"] + g["m_plug"], "P",
+            "the pack on hand (systems/parts-list.md: no listing recorded; dimensions.md P), down into the cartridge under its keeper lips, its XT60W-F (ELFCULB Amass XT60W pair, B0DZ288QD2) "
+            "in the keyed pocket at the lead end on two M3 x 8 set screws; drawn as its box",
+            box=[round(float(v), 2) for ab in zip(np.minimum(lo, hi), np.maximum(lo, hi)) for v in ab], fit_mesh="tools/build_site.py:placeholder"),
+    ]
 
 
 def receiver_bolts():
@@ -628,7 +672,7 @@ def write():
     meshes["xr2"].apply_translation([0, 0, 10.0 - meshes["xr2"].bounds[0][2]])
     meshes["drv8833"] = box(7.0, 25.5, -38.8, -22.8, 10.0, 13.0)   # 24 Nov: 3 forward (was x 4..22.5), off the N20's way in and out (x +-6, pulled 10.5 back to y -28.7 before it drops)
                       # KOOBOOK DRV8833 18.5 x 16 (listing), ~3 thick E, flat under its land at -y
-    # the battery mechanism (receiver, cartridge, pack, its feet and pads) is not part of this design: it mounts on receiver_bolts
+    # the battery mechanism (latch v7: receiver, cartridge, pack) is not made here: it mounts on receiver_bolts, and entries() places its own meshes (battery_rows)
     meshes["receiver_bolts"] = receiver_bolts()
     meshes["cage_rods"], _ = cage()
     for k in NODE_PARTS:                                                             # the 16 generated cage nodes: a sphere until the run lands
@@ -643,12 +687,12 @@ def write():
 
 def core_of(frame_g=None):
     """the frame model's core (13 Nov, the architecture review): every assembly row but the cage's rods and the node parts (the frame model
-    adds its own NODE_G per node: they were counted twice) plus the battery set on its bolts, at its real CG (each row's mesh centre; the
+    adds its own NODE_G per node: they were counted twice) plus the battery set on its bolts (BATTERY_SET, not its drawn rows), at its real CG (each row's mesh centre; the
     frame model had the origin): (g, cg). frame_g: the frame's mass in place of its row (a variant's own setup mass)"""
     rows = json.load(open(os.path.join(ROOT, "systems", "scout_v4.assembly.json")))["parts"]
     g, s_ = 0.0, np.zeros(3)
     for r in rows:
-        if "cage" in r["id"] or r["id"].startswith("scout_v4_node_"):
+        if "cage" in r["id"] or r["id"].startswith("scout_v4_node_") or r.get("battery_set"):   # the drawn battery mechanism is BATTERY_SET below
             continue
         mg = frame_g if (frame_g is not None and r["id"] == "scout_v4_frame") else r["mass_g"]
         f = os.path.join(ROOT, r["mesh"])
@@ -735,6 +779,7 @@ def entries(meshes):
         add(src, nm, "bought", "electronics", "#2b5d8a", g, "P", note)
     add("receiver_bolts", "battery mount: 4 x M3 x 35 up from below into M3 x 5.7 heat-set inserts in the base's yokes (as the Overseer's)", "bought", "battery", "#5a5f66", 4.0, "E",
         f"at ({REC_BOLTS[0][0] + BX:.1f}, +-26.55) and ({REC_BOLTS[2][0] + BX:.1f}, +-26.55) through the receiver's O3.4 boss holes; M3 x 12 E (the boss's depth: measure); the inserts in O10 bosses of the yokes (wall >= 3), the heads reached from below with the cartridge out")
+    rows.extend(battery_rows())
     L = sum(float(np.linalg.norm(P(i) - P(j))) for i, j in RODS + TIES)
     add("cage_rods", "half cage v4, rods (3 mm carbon: the ring, the flat roof, end Vs and side fans)", "cage", "cage", "#2b2b2b", L * ROD_G_MM, "E",
         f"{len(RODS)} rods, {L / 1000:.2f} m, every one 12 from the swept discs and none over or under a disc: ring at z {ZR:.0f} with flats at {FLAT:.0f} (310 across), a flat roof (spine on y 0, hoop on x 0, nose / tail triangles), a V at each end and a fan at each side down to the bottom nodes, which hang on rod triangles to the deck's side lugs and tail (NB on the camera's mount)")
@@ -763,20 +808,23 @@ if __name__ == "__main__":
     old = json.load(open(F)) if os.path.exists(F) else {}
     rows = entries(M)
     lo = np.min([m.bounds[0] for m in M.values()], 0); hi = np.max([m.bounds[1] for m in M.values()], 0)
-    drawn = sum(r["mass_g"] for r in rows); mass = drawn + BATTERY_SET[0]
+    bat = [r for r in rows if r.get("battery_set")]; rows_d = [r for r in rows if not r.get("battery_set")]   # the battery mechanism's rows carry latch v7's own meshes and masses
+    for r in bat:
+        lo = np.minimum(lo, np.array(r["box"])[::2] if "box" in r else trimesh.load(os.path.join(ROOT, r["mesh"]), force="mesh").apply_transform(np.array(r["pose"])).bounds[0])
+    drawn = sum(r["mass_g"] for r in rows_d); bat_g = sum(r["mass_g"] for r in bat); mass = drawn + BATTERY_SET[0]
     S_ = np.zeros(3)
     by_id = {f"scout_v4_{nm.replace('box_ctx_scout_', '').replace('scout_', '')}": m for nm, m in M.items()}
-    for r in rows:
+    for r in rows_d:
         m = by_id[r["id"]]
         c = m.center_mass if (m.is_watertight and abs(m.volume) > 1e-6) else m.bounds.mean(0)
         S_ += r["mass_g"] * np.asarray(c)
     bc = np.array(BATTERY_SET[1]) + [BX, 0, 0]; S_ += BATTERY_SET[0] * bc; cg = S_ / mass
     a = dict(name="Scout v4", title="Scout v4", artifact=old.get("artifact"), machine="scout_v4", order=0, readme_view=old.get("readme_view", "iso"),
              appendix=old.get("appendix", "systems/scout_v4.appendix.html"), timeline="tools/scout_v4_timeline.py:timeline", frame_timeline=True,
-             views={"probe": [[330.0, -380.0, 330.0], [22.0, 0.0, 185.0]], "turret": [[90.0, -140.0, 70.0], [2.0, 0.0, 40.0]]},
+             views={"probe": [[330.0, -380.0, 330.0], [22.0, 0.0, 185.0]], "turret": [[90.0, -140.0, 70.0], [2.0, 0.0, 40.0]], "battery": [[150.0, -200.0, -190.0], [7.0, 0.0, -15.0]]},
              note=f"Scout v4 shape design (8 Nov, Spark: new props, no Bee35, everything printed in PCTG, still seats in the landing funnel for the battery swapper): "
-                  f"Gemfan 5125 props on a printed frame, a half cage on the new discs; the battery mechanism (receiver, cartridge, pack, {BATTERY_SET[0]:.0f} g) not drawn: it mounts on 4 M3 bolts. {lo[0]:.0f}..{hi[0]:.0f} x {lo[1]:.0f}..{hi[1]:.0f} x {lo[2]:.0f}..{hi[2]:.0f} mm, "
-                  f"~{mass:.0f} g (E). tools/scout_v4_shape.py",
+                  f"Gemfan 5125 props on a printed frame, a half cage on the new discs; the battery mechanism (latch v7: receiver, cartridge, pack, {bat_g:.0f} g) hangs under the frame on 4 M3 bolts. {lo[0]:.0f}..{hi[0]:.0f} x {lo[1]:.0f}..{hi[1]:.0f} x {lo[2]:.0f}..{hi[2]:.0f} mm, "
+                  f"~{drawn + bat_g:.0f} g (E). tools/scout_v4_shape.py",
              mass_budget_g=None, parts=rows)
     keep = {r.get("id"): r for r in old.get("parts", [])}            # the assembly check's keys (tools/assembly_check.py) are not this tool's: kept
     for r in rows:
@@ -785,7 +833,8 @@ if __name__ == "__main__":
     if old.get("assembly") is not None:
         a["assembly"] = old["assembly"]
     open(F, "w").write(json.dumps(a, indent=0, ensure_ascii=False) + "\n")
-    print(f"  extents         {hi[0] - lo[0]:.0f} x {hi[1] - lo[1]:.0f} x {hi[2] - lo[2]:.0f} mm; all-up ~{mass:.0f} g (E): drawn {drawn:.0f} + the battery set {BATTERY_SET[0]:.0f} on its 4 bolts")
+    print(f"  extents         {hi[0] - lo[0]:.0f} x {hi[1] - lo[1]:.0f} x {hi[2] - lo[2]:.0f} mm; all-up ~{drawn + bat_g:.0f} g (E): drawn {drawn:.0f} + latch v7's battery set {bat_g:.0f} on its 4 bolts "
+          f"(the frame model and the balance below still carry it as {BATTERY_SET[0]:.0f})")
     print(f"  balance         CG ({cg[0]:+.2f}, {cg[1]:+.2f}, {cg[2]:.1f}) mm; the thrust centre (0, 0): {math.hypot(cg[0], cg[1]):.2f} off (masses E)")
     for r in sorted(rows, key=lambda r: -r["mass_g"])[:8]:
         print(f"    {r['mass_g']:6.1f} g  {r['name'][:70]}")

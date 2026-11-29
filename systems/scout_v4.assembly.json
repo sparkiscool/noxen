@@ -32,9 +32,21 @@
 0.0,
 40.0
 ]
+],
+"battery": [
+[
+150.0,
+-200.0,
+-190.0
+],
+[
+7.0,
+0.0,
+-15.0
+]
 ]
 },
-"note": "Scout v4 shape design (8 Nov, Spark: new props, no Bee35, everything printed in PCTG, still seats in the landing funnel for the battery swapper): Gemfan 5125 props on a printed frame, a half cage on the new discs; the battery mechanism (receiver, cartridge, pack, 266 g) not drawn: it mounts on 4 M3 bolts. -160..160 x -163..163 x -11..143 mm, ~835 g (E). tools/scout_v4_shape.py",
+"note": "Scout v4 shape design (8 Nov, Spark: new props, no Bee35, everything printed in PCTG, still seats in the landing funnel for the battery swapper): Gemfan 5125 props on a printed frame, a half cage on the new discs; the battery mechanism (latch v7: receiver, cartridge, pack, 343 g) hangs under the frame on 4 M3 bolts. -160..160 x -163..163 x -44..143 mm, ~912 g (E). tools/scout_v4_shape.py",
 "mass_budget_g": null,
 "parts": [
 {
@@ -524,6 +536,239 @@
 "note": "at (49.6, +-26.55) and (-36.4, +-26.55) through the receiver's O3.4 boss holes; M3 x 12 E (the boss's depth: measure); the inserts in O10 bosses of the yokes (wall >= 3), the heads reached from below with the cartridge out"
 },
 {
+"id": "scout_v4_battery_receiver",
+"name": "battery receiver, latch v7 (drawn prototype, print/latch7_receiver.stl) with its plug carrier, cap, two TPU seat strips and the XT60W-M",
+"role": "structure",
+"group": "battery",
+"color": "#9fb4cc",
+"mass_g": 121.2,
+"tag": "C",
+"owner": "battery latch",
+"version": "latch v7 (15 Nov)",
+"source": "parts/latch7/make.py, placed by tools/scout_v4_shape.py battery_rows",
+"note": "hangs under the base's yokes (its top at z 9.6, its landing feet down to z -44.3) on the 4 M3 x 35 from below; receiver 107.7 g, carrier 6.18, cap 5.85, strips 2 x 0.36 (TPU 95A), plug collar 0.76; the Amass XT60W-M (ELFCULB pair, B0DZ288QD2) and the 12 AWG leads not weighed; print: mount plane down, tree supports, PCTG",
+"battery_set": true,
+"mesh": "parts/box_latch7_scout_receiver/part.stl",
+"pose": [
+[
+1.0,
+0.0,
+0.0,
+6.65
+],
+[
+0.0,
+1.0,
+0.0,
+0.0
+],
+[
+0.0,
+0.0,
+1.0,
+0.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"material": "PCTG"
+},
+{
+"id": "scout_v4_battery_cartridge",
+"name": "battery cartridge, latch v7 (print/latch7_cartridge.stl), on the pack",
+"role": "structure",
+"group": "battery",
+"color": "#2f4fbf",
+"mass_g": 39.3,
+"tag": "C",
+"owner": "battery latch",
+"version": "latch v7 (15 Nov)",
+"source": "parts/latch7/make.py, placed by tools/scout_v4_shape.py battery_rows",
+"note": "slides up into the receiver from below and latches on its two bolts; the swapper pulls it straight down (150 clear); printed on its -y face, tree supports, PCTG",
+"battery_set": true,
+"mesh": "parts/latch7_cartridge/part.stl",
+"pose": [
+[
+0.0,
+0.0,
+1.0,
+-36.22
+],
+[
+1.0,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+1.0,
+0.0,
+-44.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"material": "PCTG"
+},
+{
+"id": "scout_v4_battery_latch_bolt_p",
+"name": "latch bolt +y (print/latch7_bolt.stl)",
+"role": "structure",
+"group": "battery",
+"color": "#d9822b",
+"mass_g": 3.71,
+"tag": "C",
+"owner": "battery latch",
+"version": "latch v7 (15 Nov)",
+"source": "parts/latch7/make.py, placed by tools/scout_v4_shape.py battery_rows",
+"note": "drawn at rest: out, in the receiver's pocket, on two PATIKIL 0.3 x 3 x 30 springs (B0DKCRCBV2) with printed guide pins and a 2 x 2 N52 magnet (B08YPBKNTS), not drawn; PCTG",
+"battery_set": true,
+"mesh": "parts/latch7_slider/part.stl",
+"pose": [
+[
+0.0,
+0.0,
+1.0,
+-36.22
+],
+[
+1.0,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+1.0,
+0.0,
+-44.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"material": "PCTG"
+},
+{
+"id": "scout_v4_battery_latch_bolt_n",
+"name": "latch bolt -y (the same print, turned half round)",
+"role": "structure",
+"group": "battery",
+"color": "#d9822b",
+"mass_g": 3.71,
+"tag": "C",
+"owner": "battery latch",
+"version": "latch v7 (15 Nov)",
+"source": "parts/latch7/make.py, placed by tools/scout_v4_shape.py battery_rows",
+"note": "as the +y one",
+"battery_set": true,
+"mesh": "parts/latch7_slider/part.stl",
+"pose": [
+[
+0.0,
+0.0,
+-1.0,
+49.52
+],
+[
+-1.0,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+1.0,
+0.0,
+-44.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"material": "PCTG"
+},
+{
+"id": "scout_v4_battery_latch_stop_bar",
+"name": "latch stop bar (print/latch7_stop_bar.stl)",
+"role": "structure",
+"group": "battery",
+"color": "#a85f10",
+"mass_g": 0.15,
+"tag": "C",
+"owner": "battery latch",
+"version": "latch v7 (15 Nov)",
+"source": "parts/latch7/make.py, placed by tools/scout_v4_shape.py battery_rows",
+"note": "dropped across the cartridge's rib into both bolts: it stops them at rest; PCTG",
+"battery_set": true,
+"mesh": "parts/latch7_stop_bar/part.stl",
+"pose": [
+[
+0.0,
+0.0,
+1.0,
+-36.22
+],
+[
+1.0,
+0.0,
+0.0,
+0.0
+],
+[
+0.0,
+1.0,
+0.0,
+-44.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"material": "PCTG"
+},
+{
+"id": "scout_v4_battery_pack",
+"name": "battery pack 4S 1500 LiPo (70 x 33 x 32, 165 g) with its XT60W-F and lead (10 g E)",
+"role": "bought",
+"group": "battery",
+"color": "#3a3f47",
+"mass_g": 175.0,
+"tag": "P",
+"owner": "battery latch",
+"version": "latch v7 (15 Nov)",
+"source": "parts/latch7/make.py, placed by tools/scout_v4_shape.py battery_rows",
+"note": "the pack on hand (systems/parts-list.md: no listing recorded; dimensions.md P), down into the cartridge under its keeper lips, its XT60W-F (ELFCULB Amass XT60W pair, B0DZ288QD2) in the keyed pocket at the lead end on two M3 x 8 set screws; drawn as its box",
+"battery_set": true,
+"box": [
+-33.72,
+36.28,
+-16.5,
+16.5,
+-32.5,
+-0.5
+],
+"fit_mesh": "tools/build_site.py:placeholder"
+},
+{
 "id": "scout_v4_cage_rods",
 "name": "half cage v4, rods (3 mm carbon: the ring, the flat roof, end Vs and side fans)",
 "role": "cage",
@@ -802,7 +1047,8 @@
 "scout_v4_node_*": 50,
 "scout_v4_head_frame": 55,
 "scout_v4_prop_*": 200,
-"scout_v4_blades_*": 200
+"scout_v4_blades_*": 200,
+"scout_v4_receiver_bolts": 11
 },
 "contacts": [
 {
@@ -1316,6 +1562,45 @@
 "scout_v4_probe_drum"
 ],
 "why": "the spool's axle, an M3 x 50 screw (its head at the -y boss, the nyloc at the +y one), in from -y through both bosses and the spool's bore"
+},
+{
+"name": "battery receiver up onto the yokes",
+"part": "scout_v4_battery_receiver",
+"order": 10,
+"out": [
+0,
+0,
+-1
+],
+"length_mm": 60,
+"fit": "mate",
+"into": [
+"scout_v4_frame"
+],
+"why": "latch v7 step 9: the receiver with its plug carrier, cap and strips up from below onto the base's yokes (mount plane z 9.6), after every board, the pinion and the N20 (their way in is its room); then the 4 M3 x 35 from below (order 11), heads on its seats"
+},
+{
+"name": "cartridge up into the receiver",
+"part": "scout_v4_battery_cartridge",
+"order": 15,
+"with": [
+"scout_v4_battery_latch_bolt_p",
+"scout_v4_battery_latch_bolt_n",
+"scout_v4_battery_latch_stop_bar",
+"scout_v4_battery_pack"
+],
+"out": [
+0,
+0,
+-1
+],
+"length_mm": 60,
+"fit": "close",
+"min_body_mm3": 4000,
+"into": [
+"scout_v4_battery_receiver"
+],
+"why": "latch v7 step 6, and every swap: the cartridge with its pack straight up into the receiver from below (the swapper's path, 150 clear below). It slides 0.3 a side in the receiver; over its last 6 mm it comes onto the floating plug carrier's two guide pegs, a locating fit (0.06 to 0.11 a side as drawn), so the path is held to 'close'. The two bolts and the stop bar are left out of the sweep (min_body_mm3): the receiver's lead-ins cam the bolts in and they spring out into its pockets (parts/latch7/result.json insert_stuck)"
 }
 ],
 "generate": [
@@ -1348,6 +1633,50 @@
 "to": "scout_v4_probe_tilt",
 "how": "stuck on (their own adhesive)",
 "why": "step 3: the two LED bars on the camera case's top and bottom fronts through the cradle's windows, the camera in the cradle"
+},
+{
+"part": "scout_v4_battery_latch_bolt_p",
+"to": "scout_v4_battery_cartridge",
+"how": "pushed in through its wall hole from outside, on the bench",
+"order": 12,
+"before": [
+"scout_v4_battery_cartridge"
+],
+"why": "latch v7 kit step 2 (parts/latch7/kit.json; swept in parts/latch7/result.json build.install): a magnet pressed into its underside first; it rides in the cartridge from then on"
+},
+{
+"part": "scout_v4_battery_latch_bolt_n",
+"to": "scout_v4_battery_cartridge",
+"how": "pushed in through its wall hole from outside, on the bench",
+"order": 12,
+"before": [
+"scout_v4_battery_cartridge"
+],
+"why": "latch v7 kit step 2: the same print turned half round"
+},
+{
+"part": "scout_v4_battery_latch_stop_bar",
+"to": [
+"scout_v4_battery_cartridge",
+"scout_v4_battery_latch_bolt_p",
+"scout_v4_battery_latch_bolt_n"
+],
+"how": "dropped across the rib into both bolts, on the bench",
+"order": 13,
+"before": [
+"scout_v4_battery_cartridge"
+],
+"why": "latch v7 kit step 3 (then step 4: four springs with their guide pins into the bolts' slots, not drawn): it stops the bolts at rest"
+},
+{
+"part": "scout_v4_battery_pack",
+"to": "scout_v4_battery_cartridge",
+"how": "pressed down under the cartridge's two 0.6 keeper lips, on the bench",
+"order": 14,
+"before": [
+"scout_v4_battery_cartridge"
+],
+"why": "latch v7 kit step 5: the pack over the bolts, springs and stop bar, the lips snapping over it (8.2 mm3 of lip overlap by design: a snap, not a slide); its XT60W-F into the keyed pocket at the lead end on two M3 x 8 set screws"
 }
 ]
 }

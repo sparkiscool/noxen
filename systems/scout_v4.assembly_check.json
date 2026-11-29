@@ -85,8 +85,13 @@
   }
  ],
  "grow_mm": 0.1,
- "parts_checked": 49,
+ "parts_checked": 55,
  "printed": [
+  "scout_v4_battery_cartridge",
+  "scout_v4_battery_latch_bolt_n",
+  "scout_v4_battery_latch_bolt_p",
+  "scout_v4_battery_latch_stop_bar",
+  "scout_v4_battery_receiver",
   "scout_v4_cradle",
   "scout_v4_frame",
   "scout_v4_head_frame",
@@ -318,6 +323,14 @@
   {
    "a": "scout_v4_frame",
    "b": "scout_v4_flow_mtf_02p",
+   "mm3": 0.01,
+   "limit_mm3": 0.5,
+   "contact": null,
+   "ok": true
+  },
+  {
+   "a": "scout_v4_frame",
+   "b": "scout_v4_battery_receiver",
    "mm3": 0.01,
    "limit_mm3": 0.5,
    "contact": null,
@@ -763,6 +776,52 @@
    "tight": [],
    "ok": true,
    "why": "the spool's axle, an M3 x 50 screw (its head at the -y boss, the nyloc at the +y one), in from -y through both bosses and the spool's bore"
+  },
+  {
+   "name": "battery receiver up onto the yokes",
+   "part": "scout_v4_battery_receiver",
+   "order": 10,
+   "fit": "mate",
+   "gap_mm": 0.2,
+   "steps": 121,
+   "move": {
+    "out": [
+     0,
+     0,
+     -1
+    ],
+    "length_mm": 60
+   },
+   "into": [
+    "scout_v4_frame"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "latch v7 step 9: the receiver with its plug carrier, cap and strips up from below onto the base's yokes (mount plane z 9.6), after every board, the pinion and the N20 (their way in is its room); then the 4 M3 x 35 from below (order 11), heads on its seats"
+  },
+  {
+   "name": "cartridge up into the receiver",
+   "part": "scout_v4_battery_cartridge",
+   "order": 15,
+   "fit": "close",
+   "gap_mm": 0.05,
+   "steps": 121,
+   "move": {
+    "out": [
+     0,
+     0,
+     -1
+    ],
+    "length_mm": 60
+   },
+   "into": [
+    "scout_v4_battery_receiver"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "latch v7 step 6, and every swap: the cartridge with its pack straight up into the receiver from below (the swapper's path, 150 clear below). It slides 0.3 a side in the receiver; over its last 6 mm it comes onto the floating plug carrier's two guide pegs, a locating fit (0.06 to 0.11 a side as drawn), so the path is held to 'close'. The two bolts and the stop bar are left out of the sweep (min_body_mm3): the receiver's lead-ins cam the bolts in and they spring out into its pockets (parts/latch7/result.json insert_stuck)"
   },
   {
    "name": "rod R0-P1 out of R0",
@@ -2446,6 +2505,34 @@
    "path": "spool in from behind",
    "ok": true,
    "by": "fixed: fixed to the hub and wound on in hand"
+  },
+  {
+   "part": "scout_v4_battery_latch_bolt_p",
+   "on": "scout_v4_battery_cartridge",
+   "path": "cartridge up into the receiver",
+   "ok": true,
+   "by": "fixed: pushed in through its wall hole from outside, on the bench"
+  },
+  {
+   "part": "scout_v4_battery_latch_bolt_n",
+   "on": "scout_v4_battery_cartridge",
+   "path": "cartridge up into the receiver",
+   "ok": true,
+   "by": "fixed: pushed in through its wall hole from outside, on the bench"
+  },
+  {
+   "part": "scout_v4_battery_latch_stop_bar",
+   "on": "scout_v4_battery_cartridge",
+   "path": "cartridge up into the receiver",
+   "ok": true,
+   "by": "fixed: dropped across the rib into both bolts, on the bench"
+  },
+  {
+   "part": "scout_v4_battery_pack",
+   "on": "scout_v4_battery_cartridge",
+   "path": "cartridge up into the receiver",
+   "ok": true,
+   "by": "fixed: pressed down under the cartridge's two 0.6 keeper lips, on the bench"
   }
  ],
  "not_print_ready": {
@@ -2461,6 +2548,6 @@
   ]
  },
  "would_block": {},
- "seconds": 3.9,
+ "seconds": 5.3,
  "placed": {}
 }
