@@ -125,7 +125,7 @@ KY = PACK["W"] / 2 + 0.5 + KEEL_W + 2.3            # the keel's fork sockets' |y
 KX1 = 28.0                                         # the keel's front face: the pack in its aft end, the flow sensor between
 PX1 = PACK_X + PACK["L"] / 2 + 0.5                 # the pack's front lip's inner face
 QK, ZB = 119.5, -50.0                              # the belly nodes K0..K3: (+-QK, +-QK, ZB); the landing gear. As far in as the 12 mm rules let one node under each prop's tip come (119.1: the hull's face from the ring's corner to it, and its posts; 122 until the taper study)
-SOLE = (8.0, 7.0)                                  # a belly node's sole: O16, its flat 7.0 under the node's centre (z -57): the node prints on it
+SOLE = (8.0, 7.0)                                  # a belly node's sole pad: O16, its flat face 7.0 under the node's centre (z -57): the node prints on it
 YKW = PACK["W"] / 2 + 0.5 + KEEL_W                 # the keel's side walls' outer faces
 KX0 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W        # the keel's aft face
 BQ_AFT_X = -43.0                                   # the aft belly spokes' sockets: beside the aft keel bolts, ahead of the strap's gap (9 inside the aft face until the stress test: the plate is cut through between there and the bolts)
@@ -293,19 +293,35 @@ def sockets(loads=None):
     return out
 
 
+HUB_FLAT, SOLE_T = 0.05, 3.0                       # a node whose rods all lie within 3 deg of one level plane gets a puck for a hub; a belly node's sole pad's thickness
+HUB_PUCK = ("NB",)                                 # and the nose node (four of its six rods level, its floors 8 out): a ball round them (O18.2) hangs to 3.9 over the landing plane, of the 5 the belly crash needs; a puck keeps 8.9
+
+
+def node_hub(k, S):
+    """a drawn node's hub (Spark 1 Dec: "the nodes look like it's generated ... We're still just building the structure": plain hubs with
+    straight tubes, no hulls): dict(kind, R, ro). A BALL at the node's centre, or for a node whose rods all lie in one level plane (the roof's
+    RF, RM, RB, RS0, RS1) and for the nose node NB (HUB_PUCK) a PUCK on z as tall as a collar is wide (flat on the bed). R: the hub holds the nearest socket's floor with its
+    full collar round it (R^2 = s0^2 + ro^2 at the least s0, up to the next 0.1). A floor further out (pushed out by a close neighbour: the
+    2.0 between two bores) stands on its own collar, solid from the hub to its floor: a hub round the furthest floor would be O50 on K0."""
+    ms = members(k); ro = max(BORE_R + S[(k, nm)]["wall"] for nm, _, _ in ms)
+    R = math.ceil(math.hypot(min(S[(k, nm)]["s0"] for nm, _, _ in ms), ro) * 10.0 - 1e-9) / 10.0
+    return dict(kind="disc" if (k in HUB_PUCK or all(abs(u[2]) < HUB_FLAT for _, _, u in ms)) else "ball", R=R, ro=ro)
+
+
 def node_body(k, S):
-    """a drawn cage node (concept: plain bores; its make.py adds the port, the pockets and the crown): each socket a collar from the
-    centre to its mouth, the core between them the hull of a ball at the centre and one on each socket's axis at its floor"""
-    c = P(k); col, cut, balls = [], [], [trimesh.creation.icosphere(subdivisions=2, radius=BORE_R + MIN_WALL).vertices + c]
+    """a drawn cage node (concept: plain bores; its make.py adds the port, the pockets and the crown): the hub (node_hub) and one straight
+    round collar a socket from the centre to its mouth, its outside diameter constant (bore + 2 x wall). Nothing between the collars. A
+    belly node K0..K3 also its sole pad: a flat O16 x 3.0 disc under the hub, its face 7.0 under the centre, nothing below it"""
+    c = P(k); H = node_hub(k, S); col, cut = [], []
     for nm, o, u in members(k):
-        s = S[(k, nm)]; ro = BORE_R + s["wall"]
-        col.append(along(c, u, 0.0, s["s0"] + s["depth"], ro))
+        s = S[(k, nm)]
+        col.append(along(c, u, 0.0, s["s0"] + s["depth"], BORE_R + s["wall"], 64))
         cut.append(along(c, u, s["s0"], s["s0"] + s["depth"] + 1.0, BORE_R))
-        balls.append(trimesh.creation.icosphere(subdivisions=2, radius=ro).vertices + c + u * s["s0"])
-    if k in BELLY:                                                                  # a landing node: its sole, a flat O16 under the centre, in the core's hull (the Overseer's v8 foot nodes: one solid PCTG body, the flat belly its own, no pad)
-        balls.append([[c[0] + SOLE[0] * math.cos(t), c[1] + SOLE[0] * math.sin(t), c[2] - z] for t in np.linspace(0, 2 * math.pi, 32, endpoint=False) for z in (SOLE[1], SOLE[1] - 1.0)])
-        return (U(col) - box(-400, 400, -400, 400, c[2] - 60.0, c[2] - SOLE[1]) + hull_pts(np.vstack(balls))) - U(cut)
-    return U(col + [hull_pts(np.vstack(balls))]) - U(cut)
+    hub = mf.Manifold.sphere(H["R"], 96).translate(c.tolist()) if H["kind"] == "ball" else cyl(c[0], c[1], c[2] - H["ro"], c[2] + H["ro"], H["R"], 96)
+    body = U(col + [hub])
+    if k in BELLY:                                                                  # a landing node: the hub sits on its sole pad (the Overseer's foot nodes: one solid PCTG body, the landing face its own, nothing glued under it)
+        body = (body - box(-400, 400, -400, 400, c[2] - 60.0, c[2] - SOLE[1])) + cyl(c[0], c[1], c[2] - SOLE[1], c[2] - SOLE[1] + SOLE_T, SOLE[0], 96)
+    return body - U(cut)
 
 
 def printed_socket(k, S, back=3.0):
@@ -753,7 +769,7 @@ def entries(M, S, rec):
         f"a belt between them, two posts from each up to the ring; forks to the chassis' 6 sockets and the keel's 2, six belly spokes to the keel; the cut list is in the appendix")
     for k in NODE_PARTS:
         ms = members(k)
-        add(f"node_{k.lower()}", f"cage node {k}: {len(ms)} sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)", "structure", "cage", "#eef2f5", g(f"node_{k.lower()}"), "C",
+        add(f"node_{k.lower()}", f"cage node {k}: a plain hub and {len(ms)} straight socket collars (drawn)", "structure", "cage", "#eef2f5", g(f"node_{k.lower()}"), "C",
             "; ".join(f"{nm} bore 3.2 x {S[(k, nm)]['depth']:.1f}, wall {S[(k, nm)]['wall']:.2f}, floor {S[(k, nm)]['s0']:.1f} from the centre" for nm, _, _ in ms) + "; PCTG", "PCTG", 0.95)
     amp = LED["n"] * LED["cut"] / 1000 * LED["w_per_m"] / 5.0
     for side, a_, b_ in LED_POSTS:

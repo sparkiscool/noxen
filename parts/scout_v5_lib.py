@@ -5,8 +5,8 @@ every interface and the cage's loads are tools/scout_v5_shape.py's (S); a part h
               lid's M2 self-tappers, the motor leads' notches at the arm roots, the Radxa's ports' window in the aft wall
   lid()       the 2.0 plate with its 3 ears and the vent slots over the FC
   keel()      the tray: top plate on 4 M3, side walls, the pack's lips, the flow sensor's land, the strap's gap, the nose forks' and the belly spokes' sockets
-  node(k)     a cage node: collars and a hull core, every bore with socket_cuts(pockets=3) and a port_cut (parts/cage_node_lib.py);
-              a belly node K0..K3 (the landing gear) also its flat sole, which it prints on
+  node(k)     a cage node: a plain hub (a ball, or a puck on a flat node) and a straight round collar a socket, every bore with
+              socket_cuts(pockets=3) and a port_cut (parts/cage_node_lib.py); a belly node K0..K3 (the landing gear) on its flat sole pad
   led_carrier()  a light strip's carrier, in its own frame (printed on its side)
   save()      part.stl (drone frame), print/<name>.stl (as laid on the bed), the solid check, preview.png
 """
@@ -20,7 +20,7 @@ for p in (ROOT, os.path.join(ROOT, "tools")):
         sys.path.insert(0, p)
 import scout_v5_shape as S                                                         # noqa: E402
 from topo import fit as FIT                                                        # noqa: E402
-from parts.cage_node_lib import socket_cuts, port_cut, PORT_S, PORT_R              # noqa: E402
+from parts.cage_node_lib import socket_cuts, port_cut, seg_dist, PORT_S, PORT_R             # noqa: E402
 
 box, cyl, U, tm, man, along, hull_pts = S.box, S.cyl, S.U, S.tm, S.man, S.along, S.hull_pts
 PCTG, TPU = 1.23, 1.21                                                             # g / cm3
@@ -42,21 +42,49 @@ def SOCK():
     return S.sockets(json.load(open(f))["node_loads"])
 
 
-def _port_dir(k, u, K):
-    """the port's direction: square to the bore, away from the node's other members (out between them); a printed socket's: up"""
+PORT_REACH, PORT_WALL = 12.0, 2.0                                                 # the tip's way to a port: clear this far out from the collar; a port's channel this far from any other bore
+
+
+def _port_dir(k, u, K, nm=None):
+    """the port's direction, square to the bore. A printed socket's: up. A node's: as near as the room allows to away from the node's other
+    members (out between them; up on a node with a puck for its hub), with its channel PORT_WALL from every other bore and the
+    tip's way to it clear of the other collars and the sole for PORT_REACH and out of the hub within the cut's length (until the plain nodes the direction was taken blind:
+    on RF, RB, RS0, RS1, K0 and K3 a port ran into the next socket's bore). No such direction: the make fails."""
+    u = np.asarray(u, float)
     if k in S.PRINTED:
-        d = np.array([0, 0, 1.0])
-    else:
-        d = -sum((u2 for nm2, _, u2 in S.members(k)), np.zeros(3))
-        if np.linalg.norm(d - (d @ u) * u) < 0.2:
-            d = np.cross(u, [0, 0, 1.0]) if abs(u[2]) < 0.9 else np.array([1.0, 0, 0])
-    d = d - (d @ u) * u
-    return d / np.linalg.norm(d)
+        d = np.array([0, 0, 1.0]) - u[2] * u
+        return d / np.linalg.norm(d)
+    c = S.P(k); H = S.node_hub(k, K); ms = S.members(k); s = K[(k, nm)]; ro = S.BORE_R + s["wall"]
+    pref = np.array([0, 0, 1.0]) if H["kind"] == "disc" else -sum((u2 for _, _, u2 in ms), np.zeros(3))
+    e1 = pref - (pref @ u) * u
+    if np.linalg.norm(e1) < 0.2:
+        e1 = np.cross(u, [0, 0, 1.0]) if abs(u[2]) < 0.9 else np.array([1.0, 0, 0]) - u[0] * u
+    e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1); p0 = c + u * (s["s0"] + PORT_S)
+    oth = [(c, u2, K[(k, n2)]) for n2, _, u2 in ms if n2 != nm]
+
+    def free(d):
+        for c2, u2, s2 in oth:                                                      # the channel off the other bores; the tip's way off the other collars
+            if seg_dist(p0, p0 + d * (ro + 3.0), c2 + u2 * s2["s0"], c2 + u2 * (s2["s0"] + s2["depth"] + 1.0)) < PORT_R + S.BORE_R + 0.3 + PORT_WALL:
+                return False
+            if seg_dist(p0 + d * (ro + 0.3), p0 + d * (ro + PORT_REACH), c2, c2 + u2 * (s2["s0"] + s2["depth"])) < PORT_R + S.BORE_R + s2["wall"]:
+                return False
+        for t in np.arange(0.0, ro + PORT_REACH, 0.25):                             # through the hub if it must (the cut is that long), never into the sole pad
+            q = p0 + d * t - c
+            if t > ro + 2.7 and ((np.linalg.norm(q) < H["R"] + PORT_R) if H["kind"] == "ball" else (math.hypot(q[0], q[1]) < H["R"] + PORT_R and abs(q[2]) < H["ro"] + PORT_R)):
+                return False
+            if t > ro + 0.3 and k in S.BELLY and (q[2] < -S.SOLE[1] + PORT_R or (math.hypot(q[0], q[1]) < S.SOLE[0] + PORT_R and q[2] < -S.SOLE[1] + S.SOLE_T + PORT_R)):
+                return False
+        return True
+    for a in sorted(np.radians(np.arange(0, 360, 5)), key=lambda a: -math.cos(a)):  # nearest the preferred direction first
+        d = math.cos(a) * e1 + math.sin(a) * e2
+        if free(d):
+            return d
+    raise ValueError(f"node {k}, socket {nm}: no direction for its resin port clears the other bores by {PORT_WALL} and reaches the open air")
 
 
 def socket_details(k, nm, K, build=(0, 0, 1.0)):
     """a bore's cuts past the plain cylinder: the two resin grooves, the lead-in, the crown, three pockets, the O2.5 port"""
-    s = K[(k, nm)]; c = S.P(k); d = _port_dir(k, s["u"], K)
+    s = K[(k, nm)]; c = S.P(k); d = _port_dir(k, s["u"], K, nm)
     cuts = socket_cuts(c, s["u"], s["s0"], s["depth"], S.BORE_R, build=build, pockets=3, pocket_dir=d)
     cuts.append(port_cut(c, s["u"], s["s0"], d, length=S.BORE_R + s["wall"] + 3.0))
     return cuts
@@ -193,16 +221,29 @@ def led_carrier():
 
 
 def node(k, build=(0, 0, 1.0)):
+    """a cage node, drawn plainly (Spark 1 Dec: "the nodes look like it's generated ... We're still just building the structure"): ONE hub
+    (a ball at the centre; a puck on the five roof nodes whose rods lie in one level plane and on the nose node) and ONE straight round collar a socket, bore + 2 x
+    wall outside from the hub to its mouth (tools/scout_v5_shape.py node_hub / node_body). No hull, web or cone between them. A belly node
+    sits on its flat O16 x 3.0 sole pad. Every bore: socket_cuts(pockets=3) and a port_cut. Until 1 Dec the core was the convex hull of a
+    ball at the centre and one on each socket's axis at its floor: swept, faceted blobs that read as generated."""
     K = SOCK(); m = S.node_body(k, K); cuts = []
     for nm, _, _ in S.members(k):
         cuts += socket_details(k, nm, K, build)
     return m - U(cuts)
 
 
+def node_stem(s):
+    """a collar as a solid round bar from the hub to its socket's floor, in bending at the node's centre under the rod's end moment and side
+    force (M + V (s0 + d / 2), the hub's own section left out): load / capacity at PCTG's crash strength along the socket"""
+    D = 2.0 * (S.BORE_R + s["wall"]); u = s["u"]
+    return (abs(s["moment"]) + abs(s["side"]) * (s["s0"] + s["depth"] / 2.0)) / (math.pi * D ** 3 / 32.0) / (S.XT_MPA + (S.ZT_MPA - S.XT_MPA) * float(u[2]) ** 2)
+
+
 def node_report(k):
-    K = SOCK()
-    return "\n".join(f"  {nm}: axial {s['axial']:.0f} N, side {s['side']:.0f} N, moment {s['moment']:.0f} N mm -> bore 3.2 x {s['depth']:.1f}, wall {s['wall']:.2f}, floor {s['s0']:.1f} from the centre; "
-                     f"bond {s['bond']:.2f}, resin bearing {s['bear']:.2f}, collar {s['collar']:.2f}" for (kk, nm), s in K.items() if kk == k)
+    K = SOCK(); H = S.node_hub(k, K)
+    return (f"  hub: a {'ball' if H['kind'] == 'ball' else 'puck'} O{2 * H['R']:.1f}" + (f" x {2 * H['ro']:.1f}" if H["kind"] == "disc" else "") + (f" on its O{2 * S.SOLE[0]:.0f} x {S.SOLE_T:.1f} sole pad" if k in S.BELLY else "") + "\n"
+            + "\n".join(f"  {nm}: axial {s['axial']:.0f} N, side {s['side']:.0f} N, moment {s['moment']:.0f} N mm -> bore 3.2 x {s['depth']:.1f}, wall {s['wall']:.2f} (collar O{2 * (S.BORE_R + s['wall']):.1f}), floor {s['s0']:.1f} from the centre; "
+                         f"bond {s['bond']:.2f}, resin bearing {s['bear']:.2f}, collar {s['collar']:.2f}, stem at the hub {node_stem(s):.2f}" for (kk, nm), s in K.items() if kk == k))
 
 
 def save(name, m_print, m_drone, note, grams=None):
