@@ -870,7 +870,7 @@ if __name__ == "__main__":
     printed_g = sum(r["mass_g"] for r in rows if r.get("material") in ("PCTG", "TPU"))
     a = dict(name="Scout v5", title="Scout v5", artifact=old.get("artifact") or ARTIFACT, machine="scout_v5", order=-1, readme_view="iso", appendix="systems/scout_v5.appendix.html",
              timeline="tools/scout_v5_fit.py:timeline",   # the drone still, the head nodding: the close-ups below then show what they name
-             views={"head": [[230.0, -105.0, 45.0], [116.0, 0.0, -6.0]], "under": [[150.0, -200.0, -190.0], [0.0, 0.0, -15.0]], "body": [[60.0, -150.0, 120.0], [-10.0, 0.0, 5.0]]},
+             views={"head": [[230.0, -105.0, 45.0], [116.0, 0.0, -6.0]], "under": [[250.0, -330.0, -320.0], [0.0, 0.0, -10.0]], "body": [[60.0, -150.0, 120.0], [-10.0, 0.0, 5.0]]},
              note=f"Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; "
                   f"a plain plug in a small holder, no latch): {lo[0]:.0f}..{hi[0]:.0f} x {lo[1]:.0f}..{hi[1]:.0f} x {lo[2]:.0f}..{hi[2]:.0f} mm, ~{mass:.0f} g (E; printed {printed_g:.0f} g), "
                   f"CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
