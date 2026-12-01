@@ -1,12 +1,12 @@
 {
  "print_stl": {
   "url": "https://github.com/sparkiscool/noxen/releases/download/meshes/scout_v5_chassis.stl",
-  "sha256": "ee1bf99abfd0021fcf450d68c519b30151b3f681ce758ff43a3cf61eaacd3bd4",
-  "bytes": 1639484,
-  "faces": 32788,
-  "view_faces": 32788,
-  "view_sha256": "ee1bf99abfd0021fcf450d68c519b30151b3f681ce758ff43a3cf61eaacd3bd4",
-  "at": "2026-12-01 12:05"
+  "sha256": "260d6ea037d2841f54e98628c7a7d3371a8c2704f68c1ea5afb45db98130c8a3",
+  "bytes": 1637784,
+  "faces": 32754,
+  "view_faces": 32754,
+  "view_sha256": "260d6ea037d2841f54e98628c7a7d3371a8c2704f68c1ea5afb45db98130c8a3",
+  "at": "2026-12-01 12:10"
  },
  "assembly": {
   "drone": "scout_v5",
@@ -16,27 +16,27 @@
  "make": {
   "sha": {
    "parts/cage_node_lib.py": "bad3d25f2b60",
-   "parts/scout_v5_chassis/make.py": "add913e62d6a",
-   "parts/scout_v5_lib.py": "287f7837f007",
+   "parts/scout_v5_chassis/make.py": "f86e64012439",
+   "parts/scout_v5_lib.py": "e3bed78efb28",
    "parts/socket_inject.py": "6613a0572d9f",
    "systems/fit_table.json": "8d560ff6f55b",
    "systems/overseer.cage.json": "298700a6d756",
-   "systems/scout_v5.cage_loads.json": "02e98f3e22fd",
-   "tools/scout_v5_shape.py": "4dff7a7007cf"
+   "systems/scout_v5.cage_loads.json": "9154836b6253",
+   "tools/scout_v5_shape.py": "49cb860460cd"
   },
   "rc": 0,
-  "s": 51.0,
-  "at": "2026-12-01 09:50",
-  "commit": "945f230d",
+  "s": 54.0,
+  "at": "2026-12-01 12:09",
+  "commit": "89f5751a",
   "solid": {
    "ok": true,
    "file": "print/scout_v5_chassis.stl",
-   "sha256": "86ce6aca3bd308ced659e7aff4faeef6faa552f887b48a28a0d331ec94e3d25a",
-   "cm3": 92.323,
+   "sha256": "7329b398919ba6d21b0ed6e0a5aa2f56ebe19878186b54253e8d7177891470f9",
+   "cm3": 109.257,
    "bodies_plain": 1,
    "specks_plain": 1,
    "bodies_eroded": 1,
-   "acute_edges": 20
+   "acute_edges": 19
   }
  }
 }
