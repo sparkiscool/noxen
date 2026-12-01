@@ -43,7 +43,7 @@ Cage   kept (Spark 1 Dec: "the structural layout of the cage"). The v4 half cage
 Writes parts/scout_v5_<part>/part.stl (never a folder that has a make.py: a drawn part's mesh is its own), systems/scout_v5.assembly.json,
 systems/scout_v5.cage_loads.json, systems/scout_v5.appendix.html. Run: python tools/scout_v5_shape.py
 """
-import json, math, os, sys
+import json, math, os, re, sys
 import numpy as np, trimesh
 import manifold3d as mf
 
@@ -84,7 +84,7 @@ PLUG_Y, PLUG_Z = 16.5, 7.6                         # the plug's axis along x on 
 AXIS = np.array([114.0, 0.0, -8.0])                # the tilt axis (along y)
 NOD = (-20.0, 45.0)                                # deg, + up; parked 0
 HFOV, VFOV = math.radians(61.0 / 2), math.radians(50.0 / 2)                       # Arducam 12MP AF USB (B0FLX58WKZ)
-CAM = dict(half=18.0, back=14.0, depth=18.0, lens=(3.0, 6.0), fit=FIT.across(36.0, "slide") / 2 - 18.0, wall=2.2)   # the 29 Nov cradle's numbers
+CAM = dict(half=18.0, back=14.0, depth=18.0, lens=(1.5, 6.0), fit=FIT.across(36.0, "slide") / 2 - 18.0, wall=2.2)   # the 29 Nov cradle's numbers
 SG = dict(x=6.25, body_z=(-16.4, 6.0), y=(-9.25, 13.55), tab_z=(-21.2, 11.6), tab_y=(5.05, 7.55), lean=10.0)   # SG90 in its own frame (parts/scout_v4_head_lib, E)
 BOOM = dict(z=6.1, r=3.0, x0=FC_BAY[1] + WALL + 1.0, x1=94.0, depth=15.0)          # 6 / 4 carbon tube along x at y 0, floor to floor
 # ---- cage ------------------------------------------------------------------------------------------------------------------------
@@ -169,7 +169,7 @@ def man(t):
 
 
 def tm(m):
-    o = m.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True)
+    o = m.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=False)
 
 
 def U(ms):
@@ -318,7 +318,7 @@ def chassis(S):
     pw, pd = FIT.across(XT60["W"], "slide"), FIT.across(XT60["D"], "slide")         # the plug's pocket block, open on top (the plug drops in) and in front
     solid.append(box(XO - 0.1, XO + XT60["body"], PLUG_Y - pw / 2 - 2.0, PLUG_Y + pw / 2 + 2.0, 0.0, PLUG_Z + pd / 2))
     cuts += [box(XO, XO + XT60["body"] + 1.0, PLUG_Y - pw / 2, PLUG_Y + pw / 2, PLUG_Z - pd / 2, 40.0),
-             box(XO - WALL - 1.0, XO + 0.1, PLUG_Y - 5.5, PLUG_Y + 5.5, PLUG_Z - 2.5, 40.0)]                         # its tabs and leads back through the wall
+             box(XO - WALL - 1.0, XO + 0.1, PLUG_Y - 6.0, PLUG_Y + 6.0, PLUG_Z - 2.5, 40.0)]                         # its tabs and leads back through the wall
     m = (U(solid) - U(cuts)) - (room ^ box(-200, 200, -200, 200, FLOOR + 6.0 + 0.01, 100))                           # nothing of a collar inside the tub above the bosses
     return m ^ box(-BED, BED, -BED, BED, 0.0, 100)
 
@@ -337,8 +337,7 @@ def keel(S):
               box(x1 - KEEL_W, x1, -yo, yo, KEEL_Z0, RAIL_Z + 4.2)]                                                       # the front cross bar between the fork sockets
     cuts = [box(x0 + 12.0, PX1 - 10.0, -40, 40, -31.0, -9.0), box(PX1 + 24.0, x1 - 12.0, -40, 40, -31.0, -9.0)]           # the side walls' windows
     cuts += [cyl(x, y, -10, 1, FIT.bore(3.0, "screw") / 2, 24) for x, y in KEEL_BOLTS]
-    cuts += [box(PACK_X - 10.0, PACK_X + 10.0, s * yi - 0.1 if s > 0 else -yo - 1, yo + 1 if s > 0 else -yi + 0.1, -KEEL_T - 3.0, 0.1) for s in (1, -1)]   # the strap's slots
-    cuts.append(box(PACK_X - 10.0, PACK_X + 10.0, -yo - 1, yo + 1, -1.2, 0.1))                                            # its groove over the top plate
+    cuts.append(box(PACK_X - 10.0, PACK_X + 10.0, -yo - 1, yo + 1, -KEEL_T - 0.6, 0.1))                                 # the strap's gap: the plate open across its whole width, 3.0 under the chassis' floor
     for k in PRINTED:
         if PRINTED[k] == "scout_v5_keel":
             c, b = printed_socket(k, S); solid.append(c); cuts.append(b)
@@ -347,7 +346,7 @@ def keel(S):
 
 def feet():
     x0, x1 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W, KX1; yi = PACK["W"] / 2 + 0.5; yo = yi + KEEL_W
-    return U([box(xa, xa + 10.0, *sorted((s * (yi - 2.0), s * (yo + 2.0))), KEEL_Z0 - FOOT_T, KEEL_Z0) for xa in (x0, x1 - 10.0) for s in (1, -1)])
+    return U([box(xa, xa + 10.0, *sorted((s * yi, s * (yo + 4.5))), KEEL_Z0 - FOOT_T, KEEL_Z0) for xa in (x0, x1 - 10.0) for s in (1, -1)])
 
 
 def pose(d_deg):
@@ -478,7 +477,7 @@ def checks(S, M):
 
 def write(S):
     M = {}
-    M["chassis"] = tm(chassis(S)); M["lid"] = tm(lid()); M["keel"] = tm(keel(S)); M["feet"] = tm(feet())
+    M["chassis"] = tm(chassis(S)); M["lid"] = tm(lid()); M["keel"] = tm(keel(S)); M["foot"] = tm(feet())
     M["head_frame"] = tm(head_frame()); M["cradle"] = tm(cradle_local().transform(pose(0.0)[:3, :4]))
     M["camera"] = tm(camera_local().transform(pose(0.0)[:3, :4])); M["servo"] = tm(servo_local().transform(servo_T()[:3, :4]))
     M["boom"] = trimesh.creation.cylinder(radius=BOOM["r"], segment=[(BOOM["x0"], 0, BOOM["z"]), (BOOM["x1"], 0, BOOM["z"])], sections=32)
@@ -493,13 +492,18 @@ def write(S):
     M["flow"] = place("scout_v4_flow_mtf_02p", lo=(PX1 + 3.5, -42.0))
     px0 = PACK_X - PACK["L"] / 2
     M["pack"] = tbox(px0, px0 + PACK["L"], -PACK["W"] / 2, PACK["W"] / 2, PACK_TOP - PACK["H"], PACK_TOP)
-    M["xt60"] = tm(box(XO + 0.2, XO + 0.2 + XT60["body"], PLUG_Y - XT60["W"] / 2, PLUG_Y + XT60["W"] / 2, PLUG_Z - XT60["D"] / 2, PLUG_Z + XT60["D"] / 2)
-                   + U([along((XO + 0.2, PLUG_Y + s * 3.6, PLUG_Z), (-1, 0, 0), 0.0, XT60["tabs"], 1.8, 16) for s in (1, -1)]))
+    M["xt60"] = tm(box(XO + 0.3, XO + 0.3 + XT60["body"], PLUG_Y - XT60["W"] / 2, PLUG_Y + XT60["W"] / 2, PLUG_Z - XT60["D"] / 2, PLUG_Z + XT60["D"] / 2)
+                   + U([along((XO + 0.3, PLUG_Y + s * 3.6, PLUG_Z), (-1, 0, 0), 0.0, XT60["tabs"], 1.8, 16) for s in (1, -1)]))
     M["cage_rods"] = rods_mesh(S)
     for k in NODE_PARTS:
         M[f"node_{k.lower()}"] = tm(node_body(k, S))
+    hf = os.path.join(ROOT, "parts", "scout_v5_horn", "part.stl")                 # the SG90's horn: parts/scout_v5_head_frame/make.py draws it
+    if os.path.exists(hf):
+        M["horn"] = trimesh.load(hf, force="mesh")
     for nm, m in M.items():
         d = os.path.join(ROOT, "parts", f"scout_v5_{nm}"); os.makedirs(d, exist_ok=True)
+        if nm == "horn":
+            continue
         if os.path.exists(os.path.join(d, "make.py")):                              # a drawn part: its part.stl is its own
             M[nm] = trimesh.load(os.path.join(d, "part.stl"), force="mesh"); continue
         m.export(os.path.join(d, "part.stl"))
@@ -508,13 +512,13 @@ def write(S):
 
 ARTIFACT = "https://claude.ai/artifact/AqA1sXuqfs4APM6zRdf2iL"   # the Scout's artifact (Spark 1 Dec: "update the Scout Artifact once that new version comes out"): v5 is what it shows, v4's line no longer points at it
 A_SEARCH = "https://www.amazon.com/s?k="
-BOUGHT = {   # every bought part with an Amazon listing (Spark 29 Oct): an ASIN where the repo has one, a search where none is recorded (check the page before buying)
+BOUGHT = {   # every bought part with an Amazon listing (Spark 29 Oct): an ASIN each (the 6 x 4 tube, strap, M2 x 10 and G/flex found by search on 1 Dec, their pages not opened: check before buying)
     "motor": "on hand (EMAX ECO II 2004, from the Scout v3 / v4)", "prop": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack)",
     "camera": "https://www.amazon.com/dp/B0FLX58WKZ (Arducam 12MP autofocus USB, metal case; bought)", "servo": "https://www.amazon.com/dp/B0FGQ432JP (Miuzei SG90, 3 pack)",
-    "rod3": "https://www.amazon.com/dp/B09N91J1FC (carbon rod O3 x 500; on hand: check the length)", "tube6": A_SEARCH + "carbon+fiber+tube+6mm+4mm+500mm (6 x 4 carbon tube; no listing recorded: the Overseer cage's stock)",
-    "xt60": "https://www.amazon.com/dp/B0DZ288QD2 (ELFCULB Amass XT60W pairs, bought 10 Nov)", "strap": A_SEARCH + "lipo+battery+strap+16mm+200mm (hook-and-loop pack strap, 16 x 200; no listing recorded)",
-    "inserts": "https://www.amazon.com/dp/B0GYSWFVG7 (M2 / M2.5 / M3 heat-set insert kit)", "m2": A_SEARCH + "M2+x+10+socket+head+cap+screw (16 x M2 x 10: the motors)",
-    "resin": A_SEARCH + "west+system+g+flex+650 (G/flex 650, the sockets' resin; on hand from the Overseer cage)",
+    "rod3": "https://www.amazon.com/dp/B09N91J1FC (carbon rod O3 x 500; on hand: check the length)", "tube6": "https://www.amazon.com/dp/B0CTLJLDBH (4 x carbon tube 6 x 4 x 500, 3K roll wrapped, round; check the page before buying)",
+    "xt60": "https://www.amazon.com/dp/B0DZ288QD2 (ELFCULB Amass XT60W pairs, bought 10 Nov)", "strap": "https://www.amazon.com/dp/B01F7MEDW6 (Apex RC 3020, 5 x 16 x 200 rubberized hook-and-loop pack straps)",
+    "inserts": "https://www.amazon.com/dp/B0GYSWFVG7 (M2 / M2.5 / M3 heat-set insert kit)", "m2": "https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)",
+    "resin": "https://www.amazon.com/dp/B00BAFB8NM (West System G/flex 650-8, 2 x 4 oz: the sockets' resin; on hand from the Overseer cage: check)",
 }
 
 
@@ -537,7 +541,7 @@ def entries(M, S, rec):
         f"a {LID_T} PCTG plate on the walls' top, z {WALL_Z}..{WALL_Z + LID_T}: {Z_PROP - Z_SWEEP - WALL_Z - LID_T:.1f} under the props' swept band; with the tub it closes the box the arms root in (the Overseer's two plates); vents and screws with the drawn part", "PCTG", 0.45)
     add("keel", "keel: the battery tray under the floor, the flow sensor's land, the nose forks' sockets (CONCEPT envelope; next: make.py)", "structure", "battery", "#9fb4cc", g("keel"), "C",
         f"on 4 x M3 x 8 up into the chassis' inserts (the Overseer's tray on its base); the pack up from below between two {KEEL_W} walls, {FOAM:.0f} of foam over it, one 16 mm hook-and-loop strap through two slots and over the top plate; no latch; PCTG", "PCTG")
-    add("feet", "four TPU 95A feet on the keel's bottom corners (CONCEPT envelope)", "structure", "battery", "#30343a", abs(M["feet"].volume) * 1.21e-3, "C", f"soles at z {KEEL_Z0 - FOOT_T:.1f}, {NB_Z - 4.15 - (KEEL_Z0 - FOOT_T):.1f} under the nose node NB's collar", "TPU")
+    add("foot", "four TPU 95A feet glued under the keel's bottom corners (CONCEPT envelope)", "structure", "battery", "#30343a", abs(M["foot"].volume) * 1.21e-3, "C", f"soles at z {KEEL_Z0 - FOOT_T:.1f}, {NB_Z - 4.15 - (KEEL_Z0 - FOOT_T):.1f} under the nose node NB's collar", "TPU")
     add("pack", f"battery: 4S 1500 LiPo ({PACK['L']:.0f} x {PACK['W']:.0f} x {PACK['H']:.0f}, {PACK['m']:.0f} g) and its lead ({PACK['m_plug']:.0f} g E)", "bought", "battery", "#3a3f47", PACK["m"] + PACK["m_plug"], "P",
         f"on hand; centred at x {PACK_X} for the balance, its lead out the front end up to the plug on the nose wall; strap: {BOUGHT['strap']}")
     add("xt60", "the drone's plug: Amass XT60W-M in its pocket on the chassis' nose wall", "bought", "battery", "#e0b020", 4.0, "E",
@@ -548,6 +552,8 @@ def entries(M, S, rec):
         f"41.3 wide: rails round the case, the horn's arm (+y) and the idler's (-y) back to the axis; nods {NOD[0]:.0f}..+{NOD[1]:.0f} deg about ({AXIS[0]:.0f}, 0, {AXIS[2]:.0f}), stop lugs 3 past each end; PCTG", "PCTG")
     add("camera", "camera: Arducam 12MP autofocus USB in its metal case", "bought", "camera", "#1d5e3a", 45.0, "listing", f"{BOUGHT['camera']}; 36 square, 18 deep (E), lens ({AXIS[0] + CAM['back'] + CAM['depth'] + CAM['lens'][0]:.0f}, 0, 0) parked level; 61 x 50 deg, nothing of the drone in it over the whole nod; its USB lead back along the boom to the Radxa")
     add("servo", "tilt servo: SG90", "bought", "camera", "#2f3b45", 10.0, "listing", f"{BOUGHT['servo']}; its shaft on the tilt axis, direct drive; signal from the FC, 5 V from the UBEC")
+    if "horn" in M:
+        add("horn", "the SG90's single-arm horn and its centre screw (from its bag), screwed to the cradle's +y arm", "bought", "camera", "#2f3b45", 0.4, "E", "on the SG90's spline; two of its small screws from outside through the arm's slot into its outer holes")
     add("boom", f"head boom: 6 x 4 carbon tube, {BOOM['x1'] - BOOM['x0']:.1f} long", "bought", "camera", "#2b2b2b", (BOOM["x1"] - BOOM["x0"]) * 0.024, "E",
         f"{BOUGHT['tube6']}; bonded 15 deep in the chassis' nose wall and in the head frame (G/flex); hand calc: 35 g on the 70 g head 24 N at 55: 1320 N mm, 78 MPa (margin 23), first mode ~200 Hz")
     for k in range(1, 5):
@@ -566,6 +572,9 @@ def entries(M, S, rec):
         ms = members(k)
         add(f"node_{k.lower()}", f"cage node {k}: {len(ms)} sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)", "structure", "cage", "#eef2f5", g(f"node_{k.lower()}"), "C",
             "; ".join(f"{nm} bore 3.2 x {S[(k, nm)]['depth']:.1f}, wall {S[(k, nm)]['wall']:.2f}, floor {S[(k, nm)]['s0']:.1f} from the centre" for nm, _, _ in ms) + "; PCTG", "PCTG", 0.95)
+    for r in rows:                                                                 # a part with a make.py is the drawn prototype, not the envelope
+        if os.path.exists(os.path.join(ROOT, "parts", r["id"], "make.py")):
+            r["name"] = re.sub(r" ?\((CONCEPT envelope|drawn; CONCEPT)[^)]*\)", f" (drawn prototype, parts/{r['id']}/make.py)", r["name"]); r["version"] = "prototype 1 Dec"
     return rows
 
 
@@ -601,8 +610,7 @@ def appendix(S, rec, chk, mass, cg, core):
             s = S[(k, nm)]
             h.append(f"<tr><td>{k}{' (printed: ' + PRINTED[k][9:] + ')' if k in PRINTED else ''}</td><td>{nm}</td><td>{s['axial']:.0f}</td><td>{s['side']:.0f}</td><td>{s['moment']:.0f}</td><td>{s['depth']:.1f}</td><td>{s['wall']:.2f}</td><td>{s['s0']:.1f}</td>"
                      + "".join(f"<td class='{'bad' if s[q] > 1 else ''}'>{s[q]:.2f}</td>" for q in ("bond", "bear", "collar")) + "</tr>")
-    h.append("</table><p>Next (PROTOTYPE): each printed part a drawn make.py: the chassis with its motor pads, the lid, the keel, the head frame and cradle from the 29 Nov compact head, the 17 nodes with their resin ports, pockets and crowns; "
-             "then the assembly paths and a tool to every fastener.</p></div>")
+    h.append("</table></div>")
     open(os.path.join(ROOT, "systems", "scout_v5.appendix.html"), "w").write("\n".join(h) + "\n")
 
 
@@ -644,21 +652,24 @@ if __name__ == "__main__":
     F = os.path.join(ROOT, "systems", "scout_v5.assembly.json")
     old = json.load(open(F)) if os.path.exists(F) else {}
     lo = np.min([m.bounds[0] for m in M.values()], 0); hi = np.max([m.bounds[1] for m in M.values()], 0)
-    printed_g = sum(r["mass_g"] for r in rows if r.get("material") in ("PCTG", "TPU"))
+    printed_g = sum(r["mass_g"] for r in rows if r.get("material") in ("PCTG", "TPU")); off = round(float(-lo[2]), 1)
     a = dict(name="Scout v5", title="Scout v5", artifact=old.get("artifact") or ARTIFACT, machine="scout_v5", order=-1, readme_view="iso", appendix="systems/scout_v5.appendix.html",
-             views={"head": [[215.0, -95.0, 35.0], [118.0, 0.0, -6.0]], "under": [[150.0, -200.0, -190.0], [0.0, 0.0, -15.0]], "body": [[60.0, -150.0, 120.0], [-10.0, 0.0, 5.0]]},
+             views={"head": [[225.0, -100.0, 40.0 + off], [116.0, 0.0, -6.0 + off]], "under": [[150.0, -200.0, -190.0 + off], [0.0, 0.0, -15.0 + off]], "body": [[60.0, -150.0, 120.0 + off], [-10.0, 0.0, 5.0 + off]]},   # the page sets the drone's lowest point on its grid: z + off
              note=f"Scout v5 CONCEPT layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; "
-                  f"a plain plug in a small holder, no latch): {lo[0]:.0f}..{hi[0]:.0f} x {lo[1]:.0f}..{hi[1]:.0f} x {lo[2]:.0f}..{hi[2]:.0f} mm, ~{mass:.0f} g (E; printed {printed_g:.0f} g as envelopes: the drawn parts are lighter), "
-                  f"CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}). The printed parts on this page are concept envelopes: none is print-ready until its make.py is drawn and the assembly check passes. tools/scout_v5_shape.py",
+                  f"a plain plug in a small holder, no latch): {lo[0]:.0f}..{hi[0]:.0f} x {lo[1]:.0f}..{hi[1]:.0f} x {lo[2]:.0f}..{hi[2]:.0f} mm, ~{mass:.0f} g (E; printed {printed_g:.0f} g), "
+                  f"CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
              mass_budget_g=None, parts=rows)
-    a["assembly"] = old.get("assembly") or dict(
+    a["assembly"] = dict(                                                          # this tool's own: the paths, fasteners and order are tools/scout_v5_fit.py's
         fit_tol_mm3=0.5, generate=["tools/scout_v5_fit.py:generate"],
-        note="1 Dec, CONCEPT: interference between every pair, each rod end and the boom out of its socket, the head's nod. The printed parts are envelopes: the boards', the pack's, the plug's, "
-             "the lid's and the keel's paths and a tool to every fastener come with the drawn parts (tools/scout_v5_fit.py).",
-        fixed=[dict(part="scout_v5_camera", to="scout_v5_cradle", how="slid into the cradle from the front, its own two side screws through the rails' slots", why="it nods with the cradle (the 29 Nov head's step 3; its own path comes with the drawn cradle)")],
-        contacts=[], mates=[dict(a="scout_v5_cradle", b="scout_v5_head_frame", fit="mate", why="the cradle turns about the SG90's axis beside the saddle")], paths=[])
+        note="1 Dec: interference between every pair; every part's way in, in the build's order; a tool or a finger to every fastener; the head's nod; the pack and its plug with the whole drone built (tools/scout_v5_fit.py).",
+        fixed=[dict(part="scout_v5_horn", to="scout_v5_servo", how="its own centre screw, on the bench", why="the horn goes on the SG90's spline before the SG90 goes into the saddle", order=23),
+               dict(part="scout_v5_horn", to="scout_v5_cradle", how="two of its small screws through the cradle's +y arm", why="it turns with the cradle from then on", order=28),
+               dict(part="scout_v5_foot", to="scout_v5_keel", how="CA glue under the keel's four corners", why="TPU pads, no fastener", order=31)],
+        contacts=[dict(a="scout_v5_chassis", b="scout_v5_fc", allow_mm3=280.0, why="the FC's mesh draws its own 4 mm standoffs at its four corners; the chassis' posts stand where they are (the board sits on grommets on the posts)"),
+                  dict(a="scout_v5_horn", b="scout_v5_servo", allow_mm3=2.0, why="the horn's hub on the SG90's spline, 0.25 off the case on the spline's shoulder (the spline itself not drawn)")],
+        mates=[dict(a="scout_v5_cradle", b="scout_v5_head_frame", fit="mate", why="the cradle turns about the SG90's axis beside the saddle")], paths=[])
     open(F, "w").write(json.dumps(a, indent=0, ensure_ascii=False) + "\n")
-    print(f"  mass            ~{mass:.0f} g all up (E): printed {printed_g:.0f} (envelopes), rods {next(r['mass_g'] for r in rows if r['id'].endswith('cage_rods')):.0f}; core {core[0]:.0f} g")
+    print(f"  mass            ~{mass:.0f} g all up (E): printed {printed_g:.0f}, rods {next(r['mass_g'] for r in rows if r['id'].endswith('cage_rods')):.0f}; core {core[0]:.0f} g")
     print(f"  balance         CG ({cg[0]:+.2f}, {cg[1]:+.2f}, {cg[2]:.1f}); the thrust centre (0, 0): {math.hypot(cg[0], cg[1]):.2f} off (move PACK_X)")
     for r in sorted(rows, key=lambda r: -r["mass_g"])[:10]:
         print(f"    {r['mass_g']:6.1f} g  {r['name'][:80]}")

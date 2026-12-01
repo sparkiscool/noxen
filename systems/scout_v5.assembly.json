@@ -9,55 +9,55 @@
 "views": {
 "head": [
 [
-215.0,
--95.0,
-35.0
+225.0,
+-100.0,
+91.7
 ],
 [
-118.0,
+116.0,
 0.0,
--6.0
+45.7
 ]
 ],
 "under": [
 [
 150.0,
 -200.0,
--190.0
+-138.3
 ],
 [
 0.0,
 0.0,
--15.0
+36.7
 ]
 ],
 "body": [
 [
 60.0,
 -150.0,
-120.0
+171.7
 ],
 [
 -10.0,
 0.0,
-5.0
+56.7
 ]
 ]
 },
-"note": "Scout v5 CONCEPT layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -159..160 x -159..159 x -52..49 mm, ~622 g (E; printed 230 g as envelopes: the drawn parts are lighter), CG (+0.5, +0.1, -0.4). The printed parts on this page are concept envelopes: none is print-ready until its make.py is drawn and the assembly check passes. tools/scout_v5_shape.py",
+"note": "Scout v5 CONCEPT layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -159..160 x -159..159 x -52..49 mm, ~622 g (E; printed 229 g), CG (+0.4, +0.2, -0.4). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
 "mass_budget_g": null,
 "parts": [
 {
 "id": "scout_v5_chassis",
-"name": "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (CONCEPT envelope; next: parts/scout_v5_chassis/make.py)",
+"name": "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (drawn prototype, parts/scout_v5_chassis/make.py)",
 "role": "structure",
 "group": "frame",
 "color": "#d9d2c3",
 "mesh": "parts/scout_v5_chassis/part.stl",
-"mass_g": 91.8,
+"mass_g": 98.0,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "one flat PCTG print inside the A1 mini's 180, floor down: floor 2.0, walls 2.4 to z 15.2; arms 16 x 8 at the root to solid O30 x 7 pads with their rims run tangent into the arm (no lone bosses), 4 x M2 x 10 up into each 2004; hand calc: handling 50 N on a pad margin 2.6, thrust + 35 g with the 0.25 fatigue knock-down margin 2.3; the 6 fork sockets and the mast's 4 at z 5.0 / 9.0, the boom's 6.2 socket and the XT60's pocket block on the nose wall, 4 M3 insert bosses for the keel; the FC's and the Radxa's posts and the lid's screws come with the drawn part",
 "material": "PCTG",
@@ -65,15 +65,15 @@
 },
 {
 "id": "scout_v5_lid",
-"name": "lid: the cover over the electronics (CONCEPT envelope; next: make.py)",
+"name": "lid: the cover over the electronics (drawn prototype, parts/scout_v5_lid/make.py)",
 "role": "structure",
 "group": "frame",
 "color": "#c9d6e2",
 "mesh": "parts/scout_v5_lid/part.stl",
-"mass_g": 15.1,
+"mass_g": 13.5,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "a 2.0 PCTG plate on the walls' top, z 15.2..17.2: 5.0 under the props' swept band; with the tub it closes the box the arms root in (the Overseer's two plates); vents and screws with the drawn part",
 "material": "PCTG",
@@ -81,30 +81,30 @@
 },
 {
 "id": "scout_v5_keel",
-"name": "keel: the battery tray under the floor, the flow sensor's land, the nose forks' sockets (CONCEPT envelope; next: make.py)",
+"name": "keel: the battery tray under the floor, the flow sensor's land, the nose forks' sockets (drawn prototype, parts/scout_v5_keel/make.py)",
 "role": "structure",
 "group": "battery",
 "color": "#9fb4cc",
 "mesh": "parts/scout_v5_keel/part.stl",
-"mass_g": 38.7,
+"mass_g": 37.9,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "on 4 x M3 x 8 up into the chassis' inserts (the Overseer's tray on its base); the pack up from below between two 2.4 walls, 2 of foam over it, one 16 mm hook-and-loop strap through two slots and over the top plate; no latch; PCTG",
 "material": "PCTG"
 },
 {
-"id": "scout_v5_feet",
-"name": "four TPU 95A feet on the keel's bottom corners (CONCEPT envelope)",
+"id": "scout_v5_foot",
+"name": "four TPU 95A feet glued under the keel's bottom corners (drawn prototype, parts/scout_v5_foot/make.py)",
 "role": "structure",
 "group": "battery",
 "color": "#30343a",
-"mesh": "parts/scout_v5_feet/part.stl",
-"mass_g": 2.8,
+"mesh": "parts/scout_v5_foot/part.stl",
+"mass_g": 3.0,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "soles at z -51.7, 3.6 under the nose node NB's collar",
 "material": "TPU"
@@ -121,7 +121,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; centred at x -46.0 for the balance, its lead out the front end up to the plug on the nose wall; strap: https://www.amazon.com/s?k=lipo+battery+strap+16mm+200mm (hook-and-loop pack strap, 16 x 200; no listing recorded)"
+"note": "on hand; centred at x -46.0 for the balance, its lead out the front end up to the plug on the nose wall; strap: https://www.amazon.com/dp/B01F7MEDW6 (Apex RC 3020, 5 x 16 x 200 rubberized hook-and-loop pack straps)"
 },
 {
 "id": "scout_v5_xt60",
@@ -139,30 +139,30 @@
 },
 {
 "id": "scout_v5_head_frame",
-"name": "head frame: the SG90's saddle and the boom's socket (CONCEPT envelope; next: make.py from the 29 Nov compact head)",
+"name": "head frame: the SG90's saddle and the boom's socket (drawn prototype, parts/scout_v5_head_frame/make.py)",
 "role": "structure",
 "group": "camera",
 "color": "#56606a",
 "mesh": "parts/scout_v5_head_frame/part.stl",
-"mass_g": 17.5,
+"mass_g": 14.6,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "the saddle of parts/scout_v4_head_frame (29 Nov, uncommitted compact head: SG90 behind the camera, its lower tab in a slot, one self-tapper, the two hard-stop lugs, the lead's relief) on a 6.2 x 15 socket for the boom instead of the blades' clip; PCTG",
 "material": "PCTG"
 },
 {
 "id": "scout_v5_cradle",
-"name": "camera cradle (CONCEPT envelope; next: make.py from the 29 Nov cradle)",
+"name": "camera cradle (drawn prototype, parts/scout_v5_cradle/make.py)",
 "role": "structure",
 "group": "camera",
 "color": "#3c6e57",
 "mesh": "parts/scout_v5_cradle/part.stl",
-"mass_g": 8.7,
+"mass_g": 10.0,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "41.3 wide: rails round the case, the horn's arm (+y) and the idler's (-y) back to the axis; nods -20..+45 deg about (114, 0, -8), stop lugs 3 past each end; PCTG",
 "material": "PCTG"
@@ -179,7 +179,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B0FLX58WKZ (Arducam 12MP autofocus USB, metal case; bought); 36 square, 18 deep (E), lens (149, 0, 0) parked level; 61 x 50 deg, nothing of the drone in it over the whole nod; its USB lead back along the boom to the Radxa"
+"note": "https://www.amazon.com/dp/B0FLX58WKZ (Arducam 12MP autofocus USB, metal case; bought); 36 square, 18 deep (E), lens (148, 0, 0) parked level; 61 x 50 deg, nothing of the drone in it over the whole nod; its USB lead back along the boom to the Radxa"
 },
 {
 "id": "scout_v5_servo",
@@ -196,6 +196,20 @@
 "note": "https://www.amazon.com/dp/B0FGQ432JP (Miuzei SG90, 3 pack); its shaft on the tilt axis, direct drive; signal from the FC, 5 V from the UBEC"
 },
 {
+"id": "scout_v5_horn",
+"name": "the SG90's single-arm horn and its centre screw (from its bag), screwed to the cradle's +y arm",
+"role": "bought",
+"group": "camera",
+"color": "#2f3b45",
+"mesh": "parts/scout_v5_horn/part.stl",
+"mass_g": 0.4,
+"tag": "E",
+"owner": "scout v5",
+"version": "concept 1 Dec",
+"source": "tools/scout_v5_shape.py",
+"note": "on the SG90's spline; two of its small screws from outside through the arm's slot into its outer holes"
+},
+{
 "id": "scout_v5_boom",
 "name": "head boom: 6 x 4 carbon tube, 65.6 long",
 "role": "bought",
@@ -207,7 +221,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/s?k=carbon+fiber+tube+6mm+4mm+500mm (6 x 4 carbon tube; no listing recorded: the Overseer cage's stock); bonded 15 deep in the chassis' nose wall and in the head frame (G/flex); hand calc: 35 g on the 70 g head 24 N at 55: 1320 N mm, 78 MPa (margin 23), first mode ~200 Hz"
+"note": "https://www.amazon.com/dp/B0CTLJLDBH (4 x carbon tube 6 x 4 x 500, 3K roll wrapped, round; check the page before buying); bonded 15 deep in the chassis' nose wall and in the head frame (G/flex); hand calc: 35 g on the 70 g head 24 N at 55: 1320 N mm, 78 MPa (margin 23), first mode ~200 Hz"
 },
 {
 "id": "scout_v5_motor_1",
@@ -221,7 +235,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/s?k=M2+x+10+socket+head+cap+screw (16 x M2 x 10: the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
 },
 {
 "id": "scout_v5_prop_1",
@@ -264,7 +278,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/s?k=M2+x+10+socket+head+cap+screw (16 x M2 x 10: the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
 },
 {
 "id": "scout_v5_prop_2",
@@ -307,7 +321,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/s?k=M2+x+10+socket+head+cap+screw (16 x M2 x 10: the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
 },
 {
 "id": "scout_v5_prop_3",
@@ -350,7 +364,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/s?k=M2+x+10+socket+head+cap+screw (16 x M2 x 10: the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
 },
 {
 "id": "scout_v5_prop_4",
@@ -463,35 +477,35 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B09N91J1FC (carbon rod O3 x 500; on hand: check the length); resin https://www.amazon.com/s?k=west+system+g+flex+650 (G/flex 650, the sockets' resin; on hand from the Overseer cage); ring at z 44 (flats 155, open at the nose and tail), flat roof, side fans and tail V to bottom nodes at z -6.0, the nose V to NB at z -44.0; forks to the chassis' 6 sockets and the keel's 2, the mast's four legs from the chassis to RM; the cut list is in the appendix"
+"note": "https://www.amazon.com/dp/B09N91J1FC (carbon rod O3 x 500; on hand: check the length); resin https://www.amazon.com/dp/B00BAFB8NM (West System G/flex 650-8, 2 x 4 oz: the sockets' resin; on hand from the Overseer cage: check); ring at z 44 (flats 155, open at the nose and tail), flat roof, side fans and tail V to bottom nodes at z -6.0, the nose V to NB at z -44.0; forks to the chassis' 6 sockets and the keel's 2, the mast's four legs from the chassis to RM; the cut list is in the appendix"
 },
 {
 "id": "scout_v5_node_r0",
-"name": "cage node R0: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node R0: 3 sockets (drawn prototype, parts/scout_v5_node_r0/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_r0/part.stl",
-"mass_g": 3.1,
+"mass_g": 3.0,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "R0-P1 bore 3.2 x 7.5, wall 3.50, floor 4.5 from the centre; RF-R0 bore 3.2 x 7.0, wall 3.20, floor 8.5 from the centre; NB-R0 bore 3.2 x 7.0, wall 2.55, floor 8.5 from the centre; PCTG",
+"note": "R0-P1 bore 3.2 x 7.5, wall 3.50, floor 4.5 from the centre; RF-R0 bore 3.2 x 7.0, wall 3.25, floor 8.5 from the centre; NB-R0 bore 3.2 x 7.0, wall 2.55, floor 8.5 from the centre; PCTG",
 "material": "PCTG",
 "opacity": 0.95
 },
 {
 "id": "scout_v5_node_p1",
-"name": "cage node P1: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node P1: 3 sockets (drawn prototype, parts/scout_v5_node_p1/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p1/part.stl",
-"mass_g": 3.5,
+"mass_g": 3.3,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "R0-P1 bore 3.2 x 7.5, wall 3.50, floor 4.5 from the centre; RS0-P1 bore 3.2 x 7.0, wall 2.65, floor 12.5 from the centre; S0-P1 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; PCTG",
 "material": "PCTG",
@@ -499,15 +513,15 @@
 },
 {
 "id": "scout_v5_node_p2",
-"name": "cage node P2: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node P2: 3 sockets (drawn prototype, parts/scout_v5_node_p2/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p2/part.stl",
-"mass_g": 2.9,
+"mass_g": 2.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "P2-P3 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RS0-P2 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; S0-P2 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; PCTG",
 "material": "PCTG",
@@ -515,15 +529,15 @@
 },
 {
 "id": "scout_v5_node_p3",
-"name": "cage node P3: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node P3: 3 sockets (drawn prototype, parts/scout_v5_node_p3/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p3/part.stl",
-"mass_g": 2.9,
+"mass_g": 2.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "P2-P3 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RB-P3 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; TB-P3 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; PCTG",
 "material": "PCTG",
@@ -531,15 +545,15 @@
 },
 {
 "id": "scout_v5_node_p4",
-"name": "cage node P4: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node P4: 3 sockets (drawn prototype, parts/scout_v5_node_p4/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p4/part.stl",
-"mass_g": 2.9,
+"mass_g": 2.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "P4-P5 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RB-P4 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; TB-P4 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; PCTG",
 "material": "PCTG",
@@ -547,15 +561,15 @@
 },
 {
 "id": "scout_v5_node_p5",
-"name": "cage node P5: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node P5: 3 sockets (drawn prototype, parts/scout_v5_node_p5/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p5/part.stl",
-"mass_g": 2.9,
+"mass_g": 2.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "P4-P5 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RS1-P5 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; S1-P5 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; PCTG",
 "material": "PCTG",
@@ -563,15 +577,15 @@
 },
 {
 "id": "scout_v5_node_p6",
-"name": "cage node P6: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node P6: 3 sockets (drawn prototype, parts/scout_v5_node_p6/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p6/part.stl",
-"mass_g": 3.5,
+"mass_g": 3.3,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "P6-R7 bore 3.2 x 7.5, wall 3.50, floor 4.5 from the centre; RS1-P6 bore 3.2 x 7.0, wall 2.65, floor 12.5 from the centre; S1-P6 bore 3.2 x 7.0, wall 2.55, floor 12.5 from the centre; PCTG",
 "material": "PCTG",
@@ -579,15 +593,15 @@
 },
 {
 "id": "scout_v5_node_r7",
-"name": "cage node R7: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node R7: 3 sockets (drawn prototype, parts/scout_v5_node_r7/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_r7/part.stl",
-"mass_g": 3.1,
+"mass_g": 3.0,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "P6-R7 bore 3.2 x 7.5, wall 3.50, floor 4.5 from the centre; RF-R7 bore 3.2 x 7.0, wall 3.20, floor 8.5 from the centre; NB-R7 bore 3.2 x 7.0, wall 2.55, floor 8.5 from the centre; PCTG",
 "material": "PCTG",
@@ -595,31 +609,31 @@
 },
 {
 "id": "scout_v5_node_rf",
-"name": "cage node RF: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node RF: 3 sockets (drawn prototype, parts/scout_v5_node_rf/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_rf/part.stl",
-"mass_g": 2.3,
+"mass_g": 2.2,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "RF-R0 bore 3.2 x 7.0, wall 3.05, floor 4.5 from the centre; RF-R7 bore 3.2 x 7.0, wall 3.05, floor 4.5 from the centre; RF-RM bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; PCTG",
+"note": "RF-R0 bore 3.2 x 7.0, wall 3.10, floor 4.5 from the centre; RF-R7 bore 3.2 x 7.0, wall 3.10, floor 4.5 from the centre; RF-RM bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; PCTG",
 "material": "PCTG",
 "opacity": 0.95
 },
 {
 "id": "scout_v5_node_rm",
-"name": "cage node RM: 8 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node RM: 8 sockets (drawn prototype, parts/scout_v5_node_rm/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_rm/part.stl",
-"mass_g": 6.7,
+"mass_g": 6.3,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "RF-RM bore 3.2 x 7.0, wall 2.55, floor 5.0 from the centre; RM-RB bore 3.2 x 7.0, wall 2.55, floor 5.0 from the centre; RM-RS0 bore 3.2 x 7.0, wall 2.55, floor 7.5 from the centre; RM-RS1 bore 3.2 x 7.0, wall 2.55, floor 7.5 from the centre; MA0-RM bore 3.2 x 7.0, wall 2.55, floor 10.5 from the centre; MA1-RM bore 3.2 x 7.0, wall 2.55, floor 10.5 from the centre; MA2-RM bore 3.2 x 7.0, wall 2.55, floor 10.5 from the centre; MA3-RM bore 3.2 x 7.0, wall 2.55, floor 10.5 from the centre; PCTG",
 "material": "PCTG",
@@ -627,15 +641,15 @@
 },
 {
 "id": "scout_v5_node_rb",
-"name": "cage node RB: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node RB: 3 sockets (drawn prototype, parts/scout_v5_node_rb/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_rb/part.stl",
-"mass_g": 2.0,
+"mass_g": 1.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "RM-RB bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RB-P3 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RB-P4 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; PCTG",
 "material": "PCTG",
@@ -643,15 +657,15 @@
 },
 {
 "id": "scout_v5_node_rs0",
-"name": "cage node RS0: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node RS0: 3 sockets (drawn prototype, parts/scout_v5_node_rs0/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_rs0/part.stl",
-"mass_g": 2.0,
+"mass_g": 1.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "RM-RS0 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RS0-P1 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RS0-P2 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; PCTG",
 "material": "PCTG",
@@ -659,15 +673,15 @@
 },
 {
 "id": "scout_v5_node_rs1",
-"name": "cage node RS1: 3 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node RS1: 3 sockets (drawn prototype, parts/scout_v5_node_rs1/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_rs1/part.stl",
-"mass_g": 2.0,
+"mass_g": 1.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "RM-RS1 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RS1-P5 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; RS1-P6 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; PCTG",
 "material": "PCTG",
@@ -675,15 +689,15 @@
 },
 {
 "id": "scout_v5_node_tb",
-"name": "cage node TB: 4 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node TB: 4 sockets (drawn prototype, parts/scout_v5_node_tb/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_tb/part.stl",
-"mass_g": 3.0,
+"mass_g": 2.8,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "TB-P3 bore 3.2 x 7.0, wall 2.55, floor 5.5 from the centre; TB-P4 bore 3.2 x 7.0, wall 2.55, floor 5.5 from the centre; BT0-TB bore 3.2 x 7.0, wall 2.55, floor 8.5 from the centre; BT1-TB bore 3.2 x 7.0, wall 2.55, floor 8.5 from the centre; PCTG",
 "material": "PCTG",
@@ -691,15 +705,15 @@
 },
 {
 "id": "scout_v5_node_s0",
-"name": "cage node S0: 4 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node S0: 4 sockets (drawn prototype, parts/scout_v5_node_s0/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_s0/part.stl",
-"mass_g": 4.1,
+"mass_g": 3.9,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "S0-P1 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; S0-P2 bore 3.2 x 7.0, wall 2.55, floor 5.5 from the centre; SA0-S0 bore 3.2 x 7.0, wall 2.55, floor 16.0 from the centre; SB0-S0 bore 3.2 x 7.0, wall 2.55, floor 16.0 from the centre; PCTG",
 "material": "PCTG",
@@ -707,15 +721,15 @@
 },
 {
 "id": "scout_v5_node_s1",
-"name": "cage node S1: 4 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node S1: 4 sockets (drawn prototype, parts/scout_v5_node_s1/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_s1/part.stl",
-"mass_g": 4.1,
+"mass_g": 3.9,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "S1-P6 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; S1-P5 bore 3.2 x 7.0, wall 2.55, floor 5.5 from the centre; SA1-S1 bore 3.2 x 7.0, wall 2.55, floor 16.0 from the centre; SB1-S1 bore 3.2 x 7.0, wall 2.55, floor 16.0 from the centre; PCTG",
 "material": "PCTG",
@@ -723,15 +737,15 @@
 },
 {
 "id": "scout_v5_node_nb",
-"name": "cage node NB: 4 sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)",
+"name": "cage node NB: 4 sockets (drawn prototype, parts/scout_v5_node_nb/make.py)",
 "role": "structure",
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_nb/part.stl",
-"mass_g": 4.1,
+"mass_g": 3.9,
 "tag": "C",
 "owner": "scout v5",
-"version": "concept 1 Dec",
+"version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
 "note": "NB-R0 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; NB-R7 bore 3.2 x 7.0, wall 2.55, floor 4.5 from the centre; BN0-NB bore 3.2 x 7.0, wall 2.55, floor 17.5 from the centre; BN1-NB bore 3.2 x 7.0, wall 2.55, floor 17.5 from the centre; PCTG",
 "material": "PCTG",
@@ -743,16 +757,44 @@
 "generate": [
 "tools/scout_v5_fit.py:generate"
 ],
-"note": "1 Dec, CONCEPT: interference between every pair, each rod end and the boom out of its socket, the head's nod. The printed parts are envelopes: the boards', the pack's, the plug's, the lid's and the keel's paths and a tool to every fastener come with the drawn parts (tools/scout_v5_fit.py).",
+"note": "1 Dec: interference between every pair; every part's way in, in the build's order; a tool or a finger to every fastener; the head's nod; the pack and its plug with the whole drone built (tools/scout_v5_fit.py).",
 "fixed": [
 {
-"part": "scout_v5_camera",
+"part": "scout_v5_horn",
+"to": "scout_v5_servo",
+"how": "its own centre screw, on the bench",
+"why": "the horn goes on the SG90's spline before the SG90 goes into the saddle",
+"order": 23
+},
+{
+"part": "scout_v5_horn",
 "to": "scout_v5_cradle",
-"how": "slid into the cradle from the front, its own two side screws through the rails' slots",
-"why": "it nods with the cradle (the 29 Nov head's step 3; its own path comes with the drawn cradle)"
+"how": "two of its small screws through the cradle's +y arm",
+"why": "it turns with the cradle from then on",
+"order": 28
+},
+{
+"part": "scout_v5_foot",
+"to": "scout_v5_keel",
+"how": "CA glue under the keel's four corners",
+"why": "TPU pads, no fastener",
+"order": 31
 }
 ],
-"contacts": [],
+"contacts": [
+{
+"a": "scout_v5_chassis",
+"b": "scout_v5_fc",
+"allow_mm3": 280.0,
+"why": "the FC's mesh draws its own 4 mm standoffs at its four corners; the chassis' posts stand where they are (the board sits on grommets on the posts)"
+},
+{
+"a": "scout_v5_horn",
+"b": "scout_v5_servo",
+"allow_mm3": 2.0,
+"why": "the horn's hub on the SG90's spline, 0.25 off the case on the spline's shoulder (the spline itself not drawn)"
+}
+],
 "mates": [
 {
 "a": "scout_v5_cradle",

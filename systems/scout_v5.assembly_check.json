@@ -85,11 +85,11 @@
   }
  ],
  "grow_mm": 0.1,
- "parts_checked": 46,
+ "parts_checked": 47,
  "printed": [
   "scout_v5_chassis",
   "scout_v5_cradle",
-  "scout_v5_feet",
+  "scout_v5_foot",
   "scout_v5_head_frame",
   "scout_v5_keel",
   "scout_v5_lid",
@@ -113,6 +113,72 @@
  ],
  "skipped": [],
  "pairs": [
+  {
+   "a": "scout_v5_chassis",
+   "b": "scout_v5_fc",
+   "mm3": 273.43,
+   "limit_mm3": 280.0,
+   "contact": "the FC's mesh draws its own 4 mm standoffs at its four corners; the chassis' posts stand where they are (the board sits on grommets on the posts)",
+   "ok": true,
+   "pieces": [
+    {
+     "mm3": 68.37,
+     "at": [
+      -12.8,
+      -12.8,
+      5.7
+     ],
+     "extent_mm": [
+      7.2,
+      7.2,
+      6.4
+     ],
+     "depth_mm": 6.4
+    },
+    {
+     "mm3": 68.35,
+     "at": [
+      -12.8,
+      12.8,
+      5.7
+     ],
+     "extent_mm": [
+      7.2,
+      7.2,
+      6.4
+     ],
+     "depth_mm": 6.4
+    },
+    {
+     "mm3": 68.35,
+     "at": [
+      12.8,
+      -12.8,
+      5.7
+     ],
+     "extent_mm": [
+      7.2,
+      7.2,
+      6.4
+     ],
+     "depth_mm": 6.4
+    },
+    {
+     "mm3": 68.35,
+     "at": [
+      12.8,
+      12.8,
+      5.7
+     ],
+     "extent_mm": [
+      7.2,
+      7.2,
+      6.4
+     ],
+     "depth_mm": 6.4
+    }
+   ]
+  },
   {
    "a": "scout_v5_chassis",
    "b": "scout_v5_motor_1",
@@ -144,6 +210,14 @@
    "limit_mm3": 0.5,
    "contact": null,
    "ok": true
+  },
+  {
+   "a": "scout_v5_horn",
+   "b": "scout_v5_servo",
+   "mm3": 0.0,
+   "limit_mm3": 2.0,
+   "contact": "the horn's hub on the SG90's spline, 0.25 off the case on the spline's shoulder (the spline itself not drawn)",
+   "ok": true
   }
  ],
  "mates": [
@@ -152,13 +226,220 @@
    "b": "scout_v5_head_frame",
    "fit": "mate",
    "need_mm": 0.2,
-   "gap_mm": 2.0,
+   "gap_mm": 0.5,
    "overlap_mm3": 0.0,
    "ok": true,
    "why": "the cradle turns about the SG90's axis beside the saddle"
   }
  ],
  "paths": [
+  {
+   "name": "xt60 down from above",
+   "part": "scout_v5_xt60",
+   "order": 5,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 29,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 14
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the XT60W-M dropped into its pocket from above, its tabs and leads down the wall's slot; epoxied"
+  },
+  {
+   "name": "motor_1 down from above",
+   "part": "scout_v5_motor_1",
+   "order": 6,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 21,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 10
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the 2004 down on its pad"
+  },
+  {
+   "name": "motor_2 down from above",
+   "part": "scout_v5_motor_2",
+   "order": 6,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 21,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 10
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the 2004 down on its pad"
+  },
+  {
+   "name": "motor_3 down from above",
+   "part": "scout_v5_motor_3",
+   "order": 6,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 21,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 10
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the 2004 down on its pad"
+  },
+  {
+   "name": "motor_4 down from above",
+   "part": "scout_v5_motor_4",
+   "order": 6,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 21,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 10
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the 2004 down on its pad"
+  },
+  {
+   "name": "xr2 down from above",
+   "part": "scout_v5_xr2",
+   "order": 8,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 31,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 15
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "flat on the floor on tape, before the Radxa goes over it"
+  },
+  {
+   "name": "ubec down from above",
+   "part": "scout_v5_ubec",
+   "order": 8,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 31,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 15
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "across the floor behind the FC on tape"
+  },
+  {
+   "name": "fc down from above",
+   "part": "scout_v5_fc",
+   "order": 10,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 41,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 20
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "down onto its 4 posts between the side walls"
+  },
+  {
+   "name": "radxa down from above",
+   "part": "scout_v5_radxa",
+   "order": 12,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 31,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 15
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "down onto its 4 posts, over the XR2"
+  },
   {
    "name": "boom out of the chassis' nose wall",
    "part": "scout_v5_boom",
@@ -204,6 +485,146 @@
    "tight": [],
    "ok": true,
    "why": "the 6 x 4 tube's end out of its 6.2 x 15 socket along the tube"
+  },
+  {
+   "name": "SG90 (horn on) down into the head frame's saddle",
+   "part": "scout_v5_servo",
+   "order": 24,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 61,
+   "move": {
+    "out": [
+     0.174,
+     0.0,
+     0.985
+    ],
+    "length_mm": 30
+   },
+   "into": [
+    "scout_v5_head_frame"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "step 2 (parts/scout_v5_head_lib.py): lowered along its own long side, its lower tab into the floor's slot"
+  },
+  {
+   "name": "camera into the cradle (in hand)",
+   "part": "scout_v5_camera",
+   "order": 26,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 101,
+   "move": {
+    "out": [
+     1,
+     0,
+     0
+    ],
+    "length_mm": 50
+   },
+   "into": [
+    "scout_v5_cradle"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "step 3: the case slid in from the front until its back meets the rear lip, the cradle still off the head"
+  },
+  {
+   "name": "cradle lowered onto the horn",
+   "part": "scout_v5_cradle",
+   "order": 28,
+   "fit": "mate",
+   "gap_mm": 0.2,
+   "steps": 91,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 45
+   },
+   "into": [
+    "scout_v5_head_frame",
+    "scout_v5_horn",
+    "scout_v5_servo"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "step 4: the cradle with the camera at nod 0 lowered straight down, an arm each side of the SG90, the horn up its channel from the open bottom edge"
+  },
+  {
+   "name": "keel up from below",
+   "part": "scout_v5_keel",
+   "order": 30,
+   "fit": "mate",
+   "gap_mm": 0.2,
+   "steps": 41,
+   "move": {
+    "out": [
+     0,
+     0,
+     -1
+    ],
+    "length_mm": 20
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the keel up under the floor from below, its top plate on the floor"
+  },
+  {
+   "name": "flow up from below",
+   "part": "scout_v5_flow",
+   "order": 32,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 25,
+   "move": {
+    "out": [
+     0,
+     0,
+     -1
+    ],
+    "length_mm": 12
+   },
+   "into": [
+    "scout_v5_keel"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the flow sensor up under its tape land between the keel's walls"
+  },
+  {
+   "name": "lid down from above",
+   "part": "scout_v5_lid",
+   "order": 40,
+   "fit": "mate",
+   "gap_mm": 0.2,
+   "steps": 51,
+   "move": {
+    "out": [
+     0,
+     0,
+     1
+    ],
+    "length_mm": 25
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the lid down onto the walls' top, its three ears on the bosses (before the cage's rods)"
   },
   {
    "name": "rod R0-P1 out of R0",
@@ -1893,23 +2314,2238 @@
    "blocked_by": [],
    "tight": [],
    "ok": true,
-   "why": "the cradle and the camera about the SG90's axis over the whole nod, parked level: through the head frame, the boom, the cage's nose and the props"
+   "why": "the cradle, the camera and the horn about the SG90's axis over the whole nod, parked level: through the head frame, the boom, the cage's nose and the props"
+  },
+  {
+   "name": "pack up from below",
+   "part": "scout_v5_pack",
+   "order": 205,
+   "fit": "slide",
+   "gap_mm": 0.25,
+   "steps": 91,
+   "move": {
+    "out": [
+     0,
+     0,
+     -1
+    ],
+    "length_mm": 45
+   },
+   "into": [
+    "scout_v5_keel"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "every flight, the whole drone built: the pack up into the keel from below between the walls and the end lips, then the strap"
+  },
+  {
+   "name": "lid off aft between the mast's legs (service, the cage on)",
+   "part": "scout_v5_lid",
+   "order": 206,
+   "fit": "mate",
+   "gap_mm": 0.2,
+   "steps": 302,
+   "move": {
+    "moves": [
+     {
+      "out": [
+       0,
+       0,
+       1
+      ],
+      "length_mm": 0.4
+     },
+     {
+      "out": [
+       -1,
+       0,
+       0
+      ],
+      "length_mm": 150
+     }
+    ]
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "with the roof and the mast over it the lid lifts 0.4 off its screws' bosses and slides out aft, under the roof and over the tail fork"
   }
  ],
  "riders": [
+  {
+   "part": "scout_v5_horn",
+   "on": "scout_v5_servo",
+   "path": "SG90 (horn on) down into the head frame's saddle",
+   "ok": true,
+   "by": "fixed: its own centre screw, on the bench"
+  },
+  {
+   "part": "scout_v5_camera",
+   "on": "scout_v5_cradle",
+   "path": "cradle lowered onto the horn",
+   "ok": true,
+   "by": "its own path 'camera into the cradle (in hand)'"
+  },
   {
    "part": "scout_v5_camera",
    "on": "scout_v5_cradle",
    "path": "head nods -20..+45 deg",
    "ok": true,
-   "by": "fixed: slid into the cradle from the front, its own two side screws through the rails' slots"
+   "by": "its own path 'camera into the cradle (in hand)'"
+  },
+  {
+   "part": "scout_v5_horn",
+   "on": "scout_v5_cradle",
+   "path": "head nods -20..+45 deg",
+   "ok": true,
+   "by": "fixed: two of its small screws through the cradle's +y arm"
   }
  ],
- "fasteners": [],
+ "fasteners": [
+  {
+   "name": "FC post's M3 insert 1",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      12.75,
+      12.75,
+      8.9
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "FC post's M3 insert 2",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      12.75,
+      -12.75,
+      8.9
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "FC post's M3 insert 3",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -12.75,
+      12.75,
+      8.9
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "FC post's M3 insert 4",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -12.75,
+      -12.75,
+      8.9
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "keel boss's M3 insert 1",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      22.0,
+      12.0,
+      8.0
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "keel boss's M3 insert 2",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      22.0,
+      -12.0,
+      8.0
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "keel boss's M3 insert 3",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -52.0,
+      12.0,
+      8.0
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "keel boss's M3 insert 4",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -52.0,
+      -12.0,
+      8.0
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "Radxa post's M2.5 insert 1",
+   "part": "scout_v5_chassis",
+   "kind": "M2.5 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -66.4,
+      28.9,
+      9.46
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "Radxa post's M2.5 insert 2",
+   "part": "scout_v5_chassis",
+   "kind": "M2.5 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -66.4,
+      -28.9,
+      9.46
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "Radxa post's M2.5 insert 3",
+   "part": "scout_v5_chassis",
+   "kind": "M2.5 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -43.55,
+      28.9,
+      9.46
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "Radxa post's M2.5 insert 4",
+   "part": "scout_v5_chassis",
+   "kind": "M2.5 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -43.55,
+      -28.9,
+      9.46
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "motor 1 screw 1",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      68.3,
+      -80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 1 screw 2",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      68.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 1 screw 3",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      80.3,
+      -80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 1 screw 4",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      80.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 2 screw 1",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -80.3,
+      68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 2 screw 2",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -80.3,
+      80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 2 screw 3",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 2 screw 4",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 3 screw 1",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      68.3,
+      68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 3 screw 2",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      68.3,
+      80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 3 screw 3",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      80.3,
+      68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 3 screw 4",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      80.3,
+      80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 4 screw 1",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -80.3,
+      -80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 4 screw 2",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -80.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 4 screw 3",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      -80.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "motor 4 screw 4",
+   "part": "scout_v5_chassis",
+   "kind": "M2 cap",
+   "order": 6,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 10 up through the solid pad into the motor's base, the hex key from below"
+  },
+  {
+   "name": "FC screw 1",
+   "part": "scout_v5_fc",
+   "kind": "M3 cap",
+   "order": 10,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      12.75,
+      12.75,
+      15.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M3 x 8 down through the FC's grommet into the post's insert"
+  },
+  {
+   "name": "FC screw 2",
+   "part": "scout_v5_fc",
+   "kind": "M3 cap",
+   "order": 10,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      12.75,
+      -12.75,
+      15.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M3 x 8 down through the FC's grommet into the post's insert"
+  },
+  {
+   "name": "FC screw 3",
+   "part": "scout_v5_fc",
+   "kind": "M3 cap",
+   "order": 10,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      -12.75,
+      12.75,
+      15.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M3 x 8 down through the FC's grommet into the post's insert"
+  },
+  {
+   "name": "FC screw 4",
+   "part": "scout_v5_fc",
+   "kind": "M3 cap",
+   "order": 10,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      -12.75,
+      -12.75,
+      15.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M3 x 8 down through the FC's grommet into the post's insert"
+  },
+  {
+   "name": "Radxa screw 1",
+   "part": "scout_v5_radxa",
+   "kind": "M2.5 screw",
+   "order": 12,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph1",
+     "what": "PH1 screwdriver",
+     "at": [
+      -66.4,
+      28.9,
+      12.76
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2.5 x 5 down through the board into the post's insert"
+  },
+  {
+   "name": "Radxa screw 2",
+   "part": "scout_v5_radxa",
+   "kind": "M2.5 screw",
+   "order": 12,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph1",
+     "what": "PH1 screwdriver",
+     "at": [
+      -66.4,
+      -28.9,
+      12.76
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2.5 x 5 down through the board into the post's insert"
+  },
+  {
+   "name": "Radxa screw 3",
+   "part": "scout_v5_radxa",
+   "kind": "M2.5 screw",
+   "order": 12,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph1",
+     "what": "PH1 screwdriver",
+     "at": [
+      -43.55,
+      28.9,
+      12.76
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2.5 x 5 down through the board into the post's insert"
+  },
+  {
+   "name": "Radxa screw 4",
+   "part": "scout_v5_radxa",
+   "kind": "M2.5 screw",
+   "order": 12,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph1",
+     "what": "PH1 screwdriver",
+     "at": [
+      -43.55,
+      -28.9,
+      12.76
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2.5 x 5 down through the board into the post's insert"
+  },
+  {
+   "name": "horn's centre screw (on the bench)",
+   "part": "scout_v5_horn",
+   "kind": "M2 screw",
+   "order": 23,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      114.0,
+      19.15,
+      -8.0
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "step 1, in hand: the horn on the SG90's spline before the SG90 goes in"
+  },
+  {
+   "name": "SG90 lowered into its saddle and held",
+   "part": "scout_v5_servo",
+   "kind": "hold",
+   "order": 24,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      115.042,
+      -3.25,
+      -2.091
+     ],
+     "approach": [
+      0.174,
+      0.0,
+      0.985
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "fingers on the SG90's top as it goes down, and while its tab screw goes in"
+  },
+  {
+   "name": "SG90 lower tab screw",
+   "part": "scout_v5_head_frame",
+   "kind": "M2 self-tapper",
+   "order": 24,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph1",
+     "what": "PH1 screwdriver",
+     "at": [
+      110.692,
+      7.55,
+      -26.761
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "step 2: -y through the lower tab into the floor's pilot, the driver from +y along the floor's channel (the cradle not on yet)"
+  },
+  {
+   "name": "camera side screw +y",
+   "part": "scout_v5_cradle",
+   "kind": "M2.5 screw",
+   "order": 26,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph1",
+     "what": "PH1 screwdriver",
+     "at": [
+      134.0,
+      22.9,
+      -8.0
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "step 3, in hand: the case's own side screw through the rail's slot"
+  },
+  {
+   "name": "camera side screw -y",
+   "part": "scout_v5_cradle",
+   "kind": "M2.5 screw",
+   "order": 26,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph1",
+     "what": "PH1 screwdriver",
+     "at": [
+      134.0,
+      -22.9,
+      -8.0
+     ],
+     "approach": [
+      0,
+      -1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "step 3, in hand: the case's own side screw through the rail's slot"
+  },
+  {
+   "name": "horn screw 1 through the cradle's arm",
+   "part": "scout_v5_cradle",
+   "kind": "M2 self-tapper",
+   "order": 28,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      114.0,
+      19.75,
+      6.5
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      114.0,
+      19.75,
+      4.5
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      114.0,
+      19.75,
+      2.5
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "step 4: a PH0 from +y, outside, through the arm's slot into one of the horn's outer holes"
+  },
+  {
+   "name": "horn screw 2 through the cradle's arm",
+   "part": "scout_v5_cradle",
+   "kind": "M2 self-tapper",
+   "order": 28,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      114.0,
+      19.75,
+      4.5
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      114.0,
+      19.75,
+      2.5
+     ],
+     "approach": [
+      0,
+      1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "step 4: a PH0 from +y, outside, through the arm's slot into one of the horn's outer holes"
+  },
+  {
+   "name": "cradle held while the horn's screws go in",
+   "part": "scout_v5_cradle",
+   "kind": "hold",
+   "order": 28,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      146.0,
+      0.0,
+      4.0
+     ],
+     "approach": [
+      1,
+      0,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "a finger on the case's front, over the lens"
+  },
+  {
+   "name": "idler M3 x 8 through the cradle's -y arm",
+   "part": "scout_v5_cradle",
+   "kind": "M3 cap",
+   "order": 28,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      114.0,
+      -17.55,
+      -8.0
+     ],
+     "approach": [
+      0,
+      -1,
+      0
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "step 5: from -y, outside, cutting its thread in the boss's pilot, its end in the saddle's bore"
+  },
+  {
+   "name": "keel bolt M3 x 8 1",
+   "part": "scout_v5_keel",
+   "kind": "M3 cap",
+   "order": 30,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      22.0,
+      12.0,
+      -4.1
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "up from below through the keel's top plate into the chassis' insert, the pack out"
+  },
+  {
+   "name": "keel bolt M3 x 8 2",
+   "part": "scout_v5_keel",
+   "kind": "M3 cap",
+   "order": 30,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      22.0,
+      -12.0,
+      -4.1
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "up from below through the keel's top plate into the chassis' insert, the pack out"
+  },
+  {
+   "name": "keel bolt M3 x 8 3",
+   "part": "scout_v5_keel",
+   "kind": "M3 cap",
+   "order": 30,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      -52.0,
+      12.0,
+      -4.1
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "up from below through the keel's top plate into the chassis' insert, the pack out"
+  },
+  {
+   "name": "keel bolt M3 x 8 4",
+   "part": "scout_v5_keel",
+   "kind": "M3 cap",
+   "order": 30,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "hex2.5",
+     "what": "2.5 mm hex key",
+     "at": [
+      -52.0,
+      -12.0,
+      -4.1
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "up from below through the keel's top plate into the chassis' insert, the pack out"
+  },
+  {
+   "name": "lid screw 1",
+   "part": "scout_v5_lid",
+   "kind": "M2 self-tapper",
+   "order": 40,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -30.0,
+      36.5,
+      18.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -30.0,
+      36.5,
+      18.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 8 down through the lid's ear into the boss's pilot; the second way is the same screw with the whole cage on (service)"
+  },
+  {
+   "name": "lid screw 2",
+   "part": "scout_v5_lid",
+   "kind": "M2 self-tapper",
+   "order": 40,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -30.0,
+      -36.5,
+      18.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -30.0,
+      -36.5,
+      18.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 8 down through the lid's ear into the boss's pilot; the second way is the same screw with the whole cage on (service)"
+  },
+  {
+   "name": "lid screw 3",
+   "part": "scout_v5_lid",
+   "kind": "M2 self-tapper",
+   "order": 40,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      28.6,
+      -14.0,
+      18.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      28.6,
+      -14.0,
+      18.5
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "M2 x 8 down through the lid's ear into the boss's pilot; the second way is the same screw with the whole cage on (service)"
+  },
+  {
+   "name": "prop 1 screw 1",
+   "part": "scout_v5_blades_1",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      71.8,
+      -74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "prop 1 screw 2",
+   "part": "scout_v5_blades_1",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      76.8,
+      -74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "prop 2 screw 1",
+   "part": "scout_v5_blades_2",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -76.8,
+      74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "prop 2 screw 2",
+   "part": "scout_v5_blades_2",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -71.8,
+      74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "prop 3 screw 1",
+   "part": "scout_v5_blades_3",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      71.8,
+      74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "prop 3 screw 2",
+   "part": "scout_v5_blades_3",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      76.8,
+      74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "prop 4 screw 1",
+   "part": "scout_v5_blades_4",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -76.8,
+      -74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "prop 4 screw 2",
+   "part": "scout_v5_blades_4",
+   "kind": "M2 screw",
+   "order": 200,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "ph0",
+     "what": "PH0 screwdriver",
+     "at": [
+      -71.8,
+      -74.3,
+      29.7
+     ],
+     "approach": [
+      0,
+      0,
+      1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "last: the T-mount's two M2 from above, the driver down through the roof"
+  },
+  {
+   "name": "pack's plug pushed into the drone's (and pulled)",
+   "part": "scout_v5_xt60",
+   "kind": "push",
+   "order": 205,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "blocked_by": [
+      {
+       "part": "scout_v5_cradle",
+       "mm3": 530.07,
+       "from_mm": 55.4,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 527.52,
+         "at": [
+          115.4,
+          14.6,
+          6.1
+         ],
+         "extent_mm": [
+          14.6,
+          12.1,
+          13.0
+         ],
+         "depth_mm": 12.15
+        },
+        {
+         "mm3": 2.56,
+         "at": [
+          113.2,
+          14.4,
+          1.3
+         ],
+         "extent_mm": [
+          3.6,
+          1.1,
+          3.0
+         ],
+         "depth_mm": 1.1
+        }
+       ]
+      },
+      {
+       "part": "scout_v5_horn",
+       "mm3": 82.79,
+       "from_mm": 58.0,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 82.79,
+         "at": [
+          114.0,
+          17.0,
+          3.8
+         ],
+         "extent_mm": [
+          6.6,
+          1.5,
+          8.4
+         ],
+         "depth_mm": 1.5
+        }
+       ]
+      }
+     ],
+     "ok": false
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.94,
+      0.0,
+      0.34
+     ],
+     "blocked_by": [
+      {
+       "part": "scout_v5_prop_3",
+       "mm3": 213.61,
+       "from_mm": 31.4,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 213.61,
+         "at": [
+          97.1,
+          17.6,
+          26.2
+         ],
+         "extent_mm": [
+          35.2,
+          13.7,
+          0.8
+         ],
+         "depth_mm": 0.8
+        }
+       ]
+      },
+      {
+       "part": "scout_v5_blades_3",
+       "mm3": 6.8,
+       "from_mm": 29.0,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 6.8,
+         "at": [
+          78.8,
+          16.5,
+          25.5
+         ],
+         "extent_mm": [
+          3.0,
+          7.8,
+          1.1
+         ],
+         "depth_mm": 1.09
+        }
+       ]
+      }
+     ],
+     "ok": false
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.867,
+      0.498,
+      0.0
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.799,
+      0.449,
+      0.4
+     ],
+     "blocked_by": [
+      {
+       "part": "scout_v5_prop_3",
+       "mm3": 400.98,
+       "from_mm": 27.2,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 400.98,
+         "at": [
+          89.9,
+          37.4,
+          26.2
+         ],
+         "extent_mm": [
+          37.3,
+          25.0,
+          0.8
+         ],
+         "depth_mm": 0.8
+        }
+       ]
+      },
+      {
+       "part": "scout_v5_blades_3",
+       "mm3": 213.48,
+       "from_mm": 25.2,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 213.48,
+         "at": [
+          75.0,
+          32.5,
+          26.2
+         ],
+         "extent_mm": [
+          10.7,
+          17.0,
+          2.4
+         ],
+         "depth_mm": 2.4
+        }
+       ]
+      }
+     ],
+     "ok": false
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.707,
+      0.0,
+      -0.707
+     ],
+     "blocked_by": [
+      {
+       "part": "scout_v5_cage_rods",
+       "mm3": 45.93,
+       "from_mm": 60.9,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 45.93,
+         "at": [
+          97.5,
+          10.4,
+          -41.5
+         ],
+         "extent_mm": [
+          12.6,
+          3.8,
+          3.4
+         ],
+         "depth_mm": 3.38
+        }
+       ]
+      }
+     ],
+     "ok": false
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.704,
+      0.503,
+      -0.503
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "blocked_by": [
+      {
+       "part": "scout_v5_cage_rods",
+       "mm3": 110.43,
+       "from_mm": 45.3,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 110.43,
+         "at": [
+          52.7,
+          17.4,
+          -39.6
+         ],
+         "extent_mm": [
+          15.9,
+          5.6,
+          3.7
+         ],
+         "depth_mm": 3.68
+        }
+       ]
+      }
+     ],
+     "ok": false
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "blocked_by": [
+      {
+       "part": "scout_v5_prop_3",
+       "mm3": 115.57,
+       "from_mm": 18.2,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 115.57,
+         "at": [
+          52.7,
+          18.0,
+          26.2
+         ],
+         "extent_mm": [
+          16.0,
+          13.0,
+          0.8
+         ],
+         "depth_mm": 0.8
+        }
+       ]
+      }
+     ],
+     "ok": false
+    },
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      52.7,
+      16.5,
+      7.6
+     ],
+     "approach": [
+      0.505,
+      0.808,
+      0.303
+     ],
+     "blocked_by": [
+      {
+       "part": "scout_v5_motor_3",
+       "mm3": 493.46,
+       "from_mm": 50.5,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 493.35,
+         "at": [
+          79.2,
+          69.6,
+          20.6
+         ],
+         "extent_mm": [
+          14.8,
+          15.3,
+          8.2
+         ],
+         "depth_mm": 8.23
+        },
+        {
+         "mm3": 0.11,
+         "at": [
+          77.9,
+          71.9,
+          25.6
+         ],
+         "extent_mm": [
+          1.2,
+          1.8,
+          1.2
+         ],
+         "depth_mm": 1.18
+        }
+       ]
+      },
+      {
+       "part": "scout_v5_prop_3",
+       "mm3": 377.92,
+       "from_mm": 34.9,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 377.92,
+         "at": [
+          81.2,
+          60.0,
+          26.2
+         ],
+         "extent_mm": [
+          27.4,
+          35.5,
+          0.8
+         ],
+         "depth_mm": 0.8
+        }
+       ]
+      },
+      {
+       "part": "scout_v5_blades_3",
+       "mm3": 682.04,
+       "from_mm": 32.4,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 682.04,
+         "at": [
+          77.8,
+          58.9,
+          26.2
+         ],
+         "extent_mm": [
+          19.1,
+          37.7,
+          6.0
+         ],
+         "depth_mm": 6.0
+        }
+       ]
+      }
+     ],
+     "ok": false
+    }
+   ],
+   "why": "every flight, the whole drone built: a finger's way to the pack's XT60W-F 8 ahead of the holder's face (a thumb and a finger grip it top and bottom; one clear way in is the check)"
+  },
+  {
+   "name": "pack held up while the strap closes",
+   "part": "scout_v5_pack",
+   "kind": "hold",
+   "order": 205,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "finger",
+     "what": "a finger",
+     "at": [
+      -46.0,
+      0.0,
+      -36.4
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "a hand under the pack, the strap round it and over the keel's top plate"
+  }
+ ],
  "setup_room": {},
- "tools_unchecked": true,
+ "tools_unchecked": false,
  "not_print_ready": {},
  "would_block": {},
- "seconds": 0.6,
+ "seconds": 4.2,
  "placed": {}
 }
