@@ -23,7 +23,8 @@ Body   chassis: a T-shaped tub (floor 2.0, walls 2.4 to z 15.2) with the four ar
          pad: 4 x M2 on the 12 x 12 pattern, 6.5 from each hole to the pad's edge (3.2 d), solid 7.0 under the motor's whole base
 Keel   under the floor on 4 M3 x 8 into inserts: the 4S 1500 pack (70 x 33 x 32, 165 g) between two side walls, up from below, one
        hook-and-loop strap round it; ahead of it the flow sensor MTF-02P under a land between the walls, looking down, nothing below it;
-       four TPU 95A feet at its corners (the front pair ahead of the CG); the two nose fork sockets at its front bottom corners.
+       the nose forks' two sockets at its front bottom corners and the belly spokes' six on its side walls (the drone lands on the cage's
+       belly nodes: no feet under the keel).
 Plug   the drone's XT60W-M in a pocket block on the chassis' nose wall (slide fit, epoxied as latch v7's collar: 57 N pull on 2 x 17 x
        8.1 mm2 of glue = 0.2 MPa), the pack's lead comes up from the pack's front end to it; the wall behind it takes the push.
 Head   the compact head of 29 Nov (41 wide: the SG90 behind the camera, direct drive, hard stops) on a 6 / 4 carbon tube out of the
@@ -31,15 +32,26 @@ Head   the compact head of 29 Nov (41 wide: the SG90 behind the camera, direct d
        tilt; parked level). The lens is 6 inside the cage's nose flat at level and the whole nod stays 3 inside the cage.
        Boom hand calc: 35 g x 70 g = 24 N, 55 from the chassis socket's mouth to the head's CG: 1320 N mm; tube 6 / 4, I 51 mm4: 78 MPa
        (carbon 1.8 GPa flexural: margin 23); tip 0.2 mm; 70 g on 3 E I / L^3 = 110 N/mm: 200 Hz (sensor mounts >= 100); its sockets 15 deep.
-Cage   kept (Spark 1 Dec: "the structural layout of the cage"). The v4 half cage on the same discs, 3.0 carbon rods only, every rod
-       12 from the swept discs (r 64.7 + 4, prop plane +-4): the octagon ring at z ZR (flats at 155, open at the nose and tail
-       flats), a flat roof in its plane (spine, hoop, nose and tail triangles), side fans and a tail V down to bottom nodes at z -6
-       (under the CG) held by forks to sockets in the chassis' walls at z 5 (v4's bolt forks, 14 Nov), the nose V down to NB at z -44 held by
-       two forks from the keel's front corners: NB is under the camera's view at every nod, and a nose-down landing meets it first.
-       The roof's middle node RM stands on a mast of four rods from outriggers on the FC bay's walls (v4 had the probe's turret there).
-       The frame model (tools/scout_cage_loads.py: 35 g crash in 14 directions, landing and rough landing 6 g; the core one rigid
-       body at its CG) gives every rod its force, end moment and Euler ratio and every socket its depth and wall
-       (parts/scout_v4_node_lib.py's G/flex and collar rules, by hand): systems/scout_v5.cage_loads.json, systems/scout_v5.appendix.html.
+Cage   the FULL cage (Spark 1 Dec, from underneath: "it should be more of a full cage ... the bottom is not very supported right now
+       It should be a full cage not just a half cage around the propeller"; the study: systems/scout_v5.appendix.html, half against full).
+       3.0 carbon rods only, every rod 12 from the swept discs (r 64.7 + 4, prop plane +-4). Top: the octagon ring at z ZR 42.5 (flats at 155,
+       open at the nose and tail flats for the camera) and the flat roof in its plane, now a truss: the diamond RF-RS0-RB-RS1 round the
+       spine and the hoop, and a diagonal from RS0 / RS1 to the far ring corner of each quadrant (a push on one ring corner moved it 49 mm
+       in the half cage's unbraced roof: the roof bent as a five-bar loop; braced 0.6). Middle: the side and tail nodes S0 / S1 / TB at
+       z -6 on forks to sockets in the chassis' walls (v4's bolt forks, 14 Nov), the nose node NB at z -44 on two forks from the keel, under
+       the camera's view. Bottom (new): four belly nodes K0..K3 at (+-122, +-122, -50) under the props' outer halves, each with a drawn
+       sole 7 under its centre: the Scout LANDS ON THEM (244 square: the keel's TPU feet were 19 mm apart across and are gone), the keel
+       14 clear of the ground. A belt S0-K0-NB-K3-S1-K2-TB-K1 closes the bottom's rim, two posts from every K up to its ring corners close
+       the sides, and each K hangs on the keel by a spoke up to a socket under the chassis' floor (the front two by a second, low one):
+       the landing's and a belly hit's way into the body. The top stays FLAT and loses its mast (Spark 1 Dec: "I just don't like the completely
+       flat look Unless that's optimal"): every roof rod crosses a disc, so none may be under z 42.2, and the roof sits at 42.5 (was 44);
+       a crown (RM 12 / 25 up) puts a ceiling hit on RM alone: 24 / 19 mm and Euler 2.7 / 1.4 against the flat truss' 0.2 mm and 0.9, 12-25
+       taller and 31-35 g heavier; a rim curved down breaks the 12 mm rule (11.0) and moves 12 mm. The mast (v5's flat roof sagged 20-33 mm
+       without it) is not needed over the truss and the posts: without it Euler 0.90, 1.3 mm, 6 g of cage and the chassis' four outriggers less.
+       The frame model (tools/scout_cage_loads.py: 35 g crash in 14 directions, a 35 g corner hit on every hull node alone, landings 6 g
+       on the belly nodes, rough and on a side; the core one rigid body at its CG) gives every rod its force, end moment and Euler ratio
+       and every socket its depth and wall (parts/scout_v4_node_lib.py's G/flex and collar rules, by hand): systems/scout_v5.cage_loads.json,
+       systems/scout_v5.appendix.html.
 Writes parts/scout_v5_<part>/part.stl (never a folder that has a make.py: a drawn part's mesh is its own), systems/scout_v5.assembly.json,
 systems/scout_v5.cage_loads.json, systems/scout_v5.appendix.html. Run: python tools/scout_v5_shape.py
 """
@@ -65,19 +77,20 @@ BED = 89.3                                         # the A1 mini's 180 less 1.4:
 FLOOR, WALL, WALL_Z, LID_T = 2.0, 2.4, 15.2, 2.0
 FC_BAY = (-19.5, 25.0, 20.0)                       # inside: x0, x1, |y|
 AFT_BAY = (-72.5, -19.5, 33.5)
-ARM = dict(w=16.0, h=8.0)                          # the arm's section at its root (to 14 x 7 at the pad)
+ARM = dict(w=15.0, h=13.5)                         # the arm's section at its root (to 14 x 7 at the pad): 16 x 8 until the stress test (one motor's full thrust read 1.26 of 0.5 in the arm itself)
 ARM_ROOT = [(FC_BAY[1] + WALL - 6.0, -(FC_BAY[2] + WALL - 2.0)), (AFT_BAY[0] + 9.0, AFT_BAY[2] + WALL - 2.0),
             (FC_BAY[1] + WALL - 6.0, FC_BAY[2] + WALL - 2.0), (AFT_BAY[0] + 9.0, -(AFT_BAY[2] + WALL - 2.0))]   # per motor, inside the wall
-KEEL_BOLTS = [(22.0, 12.0), (22.0, -12.0), (-52.0, 12.0), (-52.0, -12.0)]            # 4 x M3 x 8 up into inserts in O7 floor bosses
+KEEL_BOLTS = [(22.4, 6.0), (22.4, -6.0), (-48.0, 15.0), (-48.0, -15.0)]            # 4 x M3 x 8 up into inserts in O8.4 floor bosses (1 Dec: the aft pair was at x -52, inside the strap's gap: the plate had no hole there and the keel hung on the front two; the front pair at y +-12, the left boss half cut away by the plug's slot)
 # ---- battery, keel -----------------------------------------------------------------------------------------------------------
 PACK = dict(L=70.0, W=33.0, H=32.0, m=165.0, m_plug=10.0)                          # dimensions.md A (P); parts/latch7 geom
-PACK_X = -46.0                                     # the pack's centre: set by the balance (printed below)
+PACK_X = -57.0                                     # the pack's centre: set by the balance (printed below)
 KEEL_T, FOAM, KEEL_W = 2.4, 2.0, 2.4
 PACK_TOP = -KEEL_T - FOAM
+STRAP = (PACK_X - 11.5, PACK_X + 5.5)               # the strap's gap across the keel's plate (17 for the 16 strap), aft of the aft keel bolts
 RAIL_Z = -38.5                                     # the nose forks' sockets: the keel's bottom corners
 NB_Z = -44.0                                       # the nose node: under the camera's view and the head's nod, the forks sloping 2 deg down to it
 KEEL_Z0 = RAIL_Z - 4.2
-FOOT_T = 9.0                                       # TPU feet: their soles 1.6 under NB's collar
+TAB_R = 2.3                                        # the plug's tab holes through the nose wall: O4.6 for the O3.6 tabs and a 12 AWG lead's 4.0 sleeve (E)
 XT60 = dict(W=15.5, D=8.1, body=17.0, tabs=3.5)    # Amass XT60W-M (parts/latch7/make.py XT60W, E)
 PLUG_Y, PLUG_Z = 16.5, 7.6                         # the plug's axis along x on the nose wall
 # ---- head ----------------------------------------------------------------------------------------------------------------------
@@ -87,18 +100,28 @@ HFOV, VFOV = math.radians(61.0 / 2), math.radians(50.0 / 2)                     
 CAM = dict(half=18.0, back=14.0, depth=18.0, lens=(1.5, 6.0), fit=FIT.across(36.0, "slide") / 2 - 18.0, wall=2.2)   # the 29 Nov cradle's numbers
 SG = dict(x=6.25, body_z=(-16.4, 6.0), y=(-9.25, 13.55), tab_z=(-21.2, 11.6), tab_y=(5.05, 7.55), lean=10.0)   # SG90 in its own frame (parts/scout_v4_head_lib, E)
 BOOM = dict(z=6.1, r=3.0, x0=FC_BAY[1] + WALL + 1.0, x1=94.0, depth=15.0)          # 6 / 4 carbon tube along x at y 0, floor to floor
+# ---- lights (Spark 1 Dec: "the light strips go on the front side on the left and right side of the camera at the edge of those nodes Going
+# from top to bottom") -------------------------------------------------------------------------------------------------------------
+LED = dict(w=8.0, t=1.5, cut=25.0, n=3, w_per_m=8.0,   # Clearhill 5 V COB (B0F1YPP6QS, the v4 probe's): 8 wide, cut every 25: three segments a side, 75 long
+           floor=2.0, lip=(2.0, 2.2), off=5.8, sad=(8.0, 22.0), over=1.0, lead_r=1.0)   # the carrier: a 2.0 floor 5.8 in front of the rod's axis (clear of the nodes' collars: it is longer than the post's free 70), a 2.0 x 2.2 lip each side (the camera's side shades the lens), two 8 long saddles 22 either side of the middle
+LED_POSTS = (("l", "K0", "R0"), ("r", "K3", "R7"))  # the two front posts: a strip on each, facing forward
 # ---- cage ------------------------------------------------------------------------------------------------------------------------
 FLAT = HUB + R_KEEP + KEEP                         # 155.0
 CH_LINE = 2 * HUB + (R_KEEP + KEEP) * math.sqrt(2)  # 262.7
 YC = CH_LINE - FLAT                                # 107.7
-ZR = math.ceil(Z_PROP + Z_SWEEP + 13.0)           # 44: the ring and the flat roof, 13 over the swept band
+ZR = Z_PROP + Z_SWEEP + KEEP + 0.3                 # 42.5: the ring and the flat roof, as low as the 12 mm rule lets a rod cross a disc (44 until the full cage)
 ZF, ZS, XR = -6.0, 5.0, 130.0                      # the side and tail bottom nodes (under the CG: a side or tail hit lands on a flat's own three nodes); their forks' sockets in the chassis' walls; the roof's nose / tail apexes
 XO, YO = FC_BAY[1] + WALL, FC_BAY[2] + WALL        # the tub's outer faces
 XA, YA = AFT_BAY[0] - WALL, AFT_BAY[2] + WALL
 KY = PACK["W"] / 2 + 0.5 + KEEL_W + 2.3            # the keel's fork sockets' |y| (21.7: the collar clear of the pack)
-KX1 = 28.0                                         # the keel's front face: its front feet ahead of the CG, the pack in its aft end, the flow sensor between
+KX1 = 28.0                                         # the keel's front face: the pack in its aft end, the flow sensor between
 PX1 = PACK_X + PACK["L"] / 2 + 0.5                 # the pack's front lip's inner face
-MAST = (14.0, 33.0, 9.0)                           # the mast legs' sockets: |x|, |y|, z (10.6 outside the wall: the legs pass 1.4 outside the lid's edge, the lid slides out aft between them)
+QK, ZB = 122.0, -50.0                              # the belly nodes K0..K3: (+-QK, +-QK, ZB), their posts 12 from the discs; the landing gear
+SOLE = (8.0, 7.0)                                  # a belly node's sole: O16, its flat 7.0 under the node's centre (z -57): the node prints on it
+YKW = PACK["W"] / 2 + 0.5 + KEEL_W                 # the keel's side walls' outer faces
+KX0 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W        # the keel's aft face
+BQ_AFT_X = -43.0                                   # the aft belly spokes' sockets: beside the aft keel bolts, ahead of the strap's gap (9 inside the aft face until the stress test: the plate is cut through between there and the bolts)
+SPOKE_Z = -5.0                                     # the belly spokes' upper sockets: under the chassis' floor, their collars' tops under z 0
 NODES = {
     "R0": (FLAT, YC, ZR), "P1": (YC, FLAT, ZR), "P2": (-YC, FLAT, ZR), "P3": (-FLAT, YC, ZR),
     "P4": (-FLAT, -YC, ZR), "P5": (-YC, -FLAT, ZR), "P6": (YC, -FLAT, ZR), "R7": (FLAT, -YC, ZR),
@@ -107,20 +130,27 @@ NODES = {
     # the sockets printed into the chassis (z ZF, in its layers) and the keel (z RAIL_Z): the points on their outer faces
     "BN0": (KX1, KY, RAIL_Z), "BN1": (KX1, -KY, RAIL_Z), "BT0": (XA, 30.0, ZS), "BT1": (XA, -30.0, ZS),
     "SA0": (2.0, YO, ZS), "SA1": (2.0, -YO, ZS), "SB0": (-45.0, YA, ZS), "SB1": (-45.0, -YA, ZS),
-    # the mast: four rods from outriggers on the FC bay's side walls up to RM, in the disc-free middle (the roof's vertical and sideways
-    # path to the core: v4 had the probe's turret under RM; a flat roof on forks alone moved 20-33 mm in the frame model)
-    "MA0": (MAST[0], MAST[1], MAST[2]), "MA1": (-MAST[0], MAST[1], MAST[2]), "MA2": (-MAST[0], -MAST[1], MAST[2]), "MA3": (MAST[0], -MAST[1], MAST[2]),
+    # the belly (the full cage): the four landing nodes, and their spokes' sockets on the keel: the upper ones on the side walls 4.2 inside the front face and
+    # 9 inside the aft face, the front pair's low ones on the side walls beside the nose forks'
+    "K0": (QK, QK, ZB), "K1": (-QK, QK, ZB), "K2": (-QK, -QK, ZB), "K3": (QK, -QK, ZB),
+    "BQ0": (KX1 - 4.2, YKW, SPOKE_Z), "BQ1": (BQ_AFT_X, YKW, SPOKE_Z), "BQ2": (BQ_AFT_X, -YKW, SPOKE_Z), "BQ3": (KX1 - 4.2, -YKW, SPOKE_Z),
+    "BL0": (18.0, YKW, RAIL_Z), "BL3": (18.0, -YKW, RAIL_Z),
 }
 PRINTED = {"BN0": "scout_v5_keel", "BN1": "scout_v5_keel", "BT0": "scout_v5_chassis", "BT1": "scout_v5_chassis",
            "SA0": "scout_v5_chassis", "SA1": "scout_v5_chassis", "SB0": "scout_v5_chassis", "SB1": "scout_v5_chassis",
-           "MA0": "scout_v5_chassis", "MA1": "scout_v5_chassis", "MA2": "scout_v5_chassis", "MA3": "scout_v5_chassis"}
+           "BQ0": "scout_v5_keel", "BQ1": "scout_v5_keel", "BQ2": "scout_v5_keel", "BQ3": "scout_v5_keel", "BL0": "scout_v5_keel", "BL3": "scout_v5_keel"}
+BELLY = ("K0", "K1", "K2", "K3")
+OBLIQUE = ("BQ0", "BQ3", "BL0", "BL3")             # sockets 45 deg to the keel's wall: their bores' floors at the wall's face (a floor 1.0 out left a 5 mm lump on the 2.4 wall: the solid check's neck rule)
 NODE_PARTS = [k for k in NODES if k not in PRINTED]
 RODS = [("R0", "P1"), ("P2", "P3"), ("P4", "P5"), ("P6", "R7"),                                                            # the ring, open at the nose and tail flats
         ("RF", "R0"), ("RF", "R7"), ("RF", "RM"), ("RM", "RB"), ("RB", "P3"), ("RB", "P4"), ("RM", "RS0"), ("RM", "RS1"),
         ("RS0", "P1"), ("RS0", "P2"), ("RS1", "P5"), ("RS1", "P6"),                                                         # the flat roof
         ("NB", "R0"), ("NB", "R7"), ("TB", "P3"), ("TB", "P4"), ("S0", "P1"), ("S0", "P2"), ("S1", "P6"), ("S1", "P5"),     # the end Vs and side fans
         ("BN0", "NB"), ("BN1", "NB"), ("BT0", "TB"), ("BT1", "TB"), ("SA0", "S0"), ("SB0", "S0"), ("SA1", "S1"), ("SB1", "S1"),   # the forks
-        ("MA0", "RM"), ("MA1", "RM"), ("MA2", "RM"), ("MA3", "RM")]                                                         # the mast
+        ("RF", "RS0"), ("RF", "RS1"), ("RB", "RS0"), ("RB", "RS1"), ("RS0", "R0"), ("RS1", "R7"), ("RS0", "P3"), ("RS1", "P4"),   # the roof's truss: the diamond and a diagonal a quadrant
+        ("S0", "K0"), ("S0", "K1"), ("TB", "K1"), ("TB", "K2"), ("S1", "K2"), ("S1", "K3"), ("NB", "K3"), ("NB", "K0"),     # the belly's belt
+        ("K0", "P1"), ("K0", "R0"), ("K1", "P2"), ("K1", "P3"), ("K2", "P4"), ("K2", "P5"), ("K3", "P6"), ("K3", "R7"),     # the posts
+        ("BQ0", "K0"), ("BQ1", "K1"), ("BQ2", "K2"), ("BQ3", "K3"), ("BL0", "K0"), ("BL3", "K3")]                           # the belly spokes from the keel
 ROD_R, BORE_R = 1.5, FIT.bore(3.0, "bond") / 2    # 3.0 rod in a 3.2 bore (the fit table's bond)
 BOOM_BORE = FIT.bore(6.0, "bond") / 2
 ROD_G_MM = 0.011
@@ -224,7 +254,7 @@ def socket_start(k):
     (2 s sin(theta / 2) >= 2 (bore + pocket) + 2.0), 4.5 at the least; a printed socket's floor is SOCK_FLOOR off its wall's face"""
     ms = members(k)
     if k in PRINTED:
-        return {nm: SOCK_FLOOR for nm, _, _ in ms}
+        return {nm: (0.0 if k in OBLIQUE else SOCK_FLOOR) for nm, _, _ in ms}
     out = {}
     for nm, _, u in ms:
         s = 4.5
@@ -264,13 +294,16 @@ def node_body(k, S):
         col.append(along(c, u, 0.0, s["s0"] + s["depth"], ro))
         cut.append(along(c, u, s["s0"], s["s0"] + s["depth"] + 1.0, BORE_R))
         balls.append(trimesh.creation.icosphere(subdivisions=2, radius=ro).vertices + c + u * s["s0"])
+    if k in BELLY:                                                                  # a landing node: its sole, a flat O16 under the centre, in the core's hull (the Overseer's v8 foot nodes: one solid PCTG body, the flat belly its own, no pad)
+        balls.append([[c[0] + SOLE[0] * math.cos(t), c[1] + SOLE[0] * math.sin(t), c[2] - z] for t in np.linspace(0, 2 * math.pi, 32, endpoint=False) for z in (SOLE[1], SOLE[1] - 1.0)])
+        return (U(col) - box(-400, 400, -400, 400, c[2] - 60.0, c[2] - SOLE[1]) + hull_pts(np.vstack(balls))) - U(cut)
     return U(col + [hull_pts(np.vstack(balls))]) - U(cut)
 
 
-def printed_socket(k, S):
+def printed_socket(k, S, back=3.0):
     """a socket printed into the chassis or the keel: (collar, bore) from 3.0 inside the wall's face to its mouth"""
     (nm, o, u), = members(k); s = S[(k, nm)]; ro = BORE_R + s["wall"]
-    return along(P(k), u, -3.0, s["s0"] + s["depth"], ro), along(P(k), u, s["s0"], s["s0"] + s["depth"] + 30.0, BORE_R)
+    return along(P(k), u, -back, s["s0"] + s["depth"], ro), along(P(k), u, s["s0"], s["s0"] + s["depth"] + 30.0, BORE_R)
 
 
 def rod_ends(S):
@@ -306,19 +339,16 @@ def chassis(S):
         cuts += [cyl(mx + dx, my + dy, -1, PAD_T + 1, FIT.bore(2.0, "screw") / 2, 24) for dx in (-6.0, 6.0) for dy in (-6.0, 6.0)]
         cuts.append(cyl(mx, my, -1, PAD_T + 1, 3.0, 32))                           # the shaft's clip
     for x, y in KEEL_BOLTS:
-        solid.append(cyl(x, y, 0.0, FLOOR + 6.0, 3.5, 32)); cuts.append(cyl(x, y, -1.0, FLOOR + 6.0 + 1.0, FIT.insert("M3") / 2, 24))
+        solid.append(cyl(x, y, 0.0, FLOOR + 6.0, 4.2, 32)); cuts.append(cyl(x, y, -1.0, FLOOR + 6.0 + 1.0, FIT.insert("M3") / 2, 24))
     for k in PRINTED:
         if PRINTED[k] == "scout_v5_chassis":
             c, b = printed_socket(k, S); solid.append(c); cuts.append(b)
-    for sx in (1, -1):                                                              # the mast legs' outriggers: a block from the wall out under each socket
-        for sy in (1, -1):
-            solid.append(box(sx * MAST[0] - 5.0, sx * MAST[0] + 5.0, *sorted((sy * (YO - 0.1), sy * (MAST[1] + 3.0))), 0.0, MAST[2] + 2.0))
     ro = BOOM_BORE + 3.0                                                            # the boom's socket on the nose wall
     solid.append(along((XO, 0, BOOM["z"]), (1, 0, 0), -WALL, 1.0 + BOOM["depth"], ro)); cuts.append(along((BOOM["x0"], 0, BOOM["z"]), (1, 0, 0), 0.0, 60.0, BOOM_BORE))
     pw, pd = FIT.across(XT60["W"], "slide"), FIT.across(XT60["D"], "slide")         # the plug's pocket block, open on top (the plug drops in) and in front
     solid.append(box(XO - 0.1, XO + XT60["body"], PLUG_Y - pw / 2 - 2.0, PLUG_Y + pw / 2 + 2.0, 0.0, PLUG_Z + pd / 2))
     cuts += [box(XO, XO + XT60["body"] + 1.0, PLUG_Y - pw / 2, PLUG_Y + pw / 2, PLUG_Z - pd / 2, 40.0),
-             box(XO - WALL - 1.0, XO + 0.1, PLUG_Y - 6.0, PLUG_Y + 6.0, PLUG_Z - 2.5, 40.0)]                         # its tabs and leads back through the wall
+             *[along((XO + 0.5, PLUG_Y + s_ * 3.6, PLUG_Z), (-1, 0, 0), 0.0, 12.0, TAB_R, 24) for s_ in (1, -1)]]                 # its two tabs back through an O4.6 hole each (a slot to the wall's top until the stress test: it cut the beam between the front arms at the left arm's root)
     m = (U(solid) - U(cuts)) - (room ^ box(-200, 200, -200, 200, FLOOR + 6.0 + 0.01, 100))                           # nothing of a collar inside the tub above the bosses
     return m ^ box(-BED, BED, -BED, BED, 0.0, 100)
 
@@ -328,25 +358,29 @@ def lid():
 
 
 def keel(S):
-    x0, x1 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W, KX1; yi = PACK["W"] / 2 + 0.5; yo = yi + KEEL_W
-    solid = [box(min(x0, KEEL_BOLTS[2][0] - 6.0), max(x1, KEEL_BOLTS[0][0] + 6.0), -yo, yo, -KEEL_T, 0.0)]
+    """the battery tray, as strengthened by the stress test (tools/scout_v5_stress.py, 1 Dec: with the belly spokes on it the first keel read 2.5 of
+    0.7): side walls 3.2 at the plate tapering to 2.4 at the bottom, no windows beside the pack (35 g of pack on one wall), a full front wall
+    (the shear panel that takes the low spokes' and the nose forks' side loads up to the plate) with a window for the pack's lead, a wedge
+    ledge outside each wall under the strap's notch (the wall's top chord across the gap in the plate)"""
+    x0, x1 = KX0, KX1; yi = PACK["W"] / 2 + 0.5; yo = YKW; wt = 0.8
+    solid = [box(min(x0, KEEL_BOLTS[2][0] - 6.0), max(x1, KEEL_BOLTS[0][0] + 6.0), -yo - wt, yo + wt, -KEEL_T, 0.0)]
     for s in (1, -1):
         solid.append(box(x0, x1, *sorted((s * yi, s * yo)), KEEL_Z0, 0.0))
+        solid.append(hull_pts([[x, s * y, z] for x in (x0, x1) for y, z in ((yo - 0.1, 0.0), (yo + wt, 0.0), (yo + wt, -6.0), (yo - 0.1, -30.0))]))          # the taper, outside
+        solid.append(hull_pts([[x, s * y, z] for x in (STRAP[0] - 9.0, STRAP[1] + 9.0) for y, z in ((yo + wt - 0.1, -5.0), (yo + wt + 4.0, -9.0), (yo + wt - 0.1, -15.0))]))   # the ledge under the strap's notch
     solid += [box(PX1, PX1 + KEEL_W, -yo, yo, KEEL_Z0, -20.0), box(x0, x0 + KEEL_W, -yo, yo, KEEL_Z0, -24.0),           # the pack's end lips (its lead passes over the front one)
               box(PX1, PX1 + 20.0, -yo, yo, -35.5, -33.1),                                                                # the flow sensor's tape land, wall to wall
-              box(x1 - KEEL_W, x1, -yo, yo, KEEL_Z0, RAIL_Z + 4.2)]                                                       # the front cross bar between the fork sockets
-    cuts = [box(x0 + 12.0, PX1 - 10.0, -40, 40, -31.0, -9.0), box(PX1 + 24.0, x1 - 12.0, -40, 40, -31.0, -9.0)]           # the side walls' windows
+              box(x1 - KEEL_W, x1, -yo, yo, KEEL_Z0, 0.0)]                                                                # the front wall, full height
+    solid += [box(PX1, x1, *sorted((s * (yi - 1.2), s * yi)), KEEL_Z0, -29.0) for s in (1, -1)]                           # the walls 3.6 low in the lead's bay, where the low spokes' sockets and the land pull on them (a rough landing)
+    cuts = [box(PX1 + 12.0, x1 - 16.0, *sorted((s * (yi - 1), s * (yo + 3))), -27.0, -11.0) for s in (1, -1)]             # a window each side of the lead's bay (none beside the pack)
+    cuts.append(box(x1 - KEEL_W - 1.0, x1 + 1.0, 2.0, 14.0, -20.0, -KEEL_T - 4.6))                                       # the pack's lead out through the front wall, towards the plug
     cuts += [cyl(x, y, -10, 1, FIT.bore(3.0, "screw") / 2, 24) for x, y in KEEL_BOLTS]
-    cuts.append(box(PACK_X - 10.0, PACK_X + 10.0, -yo - 1, yo + 1, -KEEL_T - 0.6, 0.1))                                 # the strap's gap: the plate open across its whole width, 3.0 under the chassis' floor
+    cuts.append(box(STRAP[0], STRAP[1], -yo - wt - 6, yo + wt + 6, -KEEL_T - 0.6, 0.1))                                  # the strap's gap: the plate open across its whole width, 3.0 under the chassis' floor
+    room = box(x0 + KEEL_W, x1 - KEEL_W, -yi, yi, KEEL_Z0 - 1.0, -KEEL_T)                                               # the pack's and the flow sensor's bay: no collar stands in it
     for k in PRINTED:
         if PRINTED[k] == "scout_v5_keel":
-            c, b = printed_socket(k, S); solid.append(c); cuts.append(b)
+            c, b = printed_socket(k, S); solid.append(c - room if k[:2] in ("BQ", "BL") else c); cuts.append(b)
     return U(solid) - U(cuts)
-
-
-def feet():
-    x0, x1 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W, KX1; yi = PACK["W"] / 2 + 0.5; yo = yi + KEEL_W
-    return U([box(xa, xa + 10.0, *sorted((s * yi, s * (yo + 4.5))), KEEL_Z0 - FOOT_T, KEEL_Z0) for xa in (x0, x1 - 10.0) for s in (1, -1)])
 
 
 def pose(d_deg):
@@ -394,6 +428,79 @@ def head_frame():
     return (sad + sock + (blk - grown)) - along((x1, 0, BOOM["z"]), (-1, 0, 0), 0.0, 60.0, BOOM_BORE) - sv
 
 
+# ---- the lights ------------------------------------------------------------------------------------------------------------------
+def led_frame(side):
+    """a front post's frame: (the strip's middle on the rod's axis, u along the rod (up), f forward square to it, w across)"""
+    _, a, b = next(t for t in LED_POSTS if t[0] == side); u = P(b) - P(a); L = float(np.linalg.norm(u)); u /= L
+    f = np.array([1.0, 0, 0]) - u[0] * u; f /= np.linalg.norm(f)
+    return (P(a) + P(b)) / 2, u, f, np.cross(u, f)
+
+
+def _led_T(side):
+    c, u, f, w = led_frame(side); T = np.eye(4); T[:3, 0], T[:3, 1], T[:3, 2], T[:3, 3] = f, w, u, c    # local x forward, y across, z along the rod
+    return T
+
+
+def led_carrier_local():
+    """the strip's carrier in the post's frame (x forward, y across, z along the rod, the rod's axis at x = y = 0): a floor bar with a lip
+    each side and two saddles pushed onto the rod from the front (a slot the fit table's slide wide, its round end on the rod), bonded with the
+    cage's resin. The strip's adhesive sits on the floor's flat face."""
+    ws = FIT.across(LED["w"], "slide"); W = ws / 2 + LED["lip"][0]; L = LED["n"] * LED["cut"] / 2 + LED["over"]; x0 = LED["off"]; x1 = x0 + LED["floor"]
+    bar = box(x0, x1, -W, W, -L, L) + box(x1 - 0.1, x1 + LED["lip"][1], -W, -ws / 2, -L, L) + box(x1 - 0.1, x1 + LED["lip"][1], ws / 2, W, -L, L)
+    sw = FIT.across(2 * ROD_R, "slide") / 2; sad = []; t = 2.0
+    for zc in (-LED["sad"][1], LED["sad"][1]):                                      # a saddle: two 2.0 cheeks back past the rod and a 2.0 web the rod seats on: a box section with the floor, every wall 2.0 (no lump on the 2.0 bar)
+        z0, z1 = zc - LED["sad"][0] / 2, zc + LED["sad"][0] / 2
+        sad += [box(-ROD_R - 0.4, x0 + 0.1, sy * sw if sy > 0 else -sw - t, sw + t if sy > 0 else -sw, z0, z1) for sy in (1, -1)] + [box(sw, sw + t, -sw - 0.1, sw + 0.1, z0, z1)]
+    return bar + U(sad)
+
+
+def led_strip_local():
+    x1 = LED["off"] + LED["floor"]; L = LED["n"] * LED["cut"] / 2
+    return box(x1, x1 + LED["t"], -LED["w"] / 2, LED["w"] / 2, -L, L)
+
+
+def led_carrier(side):
+    return led_carrier_local().transform(_led_T(side)[:3, :4])
+
+
+def led_strip(side):
+    return led_strip_local().transform(_led_T(side)[:3, :4])
+
+
+LEAD_SLOT = (XO + 0.6, 1.25, 13.9)                   # where both leads enter: a 5.6 x 2.6 notch in the nose wall's top over the boom's socket, under the lid
+LEAD_RISE = ((XO + XT60["body"] + 1.4, 27.9), (XO + XT60["body"] + 3.7, 27.9))   # the two risers off the plug block's front outboard corner (left lead, right lead)
+
+
+def lead_runs(side):
+    """a strip's two-wire lead as two runs of points: (on the cage: from behind the carrier's lower end round the post, across to the belly
+    spoke 42 from the node and up it), (on the body: under the nose, up off the plug block's corner, over the block and in through the plug's slot)"""
+    _, a, b = next(t for t in LED_POSTS if t[0] == side); sy = 1.0 if side == "l" else -1.0; bq = "BQ0" if side == "l" else "BQ3"
+    c, u, f, w = led_frame(side); us = P(bq) - P(a); Ls = float(np.linalg.norm(us)); us /= Ls
+    n = np.cross(u, us) * sy; n /= np.linalg.norm(n); o = 3.0 * n                  # beside both rods, on the side away from the prop
+    Lp = float(np.linalg.norm(P(b) - P(a)))
+    inb = -w * sy                                                                  # the side the lead is laid on from: inboard, away from both rods' other side
+    cage = [P(a) + u * 17.5 + f * 4.6, P(a) + u * 19.0 + inb * 4.6, P(a) + u * 21.0 - f * 4.2, P(a) + us * 42.0 + o, P(bq) - us * 15.0 + o]   # from behind the carrier's lower end round the post, across to the spoke and up it
+    k = 0 if side == "l" else 1; rx, ry = LEAD_RISE[k]; ux = XO + 6.0
+    body = [cage[-1]]
+    if side == "r":                                                                # under the nose: taped under the boom's socket and the plug block
+        body += [np.array([ux, -27.0, -1.5]), np.array([ux, 24.0, -1.5])]
+    body += [np.array([rx, ry, -2.5]), np.array([rx, ry, LEAD_SLOT[2]]), np.array([LEAD_SLOT[0], LEAD_SLOT[1] - 2.5 * k, LEAD_SLOT[2]]), np.array([XO - WALL - 5.5, LEAD_SLOT[1] - 2.5 * k, LEAD_SLOT[2]])]
+    return cage, body
+
+
+def lead_mesh(pts):
+    r = LED["lead_r"]
+    return U([man(trimesh.creation.cylinder(radius=r, segment=[a, b], sections=16)) for a, b in zip(pts[:-1], pts[1:])] + [mf.Manifold.sphere(r, 16).translate(list(map(float, q))) for q in pts])
+
+
+SWITCH = dict(box=(20.0, 10.0, 3.5))                # the RC switch (3-5 V, 2 A, on over 1.5 ms: B0CQY4MH9G), E size
+
+
+def switch_mesh():
+    L, W, H = SWITCH["box"]
+    return box(-36.0, -36.0 + W, -L / 2, L / 2, 10.3, 10.3 + H)                    # taped on the UBEC's top, under the lid
+
+
 # ---- bought parts ----------------------------------------------------------------------------------------------------------------
 def tbox(x0, x1, y0, y1, z0, z1):
     return tm(box(x0, x1, y0, y1, z0, z1))
@@ -420,19 +527,31 @@ def prop(mx, my):
 
 # ---- the frame model and the hand calculations -----------------------------------------------------------------------------------
 def frame_check(core_g, core_cg):
-    """tools/scout_cage_loads.py on this cage: 35 g crash on the hull face the CG ray leaves through (14 directions), landing 6 g on the
-    feet, rough landing 6 g; the core one rigid body at its CG, the printed sockets and the feet stiff to it"""
+    """tools/scout_cage_loads.py on this cage: 35 g crash on the hull face the CG ray leaves through (14 directions), a 35 g corner hit on
+    every hull node alone, landing 6 g on the four belly nodes, rough landings 6 g, a landing on each side face; the core one rigid body
+    at its CG, the printed sockets stiff to it"""
     import io, contextlib, scout_cage as sc, scout_cage_loads as sl
-    sc.NODES, sc.RODS, sc.TIES, sc.TIE_ROOTS = dict(NODES), list(RODS), [], {}
+    sc.NODES, sc.RODS, sc.TIES, sc.TIE_ROOTS = {("K%d" % BELLY.index(k) if k in BELLY else k): v for k, v in NODES.items()}, list(RODS), [], {}
     sc.PRINTED = dict(PRINTED)
-    x0, x1 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W, KX1; yo = PACK["W"] / 2 + 0.5 + KEEL_W; zf = KEEL_Z0 - FOOT_T
-    sc.BASE = {"G0": (x1, yo, zf), "G1": (x0, yo, zf), "G2": (x0, -yo, zf), "G3": (x1, -yo, zf)}
+    sc.BASE = {}                                                                    # nothing of the body lands: the belly nodes K0..K3 are the model's skids
     sc.BRIDGES = []; sc.GROUPS = sc._groups(); sc.GROUP_OF = {k: g for g in sc.GROUPS for k in g}; sc.RODS_CARBON = list(RODS)
     sl.core_mass = lambda: (core_g, np.asarray(core_cg, float))
     log = []
     with contextlib.redirect_stdout(io.StringIO()):
-        s_, rec = sl.run(nodes=sc.NODES, rods=sc.RODS, ties=sc.TIES, dry=True, log=lambda *a: log.append(" ".join(str(x) for x in a)))
+        s_, rec = sl.run(nodes=sc.NODES, rods=sc.RODS, ties=sc.TIES, dry=True, log=lambda *a: log.append(" ".join(str(x) for x in a)), node_hits=True, side_landing=True)
     return rec, log
+
+
+def hull_clear():
+    """a flat wall or floor from any direction (20,000) against the hull of the cage's nodes: how far inside it the swept props and the
+    nodding head stay (negative: the wall meets a prop or the camera before the cage)"""
+    H = np.array([NODES[k] for k in NODE_PARTS], float)
+    pp = np.array([(mx + PROP_R * math.cos(t), my + PROP_R * math.sin(t), z) for mx, my in MOTORS for t in np.linspace(0, 2 * math.pi, 48, endpoint=False) for z in (Z_PROP - Z_SWEEP, Z_PROP + Z_SWEEP)])
+    mov = tm(cradle_local() + camera_local())
+    hp = np.vstack([trimesh.transform_points(mov.vertices, pose(d)) for d in np.arange(NOD[0], NOD[1] + 0.1, 2.5)])
+    D = np.random.default_rng(0).normal(size=(20000, 3)); D /= np.linalg.norm(D, axis=1)[:, None]
+    h = (H @ D.T).max(0)
+    return float((h - (pp @ D.T).max(0)).min()), float((h - (hp @ D.T).max(0)).min())
 
 
 def in_view(p, nod):
@@ -471,13 +590,28 @@ def checks(S, M):
     e = M["chassis"].extents
     out["chassis on the bed"] = (f"{e[0]:.1f} x {e[1]:.1f} x {e[2]:.1f}", "OK" if max(e[:2]) <= 2 * BED + 0.01 else "TOO BIG for the A1 mini's 180")
     lens = (PX1 + 11.5, 0.0, -42.0)
-    out["flow sensor"] = (f"lens ({lens[0]:.0f}, 0, {lens[2]:.0f}) at the keel's bottom", "nothing below it but the ground: the feet's soles are at z %.1f" % (KEEL_Z0 - FOOT_T))
+    out["flow sensor"] = (f"lens ({lens[0]:.0f}, 0, {lens[2]:.0f}) at the keel's bottom", "nothing below it but the ground: the belly nodes' soles are at z %.1f" % (ZB - SOLE[1]))
+    low = min(m.bounds[0][2] for nm, m in M.items() if not nm.startswith(("node_k", "cage_rods")))
+    out["lands on the cage"] = (round(low - (ZB - SOLE[1]), 1), f"the lowest of everything but the belly nodes (z {low:.1f}) over their soles' plane z {ZB - SOLE[1]:.1f} (need 5: the frame model's 35 g belly crash moves them under 1)")
+    lp = np.vstack([trimesh.transform_points(tm(led_carrier_local() + led_strip_local()).vertices, _led_T(sd)) for sd, _, _ in LED_POSTS])
+    out["lights to discs"] = (round(min(disc_dist(p) for p in lp), 1), "the carriers and strips to the swept discs (need 8: they stand in front of posts that are 12 off)")
+    lv = [f"{nod:.0f}" for nod in np.arange(NOD[0], NOD[1] + 0.1, 2.5) if any(in_view(p, nod) for p in lp[::3])]
+    behind = []
+    for sd, _, _ in LED_POSTS:
+        c_, u_, f_, w_ = led_frame(sd); face = c_ + f_ * (LED["off"] + LED["floor"] + LED["t"])
+        for nod in np.arange(NOD[0], NOD[1] + 0.1, 2.5):
+            T = pose(nod); lens = T[:3, 3] + T[:3, 0] * (CAM["back"] + CAM["depth"] + CAM["lens"][0]); behind.append(float((face - lens) @ f_))
+    out["lights and the lens"] = (f"{'out of view' if not lv else 'IN VIEW at ' + ', '.join(lv)}; lens {min(behind):.1f} behind the strips' faces",
+                                  "the strips emit forward of their faces: the lens is behind that plane at every nod (need > 0), so no direct light reaches it; the carriers' lips shade it too")
+    hc = hull_clear()
+    out["props inside the hull"] = (round(hc[0], 1), "a flat wall or floor from any direction meets the cage first by this much (the half cage: -5.8, a prop first on a tilted corner landing); need 5")
+    out["head inside the hull"] = (round(hc[1], 1), "the nodding camera and cradle, the same (need 3)")
     return out
 
 
 def write(S):
     M = {}
-    M["chassis"] = tm(chassis(S)); M["lid"] = tm(lid()); M["keel"] = tm(keel(S)); M["foot"] = tm(feet())
+    M["chassis"] = tm(chassis(S)); M["lid"] = tm(lid()); M["keel"] = tm(keel(S))
     M["head_frame"] = tm(head_frame()); M["cradle"] = tm(cradle_local().transform(pose(0.0)[:3, :4]))
     M["camera"] = tm(camera_local().transform(pose(0.0)[:3, :4])); M["servo"] = tm(servo_local().transform(servo_T()[:3, :4]))
     M["boom"] = trimesh.creation.cylinder(radius=BOOM["r"], segment=[(BOOM["x0"], 0, BOOM["z"]), (BOOM["x1"], 0, BOOM["z"])], sections=32)
@@ -495,6 +629,10 @@ def write(S):
     M["xt60"] = tm(box(XO + 0.3, XO + 0.3 + XT60["body"], PLUG_Y - XT60["W"] / 2, PLUG_Y + XT60["W"] / 2, PLUG_Z - XT60["D"] / 2, PLUG_Z + XT60["D"] / 2)
                    + U([along((XO + 0.3, PLUG_Y + s * 3.6, PLUG_Z), (-1, 0, 0), 0.0, XT60["tabs"], 1.8, 16) for s in (1, -1)]))
     M["cage_rods"] = rods_mesh(S)
+    for side, _, _ in LED_POSTS:
+        M[f"led_carrier_{side}"] = tm(led_carrier(side)); M[f"led_strip_{side}"] = tm(led_strip(side))
+        cg_, bd_ = lead_runs(side); M[f"led_lead_{side}"] = tm(lead_mesh(cg_)); M[f"led_wire_{side}"] = tm(lead_mesh(bd_))
+    M["led_switch"] = tm(switch_mesh())
     for k in NODE_PARTS:
         M[f"node_{k.lower()}"] = tm(node_body(k, S))
     hf = os.path.join(ROOT, "parts", "scout_v5_horn", "part.stl")                 # the SG90's horn: parts/scout_v5_head_frame/make.py draws it
@@ -518,6 +656,8 @@ BOUGHT = {   # every bought part with an Amazon listing (Spark 29 Oct): an ASIN 
     "rod3": "https://www.amazon.com/dp/B09N91J1FC (carbon rod O3 x 500; on hand: check the length)", "tube6": "https://www.amazon.com/dp/B0CTLJLDBH (4 x carbon tube 6 x 4 x 500, 3K roll wrapped, round; check the page before buying)",
     "xt60": "https://www.amazon.com/dp/B0DZ288QD2 (ELFCULB Amass XT60W pairs, bought 10 Nov)", "strap": "https://www.amazon.com/dp/B01F7MEDW6 (Apex RC 3020, 5 x 16 x 200 rubberized hook-and-loop pack straps)",
     "inserts": "https://www.amazon.com/dp/B0GYSWFVG7 (M2 / M2.5 / M3 heat-set insert kit)", "m2": "https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)",
+    "led": "https://www.amazon.com/dp/B0F1YPP6QS (Clearhill 5 V COB strip, 4000 K, CRI 90, 8 wide, cut every 25; bought for the v4 probe)",
+    "switch": "https://www.amazon.com/dp/B0CQY4MH9G (Mwrode 3-5 V RC switch, 2 A, on over 1.5 ms; found by search on 1 Dec, the page not opened: check before buying)",
     "resin": "https://www.amazon.com/dp/B00BAFB8NM (West System G/flex 650-8, 2 x 4 oz: the sockets' resin; on hand from the Overseer cage: check)",
 }
 
@@ -535,17 +675,16 @@ def entries(M, S, rec):
     g = lambda nm: abs(M[nm].volume) * PCTG
     add("chassis", "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (CONCEPT envelope; next: parts/scout_v5_chassis/make.py)", "structure", "frame", "#d9d2c3", g("chassis"), "C",
         f"one flat PCTG print inside the A1 mini's 180, floor down: floor {FLOOR}, walls {WALL} to z {WALL_Z}; arms {ARM['w']:.0f} x {ARM['h']:.0f} at the root to solid O{2 * PAD_R:.0f} x {PAD_T:.0f} pads with their rims run tangent into the arm (no lone bosses), "
-        f"4 x M2 x 10 up into each 2004; hand calc: handling 50 N on a pad margin 2.6, thrust + 35 g with the 0.25 fatigue knock-down margin 2.3; the 6 fork sockets and the mast's 4 at z {ZS} / {MAST[2]}, the boom's 6.2 socket and the XT60's pocket block on the nose wall, "
+        f"4 x M2 x 10 up into each 2004; hand calc: handling 50 N on a pad margin 2.6, thrust + 35 g with the 0.25 fatigue knock-down margin 2.3; the 6 fork sockets at z {ZS}, the boom's 6.2 socket and the XT60's pocket block on the nose wall, "
         "4 M3 insert bosses for the keel; the FC's and the Radxa's posts and the lid's screws come with the drawn part", "PCTG", 0.9)
     add("lid", "lid: the cover over the electronics (CONCEPT envelope; next: make.py)", "structure", "frame", "#c9d6e2", g("lid"), "C",
         f"a {LID_T} PCTG plate on the walls' top, z {WALL_Z}..{WALL_Z + LID_T}: {Z_PROP - Z_SWEEP - WALL_Z - LID_T:.1f} under the props' swept band; with the tub it closes the box the arms root in (the Overseer's two plates); vents and screws with the drawn part", "PCTG", 0.45)
     add("keel", "keel: the battery tray under the floor, the flow sensor's land, the nose forks' sockets (CONCEPT envelope; next: make.py)", "structure", "battery", "#9fb4cc", g("keel"), "C",
         f"on 4 x M3 x 8 up into the chassis' inserts (the Overseer's tray on its base); the pack up from below between two {KEEL_W} walls, {FOAM:.0f} of foam over it, one 16 mm hook-and-loop strap through two slots and over the top plate; no latch; PCTG", "PCTG")
-    add("foot", "four TPU 95A feet glued under the keel's bottom corners (CONCEPT envelope)", "structure", "battery", "#30343a", abs(M["foot"].volume) * 1.21e-3, "C", f"soles at z {KEEL_Z0 - FOOT_T:.1f}, {NB_Z - 4.15 - (KEEL_Z0 - FOOT_T):.1f} under the nose node NB's collar", "TPU")
     add("pack", f"battery: 4S 1500 LiPo ({PACK['L']:.0f} x {PACK['W']:.0f} x {PACK['H']:.0f}, {PACK['m']:.0f} g) and its lead ({PACK['m_plug']:.0f} g E)", "bought", "battery", "#3a3f47", PACK["m"] + PACK["m_plug"], "P",
         f"on hand; centred at x {PACK_X} for the balance, its lead out the front end up to the plug on the nose wall; strap: {BOUGHT['strap']}")
     add("xt60", "the drone's plug: Amass XT60W-M in its pocket on the chassis' nose wall", "bought", "battery", "#e0b020", 4.0, "E",
-        f"{BOUGHT['xt60']}; dropped into the pocket from above (slide fit {FIT.across(XT60['W'], 'slide'):.1f} x {FIT.across(XT60['D'], 'slide'):.1f}) and epoxied; its tabs and leads back through the wall to the FC's pads; the pack's XT60W-F plugs in from the front, a thumb above and a finger below")
+        f"{BOUGHT['xt60']}; slid into the pocket from the front (slide fit {FIT.across(XT60['W'], 'slide'):.1f} x {FIT.across(XT60['D'], 'slide'):.1f}) and epoxied; its two tabs back through their holes in the wall, the leads soldered on inside, to the FC's pads; the pack's XT60W-F plugs in from the front, a thumb above and a finger below")
     add("head_frame", "head frame: the SG90's saddle and the boom's socket (CONCEPT envelope; next: make.py from the 29 Nov compact head)", "structure", "camera", "#56606a", g("head_frame"), "C",
         "the saddle of parts/scout_v4_head_frame (29 Nov, uncommitted compact head: SG90 behind the camera, its lower tab in a slot, one self-tapper, the two hard-stop lugs, the lead's relief) on a 6.2 x 15 socket for the boom instead of the blades' clip; PCTG", "PCTG")
     add("cradle", "camera cradle (CONCEPT envelope; next: make.py from the 29 Nov cradle)", "structure", "camera", "#3c6e57", g("cradle"), "C",
@@ -566,16 +705,87 @@ def entries(M, S, rec):
     add("xr2", "XR2 receiver", "bought", "electronics", "#2b5d8a", 1.0, "P", "on hand; flat on the floor under the Radxa on tape")
     add("flow", "flow MTF-02P", "bought", "electronics", "#2b5d8a", 1.5, "P", "on hand; under its tape land at the keel's front bottom, looking down")
     L = sum(float(np.linalg.norm(b - a)) for a, b in rod_ends(S).values())
-    add("cage_rods", f"half cage v5, rods (3.0 carbon): {len(RODS)} rods, {L / 1000:.2f} m, cut floor to floor", "cage", "cage", "#2b2b2b", L * ROD_G_MM, "C",
-        f"{BOUGHT['rod3']}; resin {BOUGHT['resin']}; ring at z {ZR} (flats {FLAT:.0f}, open at the nose and tail), flat roof, side fans and tail V to bottom nodes at z {ZF}, the nose V to NB at z {NB_Z}; forks to the chassis' 6 sockets and the keel's 2, the mast's four legs from the chassis to RM; the cut list is in the appendix")
+    add("cage_rods", f"full cage v5, rods (3.0 carbon): {len(RODS)} rods, {L / 1000:.2f} m, cut floor to floor", "cage", "cage", "#2b2b2b", L * ROD_G_MM, "C",
+        f"{BOUGHT['rod3']}; resin {BOUGHT['resin']}; ring at z {ZR} (flats {FLAT:.0f}, open at the nose and tail) and the roof's truss, side and tail nodes at z {ZF}, the nose node NB at z {NB_Z}, four belly nodes at (+-{QK:.0f}, +-{QK:.0f}, {ZB:.0f}) the drone lands on, "
+        f"a belt between them, two posts from each up to the ring; forks to the chassis' 6 sockets and the keel's 2, six belly spokes to the keel; the cut list is in the appendix")
     for k in NODE_PARTS:
         ms = members(k)
         add(f"node_{k.lower()}", f"cage node {k}: {len(ms)} sockets (drawn; CONCEPT, next: make.py with the port, pockets and crown)", "structure", "cage", "#eef2f5", g(f"node_{k.lower()}"), "C",
             "; ".join(f"{nm} bore 3.2 x {S[(k, nm)]['depth']:.1f}, wall {S[(k, nm)]['wall']:.2f}, floor {S[(k, nm)]['s0']:.1f} from the centre" for nm, _, _ in ms) + "; PCTG", "PCTG", 0.95)
+    amp = LED["n"] * LED["cut"] / 1000 * LED["w_per_m"] / 5.0
+    for side, a_, b_ in LED_POSTS:
+        sd = "left" if side == "l" else "right"
+        add(f"led_carrier_{side}", f"light carrier, {sd}: the strip's channel on the front post {a_}-{b_} (CONCEPT envelope; next: make.py)", "structure", "lights", "#e8e2d0", g(f"led_carrier_{side}"), "C",
+            f"a {LED['floor']} floor bar {2 * LED['n'] * LED['cut'] / 2 + 2 * LED['over']:.0f} long with a {LED['lip'][0]} x {LED['lip'][1]} lip each side (the strip's slot {FIT.across(LED['w'], 'slide'):.1f}, the fit table's slide), two saddles pushed onto the 3.0 rod from the front "
+            f"(slot {FIT.across(2 * ROD_R, 'slide'):.1f}) and bonded with the cage's resin; the strip's adhesive on the floor's flat face, never on the rod; faces forward, 19 deg down (square to the leaning post); PCTG", "PCTG")
+        add(f"led_strip_{side}", f"light strip, {sd}: Clearhill 5 V COB, {LED['n']} x {LED['cut']:.0f} = {LED['n'] * LED['cut']:.0f} x {LED['w']:.0f}, 4000 K, CRI 90", "bought", "lights", "#fff4c2", LED["n"] * LED["cut"] * 0.012, "E",
+            f"{BOUGHT['led']}; {LED['n'] * LED['cut'] / 1000 * LED['w_per_m']:.1f} W, {amp * 1000:.0f} mA at 5 V a side ({2 * amp * 1000:.0f} mA both: the FC's 5 V BEC gives 2 A); on the carrier's flat floor by its own adhesive, top to bottom of the front post, "
+            "behind the lens' plane at every nod (no direct light into the lens) and outside its view")
+        add(f"led_lead_{side}", f"light lead, {sd}, on the cage: two 28 AWG silicone wires from the strip's lower end down the post and up the belly spoke", "bought", "lights", "#c0392b", 0.9, "E",
+            "tied to the rods with the cage's resin dabs or 2.5 mm ties, on the side away from the prop")
+        add(f"led_wire_{side}", f"light lead, {sd}, on the body: under the nose, up off the plug block's corner, over the block and in through a notch in the nose wall's top to the switch", "bought", "lights", "#c0392b", 0.6, "E",
+            "taped under the lid boss, the boom's socket and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC")
+    add("led_switch", "light switch: 3-5 V RC switch (on over 1.5 ms) on a spare FC output", "bought", "lights", "#2b5d8a", 2.0, "E",
+        f"{BOUGHT['switch']}; the DRV8833 is gone with the probe: the strips' + on the FC's 5 V, their - through this switch, its signal on a spare FC PWM output (M5..M8: an RC AUX passthrough in PX4, so a transmitter switch or the Radxa turns the lights on); "
+        f"{2 * amp * 1000:.0f} mA of its 2 A; taped on the UBEC's top under the lid (size E)")
     for r in rows:                                                                 # a part with a make.py is the drawn prototype, not the envelope
         if os.path.exists(os.path.join(ROOT, "parts", r["id"], "make.py")):
             r["name"] = re.sub(r" ?\((CONCEPT envelope|drawn; CONCEPT)[^)]*\)", f" (drawn prototype, parts/{r['id']}/make.py)", r["name"]); r["version"] = "prototype 1 Dec"
     return rows
+
+
+# the study behind the full cage (1 Dec; the same frame model, the same 35 g set with a corner hit on every hull node alone, landings 6 g). Half = the v5 half cage
+# as queued (17 nodes, 36 rods, flat roof on a mast, sized without the corner hits); thrust from dimensions.md A (EMAX's table, Gemfan SL5125, 16 V).
+STUDY = """<h3>Half cage against full cage (1 Dec)</h3>
+<table><tr><th>same frame model, same cases</th><th>half cage (as queued)</th><th>full cage (this design)</th></tr>
+<tr><td>cage: rods + nodes</td><td>36 rods 3.31 m 36 g + 17 nodes 55 g = 92 g</td><td>62 rods 6.6 m 73 g + 21 nodes 105 g = 178 g (+86)</td></tr>
+<tr><td>chassis / keel / feet / lights</td><td>98 g (with the mast's outriggers) / 38 g / 4 g / none</td><td>114 g / 59 g / none (lands on the cage) / 15 g: +48 g, of it +33 g the stress test's strengthening, +15 g the lights</td></tr>
+<tr><td>the drone, all up (E)</td><td>622 g</td><td>760 g (+138 g: cage +86, strengthening +33, lights +15, feet -4, longer keel +8)</td></tr>
+<tr><td>worst deflection, 35 g on a face (14 directions)</td><td>7.4 mm</td><td>1.3 mm</td></tr>
+<tr><td>35 g on ONE ring corner (a wall's edge, a beam)</td><td>49 mm: the ring folds into the prop (16 mm away)</td><td>0.4 mm</td></tr>
+<tr><td>stiffness per gram of cage (35 g load / deflection / cage mass)</td><td>0.32 N/mm/g on a face, 0.05 on a corner</td><td>1.1 N/mm/g on a face, 3.9 on a corner</td></tr>
+<tr><td>landing 6 g from below / on a side face</td><td>0.6 mm, on the keel's four feet 19 mm apart / 0.36 mm</td><td>0.2 mm, on four belly nodes 244 mm square / 0.03 mm</td></tr>
+<tr><td>worst rod: Euler (pinned) / bending</td><td>0.77 / 0.18 on the faces; 1.03 / 0.70 with the corner hits (fails)</td><td>0.84 floor to floor (0.94 node to node) / 0.02, corner hits included</td></tr>
+<tr><td>sockets: bond / resin bearing / collar</td><td>0.73 / 0.98 / 0.27</td><td>0.96 / 0.13 / 0.07 (the bond index is what the depth is sized to)</td></tr>
+<tr><td>first mode of the frame</td><td>64 Hz</td><td>103 Hz</td></tr>
+<tr><td>a flat floor or wall, any direction (20,000)</td><td>meets a PROP first in 1.4 % of them (diagonally down, a tilted corner landing: 5.8 mm proud of the hull); the camera 1.0 inside</td><td>meets the cage first everywhere: props 12.6 inside, the camera 4.6</td></tr>
+<tr><td>the largest ball that reaches a prop: from below / diagonally from below / from above</td><td>O68 / O82 / O118</td><td>O64 / O39 to O45 / O71</td></tr>
+<tr><td>thrust / weight (4 x 1090 g at 3000 KV; 850 g at 2400; 670 g at 2000: the KV is not recorded, dimensions.md D 19)</td><td>7.0 / 5.5 / 4.3</td><td>5.7 / 4.5 / 3.5</td></tr>
+<tr><td>hover (momentum theory as dimensions.md A: 128 W at 730 g)</td><td>101 W, ~10.5 min on the 4S 1500</td><td>136 W, ~7.8 min (-26 %)</td></tr></table>
+<h3>The top: flat, a crown, or curved down (1 Dec, Spark: "I just don't like the completely flat look Unless that's optimal")</h3>
+<table><tr><th>top (full cage, no mast unless said)</th><th>top of the nodes z</th><th>cage g</th><th>worst Euler</th><th>worst deflection mm</th><th>a ceiling hit mm</th><th>rods to discs</th></tr>
+<tr><td>flat at 44 with the mast</td><td>48.2</td><td>190</td><td>0.96</td><td>0.44</td><td>0.01</td><td>12.0</td></tr>
+<tr><td><b>flat at 42.5, no mast (chosen)</b></td><td>46.7</td><td>184</td><td>0.90</td><td>1.3</td><td>0.23</td><td>12.0</td></tr>
+<tr><td>crown: the middle 12 up</td><td>60.2</td><td>220</td><td>2.73</td><td>23.6</td><td>23.6</td><td>12.0</td></tr>
+<tr><td>crown: the middle 25 up</td><td>73.2</td><td>215</td><td>1.43</td><td>19.3</td><td>19.3</td><td>12.0</td></tr>
+<tr><td>crown: the middle 18, the four mid nodes 8 up</td><td>66.2</td><td>227</td><td>3.18</td><td>37.3</td><td>28.4</td><td>12.0</td></tr>
+<tr><td>curved down: the rim's corners 1.5 lower (all the 12 mm rule allows a rod that crosses a disc)</td><td>46.7</td><td>217</td><td>0.95</td><td>12.0</td><td>10.0</td><td>11.0 (breaks the rule)</td></tr>
+<tr><td>the middle open (no spine, hoop or middle node)</td><td>46.7</td><td>175</td><td>1.05</td><td>2.4</td><td>0.45</td><td>12.0</td></tr></table>
+<p>Why flat: every roof rod crosses a prop disc, and a rod over a disc may not be under z 42.2 (12 over the swept band), so the roof cannot come down, only up. A crown lands a ceiling on its one middle node: its rods buckle (Euler 1.4 to 3.2) and it
+moves 19 to 37 mm, 12 to 25 mm taller and 31 to 43 g heavier. What the roof is for: it braces the ring (with the diagonals a 35 g push on one ring corner moves it 0.4 mm, without them 49) and keeps a pipe or a wire in a ceiling void off the props; v4's
+also carried the probe. The mast was there because the unbraced flat roof sagged 20 to 33 mm; over the truss it is not needed and is gone (-6 g of cage, -8 g of chassis).</p>"""
+
+
+def stress_html():
+    f = os.path.join(ROOT, "systems", "scout_v5.stress.json")
+    if not os.path.exists(f):
+        return ""
+    r = json.load(open(f)); h = ["<h3>Stress test of the drawn parts (tools/scout_v5_stress.py, 1 Dec)</h3><p>Voxel FE of the drawn meshes, analysis only. PCTG at its lower bound (Xt 40, across the layers 20 MPa, x 0.85), the classes' factors (crash 1.1, "
+         "flight 4.0 for fatigue), read at each cell's centre and Gauss points. Targets: 0.5 flight and landing, 0.7 crash, handling and assembly (Spark: no live crash test, so conservative; the standard is 1.0). Before = the part as first drawn for "
+         "the full cage, after = as strengthened.</p><table><tr><th>part</th><th>region</th><th>flight before</th><th>after</th><th>its case</th><th>crash before</th><th>after</th><th>its case</th></tr>"]
+    for p in ("chassis", "keel", "node_k0", "head_frame"):
+        if p not in r or "after" not in r[p]:
+            continue
+        A_, B_ = r[p]["after"], r[p].get("before", r[p]["after"])
+        for reg, v in A_["regions"].items():
+            b = B_["regions"].get(reg, v); c = lambda x, t: f"<td class='{'bad' if x > t else ''}'>{x:.2f}</td>"
+            h.append(f"<tr><td>{p} ({B_['grams_voxel']:.0f} -> {A_['grams_voxel']:.0f} g)</td><td>{reg}</td>{c(b['flight']['index'], 0.5)}{c(v['flight']['index'], 0.5)}<td style='text-align:left'>{(v['flight']['case'] or '')[:60]}</td>"
+                     f"{c(b['crash']['index'], 0.7)}{c(v['crash']['index'], 0.7)}<td style='text-align:left'>{(v['crash']['case'] or '')[:60]}</td></tr>")
+    h.append("</table><p>Met after the strengthening: every 35 g crash and corner hit, the landings, flight at 4 g and 2 g lateral, the prop strikes and the assembly cases, in the chassis, the keel and the belly node. NOT met (red): in the chassis one motor's "
+             "full thrust x 1.5 with the fatigue factor (the tub round the front keel bosses and the nose) and a hand's 50 N on one motor pad (the keel bolts stand 12 to 30 mm apart across, so a pad's lever pulls 115 to 130 N on a boss); in the head frame "
+             "(the 29 Nov head, not redrawn here) the belly crash 0.79 and a hand's 50 N on the camera, at the saddle's root. What this cannot tell: impact dynamics (35 g is a static stand-in for a stop over ~15 mm), layer adhesion and print defects "
+             "(the strengths are E until a coupon), the resin bonds, fatigue itself. A cheap bench check: drop the bare printed frame and cage with dummy masses (pack, motors, head), no electronics, from 0.5 to 1 m onto each face and one corner.</p>")
+    return "".join(h)
 
 
 def appendix(S, rec, chk, mass, cg, core):
@@ -583,9 +793,10 @@ def appendix(S, rec, chk, mass, cg, core):
     ends = rod_ends(S); R = rec["rods"]
     h = ["<style>.v5 table{border-collapse:collapse;font-size:12px;margin:8px 0}.v5 td,.v5 th{border:1px solid #8884;padding:2px 6px;text-align:right}.v5 td:first-child,.v5 th:first-child{text-align:left}.v5 .bad{color:#c0392b;font-weight:600}</style>",
          "<div class='v5'><h2>Scout v5: the cage's structural layout (concept, 1 Dec)</h2>",
-         f"<p>Nothing is generated. 3.0 carbon rods in drawn PCTG socket nodes; every rod at least {KEEP:.0f} mm from the swept discs. The ring and flat roof are at z {ZR} (13 over the props' swept band); the side and tail bottom nodes at z {ZF} (under the CG) hang on "
-         f"forks to sockets in the chassis' walls; the nose node NB at z {NB_Z} on two forks from the keel, under the camera's view; the roof's middle RM on a mast of four rods from the chassis. The body: {mass:.0f} g all up (E), CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}).</p>",
-         f"<p>Loads: the frame model (tools/scout_cage_loads.py): the core ({core[0]:.0f} g, rigid, at its CG) inside the cage of beams with rigid joints; a 35 g stop in 14 directions onto the hull face the CG leaves through, a 6 g flat landing on the feet and "
+         f"<p>Nothing is generated. 3.0 carbon rods in drawn PCTG socket nodes; every rod at least {KEEP:.0f} mm from the swept discs. The full cage (Spark 1 Dec): the ring and the flat roof's truss at z {ZR} (the lowest a rod may cross a disc), "
+         f"the side and tail nodes at z {ZF} on forks to sockets in the chassis' walls, the nose node NB at z {NB_Z} on two forks from the keel, under the camera's view; four belly nodes at (+-{QK:.0f}, +-{QK:.0f}, {ZB:.0f}) the drone lands on, a belt between them, "
+         f"two posts from each up to the ring, six belly spokes to the keel. The body: {mass:.0f} g all up (E), CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}).</p>" + STUDY + stress_html(),
+         f"<p>Loads: the frame model (tools/scout_cage_loads.py): the core ({core[0]:.0f} g, rigid, at its CG) inside the cage of beams with rigid joints; a 35 g stop in 14 directions onto the hull face the CG leaves through, a 35 g corner hit on every hull node alone, a 6 g flat landing on the belly nodes, 6 g on each side face and "
          f"6 g rough landings tipped 20 deg. First elastic mode {rec['modes_hz'][0]:.0f} Hz; {rec['pin_jointed']['hinges']} hinge(s) the sockets hold (pin-jointed count).</p>",
          "<h3>Checks</h3><table><tr><th>check</th><th>value</th><th>note</th></tr>"]
     for k, (v, why) in chk.items():
@@ -639,9 +850,13 @@ if __name__ == "__main__":
         print(f"  {k:22} {v}  ({why})")
     for ln in log:
         print("  | " + ln)
+    ends = rod_ends(S)
+    for nm, (a_, b_) in ends.items():                                               # Euler on the cut length, floor to floor, pinned (the appendix's; the frame model's own line takes node to node)
+        rec["rods"][nm]["euler_node"] = rec["rods"][nm]["euler"]; L_ = float(np.linalg.norm(b_ - a_))
+        rec["rods"][nm]["euler"] = round(rec["rods"][nm]["compression"] / (math.pi ** 2 * 120e3 * (math.pi / 4 * 1.5 ** 4) / L_ ** 2), 2)
     eu = max(rec["rods"].items(), key=lambda kv: kv[1]["euler"]); mo = max(rec["rods"].items(), key=lambda kv: kv[1]["moment"])
     worst = {q: max(S.items(), key=lambda kv: kv[1][q]) for q in ("bond", "bear", "collar")}
-    print(f"  rods: Euler <= {eu[1]['euler']:.2f} ({eu[0]}), end moment <= {mo[1]['moment']:.0f} N mm ({mo[0]}; rod {ROD_M_CAP:.0f}); sockets: "
+    print(f"  rods: Euler <= {eu[1]['euler']:.2f} ({eu[0]}; floor to floor, pinned; node to node {eu[1]['euler_node']:.2f}), end moment <= {mo[1]['moment']:.0f} N mm ({mo[0]}; rod {ROD_M_CAP:.0f}); sockets: "
           + ", ".join(f"{q} <= {v[1][q]:.2f} ({v[0][0]} {v[0][1]})" for q, v in worst.items()) + f"; deepest {max(s['depth'] for s in S.values()):.1f}, thickest wall {max(s['wall'] for s in S.values()):.2f}")
     json.dump(dict(note="Scout v5 frame model (tools/scout_v5_shape.py frame_check): per node and member the worst axial, side force and end moment over the 35 g crash set and the landings; the sockets sized from it",
                    model=rec["model"], modes_hz=rec["modes_hz"], pin_jointed=rec["pin_jointed"], node_loads=rec["node_loads"], rods=rec["rods"],
@@ -664,8 +879,8 @@ if __name__ == "__main__":
         fit_tol_mm3=0.5, generate=["tools/scout_v5_fit.py:generate"],
         note="1 Dec: interference between every pair; every part's way in, in the build's order; a tool or a finger to every fastener; the head's nod; the pack and its plug with the whole drone built (tools/scout_v5_fit.py).",
         fixed=[dict(part="scout_v5_horn", to="scout_v5_servo", how="its own centre screw, on the bench", why="the horn goes on the SG90's spline before the SG90 goes into the saddle", order=23),
-               dict(part="scout_v5_horn", to="scout_v5_cradle", how="two of its small screws through the cradle's +y arm", why="it turns with the cradle from then on", order=28),
-               dict(part="scout_v5_foot", to="scout_v5_keel", how="CA glue under the keel's four corners", why="TPU pads, no fastener", order=31)],
+               dict(part="scout_v5_horn", to="scout_v5_cradle", how="two of its small screws through the cradle's +y arm", why="it turns with the cradle from then on", order=28)]
+              + [dict(part=f"scout_v5_led_strip_{sd}", to=f"scout_v5_led_carrier_{sd}", how="its own adhesive on the carrier's flat floor, on the bench", why="the strip rides in on the carrier", order=59) for sd, _, _ in LED_POSTS],
         contacts=[dict(a="scout_v5_chassis", b="scout_v5_fc", allow_mm3=280.0, why="the FC's mesh draws its own 4 mm standoffs at its four corners; the chassis' posts stand where they are (the board sits on grommets on the posts)"),
                   dict(a="scout_v5_horn", b="scout_v5_servo", allow_mm3=2.0, why="the horn's hub on the SG90's spline, 0.25 off the case on the spline's shoulder (the spline itself not drawn)")],
         mates=[dict(a="scout_v5_cradle", b="scout_v5_head_frame", fit="mate", why="the cradle turns about the SG90's axis beside the saddle")], paths=[])

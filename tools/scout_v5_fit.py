@@ -1,18 +1,22 @@
 """Scout v5's assembly-check geometry (tools/assembly_check.py, systems/scout_v5.assembly.json "assembly" -> "generate"), from the
 layout's and the drawn parts' own numbers (tools/scout_v5_shape.py, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py). The build's order:
    0  the bare chassis: 12 heat-set inserts from above (4 M3 FC posts, 4 M3 keel bosses, 4 M2.5 Radxa posts)
-   5  the XT60W-M dropped into its pocket (epoxy); 6 the motors down on their pads, 4 x M2 x 10 each up from below
+   5  the XT60W-M slid into its pocket from the front (epoxy); 6 the motors down on their pads, 4 x M2 x 10 each up from below
    8  the XR2 and the UBEC taped to the floor; 10 the FC down on its posts, 4 x M3 x 8; 12 the Radxa over the XR2, 4 x M2.5 x 5
   20  the boom bonded into the nose wall and the head frame onto it; 24 the SG90 (horn on) lowered into the saddle, its tab screw
   26  the camera slid into the cradle in hand, its two side screws; 28 the cradle lowered onto the horn at nod 0, the horn's two screws, the idler
-  30  the keel up under the floor, 4 x M3 x 8 from below; the feet glued; 32 the flow sensor taped under its land
+  30  the keel up under the floor, 4 x M3 x 8 from below; 32 the flow sensor taped under its land
   40  the lid down, 3 x M2 self-tappers
+   9  the light switch taped on the UBEC
   50  the cage: every rod end out of its socket along the rod (each bore open from its floor past its mouth)
+  60  the lights: each carrier (its strip stuck in) pushed onto its front post from the front; 61 each lead laid on the post and the belly
+      spoke from the side away from the prop, then under the nose, up off the plug block's corner and in through the plug's slot (drawn
+      back out forward)
  100  the head's nod, through everything
  200  the props (2 x M2 each from above, through the roof)
- 205  what is done with the whole drone built, every flight: the pack up into the keel from below and strapped, its plug pushed into
-      the drone's (a thumb and a finger: one clear way to the plug is enough); 206 the lid off aft between the mast's legs (service)
-Taped or glued, no fastener: the XR2, the UBEC, the flow sensor (tape lands), the plug (epoxy), the feet (CA), the rods and the boom (G/flex).
+ 205  what is done with the whole drone built, every flight: the pack up into the keel from below, through the cage's belly, and strapped,
+      its plug pushed into the drone's (a thumb and a finger: one clear way to the plug is enough); 206 the lid off aft under the roof (service)
+Taped or glued, no fastener: the XR2, the UBEC, the flow sensor, the light switch (tape lands), the plug (epoxy), the rods, the boom and the light carriers (G/flex), the strips (their own adhesive).
 """
 import json, os, sys
 import numpy as np
@@ -45,7 +49,8 @@ def paths():
     up = R(H.servo_T()[:3, 2])
     down = lambda part, order, L_, fit, into, why, **kw: dict(name=f"{part[9:]} {'up from below' if kw.get('below') else 'down from above'}", part=part, order=order,
                                                              out=[0, 0, -1 if kw.pop("below", False) else 1], length_mm=L_, fit=fit, into=into, why=why, **kw)
-    P += [down("scout_v5_xt60", 5, 14, "slide", [CH], "the XT60W-M dropped into its pocket from above, its tabs and leads down the wall's slot; epoxied"),
+    P += [dict(name="xt60 into its pocket from the front", part="scout_v5_xt60", order=5, out=[1, 0, 0], length_mm=24, fit="slide", into=[CH],
+               why="the XT60W-M slid back into its pocket from the front, its tabs through the wall's window (the leads soldered on inside afterwards); epoxied"),
           down("scout_v5_xr2", 8, 15, "slide", [CH], "flat on the floor on tape, before the Radxa goes over it"),
           down("scout_v5_ubec", 8, 15, "slide", [CH], "across the floor behind the FC on tape"),
           down("scout_v5_fc", 10, 20, "slide", [CH], "down onto its 4 posts between the side walls"),
@@ -54,8 +59,18 @@ def paths():
           down("scout_v5_flow", 32, 12, "slide", [KEEL], "the flow sensor up under its tape land between the keel's walls", below=True),
           down(LID, 40, 25, "mate", [CH], "the lid down onto the walls' top, its three ears on the bosses (before the cage's rods)"),
           down("scout_v5_pack", 205, 45, "slide", [KEEL], "every flight, the whole drone built: the pack up into the keel from below between the walls and the end lips, then the strap", below=True),
-          dict(name="lid off aft between the mast's legs (service, the cage on)", part=LID, order=206, moves=[{"out": [0, 0, 1], "length_mm": 0.4}, {"out": [-1, 0, 0], "length_mm": 150}], fit="mate",
-               into=[CH], why="with the roof and the mast over it the lid lifts 0.4 off its screws' bosses and slides out aft, under the roof and over the tail fork")]
+          dict(name="lid off aft under the roof (service, the cage on)", part=LID, order=206, moves=[{"out": [0, 0, 1], "length_mm": 0.4}, {"out": [-1, 0, 0], "length_mm": 150}], fit="mate",
+               into=[CH], why="with the roof over it the lid lifts 0.4 off its screws' bosses and slides out aft, under the roof and over the tail fork"),
+          down("scout_v5_led_switch", 9, 8, "close", [CH], "the RC switch taped on the UBEC's top, under the lid")]
+    for side, a_, b_ in S.LED_POSTS:
+        c_, u_, f_, w_ = S.led_frame(side); cage, body = S.lead_runs(side); us = S.P("BQ0" if side == "l" else "BQ3") - S.P(a_); us /= np.linalg.norm(us)
+        n_ = np.cross(u_, us) * (1.0 if side == "l" else -1.0); n_ /= np.linalg.norm(n_)
+        P += [dict(name=f"light carrier {side} pushed onto its post from the front", part=f"scout_v5_led_carrier_{side}", order=60, out=R(f_), length_mm=9.0, fit="slide", into=["scout_v5_cage_rods"],
+                   **{"with": [f"scout_v5_led_strip_{side}"]}, why="the strip already stuck in its channel on the bench; the saddles' slots over the 3.0 rod, a dab of G/flex in each"),
+              dict(name=f"light lead {side} laid on the post and the belly spoke", part=f"scout_v5_led_lead_{side}", order=61, out=R(-w_ * (1.0 if side == "l" else -1.0)), length_mm=8.0, fit="close", into=["scout_v5_cage_rods"],
+                   why="the two-wire lead from behind the carrier's lower end round the post and along the belly spoke, laid on from the inboard side and tied"),
+              dict(name=f"light lead {side} under the nose and in through the plug's slot", part=f"scout_v5_led_wire_{side}", order=61, out=[1, 0, 0], length_mm=12.0, fit="close", into=[CH],
+                   why="taped under the nose, up off the plug block's front corner, over the block and through the notch in the nose wall's top: it draws back out forward")]
     for k in range(1, 5):
         P.append(down(f"scout_v5_motor_{k}", 6, 10, "slide", [CH], "the 2004 down on its pad"))
     P += [dict(name="SG90 (horn on) down into the head frame's saddle", part=SV, order=24, out=up, length_mm=30, fit="slide", into=[HF], **{"with": [HORN]},
@@ -82,6 +97,10 @@ def fasteners():
         for k, (dx, dy) in enumerate([(a_, b_) for a_ in (-6.0, 6.0) for b_ in (-6.0, 6.0)]):
             F.append(dict(name=f"motor {i + 1} screw {k + 1}", part=CH, kind="M2 cap", order=6, at=R((mx + dx, my + dy, -2.0)), approach=[0, 0, -1], len_mm=6,
                           why="M2 x 10 up through the solid pad into the motor's base, the hex key from below"))
+            t = np.array([-np.sign(my), np.sign(mx), 0.0]) / np.sqrt(2.0)                # across the arm's diagonal: the belly spoke runs under it
+            F.append(dict(name=f"motor {i + 1} screw {k + 1}, the cage on (a motor changed after a crash)", part=CH, kind="M2 cap", order=206, len_mm=6,
+                          ways=[dict(at=R((mx + dx, my + dy, -2.0)), approach=R(v / np.linalg.norm(v))) for v in ([0, 0, -1.0], t * 0.21 + [0, 0, -1.0], -t * 0.21 + [0, 0, -1.0], t * 0.47 + [0, 0, -1.0], -t * 0.47 + [0, 0, -1.0])],
+                          why="the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"))
     for k, (x, y) in enumerate(LB.FC_POSTS):
         F.append(dict(name=f"FC screw {k + 1}", part="scout_v5_fc", kind="M3 cap", order=10, at=R((x, y, LB.FC_POST_Z + 1.6 + 2.0 + 3.0)), approach=[0, 0, 1], len_mm=5.7,
                       why="M3 x 8 down through the FC's grommet into the post's insert"))
@@ -117,6 +136,10 @@ def fasteners():
         for k, dx in enumerate((-2.5, 2.5)):
             F.append(dict(name=f"prop {i + 1} screw {k + 1}", part=f"scout_v5_blades_{i + 1}", kind="M2 screw", order=200, at=R((mx + dx, my, S.Z_PROP + 3.5)), approach=[0, 0, 1], len_mm=5,
                           ignore=[f"scout_v5_{n}_{i + 1}" for n in ("prop", "motor", "blades")], why="last: the T-mount's two M2 from above, the driver down through the roof"))
+    for side, a_, b_ in S.LED_POSTS:
+        c_, u_, f_, w_ = S.led_frame(side)
+        F.append(dict(name=f"light carrier {side} pushed home", part=f"scout_v5_led_carrier_{side}", kind="push", order=60, ignore=[f"scout_v5_led_strip_{side}"],
+                      at=R(c_ + f_ * (S.LED["off"] + S.LED["floor"] + S.LED["lip"][1] + 0.1)), approach=R(f_), why="a finger on the channel's lips pushes the saddles onto the rod"))
     px = S.XO + 0.3 + S.XT60["body"]; pt = (px, S.PLUG_Y, S.PLUG_Z)
     dirs = [(1, 0, 0), (0.94, 0, 0.34), (0.87, 0.5, 0), (0.8, 0.45, 0.4), (0.7, 0, -0.7), (0.7, 0.5, -0.5), (0, 0, -1), (0, 0, 1), (0.5, 0.8, 0.3)]
     F.append(dict(name="pack's plug pushed into the drone's (and pulled)", part="scout_v5_xt60", kind="push", order=205, ignore=["scout_v5_xt60"],
@@ -128,7 +151,7 @@ def fasteners():
 
 
 def generate(a):
-    return dict(paths=paths(), fasteners=fasteners(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20, "scout_v5_foot": 31})
+    return dict(paths=paths(), fasteners=fasteners(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20})
 
 
 def timeline(a):

@@ -1,0 +1,4298 @@
+{
+ "keel": {
+  "before": {
+   "h": 1.2,
+   "cells": 250880,
+   "grams_voxel": 46.3,
+   "regions": {
+    "cage sockets and the wall round them": {
+     "flight": {
+      "index": 1.06,
+      "target": 0.5,
+      "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+      "at": [
+       26.6,
+       -16.2,
+       -35.4
+      ]
+     },
+     "crash": {
+      "index": 1.7,
+      "target": 0.7,
+      "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+      "at": [
+       26.6,
+       -16.2,
+       -35.4
+      ]
+     },
+     "over": true
+    },
+    "lips, land and cross bar": {
+     "flight": {
+      "index": 1.12,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+      "at": [
+       -2.2,
+       16.2,
+       -35.4
+      ]
+     },
+     "crash": {
+      "index": 1.48,
+      "target": 0.7,
+      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+      "at": [
+       -2.2,
+       16.2,
+       -35.4
+      ]
+     },
+     "over": true
+    },
+    "side walls": {
+     "flight": {
+      "index": 0.96,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+      "at": [
+       -1.0,
+       17.4,
+       -36.6
+      ]
+     },
+     "crash": {
+      "index": 2.53,
+      "target": 0.7,
+      "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+      "at": [
+       -73.0,
+       -17.4,
+       -3.0
+      ]
+     },
+     "over": true
+    },
+    "strap notches": {
+     "flight": {
+      "index": 0.98,
+      "target": 0.5,
+      "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+      "at": [
+       -51.4,
+       -18.6,
+       -3.0
+      ]
+     },
+     "crash": {
+      "index": 2.19,
+      "target": 0.7,
+      "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.81 +0.23)",
+      "at": [
+       -52.6,
+       -17.4,
+       -4.2
+      ]
+     },
+     "over": true
+    },
+    "top plate and bolt holes": {
+     "flight": {
+      "index": 0.46,
+      "target": 0.5,
+      "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+      "at": [
+       -70.6,
+       16.2,
+       -1.8
+      ]
+     },
+     "crash": {
+      "index": 2.4,
+      "target": 0.7,
+      "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+      "at": [
+       -69.4,
+       15.0,
+       -1.8
+      ]
+     },
+     "over": true
+    }
+   },
+   "groups": {
+    "flight": {
+     "cls": "flight",
+     "index": 0.327,
+     "case": "flight 2 g lateral y: the pack on a wall",
+     "at": [
+      -51.4,
+      -18.6,
+      -3.0
+     ]
+    },
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 1.698,
+     "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "at": [
+      26.6,
+      -16.2,
+      -35.4
+     ]
+    },
+    "landing": {
+     "cls": "flight",
+     "index": 1.118,
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "at": [
+      -2.2,
+      16.2,
+      -35.4
+     ]
+    },
+    "corner hit": {
+     "cls": "crash",
+     "index": 2.534,
+     "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+     "at": [
+      -73.0,
+      -17.4,
+      -3.0
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 1.73,
+     "case": "handling: 50 N a thumb on the +y wall's lower edge",
+     "at": [
+      -51.4,
+      18.6,
+      -3.0
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "hover 1 g: the pack on its strap",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.015,
+     "centre": 0.014,
+     "at": [
+      -31.0,
+      17.4,
+      -30.6
+     ]
+    },
+    {
+     "case": "flight 4 g: the pack on its strap",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.062,
+     "centre": 0.054,
+     "at": [
+      -31.0,
+      17.4,
+      -30.6
+     ]
+    },
+    {
+     "case": "flight 2 g lateral x: the pack on a lip",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.035,
+     "centre": 0.022,
+     "at": [
+      -31.0,
+      -18.6,
+      -11.4
+     ]
+    },
+    {
+     "case": "flight 2 g lateral y: the pack on a wall",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.327,
+     "centre": 0.162,
+     "at": [
+      -51.4,
+      -18.6,
+      -3.0
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.524,
+     "centre": 0.331,
+     "at": [
+      25.4,
+      19.8,
+      -35.4
+     ]
+    },
+    {
+     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.535,
+     "centre": 0.336,
+     "at": [
+      -73.0,
+      18.6,
+      -11.4
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 1.696,
+     "centre": 0.814,
+     "at": [
+      26.6,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 1.698,
+     "centre": 0.815,
+     "at": [
+      26.6,
+      -16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 1.009,
+     "centre": 0.633,
+     "at": [
+      -2.2,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 1.484,
+     "centre": 0.615,
+     "at": [
+      -2.2,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "landing 6 g flat on the skids",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.923,
+     "centre": 0.383,
+     "at": [
+      -2.2,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.975,
+     "centre": 0.413,
+     "at": [
+      -2.2,
+      -16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 -0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 1.051,
+     "centre": 0.439,
+     "at": [
+      -2.2,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.646,
+     "centre": 0.337,
+     "at": [
+      -2.2,
+      -16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 1.118,
+     "centre": 0.465,
+     "at": [
+      -2.2,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "flight",
+     "group": "landing",
+     "index": 1.058,
+     "centre": 0.508,
+     "at": [
+      26.6,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "flight",
+     "group": "landing",
+     "index": 1.059,
+     "centre": 0.508,
+     "at": [
+      26.6,
+      -16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.939,
+     "centre": 0.51,
+     "at": [
+      -52.6,
+      -17.4,
+      -4.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P1 alone, dir (+0.57 +0.79 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 1.36,
+     "centre": 0.631,
+     "at": [
+      26.6,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.81 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 2.188,
+     "centre": 1.185,
+     "at": [
+      -52.6,
+      -17.4,
+      -4.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 1.765,
+     "centre": 0.979,
+     "at": [
+      -52.6,
+      -17.4,
+      -4.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P4 alone, dir (-0.79 -0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 1.765,
+     "centre": 0.98,
+     "at": [
+      -52.6,
+      17.4,
+      -4.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.81 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 2.186,
+     "centre": 1.184,
+     "at": [
+      -52.6,
+      17.4,
+      -4.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.79 +0.22)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 1.351,
+     "centre": 0.634,
+     "at": [
+      26.6,
+      -16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.945,
+     "centre": 0.513,
+     "at": [
+      -52.6,
+      17.4,
+      -4.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.583,
+     "centre": 0.366,
+     "at": [
+      -73.0,
+      18.6,
+      -11.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S0 alone, dir (+0.02 +1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 1.674,
+     "centre": 0.812,
+     "at": [
+      26.6,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S1 alone, dir (+0.02 -1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 1.679,
+     "centre": 0.814,
+     "at": [
+      26.6,
+      -16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.886,
+     "centre": 0.565,
+     "at": [
+      24.2,
+      18.6,
+      -41.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.702,
+     "centre": 0.441,
+     "at": [
+      -2.2,
+      16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 2.533,
+     "centre": 1.779,
+     "at": [
+      -73.0,
+      17.4,
+      -3.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 2.534,
+     "centre": 1.779,
+     "at": [
+      -73.0,
+      -17.4,
+      -3.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K3 alone, dir (+0.69 -0.67 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.706,
+     "centre": 0.444,
+     "at": [
+      -2.2,
+      -16.2,
+      -35.4
+     ]
+    },
+    {
+     "case": "handling: 50 N a thumb on the +y wall's lower edge",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.73,
+     "centre": 0.879,
+     "at": [
+      -51.4,
+      18.6,
+      -3.0
+     ]
+    },
+    {
+     "case": "handling: 50 N a thumb on the -y wall's lower edge",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.73,
+     "centre": 0.879,
+     "at": [
+      -51.4,
+      -18.6,
+      -3.0
+     ]
+    },
+    {
+     "case": "handling: the strap pulled tight, 50 N on the notches",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.108,
+     "centre": 0.094,
+     "at": [
+      -31.0,
+      -17.4,
+      -30.6
+     ]
+    },
+    {
+     "case": "handling: the pack pushed up into the tray, 50 N on the plate",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.221,
+     "centre": 0.159,
+     "at": [
+      -68.2,
+      17.4,
+      -4.2
+     ]
+    }
+   ],
+   "ok": false
+  },
+  "after": {
+   "h": 1.2,
+   "cells": 250880,
+   "grams_voxel": 60.6,
+   "regions": {
+    "cage sockets and the wall round them": {
+     "flight": {
+      "index": 0.3,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+      "at": [
+       12.2,
+       18.6,
+       -39.0
+      ]
+     },
+     "crash": {
+      "index": 0.4,
+      "target": 0.7,
+      "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+      "at": [
+       27.8,
+       15.0,
+       -7.8
+      ]
+     },
+     "over": false
+    },
+    "lips, land and cross bar": {
+     "flight": {
+      "index": 0.35,
+      "target": 0.5,
+      "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+      "at": [
+       26.6,
+       1.8,
+       -7.8
+      ]
+     },
+     "crash": {
+      "index": 0.59,
+      "target": 0.7,
+      "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
+      "at": [
+       26.6,
+       1.8,
+       -7.8
+      ]
+     },
+     "over": false
+    },
+    "side walls": {
+     "flight": {
+      "index": 0.27,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+      "at": [
+       -10.6,
+       17.4,
+       -27.0
+      ]
+     },
+     "crash": {
+      "index": 0.4,
+      "target": 0.7,
+      "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+      "at": [
+       -93.4,
+       -17.4,
+       -23.4
+      ]
+     },
+     "over": false
+    },
+    "strap notches": {
+     "flight": {
+      "index": 0.17,
+      "target": 0.5,
+      "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+      "at": [
+       -69.4,
+       -17.4,
+       -3.0
+      ]
+     },
+     "crash": {
+      "index": 0.27,
+      "target": 0.7,
+      "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+      "at": [
+       -69.4,
+       -17.4,
+       -3.0
+      ]
+     },
+     "over": false
+    },
+    "top plate and bolt holes": {
+     "flight": {
+      "index": 0.11,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3",
+      "at": [
+       17.0,
+       11.4,
+       -0.6
+      ]
+     },
+     "crash": {
+      "index": 0.16,
+      "target": 0.7,
+      "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+      "at": [
+       -82.6,
+       16.2,
+       -1.8
+      ]
+     },
+     "over": false
+    }
+   },
+   "groups": {
+    "flight": {
+     "cls": "flight",
+     "index": 0.097,
+     "case": "flight 2 g lateral y: the pack on a wall",
+     "at": [
+      -93.4,
+      -16.2,
+      -24.6
+     ]
+    },
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 0.563,
+     "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "at": [
+      26.6,
+      1.8,
+      -7.8
+     ]
+    },
+    "landing": {
+     "cls": "flight",
+     "index": 0.351,
+     "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "at": [
+      26.6,
+      1.8,
+      -7.8
+     ]
+    },
+    "corner hit": {
+     "cls": "crash",
+     "index": 0.587,
+     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
+     "at": [
+      26.6,
+      1.8,
+      -7.8
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 0.383,
+     "case": "handling: 50 N a palm on the +y wall, the pack out",
+     "at": [
+      -51.4,
+      22.2,
+      -7.8
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "hover 1 g: the pack on its strap",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.006,
+     "centre": 0.005,
+     "at": [
+      -46.6,
+      -19.8,
+      -6.6
+     ]
+    },
+    {
+     "case": "flight 4 g: the pack on its strap",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.025,
+     "centre": 0.019,
+     "at": [
+      -46.6,
+      -19.8,
+      -6.6
+     ]
+    },
+    {
+     "case": "flight 2 g lateral x: the pack on a lip",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.03,
+     "centre": 0.021,
+     "at": [
+      -10.6,
+      -17.4,
+      -27.0
+     ]
+    },
+    {
+     "case": "flight 2 g lateral y: the pack on a wall",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.097,
+     "centre": 0.051,
+     "at": [
+      -93.4,
+      -16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.128,
+     "centre": 0.085,
+     "at": [
+      -17.8,
+      -18.6,
+      -22.2
+     ]
+    },
+    {
+     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.311,
+     "centre": 0.194,
+     "at": [
+      -91.0,
+      -17.4,
+      -27.0
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.563,
+     "centre": 0.383,
+     "at": [
+      26.6,
+      1.8,
+      -7.8
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.447,
+     "centre": 0.26,
+     "at": [
+      -93.4,
+      16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.4,
+     "centre": 0.259,
+     "at": [
+      27.8,
+      15.0,
+      -7.8
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.351,
+     "centre": 0.217,
+     "at": [
+      -2.2,
+      15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "landing 6 g flat on the skids",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.22,
+     "centre": 0.136,
+     "at": [
+      -2.2,
+      15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.212,
+     "centre": 0.126,
+     "at": [
+      -2.2,
+      -15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 -0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.252,
+     "centre": 0.141,
+     "at": [
+      -2.2,
+      15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.197,
+     "centre": 0.162,
+     "at": [
+      20.6,
+      16.2,
+      -1.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.344,
+     "centre": 0.215,
+     "at": [
+      -2.2,
+      15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.351,
+     "centre": 0.239,
+     "at": [
+      26.6,
+      1.8,
+      -7.8
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.279,
+     "centre": 0.163,
+     "at": [
+      -93.4,
+      16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.238,
+     "centre": 0.177,
+     "at": [
+      -93.4,
+      -16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.358,
+     "centre": 0.198,
+     "at": [
+      -93.4,
+      -16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.304,
+     "centre": 0.174,
+     "at": [
+      -21.4,
+      -16.2,
+      -21.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.311,
+     "centre": 0.162,
+     "at": [
+      -91.0,
+      -17.4,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P4 alone, dir (-0.79 -0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.311,
+     "centre": 0.162,
+     "at": [
+      -91.0,
+      17.4,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.81 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.303,
+     "centre": 0.161,
+     "at": [
+      -21.4,
+      16.2,
+      -21.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.79 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.36,
+     "centre": 0.187,
+     "at": [
+      -93.4,
+      16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.24,
+     "centre": 0.18,
+     "at": [
+      -93.4,
+      16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.33,
+     "centre": 0.205,
+     "at": [
+      -2.2,
+      15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.587,
+     "centre": 0.399,
+     "at": [
+      26.6,
+      1.8,
+      -7.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.443,
+     "centre": 0.275,
+     "at": [
+      -93.4,
+      16.2,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.31,
+     "centre": 0.195,
+     "at": [
+      -2.2,
+      -15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.419,
+     "centre": 0.277,
+     "at": [
+      -2.2,
+      15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.287,
+     "centre": 0.225,
+     "at": [
+      -91.0,
+      -17.4,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.286,
+     "centre": 0.226,
+     "at": [
+      -91.0,
+      17.4,
+      -24.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K3 alone, dir (+0.69 -0.68 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.409,
+     "centre": 0.275,
+     "at": [
+      -2.2,
+      -15.0,
+      -35.4
+     ]
+    },
+    {
+     "case": "handling: 50 N a palm on the +y wall, the pack out",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.383,
+     "centre": 0.223,
+     "at": [
+      -51.4,
+      22.2,
+      -7.8
+     ]
+    },
+    {
+     "case": "handling: 50 N a palm on the -y wall, the pack out",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.383,
+     "centre": 0.223,
+     "at": [
+      -51.4,
+      -22.2,
+      -7.8
+     ]
+    },
+    {
+     "case": "handling: the strap pulled tight, 50 N on the notches",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.041,
+     "centre": 0.031,
+     "at": [
+      -46.6,
+      -19.8,
+      -6.6
+     ]
+    },
+    {
+     "case": "handling: the pack pushed up into the tray, 50 N on the plate",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.075,
+     "centre": 0.051,
+     "at": [
+      -93.4,
+      -17.4,
+      -3.0
+     ]
+    }
+   ],
+   "ok": true
+  }
+ },
+ "note": "Scout v5 stress test (1 Dec, Spark: \"do a full chassis like stress test Make sure like it's as strong as possible\"; \"I'm not going to do an",
+ "material": {
+  "name": "PCTG-low",
+  "Xt": 40.0,
+  "Zt": 20.0,
+  "S": 20.0,
+  "knockdown": 0.85,
+  "safety": {
+   "flight": 4.0,
+   "crash": 1.1
+  },
+  "targets": {
+   "flight": 0.5,
+   "crash": 0.7
+  }
+ },
+ "chassis": {
+  "before": {
+   "h": 1.4,
+   "cells": 443904,
+   "grams_voxel": 106.8,
+   "regions": {
+    "arm roots": {
+     "flight": {
+      "index": 1.67,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       20.3,
+       30.1,
+       7.4
+      ]
+     },
+     "crash": {
+      "index": 2.05,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 1",
+      "at": [
+       30.1,
+       -20.3,
+       8.8
+      ]
+     },
+     "over": true
+    },
+    "arms": {
+     "flight": {
+      "index": 1.38,
+      "target": 0.5,
+      "case": "motor 1: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -9.1,
+       -23.1,
+       10.2
+      ]
+     },
+     "crash": {
+      "index": 1.04,
+      "target": 0.7,
+      "case": "handling: 50 N up on motor pad 3",
+      "at": [
+       -9.1,
+       23.1,
+       10.2
+      ]
+     },
+     "over": true
+    },
+    "boom socket and the nose wall": {
+     "flight": {
+      "index": 1.4,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       25.9,
+       3.5,
+       3.2
+      ]
+     },
+     "crash": {
+      "index": 1.31,
+      "target": 0.7,
+      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+      "at": [
+       25.9,
+       2.1,
+       3.2
+      ]
+     },
+     "over": true
+    },
+    "cage sockets and the wall round them": {
+     "flight": {
+      "index": 1.25,
+      "target": 0.5,
+      "case": "motor 2: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -41.3,
+       34.3,
+       10.2
+      ]
+     },
+     "crash": {
+      "index": 1.24,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 2",
+      "at": [
+       -39.9,
+       28.7,
+       3.2
+      ]
+     },
+     "over": true
+    },
+    "motor pads": {
+     "flight": {
+      "index": 0.3,
+      "target": 0.5,
+      "case": "motor 2: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -70.7,
+       58.1,
+       6.0
+      ]
+     },
+     "crash": {
+      "index": 0.28,
+      "target": 0.7,
+      "case": "assembly: inserts set, 30 N on each of the keel bosses' M3",
+      "at": [
+       65.1,
+       -67.9,
+       6.0
+      ]
+     },
+     "over": false
+    },
+    "plug block": {
+     "flight": {
+      "index": 0.87,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       48.3,
+       38.5,
+       0.4
+      ]
+     },
+     "crash": {
+      "index": 0.79,
+      "target": 0.7,
+      "case": "handling: 50 N up on motor pad 3",
+      "at": [
+       38.5,
+       27.3,
+       0.4
+      ]
+     },
+     "over": true
+    },
+    "posts and bosses": {
+     "flight": {
+      "index": 0.61,
+      "target": 0.5,
+      "case": "motor 1: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -14.7,
+       9.1,
+       3.2
+      ]
+     },
+     "crash": {
+      "index": 1.03,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 3",
+      "at": [
+       -10.5,
+       16.1,
+       3.2
+      ]
+     },
+     "over": true
+    },
+    "tub floor": {
+     "flight": {
+      "index": 1.0,
+      "target": 0.5,
+      "case": "motor 1: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       10.5,
+       -9.1,
+       0.4
+      ]
+     },
+     "crash": {
+      "index": 1.37,
+      "target": 0.7,
+      "case": "handling: 50 N up on motor pad 2",
+      "at": [
+       -46.9,
+       20.3,
+       0.4
+      ]
+     },
+     "over": true
+    },
+    "tub walls": {
+     "flight": {
+      "index": 1.08,
+      "target": 0.5,
+      "case": "motor 1: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -7.7,
+       -21.7,
+       11.6
+      ]
+     },
+     "crash": {
+      "index": 2.21,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 3",
+      "at": [
+       -18.9,
+       18.9,
+       3.2
+      ]
+     },
+     "over": true
+    }
+   },
+   "groups": {
+    "flight": {
+     "cls": "flight",
+     "index": 0.798,
+     "case": "flight 4 g on the thrust axis",
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    "motor": {
+     "cls": "flight",
+     "index": 1.672,
+     "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "at": [
+      20.3,
+      30.1,
+      7.4
+     ]
+    },
+    "prop strike": {
+     "cls": "crash",
+     "index": 0.417,
+     "case": "motor 3: prop strike -1.0 N m + 17 N blow + thrust",
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 2.208,
+     "case": "handling: 50 N down on motor pad 3",
+     "at": [
+      -18.9,
+      18.9,
+      3.2
+     ]
+    },
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 1.502,
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    "landing": {
+     "cls": "flight",
+     "index": 0.936,
+     "case": "landing 6 g flat on the skids",
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    "corner hit": {
+     "cls": "crash",
+     "index": 0.75,
+     "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+     "at": [
+      25.9,
+      6.3,
+      3.2
+     ]
+    },
+    "assembly": {
+     "cls": "crash",
+     "index": 0.643,
+     "case": "assembly: inserts set, 30 N on each of the keel bosses' M3",
+     "at": [
+      23.1,
+      17.5,
+      0.4
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "hover 1 g",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.2,
+     "centre": 0.126,
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    {
+     "case": "flight 4 g on the thrust axis",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.798,
+     "centre": 0.503,
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    {
+     "case": "flight 1 g + 2 g lateral x",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.196,
+     "centre": 0.129,
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    {
+     "case": "flight 1 g + 2 g lateral y",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.213,
+     "centre": 0.129,
+     "at": [
+      24.5,
+      -16.1,
+      6.0
+     ]
+    },
+    {
+     "case": "motor 1: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.651,
+     "centre": 1.215,
+     "at": [
+      31.5,
+      -20.3,
+      7.4
+     ]
+    },
+    {
+     "case": "motor 1: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.296,
+     "centre": 0.192,
+     "at": [
+      -9.1,
+      -23.1,
+      10.2
+     ]
+    },
+    {
+     "case": "motor 1: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.235,
+     "centre": 0.78,
+     "at": [
+      25.9,
+      -14.7,
+      7.4
+     ]
+    },
+    {
+     "case": "motor 1: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.263,
+     "centre": 0.172,
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 1",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.031,
+     "centre": 0.72,
+     "at": [
+      20.3,
+      -30.1,
+      7.4
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 1",
+     "cls": "crash",
+     "group": "handling",
+     "index": 2.046,
+     "centre": 1.02,
+     "at": [
+      30.1,
+      -20.3,
+      8.8
+     ]
+    },
+    {
+     "case": "motor 2: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.412,
+     "centre": 0.983,
+     "at": [
+      -72.1,
+      37.1,
+      7.4
+     ]
+    },
+    {
+     "case": "motor 2: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.338,
+     "centre": 0.189,
+     "at": [
+      -59.5,
+      34.3,
+      8.8
+     ]
+    },
+    {
+     "case": "motor 2: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 0.885,
+     "centre": 0.51,
+     "at": [
+      -41.3,
+      34.3,
+      10.2
+     ]
+    },
+    {
+     "case": "motor 2: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.235,
+     "centre": 0.161,
+     "at": [
+      -59.5,
+      35.7,
+      8.8
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 2",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.372,
+     "centre": 0.579,
+     "at": [
+      -46.9,
+      20.3,
+      0.4
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 2",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.241,
+     "centre": 0.558,
+     "at": [
+      -39.9,
+      28.7,
+      3.2
+     ]
+    },
+    {
+     "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.672,
+     "centre": 1.181,
+     "at": [
+      20.3,
+      30.1,
+      7.4
+     ]
+    },
+    {
+     "case": "motor 3: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.271,
+     "centre": 0.192,
+     "at": [
+      20.3,
+      30.1,
+      7.4
+     ]
+    },
+    {
+     "case": "motor 3: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.338,
+     "centre": 0.849,
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    {
+     "case": "motor 3: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.417,
+     "centre": 0.235,
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 3",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.46,
+     "centre": 0.908,
+     "at": [
+      21.7,
+      17.5,
+      0.4
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 3",
+     "cls": "crash",
+     "group": "handling",
+     "index": 2.208,
+     "centre": 1.08,
+     "at": [
+      -18.9,
+      18.9,
+      3.2
+     ]
+    },
+    {
+     "case": "motor 4: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.053,
+     "centre": 0.731,
+     "at": [
+      17.5,
+      9.1,
+      3.2
+     ]
+    },
+    {
+     "case": "motor 4: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.198,
+     "centre": 0.136,
+     "at": [
+      -59.5,
+      -37.1,
+      8.8
+     ]
+    },
+    {
+     "case": "motor 4: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 0.909,
+     "centre": 0.506,
+     "at": [
+      17.5,
+      9.1,
+      3.2
+     ]
+    },
+    {
+     "case": "motor 4: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.317,
+     "centre": 0.18,
+     "at": [
+      -59.5,
+      -34.3,
+      8.8
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 4",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.341,
+     "centre": 0.551,
+     "at": [
+      -46.9,
+      -20.3,
+      0.4
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 4",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.1,
+     "centre": 0.551,
+     "at": [
+      -39.9,
+      -28.7,
+      3.2
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.16,
+     "centre": 0.102,
+     "at": [
+      17.5,
+      -9.1,
+      3.2
+     ]
+    },
+    {
+     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.248,
+     "centre": 0.194,
+     "at": [
+      -60.9,
+      34.3,
+      7.4
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.504,
+     "centre": 0.387,
+     "at": [
+      25.9,
+      4.9,
+      6.0
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.643,
+     "centre": 0.405,
+     "at": [
+      25.9,
+      -4.9,
+      6.0
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.989,
+     "centre": 0.648,
+     "at": [
+      24.5,
+      -16.1,
+      6.0
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 1.502,
+     "centre": 0.738,
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    {
+     "case": "landing 6 g flat on the skids",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.936,
+     "centre": 0.46,
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.916,
+     "centre": 0.44,
+     "at": [
+      24.5,
+      -16.1,
+      6.0
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 -0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.864,
+     "centre": 0.447,
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.881,
+     "centre": 0.432,
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.878,
+     "centre": 0.441,
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.314,
+     "centre": 0.242,
+     "at": [
+      25.9,
+      4.9,
+      6.0
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.401,
+     "centre": 0.252,
+     "at": [
+      25.9,
+      -4.9,
+      6.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.39,
+     "centre": 0.288,
+     "at": [
+      24.5,
+      6.3,
+      1.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.493,
+     "centre": 0.361,
+     "at": [
+      24.5,
+      6.3,
+      1.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.454,
+     "centre": 0.34,
+     "at": [
+      24.5,
+      3.5,
+      1.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.331,
+     "centre": 0.246,
+     "at": [
+      24.5,
+      6.3,
+      1.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P4 alone, dir (-0.79 -0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.354,
+     "centre": 0.235,
+     "at": [
+      25.9,
+      -4.9,
+      7.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.81 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.496,
+     "centre": 0.327,
+     "at": [
+      25.9,
+      -4.9,
+      7.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.79 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.514,
+     "centre": 0.336,
+     "at": [
+      25.9,
+      -4.9,
+      8.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.431,
+     "centre": 0.272,
+     "at": [
+      30.1,
+      -20.3,
+      8.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.276,
+     "centre": 0.216,
+     "at": [
+      -60.9,
+      34.3,
+      7.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S0 alone, dir (+0.02 +1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.512,
+     "centre": 0.389,
+     "at": [
+      25.9,
+      4.9,
+      6.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S1 alone, dir (+0.02 -1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.649,
+     "centre": 0.407,
+     "at": [
+      25.9,
+      -4.9,
+      6.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.332,
+     "centre": 0.16,
+     "at": [
+      25.9,
+      -18.9,
+      8.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.604,
+     "centre": 0.365,
+     "at": [
+      25.9,
+      9.1,
+      6.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.714,
+     "centre": 0.431,
+     "at": [
+      25.9,
+      9.1,
+      6.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.75,
+     "centre": 0.397,
+     "at": [
+      25.9,
+      6.3,
+      3.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K3 alone, dir (+0.69 -0.68 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.576,
+     "centre": 0.311,
+     "at": [
+      25.9,
+      6.3,
+      3.2
+     ]
+    },
+    {
+     "case": "assembly: inserts set, 30 N on each of the FC posts' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.323,
+     "centre": 0.171,
+     "at": [
+      23.1,
+      14.7,
+      3.2
+     ]
+    },
+    {
+     "case": "assembly: screws driven, 0.4 N m on each of the FC posts' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.506,
+     "centre": 0.318,
+     "at": [
+      -13.3,
+      -16.1,
+      4.6
+     ]
+    },
+    {
+     "case": "assembly: inserts set, 30 N on each of the Radxa posts' M2.5",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.442,
+     "centre": 0.265,
+     "at": [
+      -42.7,
+      18.9,
+      0.4
+     ]
+    },
+    {
+     "case": "assembly: screws driven, 0.25 N m on each of the Radxa posts' M2.5",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.347,
+     "centre": 0.167,
+     "at": [
+      -39.9,
+      -28.7,
+      3.2
+     ]
+    },
+    {
+     "case": "assembly: inserts set, 30 N on each of the keel bosses' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.643,
+     "centre": 0.41,
+     "at": [
+      23.1,
+      17.5,
+      0.4
+     ]
+    },
+    {
+     "case": "assembly: screws driven, 0.4 N m on each of the keel bosses' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.301,
+     "centre": 0.183,
+     "at": [
+      18.9,
+      -10.5,
+      3.2
+     ]
+    },
+    {
+     "case": "assembly: lid screws driven, 0.15 N m on each boss",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.111,
+     "centre": 0.065,
+     "at": [
+      27.3,
+      -20.3,
+      8.8
+     ]
+    },
+    {
+     "case": "assembly: motor 1's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.092,
+     "centre": 0.08,
+     "at": [
+      59.5,
+      -49.7,
+      6.0
+     ]
+    },
+    {
+     "case": "assembly: motor 2's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.088,
+     "centre": 0.072,
+     "at": [
+      -56.7,
+      37.1,
+      0.4
+     ]
+    },
+    {
+     "case": "assembly: motor 3's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.101,
+     "centre": 0.08,
+     "at": [
+      38.5,
+      27.3,
+      3.2
+     ]
+    },
+    {
+     "case": "assembly: motor 4's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.087,
+     "centre": 0.073,
+     "at": [
+      -72.1,
+      -41.3,
+      0.4
+     ]
+    }
+   ],
+   "ok": false
+  },
+  "after": {
+   "h": 1.4,
+   "cells": 295936,
+   "grams_voxel": 112.1,
+   "regions": {
+    "arm roots": {
+     "flight": {
+      "index": 1.56,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       23.1,
+       10.5,
+       6.2
+      ]
+     },
+     "crash": {
+      "index": 1.25,
+      "target": 0.7,
+      "case": "handling: 50 N up on motor pad 3",
+      "at": [
+       23.1,
+       11.9,
+       0.6
+      ]
+     },
+     "over": true
+    },
+    "arms": {
+     "flight": {
+      "index": 0.86,
+      "target": 0.5,
+      "case": "motor 1: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       38.5,
+       -28.7,
+       10.4
+      ]
+     },
+     "crash": {
+      "index": 0.54,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 1",
+      "at": [
+       37.1,
+       -28.7,
+       11.8
+      ]
+     },
+     "over": true
+    },
+    "boom socket and the nose wall": {
+     "flight": {
+      "index": 1.05,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       24.5,
+       7.7,
+       7.6
+      ]
+     },
+     "crash": {
+      "index": 1.13,
+      "target": 0.7,
+      "case": "handling: 50 N up on motor pad 3",
+      "at": [
+       28.7,
+       7.7,
+       11.8
+      ]
+     },
+     "over": true
+    },
+    "cage sockets and the wall round them": {
+     "flight": {
+      "index": 0.75,
+      "target": 0.5,
+      "case": "motor 2: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -74.9,
+       24.5,
+       9.0
+      ]
+     },
+     "crash": {
+      "index": 0.87,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 1",
+      "at": [
+       -42.7,
+       25.9,
+       6.2
+      ]
+     },
+     "over": true
+    },
+    "motor pads": {
+     "flight": {
+      "index": 0.28,
+      "target": 0.5,
+      "case": "motor 2: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -65.1,
+       65.1,
+       6.2
+      ]
+     },
+     "crash": {
+      "index": 0.27,
+      "target": 0.7,
+      "case": "assembly: inserts set, 30 N on each of the keel bosses' M3",
+      "at": [
+       59.5,
+       -66.5,
+       7.6
+      ]
+     },
+     "over": false
+    },
+    "plug block": {
+     "flight": {
+      "index": 0.68,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       30.1,
+       38.5,
+       10.4
+      ]
+     },
+     "crash": {
+      "index": 0.78,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 3",
+      "at": [
+       37.1,
+       9.1,
+       2.0
+      ]
+     },
+     "over": true
+    },
+    "posts and bosses": {
+     "flight": {
+      "index": 1.06,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       21.7,
+       3.5,
+       4.8
+      ]
+     },
+     "crash": {
+      "index": 0.87,
+      "target": 0.7,
+      "case": "handling: 50 N up on motor pad 3",
+      "at": [
+       21.7,
+       3.5,
+       4.8
+      ]
+     },
+     "over": true
+    },
+    "tub floor": {
+     "flight": {
+      "index": 0.82,
+      "target": 0.5,
+      "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       18.9,
+       4.9,
+       2.0
+      ]
+     },
+     "crash": {
+      "index": 1.16,
+      "target": 0.7,
+      "case": "handling: 50 N down on motor pad 4",
+      "at": [
+       -39.9,
+       -6.3,
+       2.0
+      ]
+     },
+     "over": true
+    },
+    "tub walls": {
+     "flight": {
+      "index": 0.93,
+      "target": 0.5,
+      "case": "motor 2: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+      "at": [
+       -49.7,
+       2.1,
+       4.8
+      ]
+     },
+     "crash": {
+      "index": 0.74,
+      "target": 0.7,
+      "case": "handling: 50 N up on motor pad 2",
+      "at": [
+       -49.7,
+       2.1,
+       4.8
+      ]
+     },
+     "over": true
+    }
+   },
+   "groups": {
+    "flight": {
+     "cls": "flight",
+     "index": 0.449,
+     "case": "flight 4 g on the thrust axis",
+     "at": [
+      27.3,
+      6.3,
+      14.6
+     ]
+    },
+    "motor": {
+     "cls": "flight",
+     "index": 1.561,
+     "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "at": [
+      23.1,
+      10.5,
+      6.2
+     ]
+    },
+    "prop strike": {
+     "cls": "crash",
+     "index": 0.321,
+     "case": "motor 3: prop strike -1.0 N m + 17 N blow + thrust",
+     "at": [
+      23.1,
+      10.5,
+      6.2
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 1.252,
+     "case": "handling: 50 N up on motor pad 3",
+     "at": [
+      23.1,
+      11.9,
+      0.6
+     ]
+    },
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 0.609,
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    "landing": {
+     "cls": "flight",
+     "index": 0.38,
+     "case": "landing 6 g flat on the skids",
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    "corner hit": {
+     "cls": "crash",
+     "index": 0.361,
+     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
+     "at": [
+      -10.5,
+      17.5,
+      2.0
+     ]
+    },
+    "assembly": {
+     "cls": "crash",
+     "index": 0.537,
+     "case": "assembly: screws driven, 0.4 N m on each of the FC posts' M3",
+     "at": [
+      -13.3,
+      -16.1,
+      4.8
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "hover 1 g",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.112,
+     "centre": 0.078,
+     "at": [
+      27.3,
+      6.3,
+      14.6
+     ]
+    },
+    {
+     "case": "flight 4 g on the thrust axis",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.449,
+     "centre": 0.312,
+     "at": [
+      27.3,
+      6.3,
+      14.6
+     ]
+    },
+    {
+     "case": "flight 1 g + 2 g lateral x",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.109,
+     "centre": 0.072,
+     "at": [
+      27.3,
+      6.3,
+      14.6
+     ]
+    },
+    {
+     "case": "flight 1 g + 2 g lateral y",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.113,
+     "centre": 0.09,
+     "at": [
+      27.3,
+      -6.3,
+      13.2
+     ]
+    },
+    {
+     "case": "motor 1: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.197,
+     "centre": 0.745,
+     "at": [
+      23.1,
+      -11.9,
+      0.6
+     ]
+    },
+    {
+     "case": "motor 1: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.246,
+     "centre": 0.153,
+     "at": [
+      23.1,
+      -11.9,
+      0.6
+     ]
+    },
+    {
+     "case": "motor 1: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 0.976,
+     "centre": 0.599,
+     "at": [
+      23.1,
+      -11.9,
+      0.6
+     ]
+    },
+    {
+     "case": "motor 1: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.182,
+     "centre": 0.149,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 1",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.154,
+     "centre": 0.762,
+     "at": [
+      20.3,
+      -10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 1",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.118,
+     "centre": 0.659,
+     "at": [
+      25.9,
+      -3.5,
+      13.2
+     ]
+    },
+    {
+     "case": "motor 2: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 0.932,
+     "centre": 0.702,
+     "at": [
+      -49.7,
+      2.1,
+      4.8
+     ]
+    },
+    {
+     "case": "motor 2: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.206,
+     "centre": 0.153,
+     "at": [
+      14.7,
+      21.7,
+      6.2
+     ]
+    },
+    {
+     "case": "motor 2: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 0.65,
+     "centre": 0.491,
+     "at": [
+      -49.7,
+      2.1,
+      4.8
+     ]
+    },
+    {
+     "case": "motor 2: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.164,
+     "centre": 0.118,
+     "at": [
+      -20.3,
+      34.3,
+      14.6
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 2",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.01,
+     "centre": 0.561,
+     "at": [
+      -46.9,
+      20.3,
+      0.6
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 2",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.162,
+     "centre": 0.561,
+     "at": [
+      -39.9,
+      6.3,
+      2.0
+     ]
+    },
+    {
+     "case": "motor 3: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.561,
+     "centre": 0.907,
+     "at": [
+      23.1,
+      10.5,
+      6.2
+     ]
+    },
+    {
+     "case": "motor 3: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.284,
+     "centre": 0.186,
+     "at": [
+      18.9,
+      23.1,
+      13.2
+     ]
+    },
+    {
+     "case": "motor 3: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 1.33,
+     "centre": 0.709,
+     "at": [
+      23.1,
+      10.5,
+      6.2
+     ]
+    },
+    {
+     "case": "motor 3: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.321,
+     "centre": 0.196,
+     "at": [
+      23.1,
+      10.5,
+      6.2
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 3",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.252,
+     "centre": 0.666,
+     "at": [
+      23.1,
+      11.9,
+      0.6
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 3",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.152,
+     "centre": 0.666,
+     "at": [
+      -18.9,
+      18.9,
+      2.0
+     ]
+    },
+    {
+     "case": "motor 4: thrust 17.7 N + torque +0.13 N m + imbalance 11 N across the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 0.705,
+     "centre": 0.533,
+     "at": [
+      -49.7,
+      -2.1,
+      4.8
+     ]
+    },
+    {
+     "case": "motor 4: prop strike +1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.144,
+     "centre": 0.105,
+     "at": [
+      -20.3,
+      -34.3,
+      14.6
+     ]
+    },
+    {
+     "case": "motor 4: thrust 17.7 N + torque -0.13 N m + imbalance 11 N along the arm",
+     "cls": "flight",
+     "group": "motor",
+     "index": 0.636,
+     "centre": 0.477,
+     "at": [
+      -49.7,
+      -2.1,
+      4.8
+     ]
+    },
+    {
+     "case": "motor 4: prop strike -1.0 N m + 17 N blow + thrust",
+     "cls": "crash",
+     "group": "prop strike",
+     "index": 0.196,
+     "centre": 0.15,
+     "at": [
+      -49.7,
+      -2.1,
+      4.8
+     ]
+    },
+    {
+     "case": "handling: 50 N up on motor pad 4",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.994,
+     "centre": 0.551,
+     "at": [
+      -46.9,
+      -20.3,
+      0.6
+     ]
+    },
+    {
+     "case": "handling: 50 N down on motor pad 4",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.163,
+     "centre": 0.551,
+     "at": [
+      -39.9,
+      -6.3,
+      2.0
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.107,
+     "centre": 0.073,
+     "at": [
+      17.5,
+      24.5,
+      6.2
+     ]
+    },
+    {
+     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.234,
+     "centre": 0.117,
+     "at": [
+      -73.5,
+      27.3,
+      10.4
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.353,
+     "centre": 0.248,
+     "at": [
+      -10.5,
+      17.5,
+      2.0
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.348,
+     "centre": 0.255,
+     "at": [
+      -10.5,
+      -9.1,
+      0.6
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.567,
+     "centre": 0.377,
+     "at": [
+      23.1,
+      17.5,
+      13.2
+     ]
+    },
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.609,
+     "centre": 0.378,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "landing 6 g flat on the skids",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.38,
+     "centre": 0.236,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.353,
+     "centre": 0.216,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 -0.34 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.361,
+     "centre": 0.227,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.371,
+     "centre": 0.216,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.343,
+     "centre": 0.227,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.22,
+     "centre": 0.154,
+     "at": [
+      -10.5,
+      17.5,
+      2.0
+     ]
+    },
+    {
+     "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.217,
+     "centre": 0.159,
+     "at": [
+      -10.5,
+      -9.1,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.21,
+     "centre": 0.15,
+     "at": [
+      28.7,
+      -6.3,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.246,
+     "centre": 0.168,
+     "at": [
+      -9.1,
+      -10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.284,
+     "centre": 0.194,
+     "at": [
+      -9.1,
+      10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.237,
+     "centre": 0.162,
+     "at": [
+      -9.1,
+      10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P4 alone, dir (-0.79 -0.56 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.242,
+     "centre": 0.165,
+     "at": [
+      -9.1,
+      -10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.81 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.289,
+     "centre": 0.197,
+     "at": [
+      -9.1,
+      -10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.79 +0.23)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.25,
+     "centre": 0.17,
+     "at": [
+      -9.1,
+      10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.203,
+     "centre": 0.137,
+     "at": [
+      -9.1,
+      10.5,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.258,
+     "centre": 0.13,
+     "at": [
+      -73.5,
+      27.3,
+      10.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.361,
+     "centre": 0.262,
+     "at": [
+      -10.5,
+      17.5,
+      2.0
+     ]
+    },
+    {
+     "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.358,
+     "centre": 0.27,
+     "at": [
+      -10.5,
+      -9.1,
+      0.6
+     ]
+    },
+    {
+     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.177,
+     "centre": 0.118,
+     "at": [
+      23.1,
+      17.5,
+      13.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.202,
+     "centre": 0.119,
+     "at": [
+      30.1,
+      -7.7,
+      11.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.218,
+     "centre": 0.147,
+     "at": [
+      10.5,
+      17.5,
+      4.8
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.269,
+     "centre": 0.16,
+     "at": [
+      23.1,
+      10.5,
+      6.2
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K3 alone, dir (+0.69 -0.68 -0.27)",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.258,
+     "centre": 0.17,
+     "at": [
+      23.1,
+      17.5,
+      13.2
+     ]
+    },
+    {
+     "case": "assembly: inserts set, 30 N on each of the FC posts' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.418,
+     "centre": 0.213,
+     "at": [
+      -10.5,
+      -17.5,
+      2.0
+     ]
+    },
+    {
+     "case": "assembly: screws driven, 0.4 N m on each of the FC posts' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.537,
+     "centre": 0.355,
+     "at": [
+      -13.3,
+      -16.1,
+      4.8
+     ]
+    },
+    {
+     "case": "assembly: inserts set, 30 N on each of the Radxa posts' M2.5",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.499,
+     "centre": 0.254,
+     "at": [
+      -39.9,
+      -23.1,
+      2.0
+     ]
+    },
+    {
+     "case": "assembly: screws driven, 0.25 N m on each of the Radxa posts' M2.5",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.158,
+     "centre": 0.117,
+     "at": [
+      -66.5,
+      -24.5,
+      4.8
+     ]
+    },
+    {
+     "case": "assembly: inserts set, 30 N on each of the keel bosses' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.498,
+     "centre": 0.374,
+     "at": [
+      27.3,
+      6.3,
+      13.2
+     ]
+    },
+    {
+     "case": "assembly: screws driven, 0.4 N m on each of the keel bosses' M3",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.311,
+     "centre": 0.147,
+     "at": [
+      23.1,
+      11.9,
+      10.4
+     ]
+    },
+    {
+     "case": "assembly: lid screws driven, 0.15 N m on each boss",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.053,
+     "centre": 0.045,
+     "at": [
+      -30.1,
+      38.5,
+      10.4
+     ]
+    },
+    {
+     "case": "assembly: motor 1's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.083,
+     "centre": 0.071,
+     "at": [
+      49.7,
+      -58.1,
+      0.6
+     ]
+    },
+    {
+     "case": "assembly: motor 2's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.073,
+     "centre": 0.059,
+     "at": [
+      -60.9,
+      48.3,
+      2.0
+     ]
+    },
+    {
+     "case": "assembly: motor 3's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.109,
+     "centre": 0.083,
+     "at": [
+      38.5,
+      28.7,
+      0.6
+     ]
+    },
+    {
+     "case": "assembly: motor 4's screws driven, 4 x 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.073,
+     "centre": 0.059,
+     "at": [
+      -60.9,
+      -48.3,
+      2.0
+     ]
+    }
+   ],
+   "ok": false
+  }
+ },
+ "node_k0": {
+  "after": {
+   "h": 0.6,
+   "cells": 196608,
+   "grams_voxel": 9.7,
+   "regions": {
+    "collars": {
+     "flight": {
+      "index": 0.02,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3: 16 N on the sole",
+      "at": [
+       116.9,
+       126.7,
+       -51.6
+      ]
+     },
+     "crash": {
+      "index": 0.17,
+      "target": 0.7,
+      "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+      "at": [
+       127.1,
+       126.1,
+       -49.8
+      ]
+     },
+     "over": false
+    },
+    "sole and core": {
+     "flight": {
+      "index": 0.02,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3: 13 N on the sole",
+      "at": [
+       127.1,
+       117.1,
+       -53.4
+      ]
+     },
+     "crash": {
+      "index": 0.17,
+      "target": 0.7,
+      "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+      "at": [
+       124.1,
+       117.1,
+       -54.6
+      ]
+     },
+     "over": false
+    }
+   },
+   "groups": {
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 0.029,
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3: 71 N on the sole",
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    "landing": {
+     "cls": "flight",
+     "index": 0.022,
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3: 13 N on the sole",
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    "corner hit": {
+     "cls": "crash",
+     "index": 0.175,
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+     "at": [
+      124.1,
+      117.1,
+      -54.6
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 0.057,
+     "case": "handling: 50 N sideways on the sole",
+     "at": [
+      112.7,
+      123.1,
+      -52.2
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3: 71 N on the sole",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.029,
+     "centre": 0.025,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "landing 6 g flat on the skids: 12 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.018,
+     "centre": 0.016,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3: 13 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.022,
+     "centre": 0.019,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 -0.34 -0.94) on K0-K1-K2-K3: 10 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.017,
+     "centre": 0.015,
+     "at": [
+      125.9,
+      116.5,
+      -54.6
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3: 16 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.022,
+     "centre": 0.02,
+     "at": [
+      116.3,
+      125.5,
+      -52.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3: 7 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.015,
+     "centre": 0.013,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.175,
+     "centre": 0.156,
+     "at": [
+      124.1,
+      117.1,
+      -54.6
+     ]
+    },
+    {
+     "case": "handling: 50 N sideways on the sole",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.057,
+     "centre": 0.043,
+     "at": [
+      112.7,
+      123.1,
+      -52.2
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "before": {
+   "h": 0.6,
+   "cells": 196608,
+   "grams_voxel": 9.7,
+   "regions": {
+    "collars": {
+     "flight": {
+      "index": 0.02,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3: 16 N on the sole",
+      "at": [
+       116.9,
+       126.7,
+       -51.6
+      ]
+     },
+     "crash": {
+      "index": 0.17,
+      "target": 0.7,
+      "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+      "at": [
+       127.1,
+       126.1,
+       -49.8
+      ]
+     },
+     "over": false
+    },
+    "sole and core": {
+     "flight": {
+      "index": 0.02,
+      "target": 0.5,
+      "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3: 13 N on the sole",
+      "at": [
+       127.1,
+       117.1,
+       -53.4
+      ]
+     },
+     "crash": {
+      "index": 0.17,
+      "target": 0.7,
+      "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+      "at": [
+       124.1,
+       117.1,
+       -54.6
+      ]
+     },
+     "over": false
+    }
+   },
+   "groups": {
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 0.029,
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3: 71 N on the sole",
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    "landing": {
+     "cls": "flight",
+     "index": 0.022,
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3: 13 N on the sole",
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    "corner hit": {
+     "cls": "crash",
+     "index": 0.175,
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+     "at": [
+      124.1,
+      117.1,
+      -54.6
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 0.057,
+     "case": "handling: 50 N sideways on the sole",
+     "at": [
+      112.7,
+      123.1,
+      -52.2
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3: 71 N on the sole",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.029,
+     "centre": 0.025,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "landing 6 g flat on the skids: 12 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.018,
+     "centre": 0.016,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on K0-K1-K2-K3: 13 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.022,
+     "centre": 0.019,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.00 -0.34 -0.94) on K0-K1-K2-K3: 10 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.017,
+     "centre": 0.015,
+     "at": [
+      125.9,
+      116.5,
+      -54.6
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on K0-K1-K2-K3: 16 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.022,
+     "centre": 0.02,
+     "at": [
+      116.3,
+      125.5,
+      -52.8
+     ]
+    },
+    {
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on K0-K1-K2-K3: 7 N on the sole",
+     "cls": "flight",
+     "group": "landing",
+     "index": 0.015,
+     "centre": 0.013,
+     "at": [
+      127.1,
+      117.1,
+      -53.4
+     ]
+    },
+    {
+     "case": "corner hit 35 g on K0 alone, dir (+0.69 +0.67 -0.27): 289 N on the sole",
+     "cls": "crash",
+     "group": "corner hit",
+     "index": 0.175,
+     "centre": 0.156,
+     "at": [
+      124.1,
+      117.1,
+      -54.6
+     ]
+    },
+    {
+     "case": "handling: 50 N sideways on the sole",
+     "cls": "crash",
+     "group": "handling",
+     "index": 0.057,
+     "centre": 0.043,
+     "at": [
+      112.7,
+      123.1,
+      -52.2
+     ]
+    }
+   ],
+   "ok": true
+  }
+ },
+ "head_frame": {
+  "after": {
+   "h": 0.75,
+   "cells": 196608,
+   "grams_voxel": 14.1,
+   "regions": {
+    "boom socket and block": {
+     "flight": {
+      "index": 0.08,
+      "target": 0.5,
+      "case": "flight 4 g: the head on the saddle",
+      "at": [
+       99.9,
+       -1.2,
+       5.1
+      ]
+     },
+     "crash": {
+      "index": 0.39,
+      "target": 0.7,
+      "case": "handling: 50 N a hand on the camera, down",
+      "at": [
+       99.9,
+       -1.2,
+       5.1
+      ]
+     },
+     "over": false
+    },
+    "saddle": {
+     "flight": {
+      "index": 0.33,
+      "target": 0.5,
+      "case": "flight 4 g: the head on the saddle",
+      "at": [
+       104.4,
+       -6.5,
+       -3.2
+      ]
+     },
+     "crash": {
+      "index": 1.66,
+      "target": 0.7,
+      "case": "handling: 50 N a hand on the camera, down",
+      "at": [
+       104.4,
+       -6.5,
+       -3.2
+      ]
+     },
+     "over": true
+    }
+   },
+   "groups": {
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 0.787,
+     "case": "crash 35 g, belly: the camera, cradle and SG90 (65 g) on the saddle",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    "flight": {
+     "cls": "flight",
+     "index": 0.327,
+     "case": "flight 4 g: the head on the saddle",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 1.664,
+     "case": "handling: 50 N a hand on the camera, down",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    "assembly": {
+     "cls": "crash",
+     "index": 0.163,
+     "case": "assembly: the SG90's tab screw driven, 0.15 N m",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "crash 35 g, nose first: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.162,
+     "centre": 0.108,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "crash 35 g, tail first: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.137,
+     "centre": 0.091,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "crash 35 g, left: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.557,
+     "centre": 0.242,
+     "at": [
+      102.9,
+      -7.2,
+      -15.2
+     ]
+    },
+    {
+     "case": "crash 35 g, right: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.421,
+     "centre": 0.258,
+     "at": [
+      101.4,
+      6.3,
+      -18.9
+     ]
+    },
+    {
+     "case": "crash 35 g, roof: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.683,
+     "centre": 0.46,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "crash 35 g, belly: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.787,
+     "centre": 0.46,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "flight 4 g: the head on the saddle",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.327,
+     "centre": 0.191,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "handling: 50 N a hand on the camera, down",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.664,
+     "centre": 0.975,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "assembly: the SG90's tab screw driven, 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.163,
+     "centre": 0.097,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    }
+   ],
+   "ok": false
+  },
+  "before": {
+   "h": 0.75,
+   "cells": 196608,
+   "grams_voxel": 14.1,
+   "regions": {
+    "boom socket and block": {
+     "flight": {
+      "index": 0.08,
+      "target": 0.5,
+      "case": "flight 4 g: the head on the saddle",
+      "at": [
+       99.9,
+       -1.2,
+       5.1
+      ]
+     },
+     "crash": {
+      "index": 0.39,
+      "target": 0.7,
+      "case": "handling: 50 N a hand on the camera, down",
+      "at": [
+       99.9,
+       -1.2,
+       5.1
+      ]
+     },
+     "over": false
+    },
+    "saddle": {
+     "flight": {
+      "index": 0.33,
+      "target": 0.5,
+      "case": "flight 4 g: the head on the saddle",
+      "at": [
+       104.4,
+       -6.5,
+       -3.2
+      ]
+     },
+     "crash": {
+      "index": 1.66,
+      "target": 0.7,
+      "case": "handling: 50 N a hand on the camera, down",
+      "at": [
+       104.4,
+       -6.5,
+       -3.2
+      ]
+     },
+     "over": true
+    }
+   },
+   "groups": {
+    "crash 35 g": {
+     "cls": "crash",
+     "index": 0.787,
+     "case": "crash 35 g, belly: the camera, cradle and SG90 (65 g) on the saddle",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    "flight": {
+     "cls": "flight",
+     "index": 0.327,
+     "case": "flight 4 g: the head on the saddle",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    "handling": {
+     "cls": "crash",
+     "index": 1.664,
+     "case": "handling: 50 N a hand on the camera, down",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    "assembly": {
+     "cls": "crash",
+     "index": 0.163,
+     "case": "assembly: the SG90's tab screw driven, 0.15 N m",
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    }
+   },
+   "cases": [
+    {
+     "case": "crash 35 g, nose first: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.162,
+     "centre": 0.108,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "crash 35 g, tail first: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.137,
+     "centre": 0.091,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "crash 35 g, left: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.557,
+     "centre": 0.242,
+     "at": [
+      102.9,
+      -7.2,
+      -15.2
+     ]
+    },
+    {
+     "case": "crash 35 g, right: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.421,
+     "centre": 0.258,
+     "at": [
+      101.4,
+      6.3,
+      -18.9
+     ]
+    },
+    {
+     "case": "crash 35 g, roof: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.683,
+     "centre": 0.46,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "crash 35 g, belly: the camera, cradle and SG90 (65 g) on the saddle",
+     "cls": "crash",
+     "group": "crash 35 g",
+     "index": 0.787,
+     "centre": 0.46,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "flight 4 g: the head on the saddle",
+     "cls": "flight",
+     "group": "flight",
+     "index": 0.327,
+     "centre": 0.191,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "handling: 50 N a hand on the camera, down",
+     "cls": "crash",
+     "group": "handling",
+     "index": 1.664,
+     "centre": 0.975,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    },
+    {
+     "case": "assembly: the SG90's tab screw driven, 0.15 N m",
+     "cls": "crash",
+     "group": "assembly",
+     "index": 0.163,
+     "centre": 0.097,
+     "at": [
+      104.4,
+      -6.5,
+      -3.2
+     ]
+    }
+   ],
+   "ok": false
+  }
+ }
+}

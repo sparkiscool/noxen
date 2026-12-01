@@ -105,7 +105,7 @@ def rough_dirs():
     return [np.array([0, s * np.sin(t), -np.cos(t)]) for s in (1, -1)] + [np.array([s * np.sin(t), 0, -np.cos(t)]) for s in (1, -1)]
 
 
-def run(nodes=None, rods=None, ties=None, dry=False, log=print):
+def run(nodes=None, rods=None, ties=None, dry=False, log=print, node_hits=False, side_landing=False):
     cl.selftest()
     nodes = nodes or sc.NODES; rods = rods or sc.RODS; ties = ties or sc.TIES
     core = core_mass()
@@ -135,6 +135,16 @@ def run(nodes=None, rods=None, ties=None, dry=False, log=print):
     for d in rough_dirs():
         touch, nrm = cl.contact(N, d, cg)
         cases.append(dict(name=f"rough landing {ROUGH_G:.0f} g dir ({d[0]:+.2f} {d[1]:+.2f} {d[2]:+.2f}) on {'-'.join(ckeys[i] for i in touch)}", d=d, n=nrm, g=ROUGH_G, touch=touch))
+    if side_landing:                                         # 1 Dec (Scout v5 full cage): a landing on the cage's side faces, at the landing's g
+        for d in (np.array([0, 1.0, 0]), np.array([0, -1.0, 0])):
+            touch, nrm = cl.contact(N, d, cg)
+            cases.append(dict(name=f"side landing {cl.LAND_G:.0f} g dir ({d[0]:+.2f} {d[1]:+.2f} {d[2]:+.2f}) on {'-'.join(ckeys[i] for i in touch)}", d=d, n=nrm, g=cl.LAND_G, touch=touch))
+    if node_hits:                                            # 1 Dec (Spark: no live crash test, so the cases a real crash brings): a corner impact on ONE cage node,
+        from scipy.spatial import ConvexHull                 # 35 g along the line from the CG through it (the only direction a single contact balances); every node on the hull
+        for i in sorted(set(ConvexHull(N).vertices.tolist())):
+            d = N[i] - cg; d /= np.linalg.norm(d)
+            far = sorted(range(len(N)), key=lambda j: -np.linalg.norm(np.cross(N[j] - N[i], d)))[:2]
+            cases.append(dict(name=f"corner hit 35 g on {ckeys[i]} alone, dir ({d[0]:+.2f} {d[1]:+.2f} {d[2]:+.2f})", d=d, n=d, g=cl.CRASH_G, touch=[i], single=far))
     results = []
     for c in cases:
         F = np.zeros((n, 3))
@@ -142,11 +152,18 @@ def run(nodes=None, rods=None, ties=None, dry=False, log=print):
             F[i] = g * cl.G * c["g"] * c["d"]
         touch = list(c["touch"])
         while True:
-            cons = cl.supports(N, touch, c["n"])
+            if c.get("single"):                                  # one node held in all three directions; two far nodes stop the spin (their reactions are ~0: the load's line runs through the node)
+                i0 = touch[0]; j1, j2 = c["single"]; d0 = c["n"]; e = np.cross(d0, [0, 0, 1.0]) if abs(d0[2]) < 0.9 else np.cross(d0, [1.0, 0, 0]); e /= np.linalg.norm(e); f = np.cross(d0, e)
+                a1 = np.cross(d0, N[j1] - N[i0]); a1 /= np.linalg.norm(a1); a2 = np.cross(d0, N[j2] - N[i0]); a2 /= np.linalg.norm(a2); a3 = np.cross(a1, d0)
+                cons = [(i0, d0), (i0, e), (i0, f), (j1, a1), (j2, a2), (j1, a3)]
+            else:
+                cons = cl.supports(N, touch, c["n"])
             u, mem, R = fr.solve(F, cons)
             reac = {}
             for (i, d), r in zip(cons, R):
                 reac[int(i)] = round(float(r), 1) if abs(float(d @ c["n"])) > 0.999 else reac.get(int(i))
+            if c.get("single"):
+                reac = {touch[0]: round(float(R[0]), 1)}
             lift = max(reac, key=reac.get)
             if reac[lift] <= 0.0 or len(touch) <= 3:
                 break

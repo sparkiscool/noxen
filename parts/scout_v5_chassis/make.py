@@ -1,6 +1,6 @@
 """Scout v5 chassis, PROTOTYPE (1 Dec, drawn; Spark: "make it wrap around all the electronics and make it structurally and as light as
 possible"; his main worry: cracking round the motors). One flat PCTG print, floor down, inside the A1 mini's 180: the tub round the FC,
-the UBEC, the Radxa and the XR2 (floor 2.0, walls 2.4 to z 15.2), the four arms and motor pads, the cage's 6 fork sockets and the mast's 4,
+the UBEC, the Radxa and the XR2 (floor 2.0, walls 2.4 to z 15.2), the four arms and motor pads, the cage's 6 fork sockets,
 the head boom's socket and the XT60W-M's pocket block on the nose wall. Layout and interfaces: tools/scout_v5_shape.py; geometry:
 parts/scout_v5_lib.py chassis(). Drawn: python parts/scout_v5_chassis/make.py writes part.stl, print/scout_v5_chassis.stl, preview.png.
 Motor mounts (the Overseer's arm broke at the motor, parts/overseer_arm_rear/feedback.md: "The ENTIRE motor mount must be solid"; the v4
@@ -21,7 +21,20 @@ the Radxa on 4 O7.5 posts with M2.5 inserts, each tied to its side wall by a 2.4
 Plug: the XT60W-M (15.5 x 8.1 x 17, E) dropped from above into a pocket 16.1 x 8.7 (the fit table's slide), epoxied; the wall behind it
 takes the push (60 N on 16 x 8.7 of wall: 0.4 MPa), the glue the pull (57 N on 2 x 17 x 8.1 = 275 mm2: 0.2 MPa).
 Sockets: bores 3.2 (bond), depth and wall per socket from the frame model (systems/scout_v5.cage_loads.json), each with its O2.5 port
-on top and three 0.3 pockets; the boom's 6.2 x 15. Print: floor down, no supports (the sockets' crowns are teardrops), 0.2 layers,
+on top and three 0.3 pockets; the boom's 6.2 x 15. Stress test (1 Dec, tools/scout_v5_stress.py; Spark: "do a full chassis like stress test Make sure like it's as strong as possible"; voxel FE of this
+mesh, PCTG at its lower bound, targets 0.5 flight / 0.7 crash; systems/scout_v5.stress.json, the table in systems/scout_v5.appendix.html). What it changed:
+  - arms 15 x 13.5 at the root (16 x 8: one motor's full thrust x 1.5 read 1.38 of 0.5 in the arm itself), each root run up the wall: a ramp
+    from the wall's top down onto the arm over 18 and a full-height fillet each side (the 8 deep root met a 2.4 wall and a 2.0 floor);
+  - the nose wall 4.4 with a 5 high floor strip behind it and one block across its outside (the plug's, the boom's and a third): the beam
+    between the front arms; the plug's slot to the wall's top is two O4.6 holes for its tabs (the plug slides in from the front);
+  - the keel bosses O8.4 on floor pads (3.6 front, 5.0 aft), the aft pair tied to the side walls, the arm roots and each other by floor ribs;
+    the front pair moved to y +-6 (the left one stood half in the plug's slot), the aft pair to x -48 (they were in the keel's strap gap);
+  - the T's shoulder walls and the aft wall 3.6, the aft side walls 4.8 between the arm roots and the T, the T's corners filleted;
+  - the mast's four outriggers gone (-8 g). 90 g without all this, 114 g with it.
+  Met: every 35 g crash and corner hit 0.61 (1.50 before), landings 0.38, flight 4 g 0.45, prop strike 0.32, assembly 0.54. NOT met: one motor's
+  full thrust x 1.5 with the fatigue factor 1.56 of 0.5 (1.67 before) and a hand's 50 N on one pad 1.25 of 0.7 (2.21), both in the tub round the
+  keel bosses and the nose: the next step is a deeper nose block or a wider keel bolt pattern, and a bench drop of the bare frame.
+Print: floor down, no supports (the sockets' crowns are teardrops), 0.2 layers,
 4 walls, 40 % infill, 100 % under the motor pads (a modifier O30 at each); ~7 h E."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, ROOT)

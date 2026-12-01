@@ -1,12 +1,13 @@
 """Scout v5 drawn parts (PROTOTYPE, 1 Dec, Spark: "for now let's just go non-topology generated"): what the make.py files share. The layout,
 every interface and the cage's loads are tools/scout_v5_shape.py's (S); a part here is that tool's concept envelope with its own details.
-  chassis()   the tub, arms and solid motor pads, the fork / mast / boom sockets with their resin ports and pockets, the plug's pocket block,
+  chassis()   the tub, arms and solid motor pads, the fork and boom sockets with their resin ports and pockets, the plug's pocket block,
               the FC's 4 M3 posts and the Radxa's 4 M2.5 posts (each tied to a side wall by a web: no lone posts), 3 outside bosses for the
               lid's M2 self-tappers, the motor leads' notches at the arm roots, the Radxa's ports' window in the aft wall
   lid()       the 2.0 plate with its 3 ears and the vent slots over the FC
-  keel()      the tray: top plate on 4 M3, side walls, the pack's lips, the flow sensor's land, the strap's slots, the nose forks' sockets
-  foot()      one TPU 95A foot (printed 4 x), a pad glued under a keel corner
-  node(k)     a cage node: collars and a hull core, every bore with socket_cuts(pockets=3) and a port_cut (parts/cage_node_lib.py)
+  keel()      the tray: top plate on 4 M3, side walls, the pack's lips, the flow sensor's land, the strap's gap, the nose forks' and the belly spokes' sockets
+  node(k)     a cage node: collars and a hull core, every bore with socket_cuts(pockets=3) and a port_cut (parts/cage_node_lib.py);
+              a belly node K0..K3 (the landing gear) also its flat sole, which it prints on
+  led_carrier()  a light strip's carrier, in its own frame (printed on its side)
   save()      part.stl (drone frame), print/<name>.stl (as laid on the bed), the solid check, preview.png
 """
 import json, math, os, subprocess, sys
@@ -29,6 +30,8 @@ RADXA_POSTS = [(x, sy * 28.9) for x in (-66.4, -43.55) for sy in (1, -1)]       
 RADXA_POST_Z = 6.6 + 2.86                                                          # its PCB's underside
 LID_SCREWS = [(-30.0, S.YA + 0.6), (-30.0, -S.YA - 0.6), (S.XO + 1.2, -14.0)]      # 3 x M2 self-tappers down into bosses outside the walls
 TAP2 = FIT.bore(2.0, "tap")
+GUSSET = (18.0, 6.0)                                                               # the arm roots' ramps: how far out along the arm, and the side fillets' reach along the wall
+RIB_Z = 6.2                                                                        # floor ribs under the Radxa (its board at 6.6)
 ROOT_RIB = 6.0                                                                     # the arm roots' ribs inside the tub: under the FC's corners and the Radxa
 
 
@@ -75,16 +78,47 @@ def chassis():
         solid.append(box(S.XA, S.AFT_BAY[1] + S.WALL, *sorted((s * (S.YA - 0.1), s * (S.YA + 1.2))), 0.0, S.WALL_Z))
     for k, (mx, my) in enumerate(S.MOTORS):                                         # each arm's root run 12 on into the tub along the floor (6 tall), and the motor leads' notch through the wall over it
         a = np.array(S.ARM_ROOT[k]); d = (np.array([mx, my]) - a); d /= np.linalg.norm(d); ang = math.degrees(math.atan2(d[1], d[0]))
-        solid.append(box(-12.0, 2.0, -6.0, 6.0, 0.0, ROOT_RIB).rotate([0, 0, ang]).translate([a[0], a[1], 0]))
-        cuts.append(box(-6.0, 9.0, -3.5, 3.5, S.ARM["h"] + 0.5, 40.0).rotate([0, 0, ang]).translate([a[0], a[1], 0]))
-    cuts.append(box(S.XA - 1.0, S.AFT_BAY[0] + 0.5, -27.0, 27.0, RADXA_POST_Z, 40.0))   # the Radxa's ports' window in the aft wall
+        put = lambda m_: m_.rotate([0, 0, ang]).translate([a[0], a[1], 0])
+        solid.append(put(box(-12.0, 2.0, -6.0, 6.0, 0.0, ROOT_RIB)))
+        # the stress test (tools/scout_v5_stress.py, 1 Dec): the arm's 8 deep root met a 2.4 wall and a 2.0 floor (index 2.9 of 0.5 at the arm's top
+        # where it meets the wall, one motor's full thrust; 2.7 of 0.7 under a hand's 50 N on the pad). The root now runs up the wall: a ramp from
+        # the wall's top down onto the arm over GUSSET[0] (a cheek each side of the motor leads' notch), a fillet each side into the wall's face
+        gx, gw = GUSSET; w0 = S.ARM["w"] / 2; hg = S.ARM["h"] - (S.ARM["h"] - S.PAD_T) * gx / 60.0
+        room = S.poly_z(S.tub_outline(), S.FLOOR, S.WALL_Z + 1.0)                   # nothing of the ramps or fillets inside the tub
+        solid.append(put(hull_pts([[x, y, z] for y in (-w0, w0) for x, z in ((0.5, 0.0), (0.5, S.WALL_Z), (2.0, S.WALL_Z), (gx, hg), (gx, 0.0))])) - room)
+        solid.append(put(hull_pts([[x, y, z] for x, y, zt in ((0.5, -w0 - gw, S.WALL_Z), (0.5, w0 + gw, S.WALL_Z), (2.0, -w0 - gw, S.WALL_Z), (2.0, w0 + gw, S.WALL_Z),
+                                                             (2.0 + 1.6 * gw, -w0 + 0.4, hg), (2.0 + 1.6 * gw, w0 - 0.4, hg)) for z in (0.0, zt)])) - room)
+        cuts.append(put(box(-6.0, 9.0, -3.5, 3.5, S.ARM["h"] + 0.3, 40.0)))
+    for s in (1, -1):
+        (bx, by) = S.KEEL_BOLTS[2]; ar = np.array(S.ARM_ROOT[1]); d = np.array(S.MOTORS[1]) - ar; d /= np.linalg.norm(d); e = ar - d * 11.0   # the aft arm root rib's inner end
+        solid.append(hull_pts([[x, s * y, z] for (x, y) in ((bx - 2.6, by), (bx + 2.6, by), (bx - 2.6, S.AFT_BAY[2] + 0.1), (bx + 2.6, S.AFT_BAY[2] + 0.1)) for z in (0.0, RIB_Z)]))   # each aft keel boss tied to its side wall (and the fork's socket there),
+        solid.append(hull_pts([[x, s * y, z] for (x, y) in ((bx - 1.8, by - 1.0), (bx + 1.8, by + 1.0), (e[0] - 1.8, e[1] - 1.0), (e[0] + 1.8, e[1] + 1.0)) for z in (0.0, RIB_Z)]))   # and to its arm's root, along the floor under the Radxa
+        (fx, fy) = S.KEEL_BOLTS[0]
+        solid.append(box(fx - 1.8, fx + 1.8, *sorted((s * fy, s * (S.FC_BAY[2] + 0.1))), 0.0, 4.0))
+        solid.append(box(-58.0, -22.0, *sorted((s * (S.YA + 1.1), s * (S.YA + 2.4))), 0.0, S.WALL_Z))                      # the aft side walls 4.8 between the arm's root and the T (the beam between them)                           # each front keel boss tied to its side wall, under the plug's leads
+        solid.append(hull_pts([[x, s * y, z] for (x, y) in ((S.AFT_BAY[1] + S.WALL - 0.1, S.YO - 0.1), (S.AFT_BAY[1] + S.WALL - 0.1, S.YO + 13.0), (S.AFT_BAY[1] + S.WALL + 13.0, S.YO - 0.1)) for z in (0.0, S.WALL_Z)]))   # the T's inside corners filleted, full height
+        solid.append(box(S.XA - 1.2, S.XA + 0.1, *sorted((s * 27.0, s * (S.YA + 1.2))), 0.0, S.WALL_Z))                       # the aft wall 3.6 from the Radxa's window out to each corner, where the aft arms root
+    solid.append(box(S.FC_BAY[1] - 2.0, S.FC_BAY[1] + 0.1, -S.FC_BAY[2], S.FC_BAY[2], 0.0, S.WALL_Z))                            # the nose wall 4.4 (inward): the beam between the front arms' roots, cut by the plug's slot
+    solid.append(box(S.XO - 0.1, S.XO + 6.0, -S.YO, -8.9, 0.0, 11.5))                                                          # and a block outside it on the -y side: with the boom's and the plug's blocks one beam across the nose
+    solid.append(box(19.0, S.FC_BAY[1] + 0.1, -S.FC_BAY[2], S.FC_BAY[2], 0.0, 5.0))                                               # and the floor 4.0 along it (an L with the wall), in front of the FC
+    solid.append(box(S.XO - 0.1, S.XO + 9.0, -9.0, 6.6, 0.0, 11.5) - S.along((S.XO, 0, S.BOOM["z"]), (1, 0, 0), -5.0, 60.0, S.BOOM_BORE))         # the boom's socket on a block down to the floor's level, joined to the plug's block
+    solid.append(box(S.KEEL_BOLTS[2][0] - 1.8, S.KEEL_BOLTS[2][0] + 1.8, -S.KEEL_BOLTS[2][1], S.KEEL_BOLTS[2][1], 0.0, RIB_Z))              # a rib across the floor between the two aft keel bosses
+    solid.append(box(S.XA - 1.2, S.XA + 0.1, -27.5, 27.5, 0.0, RADXA_POST_Z))                                                 # the aft wall 3.6 under the Radxa's window
+    solid += [box(S.AFT_BAY[1] + S.WALL - 0.1, S.AFT_BAY[1] + S.WALL + 1.2, *sorted((s_ * (S.YO - 0.1), s_ * S.YA)), 0.0, S.WALL_Z) for s_ in (1, -1)]   # the T's shoulder walls 3.6
+    solid += [cyl(x, y, 0.0, 5.0, 12.0, 40) ^ box(-57.5, -39.2, -40, 40, -1, 6) if x < 0 else cyl(x, y, 0.0, 3.6, 12.0, 40) ^ box(18.5, 40, -40, 40, -1, 5) for x, y in S.KEEL_BOLTS]                                                         # the floor 3.6 for 10 round each keel boss (a hand's 50 N on a pad pulled the boss out of a 2.0 floor: 2.3 of 0.7)
+    cuts.append(box(S.XA - 2.0, S.AFT_BAY[0] + 0.5, -27.0, 27.0, RADXA_POST_Z, 40.0))   # the Radxa's ports' window in the aft wall
     cuts.append(S.poly_z([(-10, -10), (10, -10), (10, 10), (-10, 10)], -1.0, S.FLOOR + 1.0))   # the floor open under the FC's ESC side
     for k in S.PRINTED:
         if S.PRINTED[k] == "scout_v5_chassis":
             (nm, _, _), = S.members(k); cuts += socket_details(k, nm, K)
     bc = (S.BOOM["x0"], 0.0, S.BOOM["z"])                                           # the boom's socket: its grooves, pockets and port too
     cuts += socket_cuts(bc, (1.0, 0, 0), 0.0, S.BOOM["depth"], S.BOOM_BORE, pockets=3, pocket_dir=(0, 0, 1.0)) + [port_cut(bc, (1.0, 0, 0), 0.0, (0, 0, 1.0), length=S.BOOM_BORE + 5.0)]
-    cuts.append(box(S.XO - S.WALL - 4.0, S.XO + 0.1, S.PLUG_Y - 6.0, S.PLUG_Y + 6.0, S.PLUG_Z - 2.5, 40.0))   # the plug's tabs and leads through the thickened wall
+    cuts += [S.along((S.XO + 0.5, S.PLUG_Y + s_ * 3.6, S.PLUG_Z), (-1, 0, 0), 0.0, 12.0, S.TAB_R, 24) for s_ in (1, -1)]         # the plug's two tabs through a hole each in the thickened wall
+    pw, pd = FIT.across(S.XT60["W"], "slide"), FIT.across(S.XT60["D"], "slide")                                              # what the stress test's added solids may not fill: the plug's pocket, the keel bolts' holes and the iron's way to them, the sockets' bores
+    cuts.append(box(S.XO, S.XO + S.XT60["body"] + 1.0, S.PLUG_Y - pw / 2, S.PLUG_Y + pw / 2, S.PLUG_Z - pd / 2, 40.0))
+    cuts += [cyl(x, y, -1.0, S.FLOOR + 7.0, FIT.insert("M3") / 2, 24) for x, y in S.KEEL_BOLTS] + [cyl(x, y, S.FLOOR + 6.0, 40.0, 3.6, 24) for x, y in S.KEEL_BOLTS]
+    cuts += [S.printed_socket(k, K)[1] for k in S.PRINTED if S.PRINTED[k] == "scout_v5_chassis"]
+    cuts.append(box(S.XO - S.WALL - 4.0, S.XO + 0.1, -2.8, 2.8, S.WALL_Z - 2.6, 40.0))                                        # the lights' leads' notch in the wall's top, over the boom's socket
     out = (m + U(solid)) - U(cuts)
     return out ^ box(-S.BED, S.BED, -S.BED, S.BED, 0.0, 100.0)
 
@@ -108,11 +142,8 @@ def keel():
     return m - U(cuts)
 
 
-FOOT = (12.0, 6.9)                                                                 # one foot: 12 along x, 6.9 across (the wall and 2 a side)
-
-
-def foot():
-    return box(0, FOOT[0], 0, FOOT[1], 0, S.FOOT_T)
+def led_carrier():
+    return S.led_carrier_local()
 
 
 def node(k, build=(0, 0, 1.0)):
