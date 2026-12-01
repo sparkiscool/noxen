@@ -129,3 +129,20 @@ def fasteners():
 
 def generate(a):
     return dict(paths=paths(), fasteners=fasteners(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20, "scout_v5_foot": 31})
+
+
+def timeline(a):
+    """the page's motion (tools/build_site.py "timeline"): the drone stands still (the view buttons then show what they name: on the default
+    turntable the "head" close-up looked wherever the spin had got to) and the head nods level -> +45 -> -20 -> level in 12 s"""
+    import scout_v5_shape as S
+    names = [p["name"] for p in a["parts"]]; by = {p["id"]: p["name"] for p in a["parts"]}
+    head = [by[i] for i in (CR, CAM, HORN) if i in by]
+    key = [(0.0, 0.0), (1.0, 0.0), (4.0, S.NOD[1]), (5.0, S.NOD[1]), (9.0, S.NOD[0]), (10.0, S.NOD[0]), (12.0, 0.0)]
+
+    def poses(t):
+        d = float(np.interp(t % 12.0, [k[0] for k in key], [k[1] for k in key]))
+        N = trimesh.transformations.rotation_matrix(-np.radians(d), [0, 1, 0], S.AXIS)
+        P = {n: np.eye(4) for n in names}
+        P.update({n: N for n in head})
+        return P
+    return poses, 12.0, []

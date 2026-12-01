@@ -652,10 +652,11 @@ if __name__ == "__main__":
     F = os.path.join(ROOT, "systems", "scout_v5.assembly.json")
     old = json.load(open(F)) if os.path.exists(F) else {}
     lo = np.min([m.bounds[0] for m in M.values()], 0); hi = np.max([m.bounds[1] for m in M.values()], 0)
-    printed_g = sum(r["mass_g"] for r in rows if r.get("material") in ("PCTG", "TPU")); off = round(float(-lo[2]), 1)
+    printed_g = sum(r["mass_g"] for r in rows if r.get("material") in ("PCTG", "TPU"))
     a = dict(name="Scout v5", title="Scout v5", artifact=old.get("artifact") or ARTIFACT, machine="scout_v5", order=-1, readme_view="iso", appendix="systems/scout_v5.appendix.html",
-             views={"head": [[225.0, -100.0, 40.0 + off], [116.0, 0.0, -6.0 + off]], "under": [[150.0, -200.0, -190.0 + off], [0.0, 0.0, -15.0 + off]], "body": [[60.0, -150.0, 120.0 + off], [-10.0, 0.0, 5.0 + off]]},   # the page sets the drone's lowest point on its grid: z + off
-             note=f"Scout v5 CONCEPT layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; "
+             timeline="tools/scout_v5_fit.py:timeline",   # the drone still, the head nodding: the close-ups below then show what they name
+             views={"head": [[230.0, -105.0, 45.0], [116.0, 0.0, -6.0]], "under": [[150.0, -200.0, -190.0], [0.0, 0.0, -15.0]], "body": [[60.0, -150.0, 120.0], [-10.0, 0.0, 5.0]]},
+             note=f"Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; "
                   f"a plain plug in a small holder, no latch): {lo[0]:.0f}..{hi[0]:.0f} x {lo[1]:.0f}..{hi[1]:.0f} x {lo[2]:.0f}..{hi[2]:.0f} mm, ~{mass:.0f} g (E; printed {printed_g:.0f} g), "
                   f"CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
              mass_budget_g=None, parts=rows)
