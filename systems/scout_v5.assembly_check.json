@@ -185,38 +185,6 @@
    ]
   },
   {
-   "a": "scout_v5_chassis",
-   "b": "scout_v5_motor_1",
-   "mm3": 0.04,
-   "limit_mm3": 0.5,
-   "contact": null,
-   "ok": true
-  },
-  {
-   "a": "scout_v5_chassis",
-   "b": "scout_v5_motor_3",
-   "mm3": 0.04,
-   "limit_mm3": 0.5,
-   "contact": null,
-   "ok": true
-  },
-  {
-   "a": "scout_v5_chassis",
-   "b": "scout_v5_motor_2",
-   "mm3": 0.01,
-   "limit_mm3": 0.5,
-   "contact": null,
-   "ok": true
-  },
-  {
-   "a": "scout_v5_chassis",
-   "b": "scout_v5_motor_4",
-   "mm3": 0.01,
-   "limit_mm3": 0.5,
-   "contact": null,
-   "ok": true
-  },
-  {
    "a": "scout_v5_horn",
    "b": "scout_v5_servo",
    "mm3": 0.0,
@@ -3596,7 +3564,7 @@
    "blocked_by": [],
    "tight": [],
    "ok": true,
-   "why": "taped under the nose, up off the plug block's front corner, over the block and through the notch in the nose wall's top: it draws back out forward"
+   "why": "taped under the nose, up in front of the boom block and through the window in the nose beam beside the boom's socket: it draws back out forward"
   },
   {
    "name": "light lead r laid on the post and the belly spoke",
@@ -3642,7 +3610,7 @@
    "blocked_by": [],
    "tight": [],
    "ok": true,
-   "why": "taped under the nose, up off the plug block's front corner, over the block and through the notch in the nose wall's top: it draws back out forward"
+   "why": "taped under the nose, up in front of the boom block and through the window in the nose beam beside the boom's socket: it draws back out forward"
   },
   {
    "name": "head nods -20..+45 deg",
@@ -3887,110 +3855,6 @@
    "why": "the iron from above into the bare chassis"
   },
   {
-   "name": "keel boss's M3 insert 1",
-   "part": "scout_v5_chassis",
-   "kind": "M3 insert",
-   "order": 0,
-   "ok": true,
-   "ways": [
-    {
-     "tool": "iron",
-     "what": "insert iron",
-     "at": [
-      22.4,
-      6.0,
-      8.0
-     ],
-     "approach": [
-      0,
-      0,
-      1
-     ],
-     "blocked_by": [],
-     "ok": true
-    }
-   ],
-   "why": "the iron from above into the bare chassis"
-  },
-  {
-   "name": "keel boss's M3 insert 2",
-   "part": "scout_v5_chassis",
-   "kind": "M3 insert",
-   "order": 0,
-   "ok": true,
-   "ways": [
-    {
-     "tool": "iron",
-     "what": "insert iron",
-     "at": [
-      22.4,
-      -6.0,
-      8.0
-     ],
-     "approach": [
-      0,
-      0,
-      1
-     ],
-     "blocked_by": [],
-     "ok": true
-    }
-   ],
-   "why": "the iron from above into the bare chassis"
-  },
-  {
-   "name": "keel boss's M3 insert 3",
-   "part": "scout_v5_chassis",
-   "kind": "M3 insert",
-   "order": 0,
-   "ok": true,
-   "ways": [
-    {
-     "tool": "iron",
-     "what": "insert iron",
-     "at": [
-      -48.0,
-      15.0,
-      8.0
-     ],
-     "approach": [
-      0,
-      0,
-      1
-     ],
-     "blocked_by": [],
-     "ok": true
-    }
-   ],
-   "why": "the iron from above into the bare chassis"
-  },
-  {
-   "name": "keel boss's M3 insert 4",
-   "part": "scout_v5_chassis",
-   "kind": "M3 insert",
-   "order": 0,
-   "ok": true,
-   "ways": [
-    {
-     "tool": "iron",
-     "what": "insert iron",
-     "at": [
-      -48.0,
-      -15.0,
-      8.0
-     ],
-     "approach": [
-      0,
-      0,
-      1
-     ],
-     "blocked_by": [],
-     "ok": true
-    }
-   ],
-   "why": "the iron from above into the bare chassis"
-  },
-  {
    "name": "Radxa post's M2.5 insert 1",
    "part": "scout_v5_chassis",
    "kind": "M2.5 insert",
@@ -4093,6 +3957,110 @@
     }
    ],
    "why": "the iron from above into the bare chassis"
+  },
+  {
+   "name": "keel boss's M3 insert 1",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      22.4,
+      6.0,
+      0.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from below into the bare chassis, turned over on the bench"
+  },
+  {
+   "name": "keel boss's M3 insert 2",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      22.4,
+      -6.0,
+      0.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from below into the bare chassis, turned over on the bench"
+  },
+  {
+   "name": "keel boss's M3 insert 3",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -48.0,
+      15.0,
+      0.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from below into the bare chassis, turned over on the bench"
+  },
+  {
+   "name": "keel boss's M3 insert 4",
+   "part": "scout_v5_chassis",
+   "kind": "M3 insert",
+   "order": 0,
+   "ok": true,
+   "ways": [
+    {
+     "tool": "iron",
+     "what": "insert iron",
+     "at": [
+      -48.0,
+      -15.0,
+      0.0
+     ],
+     "approach": [
+      0,
+      0,
+      -1
+     ],
+     "blocked_by": [],
+     "ok": true
+    }
+   ],
+   "why": "the iron from below into the bare chassis, turned over on the bench"
   },
   {
    "name": "motor 1 screw 1",
@@ -7742,7 +7710,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -7752,36 +7720,58 @@
      ],
      "blocked_by": [
       {
+       "part": "scout_v5_head_frame",
+       "mm3": 29.55,
+       "from_mm": 41.0,
+       "on": "finger",
+       "pieces": [
+        {
+         "mm3": 29.55,
+         "at": [
+          98.0,
+          9.6,
+          5.2
+         ],
+         "extent_mm": [
+          8.7,
+          3.1,
+          7.9
+         ],
+         "depth_mm": 3.14
+        }
+       ]
+      },
+      {
        "part": "scout_v5_cradle",
-       "mm3": 530.07,
+       "mm3": 522.86,
        "from_mm": 55.4,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 527.52,
+         "mm3": 520.09,
          "at": [
           115.4,
-          14.6,
+          14.3,
           6.1
          ],
          "extent_mm": [
           14.6,
-          12.1,
+          12.6,
           13.0
          ],
-         "depth_mm": 12.15
+         "depth_mm": 12.65
         },
         {
-         "mm3": 2.56,
+         "mm3": 2.77,
          "at": [
           113.2,
           14.4,
-          1.3
+          1.2
          ],
          "extent_mm": [
-          3.6,
+          3.7,
           1.1,
-          3.0
+          3.1
          ],
          "depth_mm": 1.1
         }
@@ -7789,12 +7779,12 @@
       },
       {
        "part": "scout_v5_horn",
-       "mm3": 82.79,
+       "mm3": 82.29,
        "from_mm": 58.0,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 82.79,
+         "mm3": 82.29,
          "at": [
           114.0,
           17.0,
@@ -7817,7 +7807,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -7828,20 +7818,20 @@
      "blocked_by": [
       {
        "part": "scout_v5_prop_3",
-       "mm3": 213.61,
+       "mm3": 202.64,
        "from_mm": 31.4,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 213.61,
+         "mm3": 202.64,
          "at": [
-          97.1,
-          17.6,
+          96.9,
+          17.3,
           26.2
          ],
          "extent_mm": [
-          35.2,
-          13.7,
+          34.7,
+          13.4,
           0.8
          ],
          "depth_mm": 0.8
@@ -7858,7 +7848,7 @@
          "mm3": 6.8,
          "at": [
           78.8,
-          16.5,
+          16.0,
           25.5
          ],
          "extent_mm": [
@@ -7878,7 +7868,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -7894,7 +7884,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -7913,7 +7903,7 @@
          "mm3": 400.98,
          "at": [
           89.9,
-          37.4,
+          36.9,
           26.2
          ],
          "extent_mm": [
@@ -7935,7 +7925,7 @@
          "mm3": 213.48,
          "at": [
           75.0,
-          32.5,
+          32.0,
           26.2
          ],
          "extent_mm": [
@@ -7955,7 +7945,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -7966,23 +7956,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 45.93,
-       "from_mm": 60.9,
+       "mm3": 58.85,
+       "from_mm": 60.4,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 45.93,
+         "mm3": 58.85,
          "at": [
-          97.5,
-          10.4,
+          97.2,
+          10.2,
           -41.5
          ],
          "extent_mm": [
-          12.6,
-          3.8,
+          13.2,
+          4.4,
           3.4
          ],
-         "depth_mm": 3.38
+         "depth_mm": 3.42
         }
        ]
       }
@@ -7994,7 +7984,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -8010,7 +8000,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -8021,14 +8011,14 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 110.43,
+       "mm3": 109.36,
        "from_mm": 45.3,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 110.43,
+         "mm3": 109.36,
          "at": [
-          52.7,
+          52.8,
           17.4,
           -39.6
          ],
@@ -8037,7 +8027,7 @@
           5.6,
           3.7
          ],
-         "depth_mm": 3.68
+         "depth_mm": 3.67
         }
        ]
       }
@@ -8049,7 +8039,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -8060,20 +8050,20 @@
      "blocked_by": [
       {
        "part": "scout_v5_prop_3",
-       "mm3": 115.57,
+       "mm3": 109.83,
        "from_mm": 18.2,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 115.57,
+         "mm3": 109.83,
          "at": [
           52.7,
-          18.0,
+          17.7,
           26.2
          ],
          "extent_mm": [
-          16.0,
-          13.0,
+          15.9,
+          12.6,
           0.8
          ],
          "depth_mm": 0.8
@@ -8088,7 +8078,7 @@
      "what": "a finger",
      "at": [
       52.7,
-      16.5,
+      16.0,
       7.6
      ],
      "approach": [
@@ -8099,37 +8089,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_motor_3",
-       "mm3": 493.46,
-       "from_mm": 50.5,
+       "mm3": 451.55,
+       "from_mm": 51.1,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 493.35,
+         "mm3": 451.55,
          "at": [
-          79.2,
-          69.6,
-          20.6
+          79.4,
+          69.4,
+          20.7
          ],
          "extent_mm": [
-          14.8,
-          15.3,
-          8.2
+          14.5,
+          14.9,
+          8.0
          ],
-         "depth_mm": 8.23
-        },
-        {
-         "mm3": 0.11,
-         "at": [
-          77.9,
-          71.9,
-          25.6
-         ],
-         "extent_mm": [
-          1.2,
-          1.8,
-          1.2
-         ],
-         "depth_mm": 1.18
+         "depth_mm": 7.98
         }
        ]
       },
@@ -8143,7 +8119,7 @@
          "mm3": 377.92,
          "at": [
           81.2,
-          60.0,
+          59.5,
           26.2
          ],
          "extent_mm": [
@@ -8157,19 +8133,19 @@
       },
       {
        "part": "scout_v5_blades_3",
-       "mm3": 682.04,
+       "mm3": 664.43,
        "from_mm": 32.4,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 682.04,
+         "mm3": 664.43,
          "at": [
-          77.8,
-          58.9,
+          77.6,
+          58.4,
           26.2
          ],
          "extent_mm": [
-          19.1,
+          18.7,
           37.7,
           6.0
          ],
@@ -8214,6 +8190,6 @@
  "tools_unchecked": false,
  "not_print_ready": {},
  "would_block": {},
- "seconds": 7.4,
+ "seconds": 10.5,
  "placed": {}
 }
