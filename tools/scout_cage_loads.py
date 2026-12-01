@@ -178,7 +178,7 @@ def run(nodes=None, rods=None, ties=None, dry=False, log=print, node_hits=False,
         results.append(dict(name=c["name"], d=np.round(c["d"], 4).tolist(), g=c["g"], touch=[ckeys[i] for i in touch], reactions={ckeys[i]: v for i, v in reac.items()},
                             deflection_mm=round(rel, 2), worst_node=max(disp, key=disp.get),
                             members={m["name"]: dict(N=round(r["N"], 1), shear_i=round(r["shear_i"], 1), shear_j=round(r["shear_j"], 1),
-                                                     M_i=round(r["M_i"], 0), M_j=round(r["M_j"], 0), Mv_i=np.round(r["Mv_i"], 1).tolist(), Mv_j=np.round(r["Mv_j"], 1).tolist())
+                                                     M_i=round(r["M_i"], 0), M_j=round(r["M_j"], 0), Mv_i=np.round(r["Mv_i"], 1).tolist(), Mv_j=np.round(r["Mv_j"], 1).tolist(), Vv_i=np.round(r["Vv_i"], 2).tolist(), Vv_j=np.round(r["Vv_j"], 2).tolist())
                                      for m, r in zip(fr.members, mem) if m["kind"] != "stiff"}))
     # per rod: Euler, extremes over the cases
     P = {**nodes, **sc.TIE_ROOTS}

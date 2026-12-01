@@ -77,10 +77,11 @@ BED = 89.3                                         # the A1 mini's 180 less 1.4:
 FLOOR, WALL, WALL_Z, LID_T = 2.0, 2.4, 15.2, 2.0
 FC_BAY = (-19.5, 25.0, 20.0)                       # inside: x0, x1, |y|
 AFT_BAY = (-72.5, -19.5, 33.5)
-ARM = dict(w=15.0, h=13.5)                         # the arm's section at its root (to 14 x 7 at the pad): 16 x 8 until the stress test (one motor's full thrust read 1.26 of 0.5 in the arm itself)
+ARM = dict(w=18.0, w_aft=18.0, w1=15.0, w1_aft=14.5, h=15.2, h_aft=13.5, mid=12.5, mid_aft=12.0, mid_r=26.0, seat=14.0, cham=4.0, flare=((28.0, 25.0), (31.0, 16.0)))   # the arm: 16 wide and the wall's full 15.2 deep at its root, tapering (10.5 deep 24 from the motor's axis) to the pad's 7.0 where the motor's base (r 12.4) starts, 14 wide there; corners chamfered 4.0. 16 x 8 at first; 15 x 13.5 with a ramp up the wall after the first stress pass (0.83 of 0.5 in the arm, at the ramp's end)
 ARM_ROOT = [(FC_BAY[1] + WALL - 6.0, -(FC_BAY[2] + WALL - 2.0)), (AFT_BAY[0] + 9.0, AFT_BAY[2] + WALL - 2.0),
             (FC_BAY[1] + WALL - 6.0, FC_BAY[2] + WALL - 2.0), (AFT_BAY[0] + 9.0, -(AFT_BAY[2] + WALL - 2.0))]   # per motor, inside the wall
 KEEL_BOLTS = [(22.4, 6.0), (22.4, -6.0), (-48.0, 15.0), (-48.0, -15.0)]            # 4 x M3 x 8 up into inserts in O8.4 floor bosses (1 Dec: the aft pair was at x -52, inside the strap's gap: the plate had no hole there and the keel hung on the front two; the front pair at y +-12, the left boss half cut away by the plug's slot)
+KEEL_BORE = 6.1                                    # the keel bosses' bores: blind, up from the floor's underside (the M3 x 5.7 insert set from below, flush; the M3 x 8 ends at 5.6), 2.0 of boss over them. Through bores with the insert set from above until the second stress pass: a hole through the top of the land the bolt's pull bends (1.3 of 0.5 at its edge), and the iron's way cut into the nose wall
 # ---- battery, keel -----------------------------------------------------------------------------------------------------------
 PACK = dict(L=70.0, W=33.0, H=32.0, m=165.0, m_plug=10.0)                          # dimensions.md A (P); parts/latch7 geom
 PACK_X = -57.0                                     # the pack's centre: set by the balance (printed below)
@@ -90,9 +91,11 @@ STRAP = (PACK_X - 11.5, PACK_X + 5.5)               # the strap's gap across the
 RAIL_Z = -38.5                                     # the nose forks' sockets: the keel's bottom corners
 NB_Z = -44.0                                       # the nose node: under the camera's view and the head's nod, the forks sloping 2 deg down to it
 KEEL_Z0 = RAIL_Z - 4.2
+TAB_L = {-1: 12.0, 1: 9.5}                         # the tab holes' lengths back from the wall's outer face: the outboard one (in line with the side wall) no longer than its lead needs to turn inboard
 TAB_R = 2.3                                        # the plug's tab holes through the nose wall: O4.6 for the O3.6 tabs and a 12 AWG lead's 4.0 sleeve (E)
 XT60 = dict(W=15.5, D=8.1, body=17.0, tabs=3.5)    # Amass XT60W-M (parts/latch7/make.py XT60W, E)
-PLUG_Y, PLUG_Z = 16.5, 7.6                         # the plug's axis along x on the nose wall
+PLUG_ROOF = 13.0                                   # how far out from the nose wall the plug's pocket is roofed (a 16 bridge): the plug slides in from the front
+PLUG_Y, PLUG_Z = 16.0, 7.6                         # the plug's axis along x on the nose wall
 # ---- head ----------------------------------------------------------------------------------------------------------------------
 AXIS = np.array([114.0, 0.0, -8.0])                # the tilt axis (along y)
 NOD = (-20.0, 45.0)                                # deg, + up; parked 0
@@ -321,14 +324,45 @@ def tub_outline(grow=0.0):
     return [(a0 - g, -ay - g), (a1 + g, -ay - g), (a1 + g, -fy - g), (f1 + g, -fy - g), (f1 + g, fy + g), (a1 + g, fy + g), (a1 + g, ay + g), (a0 - g, ay + g)]
 
 
+def arm_frame(k):
+    """an arm's root point, unit vector to its motor, the normal across it, and the root-to-motor distance"""
+    a = np.array(ARM_ROOT[k]); b = np.array(MOTORS[k]); L = float(np.linalg.norm(b - a)); d = (b - a) / L
+    return a, d, np.array([-d[1], d[0]]), L
+
+
+def arm_h(k, s):
+    """the arm's depth s out from its root: the wall's full height at the root, 7.0 where it meets the motor's base (ARM["seat"] from the
+    motor's axis), through ARM["mid"] at ARM["mid_r"] from the axis (a top that bulges: depth ~ the square root of the moment's arm)"""
+    L = arm_frame(k)[3]; s1, s2 = L - ARM["mid_r"], L - ARM["seat"]; h0, hm = (ARM["h"], ARM["mid"]) if MOTORS[k][0] > 0 else (ARM["h_aft"], ARM["mid_aft"])
+    return h0 + (hm - h0) * s / s1 if s <= s1 else hm + (PAD_T - hm) * min(1.0, (s - s1) / (s2 - s1))
+
+
+def arm_w(k, s):
+    """the arm's width s out from its root: flared at the root (ARM["flare"]: its width there, and how far out the flare runs), then a
+    straight taper to ARM["w1"] at the motor's base"""
+    f = MOTORS[k][0] > 0; w0, w1 = (ARM["w"], ARM["w1"]) if f else (ARM["w_aft"], ARM["w1_aft"])      # the aft arms are 42 long, the front ones 76
+    L = arm_frame(k)[3]; s2 = L - ARM["seat"]; w = w0 + (w1 - w0) * min(s, s2) / s2; wf, sf = ARM["flare"][0 if f else 1]
+    return w + (wf - w0) * max(0.0, 1.0 - s / sf)
+
+
+def arm_section(k, s, w, h=None, grow=0.0):
+    """the arm's section s out from its root: w wide, its four corners cut off (ARM["cham"] on top, 3.0 on the bed), so the corner where the
+    thrust's and the imbalance's bending add up is not there"""
+    a, d, n, L = arm_frame(k); h = arm_h(k, s) if h is None else h; ct = min(ARM["cham"], h / 3.0); cb = 3.0; q = a + d * s; w2 = w / 2 + grow
+    return [list(q + n * t) + [z] for t, z in ((-w2 + cb, 0.0), (w2 - cb, 0.0), (w2, cb), (w2, h - ct), (w2 - ct, h), (-w2 + ct, h), (-w2, h - ct), (-w2, cb))]
+
+
 def arm(k):
-    mx, my = MOTORS[k]; a = np.array(ARM_ROOT[k]); b = np.array([mx, my]); d = (b - a) / np.linalg.norm(b - a); n = np.array([-d[1], d[0]])
-    w0, w1 = ARM["w"] / 2, 7.0
-    root = [list(a + n * s * w0) + [z] for s in (1, -1) for z in (0.0, ARM["h"])]
-    tip = [list(b - d * PAD_R * 0.6 + n * s * w1) + [z] for s in (1, -1) for z in (0.0, PAD_T)]
+    """a tapered arm (second stress pass, 1 Dec; Spark: fix by shape, not by beefing up): full wall height at the root down to the pad's 7.0 at
+    the motor's base, no ramp and no step on it; chamfered corners; the pad's rim run tangent into it"""
+    a, d, n, L = arm_frame(k); mx, my = MOTORS[k]; b = np.array([mx, my]); w1 = arm_w(k, L)
+    s1, s2 = L - ARM["mid_r"], L - ARM["seat"]; wm = arm_w(k, s1); sf = ARM["flare"][0 if mx > 0 else 1][1]
     fil = [[mx + PAD_R * math.cos(t), my + PAD_R * math.sin(t), z] for t in np.linspace(0, 2 * math.pi, 48, endpoint=False) for z in (0.0, PAD_T)]
-    back = [list(b - d * (PAD_R + 14.0) + n * s * (w1 + 0.4)) + [z] for s in (1, -1) for z in (0.0, PAD_T)]   # the pad's ribs: its rim run tangent into the arm 14 back
-    return hull_pts(root + tip) + hull_pts(fil + back)
+    back = [list(b - d * (PAD_R + 14.0) + n * s * (w1 / 2 + 0.4)) + [z] for s in (1, -1) for z in (0.0, PAD_T)]   # the pad's ribs: its rim run tangent into the arm 14 back
+    e = 0.3                                                                          # each piece runs 0.3 into the next (two hulls that only share a face leave a zero-thickness shell in the union)
+    sec = lambda s_: arm_section(k, s_, arm_w(k, s_), arm_h(k, max(s_, 0.0)))
+    cuts_ = sorted({-1.0, sf, s1, s2}); pieces = [hull_pts(sec(a_) + sec(min(b_ + e, s2))) for a_, b_ in zip(cuts_[:-1], cuts_[1:])]
+    return U(pieces + [hull_pts(fil + back)])
 
 
 def chassis(S):
@@ -339,16 +373,18 @@ def chassis(S):
         cuts += [cyl(mx + dx, my + dy, -1, PAD_T + 1, FIT.bore(2.0, "screw") / 2, 24) for dx in (-6.0, 6.0) for dy in (-6.0, 6.0)]
         cuts.append(cyl(mx, my, -1, PAD_T + 1, 3.0, 32))                           # the shaft's clip
     for x, y in KEEL_BOLTS:
-        solid.append(cyl(x, y, 0.0, FLOOR + 6.0, 4.2, 32)); cuts.append(cyl(x, y, -1.0, FLOOR + 6.0 + 1.0, FIT.insert("M3") / 2, 24))
+        solid.append(cyl(x, y, 0.0, KEEL_BORE + 2.0, 4.2, 32)); cuts.append(cyl(x, y, -1.0, KEEL_BORE, FIT.insert("M3") / 2, 24))
     for k in PRINTED:
         if PRINTED[k] == "scout_v5_chassis":
             c, b = printed_socket(k, S); solid.append(c); cuts.append(b)
     ro = BOOM_BORE + 3.0                                                            # the boom's socket on the nose wall
     solid.append(along((XO, 0, BOOM["z"]), (1, 0, 0), -WALL, 1.0 + BOOM["depth"], ro)); cuts.append(along((BOOM["x0"], 0, BOOM["z"]), (1, 0, 0), 0.0, 60.0, BOOM_BORE))
     pw, pd = FIT.across(XT60["W"], "slide"), FIT.across(XT60["D"], "slide")         # the plug's pocket block, open on top (the plug drops in) and in front
-    solid.append(box(XO - 0.1, XO + XT60["body"], PLUG_Y - pw / 2 - 2.0, PLUG_Y + pw / 2 + 2.0, 0.0, PLUG_Z + pd / 2))
-    cuts += [box(XO, XO + XT60["body"] + 1.0, PLUG_Y - pw / 2, PLUG_Y + pw / 2, PLUG_Z - pd / 2, 40.0),
-             *[along((XO + 0.5, PLUG_Y + s_ * 3.6, PLUG_Z), (-1, 0, 0), 0.0, 12.0, TAB_R, 24) for s_ in (1, -1)]]                 # its two tabs back through an O4.6 hole each (a slot to the wall's top until the stress test: it cut the beam between the front arms at the left arm's root)
+    solid.append(box(XO - 0.1, XO + XT60["body"], PLUG_Y - pw / 2 - 2.0, PLUG_Y + pw / 2, 0.0, PLUG_Z + pd / 2))            # the pocket's floor and inboard wall the plug's whole length; its outboard wall only as far as the roof (its far corner was a hard point 3 from the left arm's flank: 1.6 of 0.5)
+    solid.append(box(XO - 0.1, XO + PLUG_ROOF, PLUG_Y - pw / 2 - 2.0, PLUG_Y + pw / 2 + 2.0, 0.0, PLUG_Z + pd / 2))
+    solid.append(hull_pts([[x, y, z] for y in (PLUG_Y - pw / 2 - 2.0, PLUG_Y + pw / 2 + 2.0) for x, z in ((XO - 0.1, 0.0), (XO - 0.1, WALL_Z), (XO + PLUG_ROOF - 4.0, WALL_Z), (XO + PLUG_ROOF, PLUG_Z + pd / 2), (XO + PLUG_ROOF, 0.0))]))   # a roof over the pocket's inner end, to the wall's top and sloping down to the pocket's walls: there the nose beam is a closed box round the plug (the open pocket left the wall alone between the left arm's root and the boom: 2.6 of 0.5)
+    cuts += [box(XO, XO + PLUG_ROOF, PLUG_Y - pw / 2, PLUG_Y + pw / 2, PLUG_Z - pd / 2, PLUG_Z + pd / 2), box(XO + PLUG_ROOF - 0.01, XO + XT60["body"] + 1.0, PLUG_Y - pw / 2, PLUG_Y + pw / 2, PLUG_Z - pd / 2, 40.0),
+             *[along((XO + 0.5, PLUG_Y + s_ * 3.6, PLUG_Z), (-1, 0, 0), 0.0, TAB_L[s_], TAB_R, 24) for s_ in (1, -1)]]                 # its two tabs back through an O4.6 hole each (a slot to the wall's top until the stress test: it cut the beam between the front arms at the left arm's root)
     m = (U(solid) - U(cuts)) - (room ^ box(-200, 200, -200, 200, FLOOR + 6.0 + 0.01, 100))                           # nothing of a collar inside the tub above the bosses
     return m ^ box(-BED, BED, -BED, BED, 0.0, 100)
 
@@ -467,24 +503,23 @@ def led_strip(side):
     return led_strip_local().transform(_led_T(side)[:3, :4])
 
 
-LEAD_SLOT = (XO + 0.6, 1.25, 13.9)                   # where both leads enter: a 5.6 x 2.6 notch in the nose wall's top over the boom's socket, under the lid
-LEAD_RISE = ((XO + XT60["body"] + 1.4, 27.9), (XO + XT60["body"] + 3.7, 27.9))   # the two risers off the plug block's front outboard corner (left lead, right lead)
+LEAD_WIN = dict(y=(-11.1, -6.4), z=(10.6, 12.8))    # where both leads cross the nose beam: a closed window through it beside the boom's socket, 2.6 of beam over it (no notch in the beam's top). Until the second stress pass a 5.6 x 2.6 notch in the wall's top over the boom's socket (1.1 of 0.7 at its corner under a hand's 50 N)
+LEAD_SLOT = (XO + 0.6, -7.5, 11.7)                 # the leads in the window, side by side
+LEAD_RISE = (XO + 11.0 + 2.2, XO + 11.0 + 2.2)        # the two risers' x (left lead, right lead): in front of the boom block, beside the boom (off the plug block's outboard corner and over the block until its pocket was roofed)
 
 
 def lead_runs(side):
     """a strip's two-wire lead as two runs of points: (on the cage: from behind the carrier's lower end round the post, across to the belly
-    spoke 42 from the node and up it), (on the body: under the nose, up off the plug block's corner, over the block and in through the plug's slot)"""
+    spoke 42 from the node and up it), (on the body: under the nose, up in front of the boom block and in through the window beside the boom's socket)"""
     _, a, b = next(t for t in LED_POSTS if t[0] == side); sy = 1.0 if side == "l" else -1.0; bq = "BQ0" if side == "l" else "BQ3"
     c, u, f, w = led_frame(side); us = P(bq) - P(a); Ls = float(np.linalg.norm(us)); us /= Ls
     n = np.cross(u, us) * sy; n /= np.linalg.norm(n); o = 3.0 * n                  # beside both rods, on the side away from the prop
     Lp = float(np.linalg.norm(P(b) - P(a)))
     inb = -w * sy                                                                  # the side the lead is laid on from: inboard, away from both rods' other side
     cage = [P(a) + u * 17.5 + f * 4.6, P(a) + u * 19.0 + inb * 4.6, P(a) + u * 21.0 - f * 4.2, P(a) + us * 42.0 + o, P(bq) - us * 15.0 + o]   # from behind the carrier's lower end round the post, across to the spoke and up it
-    k = 0 if side == "l" else 1; rx, ry = LEAD_RISE[k]; ux = XO + 6.0
-    body = [cage[-1]]
-    if side == "r":                                                                # under the nose: taped under the boom's socket and the plug block
-        body += [np.array([ux, -27.0, -1.5]), np.array([ux, 24.0, -1.5])]
-    body += [np.array([rx, ry, -2.5]), np.array([rx, ry, LEAD_SLOT[2]]), np.array([LEAD_SLOT[0], LEAD_SLOT[1] - 2.5 * k, LEAD_SLOT[2]]), np.array([XO - WALL - 5.5, LEAD_SLOT[1] - 2.5 * k, LEAD_SLOT[2]])]
+    k = 0 if side == "l" else 1; rx, ry = LEAD_RISE[k], LEAD_SLOT[1] - 2.5 * k; ux = XO + 6.0
+    body = [cage[-1], np.array([ux + 4.4, 27.0 if side == "l" else -27.0, -1.5]), np.array([rx, ry, -2.5])]   # under the nose: taped under the plug block (left) or the nose beam (right)
+    body += [np.array([rx, ry, LEAD_SLOT[2]]), np.array([XO - WALL - 5.5, ry, LEAD_SLOT[2]])]
     return cage, body
 
 
@@ -674,7 +709,7 @@ def entries(M, S, rec):
         rows.append(e)
     g = lambda nm: abs(M[nm].volume) * PCTG
     add("chassis", "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (CONCEPT envelope; next: parts/scout_v5_chassis/make.py)", "structure", "frame", "#d9d2c3", g("chassis"), "C",
-        f"one flat PCTG print inside the A1 mini's 180, floor down: floor {FLOOR}, walls {WALL} to z {WALL_Z}; arms {ARM['w']:.0f} x {ARM['h']:.0f} at the root to solid O{2 * PAD_R:.0f} x {PAD_T:.0f} pads with their rims run tangent into the arm (no lone bosses), "
+        f"one flat PCTG print inside the A1 mini's 180, floor down: floor {FLOOR}, walls {WALL} to z {WALL_Z}; arms {ARM['w']:.0f} x {ARM['h']:.1f} at the root, tapered, to solid O{2 * PAD_R:.0f} x {PAD_T:.0f} pads with their rims run tangent into the arm (no lone bosses), "
         f"4 x M2 x 10 up into each 2004; hand calc: handling 50 N on a pad margin 2.6, thrust + 35 g with the 0.25 fatigue knock-down margin 2.3; the 6 fork sockets at z {ZS}, the boom's 6.2 socket and the XT60's pocket block on the nose wall, "
         "4 M3 insert bosses for the keel; the FC's and the Radxa's posts and the lid's screws come with the drawn part", "PCTG", 0.9)
     add("lid", "lid: the cover over the electronics (CONCEPT envelope; next: make.py)", "structure", "frame", "#c9d6e2", g("lid"), "C",
@@ -723,8 +758,8 @@ def entries(M, S, rec):
             "behind the lens' plane at every nod (no direct light into the lens) and outside its view")
         add(f"led_lead_{side}", f"light lead, {sd}, on the cage: two 28 AWG silicone wires from the strip's lower end down the post and up the belly spoke", "bought", "lights", "#c0392b", 0.9, "E",
             "tied to the rods with the cage's resin dabs or 2.5 mm ties, on the side away from the prop")
-        add(f"led_wire_{side}", f"light lead, {sd}, on the body: under the nose, up off the plug block's corner, over the block and in through a notch in the nose wall's top to the switch", "bought", "lights", "#c0392b", 0.6, "E",
-            "taped under the lid boss, the boom's socket and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC")
+        add(f"led_wire_{side}", f"light lead, {sd}, on the body: under the nose, up in front of the boom block and in through the window in the nose beam beside the boom's socket to the switch", "bought", "lights", "#c0392b", 0.6, "E",
+            "taped under the nose beam and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC")
     add("led_switch", "light switch: 3-5 V RC switch (on over 1.5 ms) on a spare FC output", "bought", "lights", "#2b5d8a", 2.0, "E",
         f"{BOUGHT['switch']}; the DRV8833 is gone with the probe: the strips' + on the FC's 5 V, their - through this switch, its signal on a spare FC PWM output (M5..M8: an RC AUX passthrough in PX4, so a transmitter switch or the Radxa turns the lights on); "
         f"{2 * amp * 1000:.0f} mA of its 2 A; taped on the UBEC's top under the lid (size E)")

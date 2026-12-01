@@ -10,7 +10,7 @@ layout's and the drawn parts' own numbers (tools/scout_v5_shape.py, parts/scout_
    9  the light switch taped on the UBEC
   50  the cage: every rod end out of its socket along the rod (each bore open from its floor past its mouth)
   60  the lights: each carrier (its strip stuck in) pushed onto its front post from the front; 61 each lead laid on the post and the belly
-      spoke from the side away from the prop, then under the nose, up off the plug block's corner and in through the plug's slot (drawn
+      spoke from the side away from the prop, then under the nose, up in front of the boom block and in through the window beside the boom's socket (drawn
       back out forward)
  100  the head's nod, through everything
  200  the props (2 x M2 each from above, through the roof)
@@ -70,7 +70,7 @@ def paths():
               dict(name=f"light lead {side} laid on the post and the belly spoke", part=f"scout_v5_led_lead_{side}", order=61, out=R(-w_ * (1.0 if side == "l" else -1.0)), length_mm=8.0, fit="close", into=["scout_v5_cage_rods"],
                    why="the two-wire lead from behind the carrier's lower end round the post and along the belly spoke, laid on from the inboard side and tied"),
               dict(name=f"light lead {side} under the nose and in through the plug's slot", part=f"scout_v5_led_wire_{side}", order=61, out=[1, 0, 0], length_mm=12.0, fit="close", into=[CH],
-                   why="taped under the nose, up off the plug block's front corner, over the block and through the notch in the nose wall's top: it draws back out forward")]
+                   why="taped under the nose, up in front of the boom block and through the window in the nose beam beside the boom's socket: it draws back out forward")]
     for k in range(1, 5):
         P.append(down(f"scout_v5_motor_{k}", 6, 10, "slide", [CH], "the 2004 down on its pad"))
     P += [dict(name="SG90 (horn on) down into the head frame's saddle", part=SV, order=24, out=up, length_mm=30, fit="slide", into=[HF], **{"with": [HORN]},
@@ -90,9 +90,11 @@ def fasteners():
     import parts.scout_v5_lib as LB
     import parts.scout_v5_head_lib as H
     F = []
-    for nm, pts, z, kind, L_ in (("FC post's M3", LB.FC_POSTS, LB.FC_POST_Z, "M3 insert", 5.7), ("keel boss's M3", S.KEEL_BOLTS, S.FLOOR + 6.0, "M3 insert", 5.7), ("Radxa post's M2.5", LB.RADXA_POSTS, LB.RADXA_POST_Z, "M2.5 insert", 4.0)):
+    for nm, pts, z, kind, L_ in (("FC post's M3", LB.FC_POSTS, LB.FC_POST_Z, "M3 insert", 5.7), ("Radxa post's M2.5", LB.RADXA_POSTS, LB.RADXA_POST_Z, "M2.5 insert", 4.0)):
         for k, (x, y) in enumerate(pts):
             F.append(dict(name=f"{nm} insert {k + 1}", part=CH, kind=kind, order=0, against=[CH], at=R((x, y, z)), approach=[0, 0, 1], len_mm=L_, why="the iron from above into the bare chassis"))
+    for k, (x, y) in enumerate(S.KEEL_BOLTS):                                        # blind bores, open under the floor
+        F.append(dict(name=f"keel boss's M3 insert {k + 1}", part=CH, kind="M3 insert", order=0, against=[CH], at=R((x, y, 0.0)), approach=[0, 0, -1], len_mm=5.7, why="the iron from below into the bare chassis, turned over on the bench"))
     for i, (mx, my) in enumerate(S.MOTORS):
         for k, (dx, dy) in enumerate([(a_, b_) for a_ in (-6.0, 6.0) for b_ in (-6.0, 6.0)]):
             F.append(dict(name=f"motor {i + 1} screw {k + 1}", part=CH, kind="M2 cap", order=6, at=R((mx + dx, my + dy, -2.0)), approach=[0, 0, -1], len_mm=6,

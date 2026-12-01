@@ -21,9 +21,28 @@ actual anti-crash test while keeping it live": this stands in for one, so it is 
             handling  50 N on a motor pad up and down (dimensions.md L); 50 N on the keel's wall; a carry by one cage node is under a
                       seventh of that node's corner hit (7 N against 250 N)
             assembly  topo/handling.py's numbers: inserts set (30 N the iron's push), screws driven (M3 0.4, M2.5 0.25, M2 0.15 N m)
-  supports  the faces a part bolts to: the chassis on its four keel bosses (the pack and keel, the heaviest mass, hang there; the keel
-            bosses' own assembly cases on the motor pads), the keel on its four bolt holes, a node on its rods' bores, the head frame on
-            the boom's bore.
+  supports  the faces a part bolts to: the keel on its four bolt holes, a node on its rods' bores, the head frame on the boom's bore. The
+            chassis carries the pack and keel on its four keel bosses (the keel's plate a stand-in under the floor) and is a free body in
+            every flight and crash case; a hand's push on a pad is held at the bosses' insert bores.
+  second pass (1 Dec, parts/scout_v5_chassis and _head_frame over target after the first): what was wrong in the cases, and is corrected here
+            - one motor's thrust (the 1.56 at the arm roots): the 1.5 factor and the fatigue factor 4.0 were right; the free body was not in
+              balance. The chassis' own mass had no inertia and the cage's share was a bare force through the origin, so 19 % of the force and
+              about 70 % of the moment about the CG (1.0-1.6 N m of 1.8) were reacted at the one held patch under the keel's plate, through
+              the keel bosses. Now every mass has the rigid body's acceleration where it sits and the cage's reaction comes from the frame
+              model itself (its rods' end forces on the 16 printed sockets); the held patch carries nothing, and run() fails a free-body
+              case that leaves more than 3 % of its force or moment there.
+            - the lateral flight cases had nothing against their 2 g but the held patch: the props now push sideways too, trimmed about the CG.
+            - a hand's 50 N on a pad hung on that same one patch, across a 2.8 plate: now held at the four bosses' insert bores.
+            - the crash cases took each rod's end moment from the rod's i end whichever end the socket is on, and no side force: now the
+              rod's own end, with its side force, and the frame model's lumped mass at each printed socket (the sockets' forces
+              outweighed the core's inertia by 94 g x 35 g).
+            - cells were left out round every support in every case (the motor pads' cores were never rated): now each case's own. The cells
+              on the stand-in's four bolt columns are left out like those on any load point (rated, 8 of them at the front columns' edges
+              on the floor's underside read 0.77 of 0.5 on the second-pass chassis: a bonded column's edge).
+            - every part was rated with its layers along z; the head frame prints on its -y face (Model(layers=1)): a hand on the camera
+              read 1.66 of 0.7 with the wrong layers, 2.14 with its own.
+            No case, target or material bound was loosened or dropped. On the 1 Dec prototypes the corrected cases read 1.43 of 0.5 (one
+            motor, 464 cells over) and 1.16 of 0.7 (a hand on a pad) on the chassis, 2.14 and 1.01 (belly crash) on the head frame.
 Writes systems/scout_v5.stress.json and, with --field <file.npz>, each part's cell indices for the picture (--picture before.npz after.npz out.png).
     python tools/scout_v5_stress.py [chassis keel node_k0 head_frame] [--field f.npz] [--tag before|after] [--mesh chassis=<file.stl>]
 """
@@ -64,11 +83,12 @@ def gauss_B(h):
 
 
 class Model:
-    def __init__(self, name, mesh, h, log=print):
+    def __init__(self, name, mesh, h, log=print, layers=2):
         self.name, self.log = name, log
+        self.layers = layers                                                        # the grid axis the layers stack along: the part's own print orientation (2: as it sits on the drone, z up)
         m = man(mesh); far = box(900, 901, 900, 901, 900, 901)
         self.p = Part(name, h, m, far, m, build="+z", material="PCTG", log=lambda s_: None)
-        self.cells = self.p.solid.copy(); self.cen = self.p.cell_centres(); self.cases = []; self.rate = np.ones(self.p.nel, bool)
+        self.cells = self.p.solid.copy(); self.cen = self.p.cell_centres(); self.cases = []; self.rate = np.ones(self.p.nel, bool); self.hold = np.zeros(3); self.iface = np.zeros(0, int)
         nx, ny, nz = self.p.nshape
         I, J, K = np.meshgrid(np.arange(nx), np.arange(ny), np.arange(nz), indexing="ij")
         o = np.array(self.p.origin); self.npos = o + np.stack([I.ravel(), J.ravel(), K.ravel()], 1) * h
@@ -96,43 +116,54 @@ class Model:
         for a in range(3):
             np.add.at(F, 3 * nodes + a, f[:, a])
 
-    def case(self, name, cls, loads, support="default", accel=None, group=None):
-        """loads: [(nodes, force, at, moment)]; accel: g vector on the part's own material"""
+    def body(self, fun):
+        """the part's own inertia as nodal forces: fun(cell centres) -> g vectors (n x 3), on the rated cells only (a stand-in weighs nothing)"""
+        idx = np.where(self.cells & self.rate)[0]; f = MAT.density * 1e-6 * self.p.h ** 3 * 9.81 * fun(self.cen[idx]) / 8.0
+        nx, ny, nz = self.p.shape; i, j, k = np.unravel_index(idx, (nx, ny, nz)); F = np.zeros(self.p.ndof)
+        for di, dj, dk in LOCAL:
+            nd = ((i + di) * (ny + 1) + (j + dj)) * (nz + 1) + (k + dk)
+            for a in range(3):
+                np.add.at(F, 3 * nd + a, f[:, a])
+        return F
+
+    def case(self, name, cls, loads, support="default", accel=None, group=None, body=None):
+        """loads: [(nodes, force, at, moment)]; accel: g vector on the part's own material; body: its inertia as nodal forces (Model.body)"""
         F = np.zeros(self.p.ndof); alln = []
         for nd, force, at, mom in loads:
             self.wrench(F, nd, force, at, mom); alln.append(nd)
-        net = F.reshape(-1, 3).sum(0) + (np.zeros(3) if accel is None else (self.cells & self.rate).sum() * MAT.density * 1e-6 * self.p.h ** 3 * 9.81 * np.asarray(accel, float))
-        self.cases.append(dict(name=name, cls=cls, F=F, support=support, net=float(np.linalg.norm(net)), gross=float(np.abs(F).sum()), accel=None if accel is None else np.asarray(accel, float),
+        if accel is not None:
+            body = self.body(lambda c: np.tile(np.asarray(accel, float), (len(c), 1)))
+        if body is not None:
+            F += body
+        # what the held faces must react: zero for a free body in balance (a flight or crash case), the hand's own force in a handling case
+        f3 = F.reshape(-1, 3); net = f3.sum(0); mom = np.cross(self.npos - self.hold, f3).sum(0)
+        gm = float((np.abs(f3).sum(1) * np.linalg.norm(self.npos - self.hold, axis=1)).sum())
+        self.cases.append(dict(name=name, cls=cls, F=F, support=support, net=float(np.linalg.norm(net)), gross=float(np.abs(F).sum()), net_m=float(np.linalg.norm(mom)), gross_m=gm, accel=None,
                                nodes=np.unique(np.concatenate(alln)) if alln else np.zeros(0, int), group=group or cls))
 
     def solve(self):
-        p = self.p; t0 = time.time(); C = TM.stiffness(MAT, 2)
+        p = self.p; t0 = time.time(); C = TM.stiffness(MAT, self.layers); ax = self.layers; sh = [k for k, ij in TM.VOIGT_PAIRS.items() if ax in ij]
         sol = Solver(p.shape, p.h, C, p.supports, active=self.cells, backend="auto", log=lambda s_: self.log("  " + s_))
         g = sol.grid; A = self.cells
         F = np.zeros((p.ndof, len(self.cases)))
         for q, c in enumerate(self.cases):
             F[:, q] = c["F"]
-            if c["accel"] is not None:
-                fe = np.tile(MAT.density * 1e-6 * p.h ** 3 * 9.81 * c["accel"] / 8.0, 8)
-                F[:, q] += g.to_flat(g.scatter((A.astype(float)[:, None] * fe[None, :])[None]))[:, 0]
         Uu = sol.solve(np.where(A, 1.0, 1e-9), F, [c["support"] for c in self.cases], keys=[c["name"] for c in self.cases])
         edof = g.edof(); enodes = edof[:, ::3] // 3
-        fixed = np.zeros(p.nn, bool)
-        for fx in p.supports.values():
-            fixed |= fx.any(1)
+        fixed = {k: np.asarray(fx).reshape(p.nn, -1).any(1) for k, fx in p.supports.items()}   # per case: its own held nodes (until the second pass every support's, in every case: the motor pads' cores, held only for the keel bosses' assembly cases, were never rated)
         Bs = gauss_B(p.h); CB = [C @ B for B in Bs]
         Mv = np.array([[1, -.5, -.5, 0, 0, 0], [-.5, 1, -.5, 0, 0, 0], [-.5, -.5, 1, 0, 0, 0], [0, 0, 0, 3, 0, 0], [0, 0, 0, 0, 3, 0], [0, 0, 0, 0, 0, 3.]])
         idx_all = np.where(A)[0]; rows = []; field = {k: np.zeros(len(idx_all)) for k in TARGET}; fcase = {k: np.full(len(idx_all), -1) for k in TARGET}
         centre = np.zeros(len(self.cases))
         for q, c in enumerate(self.cases):
-            hot = fixed.copy(); hot[c["nodes"]] = True
+            hot = fixed[c["support"]].copy(); hot[c["nodes"]] = True; hot[self.iface] = True
             keep = ~hot[enodes[idx_all]].any(1) & self.rate[idx_all]
             Axy, Az, As = TM.allowables(MAT, c["cls"])
             ue = Uu[:, q][edof[idx_all]]; best = np.zeros(len(idx_all))
             for k, cb in enumerate(CB):
                 sg = ue @ cb.T
                 vm = np.sqrt(np.maximum(np.einsum("ei,ij,ej->e", sg, Mv, sg), 0.0))
-                f2 = np.sqrt((np.maximum(sg[:, 2], 0.0) / Az) ** 2 + (sg[:, 4] ** 2 + sg[:, 5] ** 2) / As ** 2)
+                f2 = np.sqrt((np.maximum(sg[:, ax], 0.0) / Az) ** 2 + (sg[:, sh[0]] ** 2 + sg[:, sh[1]] ** 2) / As ** 2)
                 v = np.maximum(vm / Axy, f2) * keep
                 if k == 0:
                     centre[q] = v.max()
@@ -164,15 +195,21 @@ def mass_of(A, Mm, ids):
     return g, s / max(g, 1e-9)
 
 
+def rod_end(k, nm, mem):
+    """a rod's action on node k: (axial N, side force vector, end moment vector) at ITS end of the rod (i or j: 'i-j' is the rod's name)"""
+    e = "i" if nm.split("-")[0] == k else "j"
+    return mem["N"], np.asarray(mem[f"Vv_{e}"], float), np.asarray(mem[f"Mv_{e}"], float)
+
+
 def socket_loads(mdl, K, rec_case, part_id):
     """the rods' forces and end moments of one frame-model case on the sockets printed into this part"""
     out = []
     for k, pid in S.PRINTED.items():
         if pid != part_id:
             continue
-        (nm, o, u), = S.members(k); s = K[(k, nm)]; mem = rec_case["members"][nm]
+        (nm, o, u), = S.members(k); s = K[(k, nm)]; N_, V_, M_ = rod_end(k, nm, rec_case["members"][nm])
         nd = mdl.sock_nodes[k]
-        out.append((nd, mem["N"] * u, S.P(k) + u * (s["s0"] + s["depth"] / 2), np.asarray(mem["Mv_i"], float)))
+        out.append((nd, N_ * u + V_, S.P(k), M_))                                # the frame model's node is the socket's point: force and moment there
     return out
 
 
@@ -192,14 +229,20 @@ def chassis_model(h=1.4, log=print):
     slab = box(S.KX0, S.KX1, -S.YKW, S.YKW, -4.2, -1.4); cols = U([cyl(x, y, -1.5, 0.1, 5.0, 24) for x, y in S.KEEL_BOLTS])
     m = Model("scout_v5_chassis", S.tm(man(mesh) + slab + cols), h, log)
     m.rate = m.cen[:, 2] > -0.05                                                    # the stand-in is not rated, nor weighed
-    m.support("default", box(-22.0, -8.0, -6.0, 6.0, -4.3, -1.3))
+    m.support("default", box(-22.0, -8.0, -6.0, 6.0, -4.3, -1.3)); m.hold = np.array([-15.0, 0.0, -2.8])
+    # a hand's push on a pad is held where the chassis is bolted (CLAUDE.md: "supports are the faces it bolts to"): the four keel bosses' bores
+    # round their M3 inserts, which the keel's screws pull on (the keel a stiff tray). Until 1 Dec (second pass) these cases hung on the one
+    # patch at the slab's middle too, the hand's whole 50 N and its 5.8 N m crossing a 2.8 plate to it
+    m.support("bolts", U([cyl(x, y, 0.0, 5.7, 3.6, 24) for x, y in S.KEEL_BOLTS]))
     Pn = m.nodes(slab, "the keel's plate (stand-in)")
+    m.iface = m.nodes(cols, "the keel bolts' columns (stand-in)")                  # where the stand-in's reaction enters the floor: a bonded column's edge on the floor's underside is a load point like any other (the engine's rule: cells touching one are not rated)
     keel_side = [mass_of(A, Mm, (nm_,)) for nm_ in ("pack", "keel", "flow")]
     m.support("pads", U([cyl(mx, my, 0.0, S.PAD_T, 9.0, 32) for mx, my in S.MOTORS]))
+    m.support("rim", S.poly_z(S.tub_outline(S.WALL + 3.0), S.WALL_Z - 1.5, S.WALL_Z + 0.5) - S.poly_z(S.tub_outline(-1.0), 0.0, 40.0))
     pad = [m.nodes(cyl(mx, my, S.PAD_T - 2.0, S.PAD_T + 1, 11.0, 32) - cyl(mx, my, -1, 20, 4.0, 16), f"pad {i}") for i, (mx, my) in enumerate(S.MOTORS)]
     fc = m.nodes(U([cyl(x, y, LB.FC_POST_Z - 2.5, LB.FC_POST_Z + 1, 3.7, 16) for x, y in LB.FC_POSTS]), "FC posts")
     rx = m.nodes(U([cyl(x, y, LB.RADXA_POST_Z - 2.5, LB.RADXA_POST_Z + 1, 3.8, 16) for x, y in LB.RADXA_POSTS]), "Radxa posts")
-    kb = m.nodes(U([cyl(x, y, S.FLOOR + 3.0, S.FLOOR + 7.0, 3.6, 16) for x, y in S.KEEL_BOLTS]), "keel bosses")
+    kb = m.nodes(U([cyl(x, y, 0.0, S.KEEL_BORE, 3.6, 16) for x, y in S.KEEL_BOLTS]), "keel bosses")
     lb = m.nodes(U([cyl(x, y, S.WALL_Z - 3.0, S.WALL_Z + 1, 3.0, 16) for x, y in LB.LID_SCREWS]), "lid bosses")
     fl = m.nodes(box(-71, -22, -30, 30, -1, S.FLOOR + 0.1), "aft floor")
     blk = m.nodes(box(S.XO, S.XO + S.XT60["body"], S.PLUG_Y - 12, S.PLUG_Y + 12, 0, 20), "plug block")
@@ -226,49 +269,93 @@ def chassis_model(h=1.4, log=print):
         out = []
         for k, pid in S.PRINTED.items():
             if pid == "scout_v5_keel":
-                (nm, o, u), = S.members(k); mem = rc["members"][nm]
-                out.append((Pn, mem["N"] * u, S.P(k), np.asarray(mem["Mv_i"], float)))
+                (nm, o, u), = S.members(k); N_, V_, M_ = rod_end(k, nm, rc["members"][nm])
+                out.append((Pn, N_ * u + V_, S.P(k), M_))
         return out
-    # flight: thrust on the four pads against every mass's weight; the cage's weight on the chassis' sockets (its 6 of the 16 printed sockets)
-    def flight(name, az, lat=(0, 0)):
-        d = np.array([lat[0], lat[1], -az], float); T = all_g * G * az / 4.0
-        ld = [(pad[i], (0, 0, T), (S.MOTORS[i][0], S.MOTORS[i][1], S.Z_PROP), None) for i in range(4)] + inertia(d, 1.0)
-        ld += [(nd, cage_g * G * d * (6 / 16.0) / len(m.sock_nodes), None, None) for nd in m.sock_nodes.values()] + [(Pn, cage_g * G * d * (10 / 16.0), (0.0, 0.0, 0.0), None)]
-        m.case(name, "flight", ld, accel=d, group="flight")
-    flight("hover 1 g", 1.0); flight("flight 4 g on the thrust axis", 4.0); flight("flight 1 g + 2 g lateral x", 1.0, (2, 0)); flight("flight 1 g + 2 g lateral y", 1.0, (0, 2))
-    # one motor's load is balanced by the whole drone's inertia (inertia relief): every carried mass and the cage get their share of the rigid
-    # body's acceleration; the pack's and the keel's share is the reaction at the keel bosses
-    pts = [(p_["mass_g"], (Mm[p_["id"][9:]].center_mass if (Mm[p_["id"][9:]].is_watertight and abs(Mm[p_["id"][9:]].volume) > 1e-6) else Mm[p_["id"][9:]].bounds.mean(0))) for p_ in A["parts"] if p_["mass_g"] > 0]
-    mt = sum(q[0] for q in pts); cgt = sum(q[0] * np.asarray(q[1]) for q in pts) / mt
-    Ic = sum(q[0] * ((np.asarray(q[1]) - cgt) @ (np.asarray(q[1]) - cgt) * np.eye(3) - np.outer(np.asarray(q[1]) - cgt, np.asarray(q[1]) - cgt)) for q in pts)
-    Ic += np.diag([1.0, 1.0, 1.0]) * sum(p_["mass_g"] for p_ in A["parts"] if p_["id"][9:].startswith(("node_", "cage_rods"))) * 110.0 ** 2 * 0.5   # the cage's spread about its own CG (r ~110), E
-    cage_cg = np.array([0.0, 0.0, 0.0])
+
+    def lumped(d, g_):
+        """the frame model's own lumped mass at each printed socket's point (half its rod and a node's 5 g: tools/scout_cage_loads.py build), whose
+        inertia reaches the part with the rod's end forces: without it the sockets' forces outweigh the core's inertia by 80 g x 35 g"""
+        import scout_cage_loads as sl
+        out = []
+        for k, pid in S.PRINTED.items():
+            (nm, o, u), = S.members(k); g = sl.NODE_G + sl.ROD_G_MM * float(np.linalg.norm(S.P(o) - S.P(k))) / 2
+            out.append((m.sock_nodes[k] if pid == "scout_v5_chassis" else Pn, g * G * g_ * np.asarray(d, float), S.P(k), None))
+        return out
+    # one motor's load is balanced by the whole drone's inertia (inertia relief): every mass gets the rigid body's acceleration where it sits.
+    # Until 1 Dec (second pass) this left most of the load on the held patch under the keel's plate: the chassis' own 112 g had no inertia (a
+    # sixth of the thrust), and the cage's share came as a bare force through the origin although the cage holds most of the drone's
+    # rotary inertia, so about 70 % of one motor's moment about the CG (1.0-1.6 N m) was reacted at that one patch, through the four keel
+    # bosses. Now: each carried mass at its CG on its own seat, the chassis' material cell by cell, the pack and keel on the keel's plate, and
+    # the cage through the frame model itself (tools/scout_cage_loads.py's frame, the core held): each node's and rod's inertia at its node,
+    # the rods' end forces and moments on the 16 printed sockets as that frame shares them (6 in the chassis, 10 in the keel); no guessed
+    # split. The held patch then carries nothing (the balance check in run() fails the test if it does).
+    import scout_cage as sc, scout_cage_loads as sl
+    core = S.mass_cg(A["parts"], Mm, skip=("cage_rods", "node_"))
+    fr, lump, pid, keys = sl.build(sc.NODES, sc.RODS, sc.TIES, core); ic = fr.node(core[1], tol=1e-6)
+    led_g = sum(p_["mass_g"] for p_ in A["parts"] if p_["id"][9:].startswith(("led_carrier", "led_strip", "led_lead")))
+    cg_ = {k: lump[pid[k]] - (sl.NODE_G if k in S.PRINTED else 0.0) + (led_g / 4.0 if k in ("K0", "R0", "K3", "R7") else 0.0) for k in keys}   # g at each cage node: its own 5 and half of each rod; a printed socket's point: half its rod; the lights on their posts' nodes
+    cpos = {k: np.asarray(fr.pts[pid[k]], float) for k in keys}
+    log(f"  the cage as the frame model lumps it: {sum(cg_.values()):.0f} g (the parts weigh {cage_g:.0f} g)")
+    own = np.where(m.cells & m.rate)[0]; own_g = MAT.density * 1e-3 * m.p.h ** 3
+    pm = np.array([c[0] for _, _, c in carried] + [c[0] for c in keel_side] + [cg_[k] for k in keys] + [own_g] * len(own))
+    px = np.vstack([np.array([c[1] for _, _, c in carried]), np.array([c[1] for c in keel_side]), np.array([cpos[k] for k in keys]), m.cen[own]])
+    mt = float(pm.sum()); cgt = (pm[:, None] * px).sum(0) / mt; rr = px - cgt
+    Ic = (pm * (rr ** 2).sum(1)).sum() * np.eye(3) - (pm[:, None, None] * rr[:, :, None] * rr[:, None, :]).sum(0)
+    log(f"  free body: {mt:.0f} g at {np.round(cgt, 1).tolist()}, inertia about x, y, z {np.round(np.diag(Ic) / 1e5, 1).tolist()} kg cm2 (the cage {sum(cg_[k] * ((cpos[k] - cgt) @ (cpos[k] - cgt)) for k in keys) / np.trace(Ic) * 200:.0f} % of it)")
+    r1, r2 = cpos["BT0"] - core[1], cpos["SA1"] - core[1]; e1 = np.cross(r1, [0, 0, 1.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(r1, e1); e2 /= np.linalg.norm(e2); e3 = np.cross(r1, r2); e3 /= np.linalg.norm(e3)
+    hold = [(ic, np.array([1.0, 0, 0])), (ic, np.array([0, 1.0, 0])), (ic, np.array([0, 0, 1.0])), (pid["BT0"], e1), (pid["BT0"], e2), (pid["SA1"], e3)]   # the core held as a rigid body (the printed sockets ride on it)
 
     def relief(force, at, moment):
         force = np.asarray(force, float); Mc = np.asarray(moment, float) + np.cross(np.asarray(at, float) - cgt, force)
         a = force / (mt * G); al = np.linalg.solve(Ic, Mc) / G                      # in g and g / mm
-        out = [(nd, -c[0] * G * (a + np.cross(al, c[1] - cgt)), c[1], None) for _, nd, c in carried]
-        fc_ = -cage_g * G * (a + np.cross(al, cage_cg - cgt)) * (6 / 16.0) / len(m.sock_nodes)
-        out += [(Pn, -c[0] * G * (a + np.cross(al, c[1] - cgt)), c[1], None) for c in keel_side]
-        out.append((Pn, -cage_g * G * (a + np.cross(al, cage_cg - cgt)) * (10 / 16.0), cage_cg, None))
-        return out + [(nd, fc_, None, None) for nd in m.sock_nodes.values()]
+        acc = lambda x: -(a + np.cross(al, np.atleast_2d(x) - cgt))
+        out = [(nd, c[0] * G * acc(c[1])[0], c[1], None) for _, nd, c in carried] + [(Pn, c[0] * G * acc(c[1])[0], c[1], None) for c in keel_side]
+        Ff = np.zeros((len(fr.pts), 3))
+        for k in keys:
+            if k in S.PRINTED:                                                      # half a rod's inertia straight onto its socket
+                out.append((m.sock_nodes[k] if S.PRINTED[k] == "scout_v5_chassis" else Pn, cg_[k] * G * acc(cpos[k])[0], cpos[k], None))
+            else:
+                Ff[pid[k]] = cg_[k] * G * acc(cpos[k])[0]
+        mem = {mb["name"]: r_ for mb, r_ in zip(fr.members, fr.solve(Ff, hold)[1]) if mb["kind"] != "stiff"}
+        for k, pid_ in S.PRINTED.items():
+            (nm, o, u), = S.members(k); N_, V_, M_ = rod_end(k, nm, mem[nm])
+            out.append((m.sock_nodes[k] if pid_ == "scout_v5_chassis" else Pn, N_ * u + V_, S.P(k), M_))
+        return out, m.body(acc)
+
+    # flight: the props' forces on the four pads against every mass's inertia (the same free body): the thrust for az g, shared so that it
+    # has no moment about the CG (the controller's trim; the CG sits 1.5 behind the thrust centre), and a lateral case's force at the prop
+    # plane too (a quad pushes sideways only with its props). Until 1 Dec (second pass) a lateral case's 2 g (14.9 N) had nothing against
+    # it but the held patch.
+    def flight(name, az, lat=(0, 0)):
+        d = np.array([lat[0], lat[1], -az], float); W = mt * G
+        px_ = np.array([(mx, my, S.Z_PROP) for mx, my in S.MOTORS]) - cgt; fl_ = -W * np.array([d[0], d[1], 0.0]) / 4.0
+        Ml = np.cross(px_, np.tile(fl_, (4, 1))).sum(0)                              # the lateral forces' moment about the CG; the thrusts cancel its x and y
+        Tz = np.linalg.lstsq(np.array([[1.0] * 4, list(px_[:, 1]), list(-px_[:, 0])]), np.array([W * az, -Ml[0], -Ml[1]]), rcond=None)[0]
+        fp = [fl_ + np.array([0, 0, t]) for t in Tz]
+        rl, bd = relief(sum(fp), cgt, np.cross(px_, np.array(fp)).sum(0))
+        m.case(name, "flight", [(pad[i], fp[i], px_[i] + cgt, None) for i in range(4)] + rl, group="flight", body=bd)
+    flight("hover 1 g", 1.0); flight("flight 4 g on the thrust axis", 4.0); flight("flight 1 g + 2 g lateral x", 1.0, (2, 0)); flight("flight 1 g + 2 g lateral y", 1.0, (0, 2))
     T = T_MAX * DYN
     for i, (mx, my) in enumerate(S.MOTORS):
         at = (mx, my, S.Z_PROP); u = np.array([mx, my, 0.0]) / math.hypot(mx, my); v = np.cross([0, 0, 1.0], u)
         for qs, lab, e in ((1, "across", v), (-1, "along", u)):
+            rl, bd = relief(np.array([0, 0, T]) + F_IMB * e, at, (0, 0, qs * Q_PEAK))
             m.case(f"motor {i + 1}: thrust {T:.1f} N + torque {qs * Q_PEAK / 1000:+.2f} N m + imbalance {F_IMB:.0f} N {lab} the arm", "flight",
-                   [(pad[i], np.array([0, 0, T]) + F_IMB * e, at, (0, 0, qs * Q_PEAK))] + relief(np.array([0, 0, T]) + F_IMB * e, at, (0, 0, qs * Q_PEAK)), group="motor")
+                   [(pad[i], np.array([0, 0, T]) + F_IMB * e, at, (0, 0, qs * Q_PEAK))] + rl, group="motor", body=bd)
+            rl, bd = relief(np.array([0, 0, T_MAX]) + qs * F_STRIKE * v, at, (0, 0, -qs * Q_STRIKE))
             m.case(f"motor {i + 1}: prop strike {qs * Q_STRIKE / 1000:+.1f} N m + {F_STRIKE:.0f} N blow + thrust", "crash",
-                   [(pad[i], np.array([0, 0, T_MAX]) + qs * F_STRIKE * v, at, (0, 0, -qs * Q_STRIKE))] + relief(np.array([0, 0, T_MAX]) + qs * F_STRIKE * v, at, (0, 0, -qs * Q_STRIKE)), group="prop strike")
+                   [(pad[i], np.array([0, 0, T_MAX]) + qs * F_STRIKE * v, at, (0, 0, -qs * Q_STRIKE))] + rl, group="prop strike", body=bd)
         for sg in (1, -1):
-            m.case(f"handling: {HD.HAND_N:.0f} N {'up' if sg > 0 else 'down'} on motor pad {i + 1}", "crash", [(pad[i], (0, 0, sg * HD.HAND_N), (mx, my, S.PAD_T), None)], group="handling")
+            m.case(f"handling: {HD.HAND_N:.0f} N {'up' if sg > 0 else 'down'} on motor pad {i + 1}", "crash", [(pad[i], (0, 0, sg * HD.HAND_N), (mx, my, S.PAD_T), None)], support="bolts", group="handling")
     for c in rec["cases"]:
         d = np.asarray(c["d"], float)
-        m.case(c["name"], "crash" if c["g"] > 10 else "flight", socket_loads(m, K, c, "scout_v5_chassis") + keel_sockets(c) + inertia(d, c["g"]), accel=d * c["g"], group=crash_label(c))
+        m.case(c["name"], "crash" if c["g"] > 10 else "flight", socket_loads(m, K, c, "scout_v5_chassis") + keel_sockets(c) + lumped(d, c["g"]) + inertia(d, c["g"]), accel=d * c["g"], group=crash_label(c))
     # assembly (topo/handling.py): the iron's push on each kind of insert boss, the driver's torque on each kind of screw boss
     one = lambda nd, f, mz: [(nd, f, None, (0, 0, mz))]
     for lab, nd, th, sup in (("FC posts' M3", fc, "M3", "default"), ("Radxa posts' M2.5", rx, "M2.5", "default"), ("keel bosses' M3", kb, "M3", "pads")):
-        m.case(f"assembly: inserts set, {HD.INSTALL_N:.0f} N on each of the {lab}", "crash", [(nd, (0, 0, -4 * HD.INSTALL_N), None, None)], support=sup, group="assembly")
+        up = lab.startswith("keel")                                                 # the keel bosses' inserts go in from below (blind bores, second pass): the chassis turned over on the bench, on its walls' tops
+        m.case(f"assembly: inserts set, {HD.INSTALL_N:.0f} N on each of the {lab}" + (", from below" if up else ""), "crash", [(nd, (0, 0, (4 if up else -4) * HD.INSTALL_N), None, None)], support="rim" if up else sup, group="assembly")
         m.case(f"assembly: screws driven, {HD.TORQUE_NM[th]} N m on each of the {lab}", "crash", one(nd, (0, 0, 0), 0.0)[:0] + per_boss(m, nd, HD.TORQUE_NM[th] * 1000.0), support=sup, group="assembly")
     m.case(f"assembly: lid screws driven, {HD.TORQUE_NM['M2']} N m on each boss", "crash", per_boss(m, lb, HD.TORQUE_NM["M2"] * 1000.0), group="assembly")
     for i in range(4):
@@ -402,8 +489,11 @@ def node_model(k="K0", h=0.6, log=print):
 
 def head_model(h=0.75, log=print):
     A, Mm, rec, K = frame_cases()
-    mesh = trimesh.load(os.path.join(ROOT, "parts", "scout_v5_head_frame", "part.stl"), force="mesh")
-    m = Model("scout_v5_head_frame", mesh, h, log)
+    mesh = trimesh.load(MESH.get("head_frame") or os.path.join(ROOT, "parts", "scout_v5_head_frame", "part.stl"), force="mesh")
+    # the head frame prints on its -y face (parts/scout_v5_head_frame/make.py): its layers stack along y. Until 1 Dec (second pass) every model
+    # here was rated with its layers along z, so a hand's push down on the camera read as tension across this part's layers (20 MPa class, half
+    # the in-layer strength) where it is bending within them
+    m = Model("scout_v5_head_frame", mesh, h, log, layers=1)
     x1 = S.BOOM["x1"]; bore = along((x1 + 3.0, 0, S.BOOM["z"]), (-1, 0, 0), 0.0, 3.0 + S.BOOM["depth"], S.BOOM_BORE + 3.2) - along((x1 + 10, 0, S.BOOM["z"]), (-1, 0, 0), 0.0, 60.0, S.BOOM_BORE)
     m.support("default", bore)
     T = S.servo_T()[:3, :4]; sx = S.SG["x"] + 0.3
@@ -421,6 +511,8 @@ def head_model(h=0.75, log=print):
     return m, region
 
 
+FREE = {"chassis": ("crash 35 g", "corner hit", "landing", "flight", "motor", "prop strike")}   # the groups that are free bodies in balance (the keel, a node and the head frame are held at the faces they bolt or bond to)
+BALANCE = 0.03                                                                     # the most of a free body's force or moment its held patch may carry
 MESH = {}                                                                          # --mesh chassis=<file>: another mesh of the part (the prototype before the strengthening)
 MODELS = {"chassis": chassis_model, "keel": keel_model, "node_k0": node_model, "head_frame": head_model}
 
@@ -447,8 +539,12 @@ def run(names, tag, field_file=None, log=print):
             if r["index"] > g_["index"]:
                 g_.update(index=r["index"], case=r["case"], at=r["at"])
         grams = float((m.cells & m.rate).sum() * m.p.h ** 3 / 1000 * MAT.density)
-        bal = max((c["net"] / max(c["gross"], 1e-9), c["name"]) for c in m.cases if c["group"] in ("crash 35 g", "corner hit", "landing", "flight", "motor", "prop strike"))
-        log(f"  balance: the worst flight / crash case's net force is {100 * bal[0]:.1f} % of its loads ({bal[1][:50]})")
+        free = [c for c in m.cases if c["group"] in FREE.get(nm, ())]
+        if free:                                                                    # a free body's loads balance: what is left is reacted at the held patch, a load path the drone does not have
+            bf = max((c["net"] / max(c["gross"], 1e-9), c["name"]) for c in free); bm = max((c["net_m"] / max(c["gross_m"], 1e-9), c["name"]) for c in free)
+            log(f"  balance: the free-body cases leave at most {100 * bf[0]:.1f} % of their force ({bf[1][:40]}) and {100 * bm[0]:.1f} % of their moment ({bm[1][:40]}) on the held patch")
+            if bf[0] > BALANCE or bm[0] > BALANCE:
+                raise RuntimeError(f"{nm}: a free-body case is out of balance (force {100 * bf[0]:.1f} %, {bf[1]}; moment {100 * bm[0]:.1f} %, {bm[1]}): the held patch would carry it; limit {100 * BALANCE:.0f} %")
         res.setdefault(nm, {})[tag] = dict(h=m.p.h, cells=int(m.p.nel), grams_voxel=round(grams, 1), regions=per, groups=groups, cases=rows,
                                            ok=not any(v["over"] for v in per.values()))
         log(f"{nm} [{tag}]: " + ("every region within its target" if res[nm][tag]["ok"] else "OVER: " + ", ".join(k for k, v in per.items() if v["over"])))

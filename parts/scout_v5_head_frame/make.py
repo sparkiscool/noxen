@@ -10,7 +10,10 @@ frame), print/scout_v5_head_frame.stl, preview.png, the horn's page mesh (parts/
   Stops: the saddle's front and back walls each run on 2.65 in +y over 8 of their height; the cradle's lug lands flat on the front one
     at nod -23 and on the back one at +48: the SG90's gears are not the end stop.
   Boom: a 6.2 x 15 socket (the fit table's bond, 3.0 wall, an O2.5 port on top, three 0.3 pockets) behind and above the saddle, its
-    axis the boom's (y 0, z 6.1), joined to the saddle's back wall by a 14 wide block under the cradle's sweep.
+    axis the boom's (y 0, z 6.1), joined to the saddle's back wall by a block under the cradle's sweep: 14 wide at the socket, fanned out
+    to the saddle's full 26.3 where it meets it (second stress pass, 1 Dec, tools/scout_v5_stress.py with this part's own layers, along y:
+    a 14 wide block met the saddle's back in a square corner each side: a hand's 50 N on the camera 2.15 of 0.7 there, the belly crash
+    1.01; fanned: 0.58 and 0.27, +1.8 g. A fan 21 wide still left the corner: 0.92).
 Hand calc (PCTG 45 MPa in-layer, ~20 across the layers, topo/material.py):
   - 35 g crash of the head beyond the socket (SG90 10 g, camera 45, cradle 10, frame 12 = 77 g): 26 N, its CG 22 ahead of the socket's
     floor and 14 under the boom: 26 x 26 = 690 N mm on the block's least section, 14 x 12 at the saddle's back (Z 336 mm3): 2.1 MPa
@@ -59,7 +62,7 @@ def frame():
     B = V5.BOOM; ro = V5.BOOM_BORE + 3.0; c = (B["x1"], 0.0, B["z"]); u = (-1.0, 0, 0)
     sock = V5.along((B["x1"] + 3.0, 0, B["z"]), u, 0.0, 3.0 + B["depth"], ro)
     blk = V5.hull_pts([[B["x1"] + dx, y, z] for dx in (-2.0, 3.0) for y in (-BLOCK_Y, BLOCK_Y) for z in (B["z"] - ro, B["z"] + ro)]
-                      + trimesh.transform_points([[x, y, z] for x in (-X - 0.05, -X + 0.5) for y in (-BLOCK_Y, BLOCK_Y) for z in (-14.0, 2.0)], servo_T()).tolist())
+                      + trimesh.transform_points([[x, y, z] for x in (-X - 0.05, -X + 0.5) for y in (Y_W0, SAD["y1"]) for z in (-14.0, 2.0)], servo_T()).tolist())   # the block fans out to the saddle's full width (14 wide all the way until the second stress pass: a square corner each side where it met the saddle's back, 2.1 of 0.7 under a hand's 50 N on the camera)
     cuts = socket_cuts(c, u, 0.0, B["depth"], V5.BOOM_BORE, build=(0, -1.0, 0), pockets=3, pocket_dir=(0, 0, 1.0)) + [port_cut(c, u, 0.0, (0, 0, 1.0), length=ro + 2.0)]
     pocket = in_L(box(-SG["x"] - CLR, SG["x"] + CLR, YB - CLR, 40.0, SG["tab_z"][0] - CLR, 60.0))   # the SG90's lane, down from above: nothing of the block in it
     from parts.scout_v5_head_lib import H, R0

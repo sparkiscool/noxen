@@ -45,7 +45,7 @@
 ]
 ]
 },
-"note": "Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -159..161 x -159..159 x -57..47 mm, ~760 g (E; printed 324 g), CG (-0.1, +0.2, -2.2). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
+"note": "Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -159..161 x -159..159 x -57..47 mm, ~782 g (E; printed 346 g), CG (+0.1, +0.2, -2.0). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
 "mass_budget_g": null,
 "parts": [
 {
@@ -55,12 +55,12 @@
 "group": "frame",
 "color": "#d9d2c3",
 "mesh": "parts/scout_v5_chassis/part.stl",
-"mass_g": 113.6,
+"mass_g": 134.4,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "one flat PCTG print inside the A1 mini's 180, floor down: floor 2.0, walls 2.4 to z 15.2; arms 15 x 14 at the root to solid O30 x 7 pads with their rims run tangent into the arm (no lone bosses), 4 x M2 x 10 up into each 2004; hand calc: handling 50 N on a pad margin 2.6, thrust + 35 g with the 0.25 fatigue knock-down margin 2.3; the 6 fork sockets at z 5.0, the boom's 6.2 socket and the XT60's pocket block on the nose wall, 4 M3 insert bosses for the keel; the FC's and the Radxa's posts and the lid's screws come with the drawn part",
+"note": "one flat PCTG print inside the A1 mini's 180, floor down: floor 2.0, walls 2.4 to z 15.2; arms 18 x 15.2 at the root, tapered, to solid O30 x 7 pads with their rims run tangent into the arm (no lone bosses), 4 x M2 x 10 up into each 2004; hand calc: handling 50 N on a pad margin 2.6, thrust + 35 g with the 0.25 fatigue knock-down margin 2.3; the 6 fork sockets at z 5.0, the boom's 6.2 socket and the XT60's pocket block on the nose wall, 4 M3 insert bosses for the keel; the FC's and the Radxa's posts and the lid's screws come with the drawn part",
 "material": "PCTG",
 "opacity": 0.9
 },
@@ -130,7 +130,7 @@
 "group": "camera",
 "color": "#56606a",
 "mesh": "parts/scout_v5_head_frame/part.stl",
-"mass_g": 14.6,
+"mass_g": 16.4,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
@@ -846,7 +846,7 @@
 },
 {
 "id": "scout_v5_led_wire_l",
-"name": "light lead, left, on the body: under the nose, up off the plug block's corner, over the block and in through a notch in the nose wall's top to the switch",
+"name": "light lead, left, on the body: under the nose, up in front of the boom block and in through the window in the nose beam beside the boom's socket to the switch",
 "role": "bought",
 "group": "lights",
 "color": "#c0392b",
@@ -856,7 +856,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "taped under the lid boss, the boom's socket and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC"
+"note": "taped under the nose beam and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC"
 },
 {
 "id": "scout_v5_led_carrier_r",
@@ -903,7 +903,7 @@
 },
 {
 "id": "scout_v5_led_wire_r",
-"name": "light lead, right, on the body: under the nose, up off the plug block's corner, over the block and in through a notch in the nose wall's top to the switch",
+"name": "light lead, right, on the body: under the nose, up in front of the boom block and in through the window in the nose beam beside the boom's socket to the switch",
 "role": "bought",
 "group": "lights",
 "color": "#c0392b",
@@ -913,7 +913,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "taped under the lid boss, the boom's socket and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC"
+"note": "taped under the nose beam and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC"
 },
 {
 "id": "scout_v5_led_switch",
