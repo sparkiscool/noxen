@@ -3692,5 +3692,18 @@
   "view_faces": 60000,
   "view_sha256": "630d1e7497bb154d4030c95465a0dbf5265c6e9734d8c4b32d538f96152d645d",
   "at": "2026-12-01 06:49"
+ },
+ "assembly": {
+  "drone": "scout_v4",
+  "ok": false,
+  "why": [
+   "clashes with scout_v4_receiver_bolts: 6.1 mm3",
+   "tight on the path 'pinion up into its bay' (gap 0.10 of 0.20 4.5 mm out)",
+   "tight on the path 'N20's shaft down behind its seat' (gap 0.17 of 0.25 5.5 mm out)",
+   "tight on the path 'roller in from behind' (gap 0.07 of 0.10 0.5 mm out)",
+   "tight on the path 'spool in from behind' (gap 0.12 of 0.20 6.1 mm out)",
+   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in it (15.1 mm3, 0 mm from the head)",
+   "fastener 'spool axle's M3 nyloc (+y)': the 5.5 mm nut driver's socket stands in scout_v4_frame (15.1 mm3, 0 mm from the head)"
+  ]
  }
 }
