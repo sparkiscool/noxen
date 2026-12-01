@@ -1,0 +1,140 @@
+<style>.v5 table{border-collapse:collapse;font-size:12px;margin:8px 0}.v5 td,.v5 th{border:1px solid #8884;padding:2px 6px;text-align:right}.v5 td:first-child,.v5 th:first-child{text-align:left}.v5 .bad{color:#c0392b;font-weight:600}</style>
+<div class='v5'><h2>Scout v5: the cage's structural layout (concept, 1 Dec)</h2>
+<p>Nothing is generated. 3.0 carbon rods in drawn PCTG socket nodes; every rod at least 12 mm from the swept discs. The ring and flat roof are at z 44 (13 over the props' swept band); the side and tail bottom nodes at z -6.0 (under the CG) hang on forks to sockets in the chassis' walls; the nose node NB at z -44.0 on two forks from the keel, under the camera's view; the roof's middle RM on a mast of four rods from the chassis. The body: 622 g all up (E), CG (+0.5, +0.1, -0.4).</p>
+<p>Loads: the frame model (tools/scout_cage_loads.py): the core (530 g, rigid, at its CG) inside the cage of beams with rigid joints; a 35 g stop in 14 directions onto the hull face the CG leaves through, a 6 g flat landing on the feet and 6 g rough landings tipped 20 deg. First elastic mode 64 Hz; 45 hinge(s) the sockets hold (pin-jointed count).</p>
+<h3>Checks</h3><table><tr><th>check</th><th>value</th><th>note</th></tr>
+<tr><td>rods to discs</td><td>12.0</td><td style='text-align:left'>MA0-RM (need 12); the boom 17.0</td></tr>
+<tr><td>tip gap</td><td>19.2</td><td style='text-align:left'>neighbour props, tip to tip</td></tr>
+<tr><td>camera view</td><td>clear</td><td style='text-align:left'>61 x 50 deg over the nod -20..+45: every rod, a 7 mm ball at every node, the disc rims</td></tr>
+<tr><td>head in the cage</td><td>x <= 150.7 (nose flat 155), z -37.5..27.7 (NB -44.0, roof 44)</td><td style='text-align:left'>OK: 3 inside</td></tr>
+<tr><td>head to discs</td><td>5.4</td><td style='text-align:left'>the nodding cradle and camera to the swept discs (r 64.7 + 4, +-4): need 5</td></tr>
+<tr><td>body under the props</td><td>4.6</td><td style='text-align:left'>the lid's top z 17.6 under the swept band's bottom 22.2 (need 3)</td></tr>
+<tr><td>chassis on the bed</td><td>178.6 x 178.6 x 17.6</td><td style='text-align:left'>OK</td></tr>
+<tr><td>flow sensor</td><td>lens (1, 0, -42) at the keel's bottom</td><td style='text-align:left'>nothing below it but the ground: the feet's soles are at z -51.7</td></tr>
+</table><h3>Cases</h3><table><tr><th>case</th><th>cage deflection mm</th><th>worst node</th><th>largest rod force N</th></tr>
+<tr><td>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td><td>6.20</td><td>P4</td><td>SB0-S0 -82</td></tr>
+<tr><td>crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB</td><td>2.19</td><td>BT1</td><td>BT0-TB -115</td></tr>
+<tr><td>crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0</td><td>2.08</td><td>BN0</td><td>SA0-S0 -205</td></tr>
+<tr><td>crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1</td><td>2.08</td><td>BN1</td><td>SA1-S1 -205</td></tr>
+<tr><td>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1</td><td>0.12</td><td>P5</td><td>MA1-RM -75</td></tr>
+<tr><td>crash 35 g dir (+0.00 +0.00 -1.00) on G0-G1-G2-G3</td><td>3.50</td><td>P1</td><td>MA0-RM -10</td></tr>
+<tr><td>crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0</td><td>1.80</td><td>P3</td><td>BN1-NB -186</td></tr>
+<tr><td>crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3</td><td>1.81</td><td>P4</td><td>BN0-NB -186</td></tr>
+<tr><td>crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1</td><td>7.37</td><td>P6</td><td>SA0-S0 -111</td></tr>
+<tr><td>crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3</td><td>2.49</td><td>P1</td><td>SA1-S1 -98</td></tr>
+<tr><td>landing 6 g flat on the base units' runners</td><td>0.60</td><td>P1</td><td>MA0-RM -2</td></tr>
+<tr><td>rough landing 6 g dir (+0.00 +0.34 -0.94) on S0-G0-G1</td><td>1.14</td><td>P6</td><td>MA0-RM -2</td></tr>
+<tr><td>rough landing 6 g dir (+0.00 -0.34 -0.94) on G0-G1-G2-G3</td><td>0.62</td><td>P6</td><td>MA3-RM -2</td></tr>
+<tr><td>rough landing 6 g dir (+0.34 +0.00 -0.94) on G0-G1-G2-G3</td><td>0.60</td><td>P6</td><td>MA0-RM -3</td></tr>
+<tr><td>rough landing 6 g dir (-0.34 +0.00 -0.94) on G0-G1-G2-G3</td><td>0.52</td><td>P1</td><td>RB-P3 2</td></tr>
+</table><h3>Rods: a hand calculation each</h3><p>Cut length floor to floor. Euler = worst compression / pi^2 E I / L^2 (pinned, E 120 GPa, I 3.98 mm4): under 1 stands. Bending = worst end moment / 4850 N mm (the 3.0 rod at 1.83 GPa flexural). Disc = least distance to a swept disc.</p><table><tr><th>rod</th><th>cut mm</th><th>compression N</th><th>Euler</th><th>tension N</th><th>end moment N mm</th><th>bending</th><th>disc mm</th><th>worst case</th></tr>
+<tr><td>R0-P1</td><td>57.9</td><td>36</td><td class=''>0.03</td><td>1</td><td>866</td><td class=''>0.18</td><td>18.3</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>P2-P3</td><td>57.9</td><td>10</td><td class=''>0.01</td><td>1</td><td>244</td><td class=''>0.05</td><td>18.3</td><td style='text-align:left'>crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0</td></tr>
+<tr><td>P4-P5</td><td>57.9</td><td>10</td><td class=''>0.01</td><td>2</td><td>244</td><td class=''>0.05</td><td>18.3</td><td style='text-align:left'>crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1</td></tr>
+<tr><td>P6-R7</td><td>57.9</td><td>35</td><td class=''>0.03</td><td>2</td><td>862</td><td class=''>0.18</td><td>18.3</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RF-R0</td><td>97.6</td><td>19</td><td class=''>0.04</td><td>7</td><td>751</td><td class=''>0.15</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RF-R7</td><td>97.6</td><td>19</td><td class=''>0.04</td><td>6</td><td>747</td><td class=''>0.15</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RF-RM</td><td>120.5</td><td>31</td><td class=''>0.10</td><td>5</td><td>279</td><td class=''>0.06</td><td>14.9</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RM-RB</td><td>120.5</td><td>3</td><td class=''>0.01</td><td>7</td><td>184</td><td class=''>0.04</td><td>14.9</td><td style='text-align:left'>crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1</td></tr>
+<tr><td>RB-P3</td><td>93.6</td><td>9</td><td class=''>0.02</td><td>17</td><td>107</td><td class=''>0.02</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RB-P4</td><td>93.6</td><td>9</td><td class=''>0.02</td><td>17</td><td>106</td><td class=''>0.02</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RM-RS0</td><td>118.0</td><td>7</td><td class=''>0.02</td><td>9</td><td>403</td><td class=''>0.08</td><td>14.9</td><td style='text-align:left'>crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1</td></tr>
+<tr><td>RM-RS1</td><td>118.0</td><td>7</td><td class=''>0.02</td><td>3</td><td>242</td><td class=''>0.05</td><td>14.9</td><td style='text-align:left'>crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0</td></tr>
+<tr><td>RS0-P1</td><td>93.6</td><td>23</td><td class=''>0.04</td><td>12</td><td>511</td><td class=''>0.11</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RS0-P2</td><td>93.6</td><td>21</td><td class=''>0.04</td><td>13</td><td>288</td><td class=''>0.06</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RS1-P5</td><td>93.6</td><td>21</td><td class=''>0.04</td><td>14</td><td>287</td><td class=''>0.06</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>RS1-P6</td><td>93.6</td><td>23</td><td class=''>0.04</td><td>15</td><td>509</td><td class=''>0.10</td><td>14.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>NB-R0</td><td>126.1</td><td>7</td><td class=''>0.02</td><td>10</td><td>216</td><td class=''>0.04</td><td>12.2</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>NB-R7</td><td>126.1</td><td>7</td><td class=''>0.02</td><td>10</td><td>216</td><td class=''>0.04</td><td>12.2</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>TB-P3</td><td>100.8</td><td>17</td><td class=''>0.04</td><td>7</td><td>301</td><td class=''>0.06</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>TB-P4</td><td>100.8</td><td>17</td><td class=''>0.04</td><td>7</td><td>299</td><td class=''>0.06</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>S0-P1</td><td>101.8</td><td>18</td><td class=''>0.04</td><td>11</td><td>380</td><td class=''>0.08</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>S0-P2</td><td>100.8</td><td>15</td><td class=''>0.03</td><td>15</td><td>258</td><td class=''>0.05</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>S1-P6</td><td>101.8</td><td>18</td><td class=''>0.04</td><td>11</td><td>378</td><td class=''>0.08</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3</td></tr>
+<tr><td>S1-P5</td><td>100.8</td><td>15</td><td class=''>0.03</td><td>15</td><td>242</td><td class=''>0.05</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB</td></tr>
+<tr><td>BN0-NB</td><td>110.5</td><td>186</td><td class=''>0.48</td><td>125</td><td>379</td><td class=''>0.08</td><td>60.7</td><td style='text-align:left'>crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3</td></tr>
+<tr><td>BN1-NB</td><td>110.5</td><td>186</td><td class=''>0.48</td><td>125</td><td>379</td><td class=''>0.08</td><td>60.7</td><td style='text-align:left'>crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0</td></tr>
+<tr><td>BT0-TB</td><td>76.7</td><td>115</td><td class=''>0.14</td><td>14</td><td>764</td><td class=''>0.16</td><td>17.3</td><td style='text-align:left'>crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB</td></tr>
+<tr><td>BT1-TB</td><td>76.7</td><td>115</td><td class=''>0.14</td><td>11</td><td>765</td><td class=''>0.16</td><td>17.3</td><td style='text-align:left'>crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB</td></tr>
+<tr><td>SA0-S0</td><td>116.1</td><td>205</td><td class=''>0.59</td><td>124</td><td>600</td><td class=''>0.12</td><td>21.0</td><td style='text-align:left'>crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0</td></tr>
+<tr><td>SB0-S0</td><td>110.8</td><td>170</td><td class=''>0.44</td><td>18</td><td>685</td><td class=''>0.14</td><td>17.3</td><td style='text-align:left'>crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0</td></tr>
+<tr><td>SA1-S1</td><td>116.1</td><td>205</td><td class=''>0.59</td><td>124</td><td>384</td><td class=''>0.08</td><td>21.0</td><td style='text-align:left'>crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1</td></tr>
+<tr><td>SB1-S1</td><td>110.8</td><td>169</td><td class=''>0.44</td><td>73</td><td>431</td><td class=''>0.09</td><td>17.3</td><td style='text-align:left'>crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3</td></tr>
+<tr><td>MA0-RM</td><td>38.6</td><td>70</td><td class=''>0.02</td><td>37</td><td>112</td><td class=''>0.02</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
+<tr><td>MA1-RM</td><td>38.6</td><td>75</td><td class=''>0.02</td><td>10</td><td>105</td><td class=''>0.02</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
+<tr><td>MA2-RM</td><td>38.6</td><td>75</td><td class=''>0.02</td><td>10</td><td>112</td><td class=''>0.02</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
+<tr><td>MA3-RM</td><td>38.6</td><td>70</td><td class=''>0.02</td><td>37</td><td>94</td><td class=''>0.02</td><td>12.0</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
+</table><h3>Nodes: a hand calculation per socket</h3><p>Depth: the largest of 7.0, the bond (56.5 N per mm past a 2.0 lip: G/flex 650 at 12 MPa, x2), the side force's bearing (5.3 MPa across the layers) and the end moment's bearing on the resin (36.3 MPa). Wall: the collar as a tube carrying Me = M + V d / 2 at 0.27 of PCTG's crash strength along the socket, 2.55 to 4.5. Indices: load / capacity (under 1 holds). Printed = a socket in the chassis or the keel.</p><table><tr><th>node</th><th>socket</th><th>axial N</th><th>side N</th><th>moment N mm</th><th>depth</th><th>wall</th><th>floor from centre</th><th>bond</th><th>resin bearing</th><th>collar</th></tr>
+<tr><td>R0</td><td>R0-P1</td><td>36</td><td>26</td><td>865</td><td>7.5</td><td>3.50</td><td>4.5</td><td class=''>0.11</td><td class=''>0.97</td><td class=''>0.27</td></tr>
+<tr><td>R0</td><td>RF-R0</td><td>19</td><td>13</td><td>751</td><td>7.0</td><td>3.20</td><td>8.5</td><td class=''>0.07</td><td class=''>0.91</td><td class=''>0.27</td></tr>
+<tr><td>R0</td><td>NB-R0</td><td>10</td><td>2</td><td>190</td><td>7.0</td><td>2.55</td><td>8.5</td><td class=''>0.03</td><td class=''>0.23</td><td class=''>0.13</td></tr>
+<tr><td>P1</td><td>R0-P1</td><td>36</td><td>26</td><td>865</td><td>7.5</td><td>3.50</td><td>4.5</td><td class=''>0.11</td><td class=''>0.97</td><td class=''>0.27</td></tr>
+<tr><td>P1</td><td>RS0-P1</td><td>23</td><td>8</td><td>511</td><td>7.0</td><td>2.65</td><td>12.5</td><td class=''>0.08</td><td class=''>0.61</td><td class=''>0.27</td></tr>
+<tr><td>P1</td><td>S0-P1</td><td>18</td><td>5</td><td>380</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.06</td><td class=''>0.45</td><td class=''>0.23</td></tr>
+<tr><td>P2</td><td>P2-P3</td><td>10</td><td>7</td><td>231</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.30</td><td class=''>0.14</td></tr>
+<tr><td>P2</td><td>RS0-P2</td><td>21</td><td>5</td><td>259</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.07</td><td class=''>0.32</td><td class=''>0.15</td></tr>
+<tr><td>P2</td><td>S0-P2</td><td>15</td><td>4</td><td>229</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.05</td><td class=''>0.28</td><td class=''>0.14</td></tr>
+<tr><td>P3</td><td>P2-P3</td><td>10</td><td>7</td><td>244</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.31</td><td class=''>0.14</td></tr>
+<tr><td>P3</td><td>RB-P3</td><td>17</td><td>2</td><td>106</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.06</td><td class=''>0.13</td><td class=''>0.06</td></tr>
+<tr><td>P3</td><td>TB-P3</td><td>17</td><td>4</td><td>217</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.06</td><td class=''>0.27</td><td class=''>0.14</td></tr>
+<tr><td>P4</td><td>P4-P5</td><td>10</td><td>7</td><td>244</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.31</td><td class=''>0.14</td></tr>
+<tr><td>P4</td><td>RB-P4</td><td>17</td><td>2</td><td>106</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.06</td><td class=''>0.13</td><td class=''>0.06</td></tr>
+<tr><td>P4</td><td>TB-P4</td><td>17</td><td>4</td><td>215</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.06</td><td class=''>0.26</td><td class=''>0.14</td></tr>
+<tr><td>P5</td><td>P4-P5</td><td>10</td><td>7</td><td>230</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.29</td><td class=''>0.14</td></tr>
+<tr><td>P5</td><td>RS1-P5</td><td>21</td><td>4</td><td>217</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.07</td><td class=''>0.27</td><td class=''>0.12</td></tr>
+<tr><td>P5</td><td>S1-P5</td><td>15</td><td>4</td><td>229</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.05</td><td class=''>0.28</td><td class=''>0.14</td></tr>
+<tr><td>P6</td><td>P6-R7</td><td>35</td><td>26</td><td>862</td><td>7.5</td><td>3.50</td><td>4.5</td><td class=''>0.11</td><td class=''>0.97</td><td class=''>0.27</td></tr>
+<tr><td>P6</td><td>RS1-P6</td><td>23</td><td>8</td><td>509</td><td>7.0</td><td>2.65</td><td>12.5</td><td class=''>0.08</td><td class=''>0.61</td><td class=''>0.27</td></tr>
+<tr><td>P6</td><td>S1-P6</td><td>18</td><td>5</td><td>378</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.06</td><td class=''>0.45</td><td class=''>0.23</td></tr>
+<tr><td>R7</td><td>P6-R7</td><td>35</td><td>26</td><td>860</td><td>7.5</td><td>3.50</td><td>4.5</td><td class=''>0.11</td><td class=''>0.97</td><td class=''>0.27</td></tr>
+<tr><td>R7</td><td>RF-R7</td><td>19</td><td>13</td><td>747</td><td>7.0</td><td>3.20</td><td>8.5</td><td class=''>0.07</td><td class=''>0.91</td><td class=''>0.27</td></tr>
+<tr><td>R7</td><td>NB-R7</td><td>10</td><td>2</td><td>189</td><td>7.0</td><td>2.55</td><td>8.5</td><td class=''>0.03</td><td class=''>0.23</td><td class=''>0.13</td></tr>
+<tr><td>RF</td><td>RF-R0</td><td>19</td><td>13</td><td>680</td><td>7.0</td><td>3.05</td><td>4.5</td><td class=''>0.07</td><td class=''>0.83</td><td class=''>0.27</td></tr>
+<tr><td>RF</td><td>RF-R7</td><td>19</td><td>13</td><td>677</td><td>7.0</td><td>3.05</td><td>4.5</td><td class=''>0.07</td><td class=''>0.83</td><td class=''>0.27</td></tr>
+<tr><td>RF</td><td>RF-RM</td><td>31</td><td>4</td><td>176</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.11</td><td class=''>0.22</td><td class=''>0.10</td></tr>
+<tr><td>RM</td><td>RF-RM</td><td>31</td><td>4</td><td>279</td><td>7.0</td><td>2.55</td><td>5.0</td><td class=''>0.11</td><td class=''>0.33</td><td class=''>0.16</td></tr>
+<tr><td>RM</td><td>RM-RB</td><td>7</td><td>2</td><td>184</td><td>7.0</td><td>2.55</td><td>5.0</td><td class=''>0.02</td><td class=''>0.22</td><td class=''>0.10</td></tr>
+<tr><td>RM</td><td>RM-RS0</td><td>9</td><td>3</td><td>403</td><td>7.0</td><td>2.55</td><td>7.5</td><td class=''>0.03</td><td class=''>0.47</td><td class=''>0.22</td></tr>
+<tr><td>RM</td><td>RM-RS1</td><td>7</td><td>2</td><td>242</td><td>7.0</td><td>2.55</td><td>7.5</td><td class=''>0.03</td><td class=''>0.28</td><td class=''>0.13</td></tr>
+<tr><td>RM</td><td>MA0-RM</td><td>70</td><td>3</td><td>112</td><td>7.0</td><td>2.55</td><td>10.5</td><td class=''>0.25</td><td class=''>0.14</td><td class=''>0.09</td></tr>
+<tr><td>RM</td><td>MA1-RM</td><td>75</td><td>3</td><td>105</td><td>7.0</td><td>2.55</td><td>10.5</td><td class=''>0.27</td><td class=''>0.13</td><td class=''>0.08</td></tr>
+<tr><td>RM</td><td>MA2-RM</td><td>75</td><td>3</td><td>112</td><td>7.0</td><td>2.55</td><td>10.5</td><td class=''>0.27</td><td class=''>0.14</td><td class=''>0.09</td></tr>
+<tr><td>RM</td><td>MA3-RM</td><td>70</td><td>3</td><td>94</td><td>7.0</td><td>2.55</td><td>10.5</td><td class=''>0.25</td><td class=''>0.12</td><td class=''>0.07</td></tr>
+<tr><td>RB</td><td>RM-RB</td><td>7</td><td>2</td><td>115</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.02</td><td class=''>0.14</td><td class=''>0.07</td></tr>
+<tr><td>RB</td><td>RB-P3</td><td>17</td><td>2</td><td>107</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.06</td><td class=''>0.13</td><td class=''>0.06</td></tr>
+<tr><td>RB</td><td>RB-P4</td><td>17</td><td>2</td><td>96</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.06</td><td class=''>0.12</td><td class=''>0.05</td></tr>
+<tr><td>RS0</td><td>RM-RS0</td><td>9</td><td>3</td><td>85</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.11</td><td class=''>0.05</td></tr>
+<tr><td>RS0</td><td>RS0-P1</td><td>23</td><td>8</td><td>337</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.08</td><td class=''>0.42</td><td class=''>0.20</td></tr>
+<tr><td>RS0</td><td>RS0-P2</td><td>21</td><td>5</td><td>288</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.07</td><td class=''>0.35</td><td class=''>0.16</td></tr>
+<tr><td>RS1</td><td>RM-RS1</td><td>7</td><td>2</td><td>86</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.11</td><td class=''>0.05</td></tr>
+<tr><td>RS1</td><td>RS1-P5</td><td>21</td><td>4</td><td>287</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.07</td><td class=''>0.35</td><td class=''>0.16</td></tr>
+<tr><td>RS1</td><td>RS1-P6</td><td>23</td><td>8</td><td>337</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.08</td><td class=''>0.42</td><td class=''>0.20</td></tr>
+<tr><td>TB</td><td>TB-P3</td><td>17</td><td>4</td><td>301</td><td>7.0</td><td>2.55</td><td>5.5</td><td class=''>0.06</td><td class=''>0.36</td><td class=''>0.19</td></tr>
+<tr><td>TB</td><td>TB-P4</td><td>17</td><td>4</td><td>299</td><td>7.0</td><td>2.55</td><td>5.5</td><td class=''>0.06</td><td class=''>0.36</td><td class=''>0.18</td></tr>
+<tr><td>TB</td><td>BT0-TB</td><td>115</td><td>12</td><td>235</td><td>7.0</td><td>2.55</td><td>8.5</td><td class=''>0.41</td><td class=''>0.33</td><td class=''>0.15</td></tr>
+<tr><td>TB</td><td>BT1-TB</td><td>115</td><td>12</td><td>236</td><td>7.0</td><td>2.55</td><td>8.5</td><td class=''>0.41</td><td class=''>0.33</td><td class=''>0.15</td></tr>
+<tr><td>S0</td><td>S0-P1</td><td>18</td><td>5</td><td>267</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.06</td><td class=''>0.33</td><td class=''>0.17</td></tr>
+<tr><td>S0</td><td>S0-P2</td><td>15</td><td>4</td><td>258</td><td>7.0</td><td>2.55</td><td>5.5</td><td class=''>0.05</td><td class=''>0.31</td><td class=''>0.16</td></tr>
+<tr><td>S0</td><td>SA0-S0</td><td>205</td><td>6</td><td>137</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.73</td><td class=''>0.18</td><td class=''>0.08</td></tr>
+<tr><td>S0</td><td>SB0-S0</td><td>170</td><td>7</td><td>216</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.60</td><td class=''>0.28</td><td class=''>0.13</td></tr>
+<tr><td>S1</td><td>S1-P6</td><td>18</td><td>5</td><td>241</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.06</td><td class=''>0.30</td><td class=''>0.15</td></tr>
+<tr><td>S1</td><td>S1-P5</td><td>15</td><td>4</td><td>242</td><td>7.0</td><td>2.55</td><td>5.5</td><td class=''>0.05</td><td class=''>0.29</td><td class=''>0.15</td></tr>
+<tr><td>S1</td><td>SA1-S1</td><td>205</td><td>4</td><td>126</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.73</td><td class=''>0.16</td><td class=''>0.07</td></tr>
+<tr><td>S1</td><td>SB1-S1</td><td>169</td><td>5</td><td>151</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.60</td><td class=''>0.19</td><td class=''>0.09</td></tr>
+<tr><td>NB</td><td>NB-R0</td><td>10</td><td>2</td><td>216</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.26</td><td class=''>0.15</td></tr>
+<tr><td>NB</td><td>NB-R7</td><td>10</td><td>2</td><td>216</td><td>7.0</td><td>2.55</td><td>4.5</td><td class=''>0.03</td><td class=''>0.26</td><td class=''>0.15</td></tr>
+<tr><td>NB</td><td>BN0-NB</td><td>186</td><td>4</td><td>180</td><td>7.0</td><td>2.55</td><td>17.5</td><td class=''>0.66</td><td class=''>0.22</td><td class=''>0.10</td></tr>
+<tr><td>NB</td><td>BN1-NB</td><td>186</td><td>4</td><td>172</td><td>7.0</td><td>2.55</td><td>17.5</td><td class=''>0.66</td><td class=''>0.22</td><td class=''>0.10</td></tr>
+<tr><td>BN0 (printed: keel)</td><td>BN0-NB</td><td>186</td><td>4</td><td>379</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.66</td><td class=''>0.45</td><td class=''>0.21</td></tr>
+<tr><td>BN1 (printed: keel)</td><td>BN1-NB</td><td>186</td><td>4</td><td>379</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.66</td><td class=''>0.45</td><td class=''>0.21</td></tr>
+<tr><td>BT0 (printed: chassis)</td><td>BT0-TB</td><td>115</td><td>12</td><td>764</td><td>7.0</td><td>3.25</td><td>1.0</td><td class=''>0.41</td><td class=''>0.92</td><td class=''>0.26</td></tr>
+<tr><td>BT1 (printed: chassis)</td><td>BT1-TB</td><td>115</td><td>12</td><td>765</td><td>7.0</td><td>3.25</td><td>1.0</td><td class=''>0.41</td><td class=''>0.92</td><td class=''>0.26</td></tr>
+<tr><td>SA0 (printed: chassis)</td><td>SA0-S0</td><td>205</td><td>6</td><td>600</td><td>7.0</td><td>2.85</td><td>1.0</td><td class=''>0.73</td><td class=''>0.70</td><td class=''>0.26</td></tr>
+<tr><td>SA1 (printed: chassis)</td><td>SA1-S1</td><td>205</td><td>4</td><td>384</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.73</td><td class=''>0.45</td><td class=''>0.21</td></tr>
+<tr><td>SB0 (printed: chassis)</td><td>SB0-S0</td><td>170</td><td>7</td><td>685</td><td>7.0</td><td>3.05</td><td>1.0</td><td class=''>0.60</td><td class=''>0.81</td><td class=''>0.26</td></tr>
+<tr><td>SB1 (printed: chassis)</td><td>SB1-S1</td><td>169</td><td>5</td><td>431</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.60</td><td class=''>0.51</td><td class=''>0.24</td></tr>
+<tr><td>MA0 (printed: chassis)</td><td>MA0-RM</td><td>70</td><td>3</td><td>56</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.25</td><td class=''>0.08</td><td class=''>0.04</td></tr>
+<tr><td>MA1 (printed: chassis)</td><td>MA1-RM</td><td>75</td><td>3</td><td>52</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.27</td><td class=''>0.07</td><td class=''>0.03</td></tr>
+<tr><td>MA2 (printed: chassis)</td><td>MA2-RM</td><td>75</td><td>3</td><td>56</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.27</td><td class=''>0.08</td><td class=''>0.04</td></tr>
+<tr><td>MA3 (printed: chassis)</td><td>MA3-RM</td><td>70</td><td>3</td><td>47</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.25</td><td class=''>0.07</td><td class=''>0.03</td></tr>
+</table><p>Next (PROTOTYPE): each printed part a drawn make.py: the chassis with its motor pads, the lid, the keel, the head frame and cradle from the 29 Nov compact head, the 17 nodes with their resin ports, pockets and crowns; then the assembly paths and a tool to every fastener.</p></div>

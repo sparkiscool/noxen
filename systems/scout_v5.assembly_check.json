@@ -1,0 +1,1915 @@
+{
+ "drone": "scout_v5",
+ "ok": true,
+ "gate": true,
+ "fit_tol_mm3": 0.5,
+ "fit_table": [
+  {
+   "kind": "bond",
+   "gap": 0.0,
+   "allow": 0.2,
+   "min_gap": 0.0,
+   "tag": "M",
+   "src": "carbon rod in a resin socket: the 3.2 / 6.2 bores for 3 / 6 rods (CLAUDE.md), the resin fills the rest: it only has to go in (Overseer coupons v2, Spark 27 Oct: the largest of the coupon bores fit; OD + 0.3 was loose in PETG)"
+  },
+  {
+   "kind": "press",
+   "gap": 0.1,
+   "allow": 0.3,
+   "min_gap": 0.1,
+   "tag": "M",
+   "src": "a D bore pressed on the N20's 3.0 / 2.5 D shaft: drawn 3.3 / 2.8 (+0.3 on the diameter and across the flat) pushes on by hand, a drop of CA (the probe coupon, Spark 14 Nov: D1 3.0 / 2.5 and D2 3.1 / 2.6 would not go on, D3 3.2 / 2.7 too hard to press home; printed holes come out ~0.1-0.2 small). min_gap: the drawn clearance per side the check accepts, 0.15 less the viewing mesh's 0.05 (D3's 0.1 failed by hand at 0.10 drawn, so a press mate is checked against the shaft's own D, not a round stand-in)"
+  },
+  {
+   "kind": "free",
+   "gap": 0.1,
+   "allow": 0.3,
+   "tag": "M",
+   "src": "a bore turning free on an M3 axle or a 3 mm rod: 3.3 (coupon A1, the snuggest of 3.3 / 3.4 / 3.5, all free)"
+  },
+  {
+   "kind": "slide",
+   "gap": 0.25,
+   "allow": 0.6,
+   "tag": "E",
+   "src": "a bought body sliding into a printed pocket, sleeve or slot over its length (camera case, SG90 body): the axle's +0.3 plus 0.3 for the long contact and the case's own tolerance; check on the bench"
+  },
+  {
+   "kind": "mate",
+   "gap": 0.2,
+   "allow": 0.5,
+   "tag": "E",
+   "src": "a printed part sliding onto another printed part: both faces print GROW fat (0.2 of it gone) + 0.3 running"
+  },
+  {
+   "kind": "clear",
+   "gap": 0.95,
+   "allow": 2.0,
+   "tag": "E",
+   "src": "parts that pass each other and must never touch (an assembly path past a neighbour, a moving part)"
+  },
+  {
+   "kind": "screw",
+   "gap": 0.15,
+   "allow": 0.4,
+   "tag": "E",
+   "src": "a screw's shank through a printed clearance hole: M2 2.4, M3 3.4"
+  },
+  {
+   "kind": "tap",
+   "gap": -0.2,
+   "allow": -0.4,
+   "tag": "E",
+   "src": "a screw cutting its own thread in a printed pilot: M2 1.6, M3 2.6 (the SG90 tab pilots)"
+  },
+  {
+   "kind": "close",
+   "gap": 0.05,
+   "allow": 0.2,
+   "tag": "E",
+   "src": "a screw's shank close-fit through a printed hole where it locates the part (the Overseer arms' M3 3.2 as the rod bore, overseer_arm_lib HOLE_D / SLOT_D; the carbon plates' \u00d83.1 / 3.0 M; the hub deck's M2 2.2)"
+  },
+  {
+   "kind": "port",
+   "gap": 0.145,
+   "allow": 0.39,
+   "tag": "M",
+   "src": "the resin injection port for one 14 G blunt tip (OD 2.11): \u00d82.5 (Spark 8 Nov, CLAUDE.md; cage_node_lib PORT_R)"
+  },
+  {
+   "kind": "nut",
+   "gap": 0.05,
+   "allow": 0.2,
+   "tag": "E",
+   "src": "a hex nut's pocket across its flats: M3 5.5 -> 5.7 (overseer_arm_lib NUT_AF; not recorded in dimensions.md)"
+  }
+ ],
+ "grow_mm": 0.1,
+ "parts_checked": 46,
+ "printed": [
+  "scout_v5_chassis",
+  "scout_v5_cradle",
+  "scout_v5_feet",
+  "scout_v5_head_frame",
+  "scout_v5_keel",
+  "scout_v5_lid",
+  "scout_v5_node_nb",
+  "scout_v5_node_p1",
+  "scout_v5_node_p2",
+  "scout_v5_node_p3",
+  "scout_v5_node_p4",
+  "scout_v5_node_p5",
+  "scout_v5_node_p6",
+  "scout_v5_node_r0",
+  "scout_v5_node_r7",
+  "scout_v5_node_rb",
+  "scout_v5_node_rf",
+  "scout_v5_node_rm",
+  "scout_v5_node_rs0",
+  "scout_v5_node_rs1",
+  "scout_v5_node_s0",
+  "scout_v5_node_s1",
+  "scout_v5_node_tb"
+ ],
+ "skipped": [],
+ "pairs": [
+  {
+   "a": "scout_v5_chassis",
+   "b": "scout_v5_motor_1",
+   "mm3": 0.01,
+   "limit_mm3": 0.5,
+   "contact": null,
+   "ok": true
+  },
+  {
+   "a": "scout_v5_chassis",
+   "b": "scout_v5_motor_3",
+   "mm3": 0.01,
+   "limit_mm3": 0.5,
+   "contact": null,
+   "ok": true
+  },
+  {
+   "a": "scout_v5_chassis",
+   "b": "scout_v5_motor_2",
+   "mm3": 0.0,
+   "limit_mm3": 0.5,
+   "contact": null,
+   "ok": true
+  },
+  {
+   "a": "scout_v5_chassis",
+   "b": "scout_v5_motor_4",
+   "mm3": 0.0,
+   "limit_mm3": 0.5,
+   "contact": null,
+   "ok": true
+  }
+ ],
+ "mates": [
+  {
+   "a": "scout_v5_cradle",
+   "b": "scout_v5_head_frame",
+   "fit": "mate",
+   "need_mm": 0.2,
+   "gap_mm": 2.0,
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "why": "the cradle turns about the SG90's axis beside the saddle"
+  }
+ ],
+ "paths": [
+  {
+   "name": "boom out of the chassis' nose wall",
+   "part": "scout_v5_boom",
+   "order": 20,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 33,
+   "move": {
+    "out": [
+     1,
+     0,
+     0
+    ],
+    "length_mm": 16.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the 6 x 4 tube's end out of its 6.2 x 15 socket along the tube"
+  },
+  {
+   "name": "boom out of the head frame",
+   "part": "scout_v5_boom",
+   "order": 20,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 33,
+   "move": {
+    "out": [
+     -1,
+     0,
+     0
+    ],
+    "length_mm": 16.0
+   },
+   "into": [
+    "scout_v5_head_frame"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the 6 x 4 tube's end out of its 6.2 x 15 socket along the tube"
+  },
+  {
+   "name": "rod R0-P1 out of R0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 18,
+   "move": {
+    "out": [
+     -0.707,
+     0.707,
+     0.0
+    ],
+    "length_mm": 8.5
+   },
+   "into": [
+    "scout_v5_node_r0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RF-R0 out of R0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.226,
+     -0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_r0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod NB-R0 out of R0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     -0.774,
+     -0.633
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_r0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod R0-P1 out of P1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 18,
+   "move": {
+    "out": [
+     0.707,
+     -0.707,
+     0.0
+    ],
+    "length_mm": 8.5
+   },
+   "into": [
+    "scout_v5_node_p1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS0-P1 out of P1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.974,
+     -0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S0-P1 out of P1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.907,
+     0.0,
+     -0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod P2-P3 out of P2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.707,
+     -0.707,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS0-P2 out of P2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.974,
+     -0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S0-P2 out of P2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.907,
+     0.0,
+     -0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod P2-P3 out of P3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.707,
+     0.707,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RB-P3 out of P3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.226,
+     -0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod TB-P3 out of P3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     -0.907,
+     -0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod P4-P5 out of P4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.707,
+     -0.707,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RB-P4 out of P4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.226,
+     0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod TB-P4 out of P4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     0.907,
+     -0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod P4-P5 out of P5",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.707,
+     0.707,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p5"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS1-P5 out of P5",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.974,
+     0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p5"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S1-P5 out of P5",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.907,
+     0.0,
+     -0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p5"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod P6-R7 out of P6",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 18,
+   "move": {
+    "out": [
+     0.707,
+     0.707,
+     0.0
+    ],
+    "length_mm": 8.5
+   },
+   "into": [
+    "scout_v5_node_p6"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS1-P6 out of P6",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.974,
+     0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p6"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S1-P6 out of P6",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.907,
+     0.0,
+     -0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p6"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod P6-R7 out of R7",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 18,
+   "move": {
+    "out": [
+     -0.707,
+     -0.707,
+     0.0
+    ],
+    "length_mm": 8.5
+   },
+   "into": [
+    "scout_v5_node_r7"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RF-R7 out of R7",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.226,
+     0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_r7"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod NB-R7 out of R7",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     0.774,
+     -0.633
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_r7"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RF-R0 out of RF",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.226,
+     0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rf"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RF-R7 out of RF",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.226,
+     -0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rf"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RF-RM out of RF",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rf"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RF-RM out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RM-RB out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RM-RS0 out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RM-RS1 out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA0-RM out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.279,
+     0.659,
+     -0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA1-RM out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.279,
+     0.659,
+     -0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA2-RM out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.279,
+     -0.659,
+     -0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA3-RM out of RM",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.279,
+     -0.659,
+     -0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rm"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RM-RB out of RB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RB-P3 out of RB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.226,
+     0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RB-P4 out of RB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.226,
+     -0.974,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RM-RS0 out of RS0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rs0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS0-P1 out of RS0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.974,
+     0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rs0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS0-P2 out of RS0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.974,
+     0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rs0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RM-RS1 out of RS1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rs1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS1-P5 out of RS1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.974,
+     -0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rs1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod RS1-P6 out of RS1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.974,
+     -0.226,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_rs1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod TB-P3 out of TB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     0.907,
+     0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_tb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod TB-P4 out of TB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     -0.907,
+     0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_tb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BT0-TB out of TB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.929,
+     0.348,
+     0.128
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_tb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BT1-TB out of TB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.929,
+     -0.348,
+     0.128
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_tb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S0-P1 out of S0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.907,
+     0.0,
+     0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S0-P2 out of S0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.907,
+     0.0,
+     0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SA0-S0 out of S0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.015,
+     -0.996,
+     0.083
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SB0-S0 out of S0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.352,
+     -0.932,
+     0.086
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S1-P6 out of S1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.907,
+     0.0,
+     0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S1-P5 out of S1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.907,
+     0.0,
+     0.421
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SA1-S1 out of S1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.015,
+     0.996,
+     0.083
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SB1-S1 out of S1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.352,
+     0.932,
+     0.086
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod NB-R0 out of NB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     0.774,
+     0.633
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_nb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod NB-R7 out of NB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     -0.774,
+     0.633
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_nb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BN0-NB out of NB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.985,
+     0.168,
+     0.043
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_nb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BN1-NB out of NB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.985,
+     -0.168,
+     0.043
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_nb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BN0-NB out of BN0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.985,
+     -0.168,
+     -0.043
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_keel"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BN1-NB out of BN1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.985,
+     0.168,
+     -0.043
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_keel"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BT0-TB out of BT0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.929,
+     -0.348,
+     -0.128
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BT1-TB out of BT1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.929,
+     0.348,
+     -0.128
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SA0-S0 out of SA0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.015,
+     0.996,
+     -0.083
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SA1-S1 out of SA1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.015,
+     -0.996,
+     -0.083
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SB0-S0 out of SB0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.352,
+     0.932,
+     -0.086
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod SB1-S1 out of SB1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.352,
+     -0.932,
+     -0.086
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA0-RM out of MA0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.279,
+     -0.659,
+     0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA1-RM out of MA1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.279,
+     -0.659,
+     0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA2-RM out of MA2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.279,
+     0.659,
+     0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod MA3-RM out of MA3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.279,
+     0.659,
+     0.699
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_chassis"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "head nods -20..+45 deg",
+   "part": "scout_v5_cradle",
+   "order": 100,
+   "fit": "mate",
+   "gap_mm": 0.2,
+   "steps": 131,
+   "move": {
+    "turn": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "at": [
+      114.0,
+      0.0,
+      -8.0
+     ],
+     "deg": [
+      -45.0,
+      20.0
+     ]
+    }
+   },
+   "into": [
+    "scout_v5_head_frame",
+    "scout_v5_servo"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the cradle and the camera about the SG90's axis over the whole nod, parked level: through the head frame, the boom, the cage's nose and the props"
+  }
+ ],
+ "riders": [
+  {
+   "part": "scout_v5_camera",
+   "on": "scout_v5_cradle",
+   "path": "head nods -20..+45 deg",
+   "ok": true,
+   "by": "fixed: slid into the cradle from the front, its own two side screws through the rails' slots"
+  }
+ ],
+ "fasteners": [],
+ "setup_room": {},
+ "tools_unchecked": true,
+ "not_print_ready": {},
+ "would_block": {},
+ "seconds": 0.6,
+ "placed": {}
+}

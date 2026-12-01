@@ -1,0 +1,2632 @@
+{
+ "note": "Scout v5 frame model (tools/scout_v5_shape.py frame_check): per node and member the worst axial, side force and end moment over the 35 g crash set and the landings; the sockets sized from it",
+ "model": {
+  "points": 34,
+  "rods": 36,
+  "ties": 0,
+  "section": {
+   "E": 120000.0,
+   "A": 7.0685834705770345,
+   "I": 3.9760782021995817
+  },
+  "core_g": 530.3,
+  "core_cg": [
+   -0.2,
+   0.2,
+   -4.6
+  ],
+  "total_g": 717.3,
+  "cg": [
+   -1.3,
+   0.1,
+   1.3
+  ],
+  "crash_g": 35.0,
+  "landing_g": 6.0,
+  "rough_g": 6.0,
+  "rough_deg": 20.0,
+  "capacities": {
+   "pull_out": 940.0,
+   "side": 1200.0,
+   "moment_socket": 2000.0,
+   "moment_rod": 2650.0
+  }
+ },
+ "modes_hz": [
+  63.6,
+  66.1,
+  104.5
+ ],
+ "pin_jointed": {
+  "rods": 36,
+  "needed": 81,
+  "hinges": 45
+ },
+ "node_loads": {
+  "R0": {
+   "R0-P1": {
+    "axial": 35.5,
+    "side": 25.9,
+    "N": -35.5,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 865.0,
+    "moment_axis": [
+     0.1186,
+     0.1186,
+     -0.9858
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RF-R0": {
+    "axial": 19.1,
+    "side": 12.9,
+    "N": -19.1,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 751.0,
+    "moment_axis": [
+     0.0404,
+     -0.0093,
+     0.9991
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "NB-R0": {
+    "axial": 9.5,
+    "side": 2.4,
+    "N": 9.5,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 190.0,
+    "moment_axis": [
+     -0.6185,
+     -0.4973,
+     0.6084
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   }
+  },
+  "P1": {
+   "R0-P1": {
+    "axial": 35.5,
+    "side": 25.9,
+    "N": -35.5,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 865.0,
+    "moment_axis": [
+     0.1605,
+     0.1605,
+     -0.9739
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RS0-P1": {
+    "axial": 22.8,
+    "side": 7.7,
+    "N": -22.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 511.0,
+    "moment_axis": [
+     0.0149,
+     -0.0638,
+     0.9979
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "S0-P1": {
+    "axial": 17.8,
+    "side": 5.2,
+    "N": -17.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 380.0,
+    "moment_axis": [
+     -0.4089,
+     -0.2381,
+     0.881
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   }
+  },
+  "P2": {
+   "P2-P3": {
+    "axial": 9.7,
+    "side": 6.8,
+    "N": -9.7,
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+    "tag": "F",
+    "moment": 231.0,
+    "moment_axis": [
+     -0.4789,
+     0.4789,
+     0.7358
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RS0-P2": {
+    "axial": 21.1,
+    "side": 4.6,
+    "N": -21.1,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 259.0,
+    "moment_axis": [
+     -0.0718,
+     -0.3086,
+     -0.9485
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "S0-P2": {
+    "axial": 15.3,
+    "side": 4.0,
+    "N": 15.3,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 229.0,
+    "moment_axis": [
+     0.4192,
+     -0.0938,
+     0.903
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0"
+   }
+  },
+  "P3": {
+   "P2-P3": {
+    "axial": 9.7,
+    "side": 6.8,
+    "N": -9.7,
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+    "tag": "F",
+    "moment": 244.0,
+    "moment_axis": [
+     -0.49,
+     0.49,
+     -0.721
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0"
+   },
+   "RB-P3": {
+    "axial": 17.2,
+    "side": 1.7,
+    "N": 17.2,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 106.0,
+    "moment_axis": [
+     0.304,
+     0.071,
+     0.95
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0"
+   },
+   "TB-P3": {
+    "axial": 16.8,
+    "side": 4.4,
+    "N": -16.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 217.0,
+    "moment_axis": [
+     0.0129,
+     0.421,
+     -0.907
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   }
+  },
+  "P4": {
+   "P4-P5": {
+    "axial": 9.7,
+    "side": 6.8,
+    "N": -9.7,
+    "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+    "tag": "F",
+    "moment": 244.0,
+    "moment_axis": [
+     0.49,
+     0.49,
+     0.721
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   },
+   "RB-P4": {
+    "axial": 17.2,
+    "side": 1.6,
+    "N": 17.2,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 106.0,
+    "moment_axis": [
+     -0.304,
+     0.071,
+     -0.95
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   },
+   "TB-P4": {
+    "axial": 16.8,
+    "side": 4.3,
+    "N": -16.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 215.0,
+    "moment_axis": [
+     -0.0107,
+     0.4212,
+     0.9069
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   }
+  },
+  "P5": {
+   "P4-P5": {
+    "axial": 9.7,
+    "side": 6.8,
+    "N": -9.7,
+    "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+    "tag": "F",
+    "moment": 230.0,
+    "moment_axis": [
+     0.4789,
+     0.4789,
+     -0.7357
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RS1-P5": {
+    "axial": 21.0,
+    "side": 4.5,
+    "N": -21.0,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 217.0,
+    "moment_axis": [
+     0.0808,
+     -0.3487,
+     0.9338
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "S1-P5": {
+    "axial": 15.2,
+    "side": 4.0,
+    "N": 15.2,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 229.0,
+    "moment_axis": [
+     -0.4192,
+     -0.0938,
+     -0.903
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   }
+  },
+  "P6": {
+   "P6-R7": {
+    "axial": 35.4,
+    "side": 25.7,
+    "N": -35.4,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 862.0,
+    "moment_axis": [
+     -0.16,
+     0.16,
+     0.9741
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RS1-P6": {
+    "axial": 22.7,
+    "side": 7.6,
+    "N": -22.7,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 509.0,
+    "moment_axis": [
+     -0.0147,
+     -0.0636,
+     -0.9979
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "S1-P6": {
+    "axial": 18.2,
+    "side": 5.2,
+    "N": -18.2,
+    "case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3",
+    "tag": "F",
+    "moment": 378.0,
+    "moment_axis": [
+     0.4088,
+     -0.2377,
+     -0.8811
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   }
+  },
+  "R7": {
+   "P6-R7": {
+    "axial": 35.4,
+    "side": 25.7,
+    "N": -35.4,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 860.0,
+    "moment_axis": [
+     -0.1193,
+     0.1193,
+     0.9857
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RF-R7": {
+    "axial": 19.0,
+    "side": 12.9,
+    "N": -19.0,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 747.0,
+    "moment_axis": [
+     -0.0408,
+     -0.0095,
+     -0.9991
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "NB-R7": {
+    "axial": 9.5,
+    "side": 2.4,
+    "N": 9.5,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 189.0,
+    "moment_axis": [
+     0.6235,
+     -0.4947,
+     -0.6055
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   }
+  },
+  "RF": {
+   "RF-R0": {
+    "axial": 19.1,
+    "side": 12.9,
+    "N": -19.1,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 680.0,
+    "moment_axis": [
+     0.0266,
+     -0.0062,
+     0.9996
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RF-R7": {
+    "axial": 19.0,
+    "side": 12.9,
+    "N": -19.0,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 677.0,
+    "moment_axis": [
+     -0.0263,
+     -0.0061,
+     -0.9996
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RF-RM": {
+    "axial": 31.4,
+    "side": 3.5,
+    "N": -31.4,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 176.0,
+    "moment_axis": [
+     0.0,
+     0.5427,
+     0.8399
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "RM": {
+   "RF-RM": {
+    "axial": 31.4,
+    "side": 3.5,
+    "N": -31.4,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 279.0,
+    "moment_axis": [
+     0.0,
+     0.7478,
+     0.6639
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "RM-RB": {
+    "axial": 6.9,
+    "side": 2.2,
+    "N": 6.9,
+    "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+    "tag": "F",
+    "moment": 184.0,
+    "moment_axis": [
+     0.0,
+     -1.0,
+     0.0076
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   },
+   "RM-RS0": {
+    "axial": 8.8,
+    "side": 3.4,
+    "N": 8.8,
+    "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+    "tag": "F",
+    "moment": 403.0,
+    "moment_axis": [
+     -0.9977,
+     0.0,
+     -0.068
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "RM-RS1": {
+    "axial": 7.2,
+    "side": 2.4,
+    "N": -7.2,
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+    "tag": "F",
+    "moment": 242.0,
+    "moment_axis": [
+     0.9874,
+     0.0,
+     0.1582
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   },
+   "MA0-RM": {
+    "axial": 70.4,
+    "side": 3.3,
+    "N": -70.4,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 112.0,
+    "moment_axis": [
+     0.9053,
+     -0.4231,
+     -0.0368
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "MA1-RM": {
+    "axial": 75.3,
+    "side": 3.1,
+    "N": -75.3,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 105.0,
+    "moment_axis": [
+     0.9001,
+     -0.0732,
+     -0.4296
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "MA2-RM": {
+    "axial": 75.1,
+    "side": 3.4,
+    "N": -75.1,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 112.0,
+    "moment_axis": [
+     0.9517,
+     -0.2867,
+     -0.1104
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "MA3-RM": {
+    "axial": 70.2,
+    "side": 2.8,
+    "N": -70.2,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 94.0,
+    "moment_axis": [
+     0.945,
+     0.3175,
+     0.0786
+    ],
+    "moment_case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3"
+   }
+  },
+  "RB": {
+   "RM-RB": {
+    "axial": 6.9,
+    "side": 2.2,
+    "N": 6.9,
+    "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+    "tag": "F",
+    "moment": 115.0,
+    "moment_axis": [
+     0.0,
+     -0.6582,
+     -0.7528
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "RB-P3": {
+    "axial": 17.2,
+    "side": 1.7,
+    "N": 17.2,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 107.0,
+    "moment_axis": [
+     0.3411,
+     0.0792,
+     0.9367
+    ],
+    "moment_case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3"
+   },
+   "RB-P4": {
+    "axial": 17.2,
+    "side": 1.6,
+    "N": 17.2,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 96.0,
+    "moment_axis": [
+     0.2019,
+     -0.0468,
+     0.9783
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "RS0": {
+   "RM-RS0": {
+    "axial": 8.8,
+    "side": 3.4,
+    "N": 8.8,
+    "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+    "tag": "F",
+    "moment": 85.0,
+    "moment_axis": [
+     -0.2319,
+     0.0,
+     0.9727
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   },
+   "RS0-P1": {
+    "axial": 22.8,
+    "side": 7.7,
+    "N": -22.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 337.0,
+    "moment_axis": [
+     0.0374,
+     -0.1608,
+     0.9863
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RS0-P2": {
+    "axial": 21.1,
+    "side": 4.6,
+    "N": -21.1,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 288.0,
+    "moment_axis": [
+     0.0007,
+     0.0028,
+     -1.0
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   }
+  },
+  "RS1": {
+   "RM-RS1": {
+    "axial": 7.2,
+    "side": 2.4,
+    "N": -7.2,
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+    "tag": "F",
+    "moment": 86.0,
+    "moment_axis": [
+     0.2294,
+     0.0,
+     -0.9733
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   },
+   "RS1-P5": {
+    "axial": 21.0,
+    "side": 4.5,
+    "N": -21.0,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 287.0,
+    "moment_axis": [
+     -0.001,
+     0.0038,
+     1.0
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "RS1-P6": {
+    "axial": 22.7,
+    "side": 7.6,
+    "N": -22.7,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 337.0,
+    "moment_axis": [
+     -0.0371,
+     -0.1601,
+     -0.9864
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   }
+  },
+  "NB": {
+   "NB-R0": {
+    "axial": 9.5,
+    "side": 2.4,
+    "N": 9.5,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 216.0,
+    "moment_axis": [
+     0.1832,
+     -0.6218,
+     0.7614
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on G0-G1-G2-G3"
+   },
+   "NB-R7": {
+    "axial": 9.5,
+    "side": 2.4,
+    "N": 9.5,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 216.0,
+    "moment_axis": [
+     -0.1832,
+     -0.6218,
+     -0.7614
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on G0-G1-G2-G3"
+   },
+   "BN0-NB": {
+    "axial": 186.1,
+    "side": 4.3,
+    "N": -186.1,
+    "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+    "tag": "F",
+    "moment": 180.0,
+    "moment_axis": [
+     0.1691,
+     0.9855,
+     0.0167
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "BN1-NB": {
+    "axial": 185.7,
+    "side": 4.3,
+    "N": -185.7,
+    "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+    "tag": "F",
+    "moment": 172.0,
+    "moment_axis": [
+     -0.1683,
+     0.9857,
+     0.0075
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on G0-G1-G2-G3"
+   }
+  },
+  "TB": {
+   "TB-P3": {
+    "axial": 16.8,
+    "side": 4.4,
+    "N": -16.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 301.0,
+    "moment_axis": [
+     0.0429,
+     0.4207,
+     -0.9062
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   },
+   "TB-P4": {
+    "axial": 16.8,
+    "side": 4.3,
+    "N": -16.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 299.0,
+    "moment_axis": [
+     -0.0402,
+     0.4207,
+     0.9063
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   },
+   "BT0-TB": {
+    "axial": 114.8,
+    "side": 11.6,
+    "N": -114.8,
+    "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+    "tag": "F",
+    "moment": 235.0,
+    "moment_axis": [
+     0.3429,
+     -0.9376,
+     0.0583
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   },
+   "BT1-TB": {
+    "axial": 114.7,
+    "side": 11.6,
+    "N": -114.7,
+    "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+    "tag": "F",
+    "moment": 236.0,
+    "moment_axis": [
+     -0.3443,
+     -0.9375,
+     -0.0505
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   }
+  },
+  "S0": {
+   "S0-P1": {
+    "axial": 17.8,
+    "side": 5.2,
+    "N": -17.8,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 267.0,
+    "moment_axis": [
+     0.3669,
+     -0.4906,
+     -0.7904
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "S0-P2": {
+    "axial": 15.3,
+    "side": 4.0,
+    "N": 15.3,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 258.0,
+    "moment_axis": [
+     0.4177,
+     0.1253,
+     0.8999
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "SA0-S0": {
+    "axial": 205.3,
+    "side": 5.5,
+    "N": -205.3,
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+    "tag": "F",
+    "moment": 137.0,
+    "moment_axis": [
+     -0.998,
+     -0.0197,
+     -0.0607
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   },
+   "SB0-S0": {
+    "axial": 169.6,
+    "side": 7.1,
+    "N": -169.6,
+    "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+    "tag": "F",
+    "moment": 216.0,
+    "moment_axis": [
+     -0.9354,
+     0.3471,
+     -0.0675
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "S1": {
+   "S1-P6": {
+    "axial": 18.2,
+    "side": 5.2,
+    "N": -18.2,
+    "case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3",
+    "tag": "F",
+    "moment": 241.0,
+    "moment_axis": [
+     0.371,
+     -0.4727,
+     -0.7993
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "S1-P5": {
+    "axial": 15.2,
+    "side": 4.0,
+    "N": 15.2,
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+    "tag": "F",
+    "moment": 242.0,
+    "moment_axis": [
+     -0.4201,
+     -0.0579,
+     -0.9056
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   },
+   "SA1-S1": {
+    "axial": 205.3,
+    "side": 3.7,
+    "N": -205.3,
+    "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+    "tag": "F",
+    "moment": 126.0,
+    "moment_axis": [
+     -0.7487,
+     -0.0436,
+     0.6615
+    ],
+    "moment_case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+   },
+   "SB1-S1": {
+    "axial": 169.3,
+    "side": 4.6,
+    "N": -169.3,
+    "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+    "tag": "F",
+    "moment": 151.0,
+    "moment_axis": [
+     0.9331,
+     0.3421,
+     0.1109
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   }
+  },
+  "BN0": {
+   "BN0-NB": {
+    "axial": 186.1,
+    "side": 4.3,
+    "N": -186.1,
+    "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+    "tag": "F",
+    "moment": 379.0,
+    "moment_axis": [
+     0.168,
+     0.9858,
+     -0.0074
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on G0-G1-G2-G3"
+   }
+  },
+  "BN1": {
+   "BN1-NB": {
+    "axial": 185.7,
+    "side": 4.3,
+    "N": -185.7,
+    "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+    "tag": "F",
+    "moment": 379.0,
+    "moment_axis": [
+     -0.168,
+     0.9858,
+     0.0074
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on G0-G1-G2-G3"
+   }
+  },
+  "BT0": {
+   "BT0-TB": {
+    "axial": 114.8,
+    "side": 11.6,
+    "N": -114.8,
+    "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+    "tag": "F",
+    "moment": 764.0,
+    "moment_axis": [
+     0.3442,
+     -0.9376,
+     0.0501
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   }
+  },
+  "BT1": {
+   "BT1-TB": {
+    "axial": 114.7,
+    "side": 11.6,
+    "N": -114.7,
+    "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+    "tag": "F",
+    "moment": 765.0,
+    "moment_axis": [
+     -0.3444,
+     -0.9375,
+     -0.0489
+    ],
+    "moment_case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+   }
+  },
+  "SA0": {
+   "SA0-S0": {
+    "axial": 205.3,
+    "side": 5.5,
+    "N": -205.3,
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+    "tag": "F",
+    "moment": 600.0,
+    "moment_axis": [
+     -0.9998,
+     -0.0142,
+     0.0102
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "SB0": {
+   "SB0-S0": {
+    "axial": 169.6,
+    "side": 7.1,
+    "N": -169.6,
+    "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+    "tag": "F",
+    "moment": 685.0,
+    "moment_axis": [
+     -0.9359,
+     0.3516,
+     -0.0219
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "SA1": {
+   "SA1-S1": {
+    "axial": 205.3,
+    "side": 3.7,
+    "N": -205.3,
+    "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+    "tag": "F",
+    "moment": 384.0,
+    "moment_axis": [
+     0.9998,
+     -0.0159,
+     0.0089
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   }
+  },
+  "SB1": {
+   "SB1-S1": {
+    "axial": 169.3,
+    "side": 4.6,
+    "N": -169.3,
+    "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+    "tag": "F",
+    "moment": 431.0,
+    "moment_axis": [
+     0.9359,
+     0.3497,
+     0.0422
+    ],
+    "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+   }
+  },
+  "MA0": {
+   "MA0-RM": {
+    "axial": 70.4,
+    "side": 3.3,
+    "N": -70.4,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 56.0,
+    "moment_axis": [
+     0.9013,
+     -0.4309,
+     -0.0449
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "MA1": {
+   "MA1-RM": {
+    "axial": 75.3,
+    "side": 3.1,
+    "N": -75.3,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 52.0,
+    "moment_axis": [
+     0.8977,
+     -0.0783,
+     -0.4336
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "MA2": {
+   "MA2-RM": {
+    "axial": 75.1,
+    "side": 3.4,
+    "N": -75.1,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 56.0,
+    "moment_axis": [
+     0.9501,
+     -0.2946,
+     -0.1024
+    ],
+    "moment_case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+   }
+  },
+  "MA3": {
+   "MA3-RM": {
+    "axial": 70.2,
+    "side": 2.8,
+    "N": -70.2,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+    "tag": "F",
+    "moment": 47.0,
+    "moment_axis": [
+     0.9476,
+     0.3059,
+     0.092
+    ],
+    "moment_case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3"
+   }
+  }
+ },
+ "rods": {
+  "R0-P1": {
+   "kind": "rod",
+   "L": 66.9,
+   "Pcr": 1053.6,
+   "compression": 35.5,
+   "euler": 0.03,
+   "tension": 1.0,
+   "side": 25.9,
+   "moment": 866.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "P2-P3": {
+   "kind": "rod",
+   "L": 66.9,
+   "Pcr": 1053.6,
+   "compression": 9.7,
+   "euler": 0.01,
+   "tension": 0.7,
+   "side": 6.8,
+   "moment": 244.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0"
+  },
+  "P4-P5": {
+   "kind": "rod",
+   "L": 66.9,
+   "Pcr": 1053.6,
+   "compression": 9.7,
+   "euler": 0.01,
+   "tension": 1.5,
+   "side": 6.8,
+   "moment": 244.0,
+   "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+  },
+  "P6-R7": {
+   "kind": "rod",
+   "L": 66.9,
+   "Pcr": 1053.6,
+   "compression": 35.4,
+   "euler": 0.03,
+   "tension": 1.6,
+   "side": 25.7,
+   "moment": 862.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RF-R0": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 19.1,
+   "euler": 0.05,
+   "tension": 7.3,
+   "side": 12.9,
+   "moment": 751.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RF-R7": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 19.0,
+   "euler": 0.05,
+   "tension": 5.7,
+   "side": 12.9,
+   "moment": 747.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RF-RM": {
+   "kind": "rod",
+   "L": 130.0,
+   "Pcr": 278.6,
+   "compression": 31.4,
+   "euler": 0.11,
+   "tension": 4.8,
+   "side": 3.5,
+   "moment": 279.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RM-RB": {
+   "kind": "rod",
+   "L": 130.0,
+   "Pcr": 278.6,
+   "compression": 2.8,
+   "euler": 0.01,
+   "tension": 6.9,
+   "side": 2.2,
+   "moment": 184.0,
+   "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+  },
+  "RB-P3": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 8.9,
+   "euler": 0.02,
+   "tension": 17.2,
+   "side": 1.7,
+   "moment": 107.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RB-P4": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 8.9,
+   "euler": 0.02,
+   "tension": 17.2,
+   "side": 1.6,
+   "moment": 106.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RM-RS0": {
+   "kind": "rod",
+   "L": 130.0,
+   "Pcr": 278.6,
+   "compression": 7.2,
+   "euler": 0.03,
+   "tension": 8.8,
+   "side": 3.4,
+   "moment": 403.0,
+   "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1"
+  },
+  "RM-RS1": {
+   "kind": "rod",
+   "L": 130.0,
+   "Pcr": 278.6,
+   "compression": 7.2,
+   "euler": 0.03,
+   "tension": 3.0,
+   "side": 2.4,
+   "moment": 242.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0"
+  },
+  "RS0-P1": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 22.8,
+   "euler": 0.06,
+   "tension": 12.0,
+   "side": 7.7,
+   "moment": 511.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RS0-P2": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 21.1,
+   "euler": 0.05,
+   "tension": 12.9,
+   "side": 4.6,
+   "moment": 288.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RS1-P5": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 21.0,
+   "euler": 0.05,
+   "tension": 13.6,
+   "side": 4.5,
+   "moment": 287.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "RS1-P6": {
+   "kind": "rod",
+   "L": 110.6,
+   "Pcr": 385.0,
+   "compression": 22.7,
+   "euler": 0.06,
+   "tension": 15.0,
+   "side": 7.6,
+   "moment": 509.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "NB-R0": {
+   "kind": "rod",
+   "L": 139.1,
+   "Pcr": 243.4,
+   "compression": 7.1,
+   "euler": 0.03,
+   "tension": 9.5,
+   "side": 2.4,
+   "moment": 216.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "NB-R7": {
+   "kind": "rod",
+   "L": 139.1,
+   "Pcr": 243.4,
+   "compression": 7.1,
+   "euler": 0.03,
+   "tension": 9.5,
+   "side": 2.4,
+   "moment": 216.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "TB-P3": {
+   "kind": "rod",
+   "L": 118.8,
+   "Pcr": 333.9,
+   "compression": 16.8,
+   "euler": 0.05,
+   "tension": 7.2,
+   "side": 4.4,
+   "moment": 301.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "TB-P4": {
+   "kind": "rod",
+   "L": 118.8,
+   "Pcr": 333.9,
+   "compression": 16.8,
+   "euler": 0.05,
+   "tension": 7.2,
+   "side": 4.3,
+   "moment": 299.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "S0-P1": {
+   "kind": "rod",
+   "L": 118.8,
+   "Pcr": 333.9,
+   "compression": 17.8,
+   "euler": 0.05,
+   "tension": 11.4,
+   "side": 5.2,
+   "moment": 380.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "S0-P2": {
+   "kind": "rod",
+   "L": 118.8,
+   "Pcr": 333.9,
+   "compression": 15.1,
+   "euler": 0.05,
+   "tension": 15.3,
+   "side": 4.0,
+   "moment": 258.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "S1-P6": {
+   "kind": "rod",
+   "L": 118.8,
+   "Pcr": 333.9,
+   "compression": 18.2,
+   "euler": 0.05,
+   "tension": 11.4,
+   "side": 5.2,
+   "moment": 378.0,
+   "case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3"
+  },
+  "S1-P5": {
+   "kind": "rod",
+   "L": 118.8,
+   "Pcr": 333.9,
+   "compression": 15.0,
+   "euler": 0.04,
+   "tension": 15.2,
+   "side": 4.0,
+   "moment": 242.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB"
+  },
+  "BN0-NB": {
+   "kind": "rod",
+   "L": 129.0,
+   "Pcr": 283.2,
+   "compression": 186.1,
+   "euler": 0.66,
+   "tension": 124.6,
+   "side": 4.3,
+   "moment": 379.0,
+   "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3"
+  },
+  "BN1-NB": {
+   "kind": "rod",
+   "L": 129.0,
+   "Pcr": 283.2,
+   "compression": 185.7,
+   "euler": 0.66,
+   "tension": 124.9,
+   "side": 4.3,
+   "moment": 379.0,
+   "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0"
+  },
+  "BT0-TB": {
+   "kind": "rod",
+   "L": 86.2,
+   "Pcr": 633.2,
+   "compression": 114.8,
+   "euler": 0.18,
+   "tension": 14.4,
+   "side": 11.6,
+   "moment": 764.0,
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+  },
+  "BT1-TB": {
+   "kind": "rod",
+   "L": 86.2,
+   "Pcr": 633.2,
+   "compression": 114.7,
+   "euler": 0.18,
+   "tension": 10.8,
+   "side": 11.6,
+   "moment": 765.0,
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB"
+  },
+  "SA0-S0": {
+   "kind": "rod",
+   "L": 133.1,
+   "Pcr": 265.9,
+   "compression": 205.3,
+   "euler": 0.77,
+   "tension": 123.9,
+   "side": 5.5,
+   "moment": 600.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0"
+  },
+  "SB0-S0": {
+   "kind": "rod",
+   "L": 127.8,
+   "Pcr": 288.4,
+   "compression": 169.6,
+   "euler": 0.59,
+   "tension": 17.8,
+   "side": 7.1,
+   "moment": 685.0,
+   "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0"
+  },
+  "SA1-S1": {
+   "kind": "rod",
+   "L": 133.1,
+   "Pcr": 265.9,
+   "compression": 205.3,
+   "euler": 0.77,
+   "tension": 123.7,
+   "side": 3.7,
+   "moment": 384.0,
+   "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
+  },
+  "SB1-S1": {
+   "kind": "rod",
+   "L": 127.8,
+   "Pcr": 288.4,
+   "compression": 169.3,
+   "euler": 0.59,
+   "tension": 73.0,
+   "side": 4.6,
+   "moment": 431.0,
+   "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3"
+  },
+  "MA0-RM": {
+   "kind": "rod",
+   "L": 50.1,
+   "Pcr": 1876.1,
+   "compression": 70.4,
+   "euler": 0.04,
+   "tension": 36.8,
+   "side": 3.3,
+   "moment": 112.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
+  },
+  "MA1-RM": {
+   "kind": "rod",
+   "L": 50.1,
+   "Pcr": 1876.1,
+   "compression": 75.3,
+   "euler": 0.04,
+   "tension": 10.4,
+   "side": 3.1,
+   "moment": 105.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
+  },
+  "MA2-RM": {
+   "kind": "rod",
+   "L": 50.1,
+   "Pcr": 1876.1,
+   "compression": 75.1,
+   "euler": 0.04,
+   "tension": 10.4,
+   "side": 3.4,
+   "moment": 112.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
+  },
+  "MA3-RM": {
+   "kind": "rod",
+   "L": 50.1,
+   "Pcr": 1876.1,
+   "compression": 70.2,
+   "euler": 0.04,
+   "tension": 36.8,
+   "side": 2.8,
+   "moment": 94.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
+  }
+ },
+ "cases": [
+  {
+   "name": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "deflection_mm": 6.2,
+   "worst_node": "P4",
+   "touch": [
+    "R0",
+    "R7",
+    "NB"
+   ],
+   "reactions": {
+    "R0": -63.6,
+    "R7": -63.3,
+    "NB": -119.4
+   }
+  },
+  {
+   "name": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+   "deflection_mm": 2.19,
+   "worst_node": "BT1",
+   "touch": [
+    "P3",
+    "P4",
+    "TB"
+   ],
+   "reactions": {
+    "P3": -18.2,
+    "P4": -17.9,
+    "TB": -210.2
+   }
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+   "deflection_mm": 2.08,
+   "worst_node": "BN0",
+   "touch": [
+    "P1",
+    "P2",
+    "S0"
+   ],
+   "reactions": {
+    "P1": -16.5,
+    "P2": -19.6,
+    "S0": -210.2
+   }
+  },
+  {
+   "name": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+   "deflection_mm": 2.08,
+   "worst_node": "BN1",
+   "touch": [
+    "P6",
+    "P5",
+    "S1"
+   ],
+   "reactions": {
+    "P6": -16.5,
+    "P5": -19.6,
+    "S1": -210.2
+   }
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "deflection_mm": 0.12,
+   "worst_node": "P5",
+   "touch": [
+    "R0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "R7",
+    "RF",
+    "RM",
+    "RB",
+    "RS0",
+    "RS1"
+   ],
+   "reactions": {
+    "R0": -3.5,
+    "P1": -3.5,
+    "P2": -3.9,
+    "P3": -4.1,
+    "P4": -4.1,
+    "P5": -3.9,
+    "P6": -3.4,
+    "R7": -3.4,
+    "RF": -2.3,
+    "RM": -207.0,
+    "RB": -2.5,
+    "RS0": -2.4,
+    "RS1": -2.4
+   }
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 -1.00) on G0-G1-G2-G3",
+   "deflection_mm": 3.5,
+   "worst_node": "P1",
+   "touch": [
+    "G0",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "reactions": {
+    "G0": -91.5,
+    "G1": -32.4,
+    "G2": -32.1,
+    "G3": -90.2
+   }
+  },
+  {
+   "name": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+   "deflection_mm": 1.8,
+   "worst_node": "P3",
+   "touch": [
+    "S0",
+    "NB",
+    "G0"
+   ],
+   "reactions": {
+    "S0": -38.4,
+    "NB": -29.5,
+    "G0": -128.4
+   }
+  },
+  {
+   "name": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+   "deflection_mm": 1.81,
+   "worst_node": "P4",
+   "touch": [
+    "S1",
+    "NB",
+    "G3"
+   ],
+   "reactions": {
+    "S1": -38.2,
+    "NB": -29.5,
+    "G3": -128.7
+   }
+  },
+  {
+   "name": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+   "deflection_mm": 7.37,
+   "worst_node": "P6",
+   "touch": [
+    "S0",
+    "G0",
+    "G1"
+   ],
+   "reactions": {
+    "S0": -33.5,
+    "G0": -36.1,
+    "G1": -110.5
+   }
+  },
+  {
+   "name": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3",
+   "deflection_mm": 2.49,
+   "worst_node": "P1",
+   "touch": [
+    "S1",
+    "G2",
+    "G3"
+   ],
+   "reactions": {
+    "S1": -33.3,
+    "G2": -110.7,
+    "G3": -36.2
+   }
+  },
+  {
+   "name": "landing 6 g flat on the base units' runners",
+   "deflection_mm": 0.6,
+   "worst_node": "P1",
+   "touch": [
+    "G0",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "reactions": {
+    "G0": -15.7,
+    "G1": -5.6,
+    "G2": -5.5,
+    "G3": -15.5
+   }
+  },
+  {
+   "name": "rough landing 6 g dir (+0.00 +0.34 -0.94) on S0-G0-G1",
+   "deflection_mm": 1.14,
+   "worst_node": "P6",
+   "touch": [
+    "S0",
+    "G0",
+    "G1"
+   ],
+   "reactions": {
+    "S0": -0.0,
+    "G0": -31.1,
+    "G1": -11.1
+   }
+  },
+  {
+   "name": "rough landing 6 g dir (+0.00 -0.34 -0.94) on G0-G1-G2-G3",
+   "deflection_mm": 0.62,
+   "worst_node": "P6",
+   "touch": [
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "reactions": {
+    "G1": -0.2,
+    "G2": -10.2,
+    "G3": -29.3
+   }
+  },
+  {
+   "name": "rough landing 6 g dir (+0.34 +0.00 -0.94) on G0-G1-G2-G3",
+   "deflection_mm": 0.6,
+   "worst_node": "P6",
+   "touch": [
+    "G0",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "reactions": {
+    "G0": -18.3,
+    "G1": -1.6,
+    "G2": -1.9,
+    "G3": -17.8
+   }
+  },
+  {
+   "name": "rough landing 6 g dir (-0.34 +0.00 -0.94) on G0-G1-G2-G3",
+   "deflection_mm": 0.52,
+   "worst_node": "P1",
+   "touch": [
+    "G0",
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "reactions": {
+    "G0": -11.2,
+    "G1": -8.8,
+    "G2": -8.4,
+    "G3": -11.3
+   }
+  }
+ ],
+ "sockets": {
+  "R0 R0-P1": {
+   "s0": 4.5,
+   "depth": 7.5,
+   "wall": 3.5,
+   "axial": 35.5,
+   "side": 25.9,
+   "moment": 865.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.11,
+   "bear": 0.97,
+   "collar": 0.27
+  },
+  "R0 RF-R0": {
+   "s0": 8.5,
+   "depth": 7.0,
+   "wall": 3.2,
+   "axial": 19.1,
+   "side": 12.9,
+   "moment": 751.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.91,
+   "collar": 0.27
+  },
+  "R0 NB-R0": {
+   "s0": 8.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.5,
+   "side": 2.4,
+   "moment": 190.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.03,
+   "bear": 0.23,
+   "collar": 0.13
+  },
+  "P1 R0-P1": {
+   "s0": 4.5,
+   "depth": 7.5,
+   "wall": 3.5,
+   "axial": 35.5,
+   "side": 25.9,
+   "moment": 865.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.11,
+   "bear": 0.97,
+   "collar": 0.27
+  },
+  "P1 RS0-P1": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.65,
+   "axial": 22.8,
+   "side": 7.7,
+   "moment": 511.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.08,
+   "bear": 0.61,
+   "collar": 0.27
+  },
+  "P1 S0-P1": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 17.8,
+   "side": 5.2,
+   "moment": 380.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.45,
+   "collar": 0.23
+  },
+  "P2 P2-P3": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.7,
+   "side": 6.8,
+   "moment": 231.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+   "bond": 0.03,
+   "bear": 0.3,
+   "collar": 0.14
+  },
+  "P2 RS0-P2": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 21.1,
+   "side": 4.6,
+   "moment": 259.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.32,
+   "collar": 0.15
+  },
+  "P2 S0-P2": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 15.3,
+   "side": 4.0,
+   "moment": 229.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.05,
+   "bear": 0.28,
+   "collar": 0.14
+  },
+  "P3 P2-P3": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.7,
+   "side": 6.8,
+   "moment": 244.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+   "bond": 0.03,
+   "bear": 0.31,
+   "collar": 0.14
+  },
+  "P3 RB-P3": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 17.2,
+   "side": 1.7,
+   "moment": 106.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.13,
+   "collar": 0.06
+  },
+  "P3 TB-P3": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 16.8,
+   "side": 4.4,
+   "moment": 217.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.27,
+   "collar": 0.14
+  },
+  "P4 P4-P5": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.7,
+   "side": 6.8,
+   "moment": 244.0,
+   "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+   "bond": 0.03,
+   "bear": 0.31,
+   "collar": 0.14
+  },
+  "P4 RB-P4": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 17.2,
+   "side": 1.6,
+   "moment": 106.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.13,
+   "collar": 0.06
+  },
+  "P4 TB-P4": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 16.8,
+   "side": 4.3,
+   "moment": 215.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.26,
+   "collar": 0.14
+  },
+  "P5 P4-P5": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.7,
+   "side": 6.8,
+   "moment": 230.0,
+   "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+   "bond": 0.03,
+   "bear": 0.29,
+   "collar": 0.14
+  },
+  "P5 RS1-P5": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 21.0,
+   "side": 4.5,
+   "moment": 217.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.27,
+   "collar": 0.12
+  },
+  "P5 S1-P5": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 15.2,
+   "side": 4.0,
+   "moment": 229.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.05,
+   "bear": 0.28,
+   "collar": 0.14
+  },
+  "P6 P6-R7": {
+   "s0": 4.5,
+   "depth": 7.5,
+   "wall": 3.5,
+   "axial": 35.4,
+   "side": 25.7,
+   "moment": 862.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.11,
+   "bear": 0.97,
+   "collar": 0.27
+  },
+  "P6 RS1-P6": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.65,
+   "axial": 22.7,
+   "side": 7.6,
+   "moment": 509.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.08,
+   "bear": 0.61,
+   "collar": 0.27
+  },
+  "P6 S1-P6": {
+   "s0": 12.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 18.2,
+   "side": 5.2,
+   "moment": 378.0,
+   "case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3",
+   "bond": 0.06,
+   "bear": 0.45,
+   "collar": 0.23
+  },
+  "R7 P6-R7": {
+   "s0": 4.5,
+   "depth": 7.5,
+   "wall": 3.5,
+   "axial": 35.4,
+   "side": 25.7,
+   "moment": 860.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.11,
+   "bear": 0.97,
+   "collar": 0.27
+  },
+  "R7 RF-R7": {
+   "s0": 8.5,
+   "depth": 7.0,
+   "wall": 3.2,
+   "axial": 19.0,
+   "side": 12.9,
+   "moment": 747.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.91,
+   "collar": 0.27
+  },
+  "R7 NB-R7": {
+   "s0": 8.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.5,
+   "side": 2.4,
+   "moment": 189.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.03,
+   "bear": 0.23,
+   "collar": 0.13
+  },
+  "RF RF-R0": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 3.05,
+   "axial": 19.1,
+   "side": 12.9,
+   "moment": 680.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.83,
+   "collar": 0.27
+  },
+  "RF RF-R7": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 3.05,
+   "axial": 19.0,
+   "side": 12.9,
+   "moment": 677.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.83,
+   "collar": 0.27
+  },
+  "RF RF-RM": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 31.4,
+   "side": 3.5,
+   "moment": 176.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.11,
+   "bear": 0.22,
+   "collar": 0.1
+  },
+  "RM RF-RM": {
+   "s0": 5.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 31.4,
+   "side": 3.5,
+   "moment": 279.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.11,
+   "bear": 0.33,
+   "collar": 0.16
+  },
+  "RM RM-RB": {
+   "s0": 5.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 6.9,
+   "side": 2.2,
+   "moment": 184.0,
+   "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+   "bond": 0.02,
+   "bear": 0.22,
+   "collar": 0.1
+  },
+  "RM RM-RS0": {
+   "s0": 7.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 8.8,
+   "side": 3.4,
+   "moment": 403.0,
+   "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+   "bond": 0.03,
+   "bear": 0.47,
+   "collar": 0.22
+  },
+  "RM RM-RS1": {
+   "s0": 7.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 7.2,
+   "side": 2.4,
+   "moment": 242.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+   "bond": 0.03,
+   "bear": 0.28,
+   "collar": 0.13
+  },
+  "RM MA0-RM": {
+   "s0": 10.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 70.4,
+   "side": 3.3,
+   "moment": 112.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.25,
+   "bear": 0.14,
+   "collar": 0.09
+  },
+  "RM MA1-RM": {
+   "s0": 10.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 75.3,
+   "side": 3.1,
+   "moment": 105.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.27,
+   "bear": 0.13,
+   "collar": 0.08
+  },
+  "RM MA2-RM": {
+   "s0": 10.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 75.1,
+   "side": 3.4,
+   "moment": 112.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.27,
+   "bear": 0.14,
+   "collar": 0.09
+  },
+  "RM MA3-RM": {
+   "s0": 10.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 70.2,
+   "side": 2.8,
+   "moment": 94.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.25,
+   "bear": 0.12,
+   "collar": 0.07
+  },
+  "RB RM-RB": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 6.9,
+   "side": 2.2,
+   "moment": 115.0,
+   "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+   "bond": 0.02,
+   "bear": 0.14,
+   "collar": 0.07
+  },
+  "RB RB-P3": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 17.2,
+   "side": 1.7,
+   "moment": 107.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.13,
+   "collar": 0.06
+  },
+  "RB RB-P4": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 17.2,
+   "side": 1.6,
+   "moment": 96.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.12,
+   "collar": 0.05
+  },
+  "RS0 RM-RS0": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 8.8,
+   "side": 3.4,
+   "moment": 85.0,
+   "case": "crash 35 g dir (-0.58 +0.58 -0.58) on S0-G0-G1",
+   "bond": 0.03,
+   "bear": 0.11,
+   "collar": 0.05
+  },
+  "RS0 RS0-P1": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 22.8,
+   "side": 7.7,
+   "moment": 337.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.08,
+   "bear": 0.42,
+   "collar": 0.2
+  },
+  "RS0 RS0-P2": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 21.1,
+   "side": 4.6,
+   "moment": 288.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.35,
+   "collar": 0.16
+  },
+  "RS1 RM-RS1": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 7.2,
+   "side": 2.4,
+   "moment": 86.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+   "bond": 0.03,
+   "bear": 0.11,
+   "collar": 0.05
+  },
+  "RS1 RS1-P5": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 21.0,
+   "side": 4.5,
+   "moment": 287.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.07,
+   "bear": 0.35,
+   "collar": 0.16
+  },
+  "RS1 RS1-P6": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 22.7,
+   "side": 7.6,
+   "moment": 337.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.08,
+   "bear": 0.42,
+   "collar": 0.2
+  },
+  "TB TB-P3": {
+   "s0": 5.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 16.8,
+   "side": 4.4,
+   "moment": 301.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.36,
+   "collar": 0.19
+  },
+  "TB TB-P4": {
+   "s0": 5.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 16.8,
+   "side": 4.3,
+   "moment": 299.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.36,
+   "collar": 0.18
+  },
+  "TB BT0-TB": {
+   "s0": 8.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 114.8,
+   "side": 11.6,
+   "moment": 235.0,
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+   "bond": 0.41,
+   "bear": 0.33,
+   "collar": 0.15
+  },
+  "TB BT1-TB": {
+   "s0": 8.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 114.7,
+   "side": 11.6,
+   "moment": 236.0,
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+   "bond": 0.41,
+   "bear": 0.33,
+   "collar": 0.15
+  },
+  "S0 S0-P1": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 17.8,
+   "side": 5.2,
+   "moment": 267.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.06,
+   "bear": 0.33,
+   "collar": 0.17
+  },
+  "S0 S0-P2": {
+   "s0": 5.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 15.3,
+   "side": 4.0,
+   "moment": 258.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.05,
+   "bear": 0.31,
+   "collar": 0.16
+  },
+  "S0 SA0-S0": {
+   "s0": 16.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 205.3,
+   "side": 5.5,
+   "moment": 137.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+   "bond": 0.73,
+   "bear": 0.18,
+   "collar": 0.08
+  },
+  "S0 SB0-S0": {
+   "s0": 16.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 169.6,
+   "side": 7.1,
+   "moment": 216.0,
+   "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+   "bond": 0.6,
+   "bear": 0.28,
+   "collar": 0.13
+  },
+  "S1 S1-P6": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 18.2,
+   "side": 5.2,
+   "moment": 241.0,
+   "case": "crash 35 g dir (-0.58 -0.58 -0.58) on S1-G2-G3",
+   "bond": 0.06,
+   "bear": 0.3,
+   "collar": 0.15
+  },
+  "S1 S1-P5": {
+   "s0": 5.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 15.2,
+   "side": 4.0,
+   "moment": 242.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.05,
+   "bear": 0.29,
+   "collar": 0.15
+  },
+  "S1 SA1-S1": {
+   "s0": 16.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 205.3,
+   "side": 3.7,
+   "moment": 126.0,
+   "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+   "bond": 0.73,
+   "bear": 0.16,
+   "collar": 0.07
+  },
+  "S1 SB1-S1": {
+   "s0": 16.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 169.3,
+   "side": 4.6,
+   "moment": 151.0,
+   "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+   "bond": 0.6,
+   "bear": 0.19,
+   "collar": 0.09
+  },
+  "NB NB-R0": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.5,
+   "side": 2.4,
+   "moment": 216.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.03,
+   "bear": 0.26,
+   "collar": 0.15
+  },
+  "NB NB-R7": {
+   "s0": 4.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 9.5,
+   "side": 2.4,
+   "moment": 216.0,
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-NB",
+   "bond": 0.03,
+   "bear": 0.26,
+   "collar": 0.15
+  },
+  "NB BN0-NB": {
+   "s0": 17.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 186.1,
+   "side": 4.3,
+   "moment": 180.0,
+   "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+   "bond": 0.66,
+   "bear": 0.22,
+   "collar": 0.1
+  },
+  "NB BN1-NB": {
+   "s0": 17.5,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 185.7,
+   "side": 4.3,
+   "moment": 172.0,
+   "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+   "bond": 0.66,
+   "bear": 0.22,
+   "collar": 0.1
+  },
+  "BN0 BN0-NB": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 186.1,
+   "side": 4.3,
+   "moment": 379.0,
+   "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+   "bond": 0.66,
+   "bear": 0.45,
+   "collar": 0.21
+  },
+  "BN1 BN1-NB": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 185.7,
+   "side": 4.3,
+   "moment": 379.0,
+   "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+   "bond": 0.66,
+   "bear": 0.45,
+   "collar": 0.21
+  },
+  "BT0 BT0-TB": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 3.25,
+   "axial": 114.8,
+   "side": 11.6,
+   "moment": 764.0,
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+   "bond": 0.41,
+   "bear": 0.92,
+   "collar": 0.26
+  },
+  "BT1 BT1-TB": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 3.25,
+   "axial": 114.7,
+   "side": 11.6,
+   "moment": 765.0,
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
+   "bond": 0.41,
+   "bear": 0.92,
+   "collar": 0.26
+  },
+  "SA0 SA0-S0": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.85,
+   "axial": 205.3,
+   "side": 5.5,
+   "moment": 600.0,
+   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0",
+   "bond": 0.73,
+   "bear": 0.7,
+   "collar": 0.26
+  },
+  "SA1 SA1-S1": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 205.3,
+   "side": 3.7,
+   "moment": 384.0,
+   "case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1",
+   "bond": 0.73,
+   "bear": 0.45,
+   "collar": 0.21
+  },
+  "SB0 SB0-S0": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 3.05,
+   "axial": 169.6,
+   "side": 7.1,
+   "moment": 685.0,
+   "case": "crash 35 g dir (+0.58 +0.58 -0.58) on S0-NB-G0",
+   "bond": 0.6,
+   "bear": 0.81,
+   "collar": 0.26
+  },
+  "SB1 SB1-S1": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 169.3,
+   "side": 4.6,
+   "moment": 431.0,
+   "case": "crash 35 g dir (+0.58 -0.58 -0.58) on S1-NB-G3",
+   "bond": 0.6,
+   "bear": 0.51,
+   "collar": 0.24
+  },
+  "MA0 MA0-RM": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 70.4,
+   "side": 3.3,
+   "moment": 56.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.25,
+   "bear": 0.08,
+   "collar": 0.04
+  },
+  "MA1 MA1-RM": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 75.3,
+   "side": 3.1,
+   "moment": 52.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.27,
+   "bear": 0.07,
+   "collar": 0.03
+  },
+  "MA2 MA2-RM": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 75.1,
+   "side": 3.4,
+   "moment": 56.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.27,
+   "bear": 0.08,
+   "collar": 0.04
+  },
+  "MA3 MA3-RM": {
+   "s0": 1.0,
+   "depth": 7.0,
+   "wall": 2.55,
+   "axial": 70.2,
+   "side": 2.8,
+   "moment": 47.0,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
+   "bond": 0.25,
+   "bear": 0.07,
+   "collar": 0.03
+  }
+ }
+}

@@ -33,7 +33,7 @@ latch v7 replaced it (`systems/xswap.assembly.json` is kept as history).
 ## Live artifacts (the pages above as claude.ai artifacts, republished by the sessions)
 Each system's `artifact` URL is in its `systems/<name>.assembly.json`; a session publishes `site/<name>.html` there after `python tools/build_site.py --inline`.
 - Overseer: https://claude.ai/artifact/VhDfnp75uoVsj8SnyrW2Qg
-- Scout v4: https://claude.ai/artifact/AqA1sXuqfs4APM6zRdf2iL
+- Scout (v5 since 1 Dec, the concept layout; Scout v4 stays on the Pages site): https://claude.ai/artifact/AqA1sXuqfs4APM6zRdf2iL
 - Nox Ground Unit: https://claude.ai/artifact/QyhSnHpskSzztt5kajHG9z
 - Battery latch v7: https://claude.ai/artifact/Pqu6aZFdW9g7jtRyBFdraw
 - xswap short lock (retired): https://claude.ai/artifact/Tiij4hVRdJWVdtLy9JdeQv
