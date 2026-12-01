@@ -45,7 +45,7 @@
 ]
 ]
 },
-"note": "Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -159..161 x -159..159 x -57..47 mm, ~782 g (E; printed 346 g), CG (+0.1, +0.2, -2.0). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
+"note": "Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -159..160 x -159..159 x -57..47 mm, ~782 g (E; printed 346 g), CG (-0.0, +0.2, -2.0). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
 "mass_budget_g": null,
 "parts": [
 {
@@ -453,17 +453,17 @@
 },
 {
 "id": "scout_v5_cage_rods",
-"name": "full cage v5, rods (3.0 carbon): 62 rods, 6.60 m, cut floor to floor",
+"name": "full cage v5, rods (3.0 carbon): 62 rods, 6.57 m, cut floor to floor",
 "role": "cage",
 "group": "cage",
 "color": "#2b2b2b",
 "mesh": "parts/scout_v5_cage_rods/part.stl",
-"mass_g": 72.6,
+"mass_g": 72.3,
 "tag": "C",
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B09N91J1FC (carbon rod O3 x 500; on hand: check the length); resin https://www.amazon.com/dp/B00BAFB8NM (West System G/flex 650-8, 2 x 4 oz: the sockets' resin; on hand from the Overseer cage: check); ring at z 42.5 (flats 155, open at the nose and tail) and the roof's truss, side and tail nodes at z -6.0, the nose node NB at z -44.0, four belly nodes at (+-122, +-122, -50) the drone lands on, a belt between them, two posts from each up to the ring; forks to the chassis' 6 sockets and the keel's 2, six belly spokes to the keel; the cut list is in the appendix"
+"note": "https://www.amazon.com/dp/B09N91J1FC (carbon rod O3 x 500; on hand: check the length); resin https://www.amazon.com/dp/B00BAFB8NM (West System G/flex 650-8, 2 x 4 oz: the sockets' resin; on hand from the Overseer cage: check); ring at z 42.5 (flats 155, open at the nose and tail) and the roof's truss, side and tail nodes at z -6.0, the nose node NB at z -44.0, four belly nodes at (+-119.5, +-119.5, -50) the drone lands on, a belt between them, two posts from each up to the ring; forks to the chassis' 6 sockets and the keel's 2, six belly spokes to the keel; the cut list is in the appendix"
 },
 {
 "id": "scout_v5_node_r0",
@@ -488,7 +488,7 @@
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p1/part.stl",
-"mass_g": 3.5,
+"mass_g": 3.4,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
@@ -568,7 +568,7 @@
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_p6/part.stl",
-"mass_g": 3.5,
+"mass_g": 3.4,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
@@ -749,7 +749,7 @@
 "owner": "scout v5",
 "version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "S0-K0 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; NB-K0 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; K0-P1 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; K0-R0 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; BQ0-K0 bore 3.2 x 7.0, wall 2.55, floor 25.5 from the centre; BL0-K0 bore 3.2 x 7.0, wall 2.55, floor 25.5 from the centre; PCTG",
+"note": "S0-K0 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; NB-K0 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; K0-P1 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; K0-R0 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; BQ0-K0 bore 3.2 x 7.0, wall 2.55, floor 25.0 from the centre; BL0-K0 bore 3.2 x 7.0, wall 2.55, floor 25.0 from the centre; PCTG",
 "material": "PCTG",
 "opacity": 0.95
 },
@@ -760,7 +760,7 @@
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_k1/part.stl",
-"mass_g": 5.1,
+"mass_g": 5.2,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
@@ -776,7 +776,7 @@
 "group": "cage",
 "color": "#eef2f5",
 "mesh": "parts/scout_v5_node_k2/part.stl",
-"mass_g": 5.1,
+"mass_g": 5.2,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
@@ -797,7 +797,7 @@
 "owner": "scout v5",
 "version": "prototype 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "S1-K3 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; NB-K3 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; K3-P6 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; K3-R7 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; BQ3-K3 bore 3.2 x 7.0, wall 2.55, floor 25.5 from the centre; BL3-K3 bore 3.2 x 7.0, wall 2.55, floor 25.5 from the centre; PCTG",
+"note": "S1-K3 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; NB-K3 bore 3.2 x 7.0, wall 2.55, floor 6.0 from the centre; K3-P6 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; K3-R7 bore 3.2 x 7.0, wall 2.55, floor 9.0 from the centre; BQ3-K3 bore 3.2 x 7.0, wall 2.55, floor 25.0 from the centre; BL3-K3 bore 3.2 x 7.0, wall 2.55, floor 25.0 from the centre; PCTG",
 "material": "PCTG",
 "opacity": 0.95
 },

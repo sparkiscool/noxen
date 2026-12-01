@@ -1,5 +1,5 @@
 """Scout v5 cage node K1, PROTOTYPE (1 Dec, drawn): a BELLY node of the full cage (Spark 1 Dec: "It should be a full cage not just a half
-cage around the propeller"), one of the four the Scout lands on, at (-122, 122, -50) under a prop's outer half. 5 sockets for the 3.0 rods
+cage around the propeller"), one of the four the Scout lands on, at (-119.5, 119.5, -50) under a prop's outer half. 5 sockets for the 3.0 rods
 S0-K1, TB-K1, K1-P2, K1-P3, BQ1-K1 (the belt, two posts up to the ring, the keel's spoke), as tools/scout_v5_shape.py lays them out.
 Geometry: parts/scout_v5_lib.py node("K1"): each socket a collar from the node's centre to its mouth (bore 3.2, the fit table's bond; two
 resin grooves, a lead-in, three 0.3 pockets, an O2.5 port 1.5 above its floor out between the members: parts/cage_node_lib.py), the core

@@ -39,14 +39,19 @@ Cage   the FULL cage (Spark 1 Dec, from underneath: "it should be more of a full
        spine and the hoop, and a diagonal from RS0 / RS1 to the far ring corner of each quadrant (a push on one ring corner moved it 49 mm
        in the half cage's unbraced roof: the roof bent as a five-bar loop; braced 0.6). Middle: the side and tail nodes S0 / S1 / TB at
        z -6 on forks to sockets in the chassis' walls (v4's bolt forks, 14 Nov), the nose node NB at z -44 on two forks from the keel, under
-       the camera's view. Bottom (new): four belly nodes K0..K3 at (+-122, +-122, -50) under the props' outer halves, each with a drawn
-       sole 7 under its centre: the Scout LANDS ON THEM (244 square: the keel's TPU feet were 19 mm apart across and are gone), the keel
+       the camera's view. Bottom (new): four belly nodes K0..K3 at (+-119.5, +-119.5, -50) under the props' outer halves, each with a drawn
+       sole 7 under its centre: the Scout LANDS ON THEM (239 square: the keel's TPU feet were 19 mm apart across and are gone), the keel
        14 clear of the ground. A belt S0-K0-NB-K3-S1-K2-TB-K1 closes the bottom's rim, two posts from every K up to its ring corners close
        the sides, and each K hangs on the keel by a spoke up to a socket under the chassis' floor (the front two by a second, low one):
        the landing's and a belly hit's way into the body. The top stays FLAT and loses its mast (Spark 1 Dec: "I just don't like the completely
        flat look Unless that's optimal"): every roof rod crosses a disc, so none may be under z 42.2, and the roof sits at 42.5 (was 44);
        a crown (RM 12 / 25 up) puts a ceiling hit on RM alone: 24 / 19 mm and Euler 2.7 / 1.4 against the flat truss' 0.2 mm and 0.9, 12-25
-       taller and 31-35 g heavier; a rim curved down breaks the 12 mm rule (11.0) and moves 12 mm. The mast (v5's flat roof sagged 20-33 mm
+       taller and 31-35 g heavier; a rim curved down breaks the 12 mm rule (11.0) and moves 12 mm.
+       The taper (Spark 1 Dec: "I don't know why the bottom couldn't be tapered in more This does not seem like it's very compact"; the study:
+       the appendix): each belly node is the only cage point under its prop's tip, so the hull's face from the ring's corner down to it and
+       its two posts must both pass 12 from the disc: +-119.1 is the least, and it stood at +-122. Now +-119.5 (hull 12.1, posts 12.1). The side
+       and tail nodes stay at 155: their fans pass the discs' flanks at 12.0. Further in takes a second ring of four nodes under the props'
+       tips (a 216 x 128 base stands, tip-over 49 deg) and costs 19 to 26 g of cage: not taken (the cage may not get heavier). The mast (v5's flat roof sagged 20-33 mm
        without it) is not needed over the truss and the posts: without it Euler 0.90, 1.3 mm, 6 g of cage and the chassis' four outriggers less.
        The frame model (tools/scout_cage_loads.py: 35 g crash in 14 directions, a 35 g corner hit on every hull node alone, landings 6 g
        on the belly nodes, rough and on a side; the core one rigid body at its CG) gives every rod its force, end moment and Euler ratio
@@ -119,7 +124,7 @@ XA, YA = AFT_BAY[0] - WALL, AFT_BAY[2] + WALL
 KY = PACK["W"] / 2 + 0.5 + KEEL_W + 2.3            # the keel's fork sockets' |y| (21.7: the collar clear of the pack)
 KX1 = 28.0                                         # the keel's front face: the pack in its aft end, the flow sensor between
 PX1 = PACK_X + PACK["L"] / 2 + 0.5                 # the pack's front lip's inner face
-QK, ZB = 122.0, -50.0                              # the belly nodes K0..K3: (+-QK, +-QK, ZB), their posts 12 from the discs; the landing gear
+QK, ZB = 119.5, -50.0                              # the belly nodes K0..K3: (+-QK, +-QK, ZB); the landing gear. As far in as the 12 mm rules let one node under each prop's tip come (119.1: the hull's face from the ring's corner to it, and its posts; 122 until the taper study)
 SOLE = (8.0, 7.0)                                  # a belly node's sole: O16, its flat 7.0 under the node's centre (z -57): the node prints on it
 YKW = PACK["W"] / 2 + 0.5 + KEEL_W                 # the keel's side walls' outer faces
 KX0 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W        # the keel's aft face
@@ -596,7 +601,7 @@ def in_view(p, nod):
     return f > 0 and abs(math.atan2(r, f)) < HFOV and abs(math.atan2(u, f)) < VFOV
 
 
-def checks(S, M):
+def checks(S, M, cg=None):
     out = {}
     ends = rod_ends(S)
     w = min((min(disc_dist(p) for p in seg(a, b)), nm) for nm, (a, b) in ends.items())
@@ -639,8 +644,11 @@ def checks(S, M):
     out["lights and the lens"] = (f"{'out of view' if not lv else 'IN VIEW at ' + ', '.join(lv)}; lens {min(behind):.1f} behind the strips' faces",
                                   "the strips emit forward of their faces: the lens is behind that plane at every nod (need > 0), so no direct light reaches it; the carriers' lips shade it too")
     hc = hull_clear()
-    out["props inside the hull"] = (round(hc[0], 1), "a flat wall or floor from any direction meets the cage first by this much (the half cage: -5.8, a prop first on a tilted corner landing); need 5")
+    out["props inside the hull"] = (round(hc[0], 1), "a flat wall or floor from any direction meets the cage first by this much (the half cage: -5.8, a prop first on a tilted corner landing); need 12 (the belly nodes are as far in as this lets them come)")
     out["head inside the hull"] = (round(hc[1], 1), "the nodding camera and cradle, the same (need 3)")
+    ks = [P(k) for k in BELLY]; hw = min(min(abs(k[0]), abs(k[1])) for k in ks); cgz = cg[2] if cg is not None else 0.0; hh = cgz - (ZB - SOLE[1])
+    out["tip-over"] = (f"{math.degrees(math.atan(hw / hh)):.1f} deg", f"the slope (or a side load of {hw / hh:.2f} g) that tips it over an edge of the {2 * hw:g} square the soles stand on, the CG {hh:.1f} over them; the frame model's rough landings come down 20 deg tipped: "
+                       f"{(hw / hh) / math.tan(math.radians(20.0)):.1f} times that slope's tangent")
     return out
 
 
@@ -741,7 +749,7 @@ def entries(M, S, rec):
     add("flow", "flow MTF-02P", "bought", "electronics", "#2b5d8a", 1.5, "P", "on hand; under its tape land at the keel's front bottom, looking down")
     L = sum(float(np.linalg.norm(b - a)) for a, b in rod_ends(S).values())
     add("cage_rods", f"full cage v5, rods (3.0 carbon): {len(RODS)} rods, {L / 1000:.2f} m, cut floor to floor", "cage", "cage", "#2b2b2b", L * ROD_G_MM, "C",
-        f"{BOUGHT['rod3']}; resin {BOUGHT['resin']}; ring at z {ZR} (flats {FLAT:.0f}, open at the nose and tail) and the roof's truss, side and tail nodes at z {ZF}, the nose node NB at z {NB_Z}, four belly nodes at (+-{QK:.0f}, +-{QK:.0f}, {ZB:.0f}) the drone lands on, "
+        f"{BOUGHT['rod3']}; resin {BOUGHT['resin']}; ring at z {ZR} (flats {FLAT:.0f}, open at the nose and tail) and the roof's truss, side and tail nodes at z {ZF}, the nose node NB at z {NB_Z}, four belly nodes at (+-{QK:g}, +-{QK:g}, {ZB:.0f}) the drone lands on, "
         f"a belt between them, two posts from each up to the ring; forks to the chassis' 6 sockets and the keel's 2, six belly spokes to the keel; the cut list is in the appendix")
     for k in NODE_PARTS:
         ms = members(k)
@@ -779,7 +787,7 @@ STUDY = """<h3>Half cage against full cage (1 Dec)</h3>
 <tr><td>worst deflection, 35 g on a face (14 directions)</td><td>7.4 mm</td><td>1.3 mm</td></tr>
 <tr><td>35 g on ONE ring corner (a wall's edge, a beam)</td><td>49 mm: the ring folds into the prop (16 mm away)</td><td>0.4 mm</td></tr>
 <tr><td>stiffness per gram of cage (35 g load / deflection / cage mass)</td><td>0.32 N/mm/g on a face, 0.05 on a corner</td><td>1.1 N/mm/g on a face, 3.9 on a corner</td></tr>
-<tr><td>landing 6 g from below / on a side face</td><td>0.6 mm, on the keel's four feet 19 mm apart / 0.36 mm</td><td>0.2 mm, on four belly nodes 244 mm square / 0.03 mm</td></tr>
+<tr><td>landing 6 g from below / on a side face</td><td>0.6 mm, on the keel's four feet 19 mm apart / 0.36 mm</td><td>0.2 mm, on four belly nodes 244 mm square (239 since the taper) / 0.03 mm</td></tr>
 <tr><td>worst rod: Euler (pinned) / bending</td><td>0.77 / 0.18 on the faces; 1.03 / 0.70 with the corner hits (fails)</td><td>0.84 floor to floor (0.94 node to node) / 0.02, corner hits included</td></tr>
 <tr><td>sockets: bond / resin bearing / collar</td><td>0.73 / 0.98 / 0.27</td><td>0.96 / 0.13 / 0.07 (the bond index is what the depth is sized to)</td></tr>
 <tr><td>first mode of the frame</td><td>64 Hz</td><td>103 Hz</td></tr>
@@ -798,7 +806,22 @@ STUDY = """<h3>Half cage against full cage (1 Dec)</h3>
 <tr><td>the middle open (no spine, hoop or middle node)</td><td>46.7</td><td>175</td><td>1.05</td><td>2.4</td><td>0.45</td><td>12.0</td></tr></table>
 <p>Why flat: every roof rod crosses a prop disc, and a rod over a disc may not be under z 42.2 (12 over the swept band), so the roof cannot come down, only up. A crown lands a ceiling on its one middle node: its rods buckle (Euler 1.4 to 3.2) and it
 moves 19 to 37 mm, 12 to 25 mm taller and 31 to 43 g heavier. What the roof is for: it braces the ring (with the diagonals a 35 g push on one ring corner moves it 0.4 mm, without them 49) and keeps a pipe or a wire in a ceiling void off the props; v4's
-also carried the probe. The mast was there because the unbraced flat roof sagged 20 to 33 mm; over the truss it is not needed and is gone (-6 g of cage, -8 g of chassis).</p>"""
+also carried the probe. The mast was there because the unbraced flat roof sagged 20 to 33 mm; over the truss it is not needed and is gone (-6 g of cage, -8 g of chassis).</p>
+<h3>The taper: how far in the bottom can come (1 Dec, Spark: "I don't know why the bottom couldn't be tapered in more This does not seem like it's very compact")</h3>
+<table><tr><th>same frame model, same cases; cage g on the concept nodes</th><th>bottom (sole centres)</th><th>all up g</th><th>cage g</th><th>props inside the hull (need 12)</th><th>rods to discs (need 12)</th><th>worst rod: Euler floor to floor / node to node / bending</th>
+<th>sockets: bond / bearing / collar</th><th>a corner hit mm</th><th>a face mm</th><th>tip-over</th><th>verdict</th></tr>
+<tr><td>as it was: belly nodes at +-122</td><td>244 x 244</td><td>782</td><td>183.7</td><td>12.3</td><td>12.0 (the fans), posts 13.0</td><td>0.86 / 0.98 / 0.02</td><td>0.99 / 0.13 / 0.07</td><td>0.38</td><td>1.30</td><td>65.7 deg (2.22 g)</td><td>passes</td></tr>
+<tr><td><b>one tier at its limit: +-119.5 (chosen)</b></td><td>239 x 239</td><td>782</td><td>183.3</td><td>12.1</td><td>12.0 (the fans), posts 12.1</td><td>0.82 / 0.93 / 0.02</td><td>0.99 / 0.13 / 0.07</td><td>0.38</td><td>1.29</td><td>65.3 deg (2.17 g)</td><td>passes: the tightest that does</td></tr>
+<tr><td>one tier, 12 further in: +-110</td><td>220 x 220</td><td>778</td><td>179.6</td><td class='bad'>9.0</td><td class='bad'>9.0 (the posts)</td><td>0.68 / 0.89 / 0.02</td><td>0.96 / 0.13 / 0.06</td><td>0.41</td><td>1.28</td><td>63.4 deg (2.00 g)</td><td>fails: a tilted corner landing 3 mm closer to a prop than the rule, the posts 3 mm inside it</td></tr>
+<tr><td>two tiers: a second ring of four nodes under the props' tips (132.5, 132.5, -6), the belly nodes at (+-108, +-64), every belt kept</td><td>216 x 128</td><td>808</td><td class='bad'>210.0 (+26)</td><td>12.2</td><td>12.0</td><td>0.67 / 0.95 / 0.02</td><td>1.00 / 0.13 / 0.07</td><td>0.47</td><td>1.24</td><td>49.3 deg (1.16 g)</td>
+<td>stands, 26 g heavier; the light strips' posts become 49 mm long (the strips are 75)</td></tr>
+<tr><td>two tiers, every rod taken out that can be (one pair of side forks; nothing else comes out without a rod over Euler 1 or a corner hit over 1 mm)</td><td>216 x 128</td><td>801</td><td class='bad'>202.5 (+19)</td><td>12.2</td><td>12.0</td><td>0.85 / 0.95 / 0.02</td><td>1.00 / 0.13 / 0.07</td><td>0.48</td><td>1.24</td><td>49.3 deg (1.16 g)</td><td>stands, 19 g heavier</td></tr>
+<tr><td>two tiers without the waist's belts, or without the second ring's posts (8 variants)</td><td>216 x 128</td><td>806 to 843</td><td class='bad'>208 to 245</td><td>7.8 to 11.9</td><td>12.0</td><td class='bad'>1.3 to 2.2 / 1.7 to 3.1 / 0.13 to 0.70</td><td>1.0 / 0.75 to 1.0 / 0.27 to 1.0</td><td class='bad'>3.4 to 52</td><td>1.5 to 8.5</td><td>49 deg</td><td>fails</td></tr>
+<tr><td>the side and tail nodes slid in down the 12 mm cone (146 at z -6 to 139 at z -45), hung from the roof instead of their fans</td><td>239 x 239 (277 across the side nodes when they are low)</td><td>786 to 791</td><td class='bad'>188 to 193</td><td class='bad'>10.4 to 12.0</td><td>12.1</td><td class='bad'>0.78 to 1.07 / 0.89 to 1.29 / 0.40</td><td>0.99 / 1.0 / 0.7</td><td class='bad'>5 to 30</td><td>7.3 to 8.7</td><td>65 deg</td><td>fails</td></tr></table>
+<p>Why it was that wide, and why it stays nearly so: the props are near the top, but a flat floor at any tilt has to meet the cage 12 mm before a prop. Under each prop's tip the cage has one point, its belly node, so the hull's face from the ring's
+corner edge (16 out from the tip, 20 above its swept band) down to that node may lean in 10.6 deg and no more: at z -50 that is +-119.1, and the two posts up from the node pass the disc at 12.0 there too. It stood at +-122, 2.9 from both limits; it is now at +-119.5.
+The side and tail nodes cannot follow: their fans run along the flats past the discs' flanks at exactly 12.0. The bottom can only come in under the props below a second ring of nodes (z -6 to +10, where the rule no longer reaches): that works
+(a 216 x 128 base, every case within its target) but is four more nodes and 19 to 26 g, a tip-over angle of 49 deg instead of 65 (the slope that tips it over an edge of its base, the CG 55 over the soles), and front posts too short for the light strips. Not taken: the cage may not get heavier.</p>"""
 
 
 def stress_html():
@@ -829,7 +852,7 @@ def appendix(S, rec, chk, mass, cg, core):
     h = ["<style>.v5 table{border-collapse:collapse;font-size:12px;margin:8px 0}.v5 td,.v5 th{border:1px solid #8884;padding:2px 6px;text-align:right}.v5 td:first-child,.v5 th:first-child{text-align:left}.v5 .bad{color:#c0392b;font-weight:600}</style>",
          "<div class='v5'><h2>Scout v5: the cage's structural layout (concept, 1 Dec)</h2>",
          f"<p>Nothing is generated. 3.0 carbon rods in drawn PCTG socket nodes; every rod at least {KEEP:.0f} mm from the swept discs. The full cage (Spark 1 Dec): the ring and the flat roof's truss at z {ZR} (the lowest a rod may cross a disc), "
-         f"the side and tail nodes at z {ZF} on forks to sockets in the chassis' walls, the nose node NB at z {NB_Z} on two forks from the keel, under the camera's view; four belly nodes at (+-{QK:.0f}, +-{QK:.0f}, {ZB:.0f}) the drone lands on, a belt between them, "
+         f"the side and tail nodes at z {ZF} on forks to sockets in the chassis' walls, the nose node NB at z {NB_Z} on two forks from the keel, under the camera's view; four belly nodes at (+-{QK:g}, +-{QK:g}, {ZB:.0f}) the drone lands on, a belt between them, "
          f"two posts from each up to the ring, six belly spokes to the keel. The body: {mass:.0f} g all up (E), CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}).</p>" + STUDY + stress_html(),
          f"<p>Loads: the frame model (tools/scout_cage_loads.py): the core ({core[0]:.0f} g, rigid, at its CG) inside the cage of beams with rigid joints; a 35 g stop in 14 directions onto the hull face the CG leaves through, a 35 g corner hit on every hull node alone, a 6 g flat landing on the belly nodes, 6 g on each side face and "
          f"6 g rough landings tipped 20 deg. First elastic mode {rec['modes_hz'][0]:.0f} Hz; {rec['pin_jointed']['hinges']} hinge(s) the sockets hold (pin-jointed count).</p>",
@@ -879,7 +902,7 @@ if __name__ == "__main__":
     S = sockets(rec["node_loads"])                                                # the sockets at their loads; the masses barely move: one pass
     M = write(S); rows = entries(M, S, rec)
     mass, cg = mass_cg(rows, M)
-    chk = checks(S, M)
+    chk = checks(S, M, cg)
     print(f"Scout v5 concept: props {PROP_D} on hubs +-{HUB}, pad top z {PAD_T}, prop plane z {Z_PROP:.1f}, ring and roof z {ZR}, flats {FLAT:.0f}; cage {len(NODE_PARTS)} drawn nodes + {len(PRINTED)} printed sockets, {len(RODS)} rods")
     for k, (v, why) in chk.items():
         print(f"  {k:22} {v}  ({why})")

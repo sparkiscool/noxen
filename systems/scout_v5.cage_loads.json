@@ -15,9 +15,9 @@
    0.2,
    -4.3
   ],
-  "total_g": 863.9,
+  "total_g": 863.6,
   "cg": [
-   -2.0,
+   -2.1,
    0.1,
    -1.3
   ],
@@ -35,7 +35,7 @@
  "modes_hz": [
   102.6,
   164.8,
-  170.3
+  170.4
  ],
  "pin_jointed": {
   "rods": 62,
@@ -45,58 +45,58 @@
  "node_loads": {
   "R0": {
    "R0-P1": {
-    "axial": 203.3,
-    "side": 1.1,
-    "N": -203.3,
+    "axial": 201.3,
+    "side": 1.0,
+    "N": -201.3,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     -0.0187,
-     -0.0187,
-     0.9996
+     -0.0032,
+     -0.0032,
+     1.0
     ],
     "moment_case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)"
    },
    "RF-R0": {
-    "axial": 167.4,
+    "axial": 166.7,
     "side": 1.8,
-    "N": -167.4,
+    "N": -166.7,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
     "moment": 88.0,
     "moment_axis": [
      0.9737,
-     -0.2262,
+     -0.2264,
      0.026
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "NB-R0": {
-    "axial": 57.1,
+    "axial": 56.8,
     "side": 0.6,
-    "N": 57.1,
+    "N": 56.8,
     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
     "tag": "F",
     "moment": 50.0,
     "moment_axis": [
-     -0.7752,
-     0.3946,
-     -0.4933
+     -0.7803,
+     0.3912,
+     -0.4879
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS0-R0": {
-    "axial": 174.7,
+    "axial": 173.8,
     "side": 0.7,
-    "N": -174.7,
+    "N": -173.8,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
     "moment": 46.0,
     "moment_axis": [
-     -0.1414,
-     -0.9899,
-     0.0022
+     -0.1411,
+     -0.99,
+     0.0043
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
@@ -106,445 +106,445 @@
     "N": -37.2,
     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
     "tag": "F",
-    "moment": 69.0,
+    "moment": 68.0,
     "moment_axis": [
-     -0.6123,
-     0.7187,
-     0.3295
+     -0.6069,
+     0.7254,
+     0.3247
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "P1": {
    "R0-P1": {
-    "axial": 203.3,
-    "side": 1.1,
-    "N": -203.3,
+    "axial": 201.3,
+    "side": 1.0,
+    "N": -201.3,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 38.0,
     "moment_axis": [
-     -0.0808,
-     -0.0808,
-     0.9934
+     -0.0686,
+     -0.0686,
+     0.9953
     ],
     "moment_case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)"
    },
    "RS0-P1": {
-    "axial": 302.6,
+    "axial": 300.9,
     "side": 1.6,
-    "N": -302.6,
+    "N": -300.9,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 80.0,
     "moment_axis": [
      0.2266,
      -0.974,
-     -0.0
+     0.0025
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S0-P1": {
-    "axial": 113.7,
+    "axial": 112.8,
     "side": 0.5,
-    "N": -113.7,
+    "N": -112.8,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
-    "moment": 38.0,
+    "moment": 39.0,
     "moment_axis": [
-     -0.1689,
-     0.9119,
-     0.3741
+     -0.1681,
+     0.9128,
+     0.3723
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K0-P1": {
-    "axial": 60.0,
+    "axial": 60.9,
     "side": 0.8,
-    "N": -60.0,
+    "N": -60.9,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 52.0,
     "moment_axis": [
-     -0.6248,
-     0.6995,
-     -0.3469
+     -0.6306,
+     0.6942,
+     -0.3471
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "P2": {
    "P2-P3": {
-    "axial": 220.3,
+    "axial": 219.0,
     "side": 1.0,
-    "N": -220.3,
+    "N": -219.0,
     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
     "tag": "F",
-    "moment": 38.0,
+    "moment": 37.0,
     "moment_axis": [
-     -0.0821,
-     0.0821,
-     -0.9932
+     -0.0669,
+     0.0669,
+     -0.9955
     ],
     "moment_case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)"
    },
    "RS0-P2": {
-    "axial": 280.3,
+    "axial": 278.6,
     "side": 1.6,
-    "N": -280.3,
+    "N": -278.6,
     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
     "tag": "F",
     "moment": 80.0,
     "moment_axis": [
      0.2264,
      0.9734,
-     0.0365
+     0.034
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S0-P2": {
-    "axial": 113.5,
-    "side": 0.5,
-    "N": 113.5,
+    "axial": 112.4,
+    "side": 0.4,
+    "N": 112.4,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 37.0,
     "moment_axis": [
-     -0.1739,
-     -0.9049,
-     -0.3886
+     -0.1732,
+     -0.9068,
+     -0.3844
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K1-P2": {
-    "axial": 54.3,
-    "side": 0.8,
-    "N": -54.3,
+    "axial": 54.0,
+    "side": 0.7,
+    "N": -54.0,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 51.0,
     "moment_axis": [
-     -0.6493,
-     -0.6787,
-     0.3433
+     -0.6567,
+     -0.6725,
+     0.3412
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "P3": {
    "P2-P3": {
-    "axial": 220.3,
+    "axial": 219.0,
     "side": 1.0,
-    "N": -220.3,
+    "N": -219.0,
     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     -0.0251,
-     0.0251,
-     -0.9994
+     -0.0095,
+     0.0095,
+     -0.9999
     ],
     "moment_case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)"
    },
    "RB-P3": {
-    "axial": 179.4,
+    "axial": 179.2,
     "side": 1.7,
-    "N": -179.4,
+    "N": -179.2,
     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
     "tag": "F",
     "moment": 84.0,
     "moment_axis": [
      0.9741,
      0.2257,
-     0.0107
+     0.0095
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "TB-P3": {
     "axial": 130.6,
     "side": 0.6,
-    "N": 130.6,
-    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+    "N": -130.6,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 46.0,
     "moment_axis": [
-     -0.8392,
-     -0.2239,
-     0.4957
+     -0.8433,
+     -0.2211,
+     0.4899
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS0-P3": {
-    "axial": 162.4,
+    "axial": 161.0,
     "side": 0.7,
-    "N": 162.4,
+    "N": 161.0,
     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
     "tag": "F",
     "moment": 43.0,
     "moment_axis": [
-     -0.1424,
-     0.9898,
+     -0.1417,
+     0.9899,
      0.0023
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K1-P3": {
-    "axial": 62.2,
+    "axial": 61.5,
     "side": 1.0,
-    "N": -62.2,
+    "N": -61.5,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
-    "moment": 69.0,
+    "moment": 68.0,
     "moment_axis": [
-     -0.6042,
-     -0.7264,
-     -0.3276
+     -0.5994,
+     -0.7324,
+     -0.3231
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "P4": {
    "P4-P5": {
-    "axial": 220.5,
+    "axial": 219.1,
     "side": 1.0,
-    "N": -220.5,
+    "N": -219.1,
     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     0.0251,
-     0.0251,
-     0.9994
+     0.0095,
+     0.0095,
+     0.9999
     ],
     "moment_case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)"
    },
    "RB-P4": {
-    "axial": 179.5,
+    "axial": 179.3,
     "side": 1.7,
-    "N": -179.5,
+    "N": -179.3,
     "case": "corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)",
     "tag": "F",
     "moment": 84.0,
     "moment_axis": [
      -0.9741,
      0.2257,
-     -0.0107
+     -0.0095
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "TB-P4": {
     "axial": 130.7,
     "side": 0.6,
-    "N": 130.7,
-    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+    "N": -130.7,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 46.0,
     "moment_axis": [
-     0.8392,
-     -0.2239,
-     -0.4957
+     0.8433,
+     -0.2211,
+     -0.4899
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS1-P4": {
-    "axial": 162.6,
+    "axial": 161.2,
     "side": 0.7,
-    "N": 162.6,
+    "N": 161.2,
     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
     "tag": "F",
     "moment": 43.0,
     "moment_axis": [
-     0.1424,
-     0.9898,
+     0.1417,
+     0.9899,
      -0.0023
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K2-P4": {
-    "axial": 62.2,
+    "axial": 61.6,
     "side": 1.0,
-    "N": -62.2,
+    "N": -61.6,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
-    "moment": 69.0,
+    "moment": 68.0,
     "moment_axis": [
-     0.6032,
-     -0.7271,
-     0.3278
+     0.6,
+     -0.7317,
+     0.3234
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "P5": {
    "P4-P5": {
-    "axial": 220.5,
+    "axial": 219.1,
     "side": 1.0,
-    "N": -220.5,
+    "N": -219.1,
     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
     "tag": "F",
-    "moment": 38.0,
+    "moment": 37.0,
     "moment_axis": [
-     0.0821,
-     0.0821,
-     0.9932
+     0.0669,
+     0.0669,
+     0.9955
     ],
     "moment_case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)"
    },
    "RS1-P5": {
-    "axial": 280.5,
+    "axial": 278.8,
     "side": 1.6,
-    "N": -280.5,
+    "N": -278.8,
     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
     "tag": "F",
     "moment": 80.0,
     "moment_axis": [
      -0.2264,
      0.9734,
-     -0.0365
+     -0.034
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S1-P5": {
-    "axial": 113.5,
-    "side": 0.5,
-    "N": 113.5,
+    "axial": 112.4,
+    "side": 0.4,
+    "N": 112.4,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 37.0,
     "moment_axis": [
-     0.1739,
-     -0.9049,
-     0.3886
+     0.1732,
+     -0.9068,
+     0.3844
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K2-P5": {
-    "axial": 54.3,
-    "side": 0.8,
-    "N": -54.3,
+    "axial": 54.0,
+    "side": 0.7,
+    "N": -54.0,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 51.0,
     "moment_axis": [
-     0.6497,
-     -0.6791,
-     -0.3415
+     0.6567,
+     -0.6725,
+     -0.3412
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "P6": {
    "P6-R7": {
-    "axial": 203.5,
-    "side": 1.1,
-    "N": -203.5,
+    "axial": 201.5,
+    "side": 1.0,
+    "N": -201.5,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 38.0,
     "moment_axis": [
-     0.0808,
-     -0.0808,
-     -0.9934
+     0.0686,
+     -0.0686,
+     -0.9953
     ],
     "moment_case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)"
    },
    "RS1-P6": {
-    "axial": 302.7,
+    "axial": 301.0,
     "side": 1.6,
-    "N": -302.7,
+    "N": -301.0,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 80.0,
     "moment_axis": [
      -0.2266,
      -0.974,
-     0.0
+     -0.0013
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S1-P6": {
-    "axial": 113.5,
+    "axial": 112.6,
     "side": 0.5,
-    "N": -113.5,
+    "N": -112.6,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
-    "moment": 38.0,
+    "moment": 39.0,
     "moment_axis": [
-     0.1689,
-     0.9119,
-     -0.3741
+     0.1681,
+     0.9128,
+     -0.3723
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K3-P6": {
-    "axial": 60.0,
+    "axial": 60.9,
     "side": 0.8,
-    "N": -60.0,
+    "N": -60.9,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 52.0,
     "moment_axis": [
-     0.6252,
-     0.7,
-     0.3452
+     0.6306,
+     0.6942,
+     0.3471
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "R7": {
    "P6-R7": {
-    "axial": 203.5,
-    "side": 1.1,
-    "N": -203.5,
+    "axial": 201.5,
+    "side": 1.0,
+    "N": -201.5,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     0.0187,
-     -0.0187,
-     -0.9996
+     0.0032,
+     -0.0032,
+     -1.0
     ],
     "moment_case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)"
    },
    "RF-R7": {
-    "axial": 167.5,
+    "axial": 166.9,
     "side": 1.8,
-    "N": -167.5,
+    "N": -166.9,
     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
     "tag": "F",
     "moment": 88.0,
     "moment_axis": [
      -0.9737,
-     -0.2262,
+     -0.2264,
      -0.026
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "NB-R7": {
-    "axial": 57.0,
+    "axial": 56.7,
     "side": 0.6,
-    "N": 57.0,
+    "N": 56.7,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
     "moment": 50.0,
     "moment_axis": [
-     0.7752,
-     0.3946,
-     0.4933
+     0.7803,
+     0.3912,
+     0.4879
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS1-R7": {
-    "axial": 174.6,
+    "axial": 173.7,
     "side": 0.7,
-    "N": -174.6,
+    "N": -173.7,
     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
     "tag": "F",
     "moment": 46.0,
     "moment_axis": [
      0.1414,
      -0.9899,
-     -0.0022
+     -0.0044
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
@@ -554,20 +554,20 @@
     "N": -37.1,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
-    "moment": 69.0,
+    "moment": 68.0,
     "moment_axis": [
-     0.6123,
-     0.7187,
-     -0.3295
+     0.6069,
+     0.7254,
+     -0.3247
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "RF": {
    "RF-R0": {
-    "axial": 167.4,
+    "axial": 166.7,
     "side": 1.8,
-    "N": -167.4,
+    "N": -166.7,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
     "moment": 106.0,
@@ -579,9 +579,9 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RF-R7": {
-    "axial": 167.5,
+    "axial": 166.9,
     "side": 1.8,
-    "N": -167.5,
+    "N": -166.9,
     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
     "tag": "F",
     "moment": 106.0,
@@ -593,9 +593,9 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RF-RM": {
-    "axial": 25.3,
+    "axial": 25.2,
     "side": 0.6,
-    "N": -25.3,
+    "N": -25.2,
     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
     "tag": "F",
     "moment": 15.0,
@@ -637,9 +637,9 @@
   },
   "RM": {
    "RF-RM": {
-    "axial": 25.3,
+    "axial": 25.2,
     "side": 0.6,
-    "N": -25.3,
+    "N": -25.2,
     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
     "tag": "F",
     "moment": 59.0,
@@ -651,9 +651,9 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RM-RB": {
-    "axial": 27.5,
+    "axial": 27.4,
     "side": 0.6,
-    "N": -27.5,
+    "N": -27.4,
     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
     "tag": "F",
     "moment": 59.0,
@@ -665,9 +665,9 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RM-RS0": {
-    "axial": 30.5,
+    "axial": 30.3,
     "side": 0.8,
-    "N": -30.5,
+    "N": -30.3,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 72.0,
@@ -679,9 +679,9 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RM-RS1": {
-    "axial": 30.5,
+    "axial": 30.3,
     "side": 0.8,
-    "N": -30.5,
+    "N": -30.3,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 72.0,
@@ -695,9 +695,9 @@
   },
   "RB": {
    "RM-RB": {
-    "axial": 27.5,
+    "axial": 27.4,
     "side": 0.6,
-    "N": -27.5,
+    "N": -27.4,
     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
     "tag": "F",
     "moment": 14.0,
@@ -709,30 +709,30 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RB-P3": {
-    "axial": 179.4,
+    "axial": 179.2,
     "side": 1.7,
-    "N": -179.4,
+    "N": -179.2,
     "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
     "tag": "F",
     "moment": 107.0,
     "moment_axis": [
-     0.9739,
-     0.2265,
-     0.013
+     0.9741,
+     0.2256,
+     0.0131
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RB-P4": {
-    "axial": 179.5,
+    "axial": 179.3,
     "side": 1.7,
-    "N": -179.5,
+    "N": -179.3,
     "case": "corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)",
     "tag": "F",
     "moment": 107.0,
     "moment_axis": [
-     -0.9739,
-     0.2265,
-     -0.013
+     -0.9741,
+     0.2256,
+     -0.0131
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
@@ -767,9 +767,9 @@
   },
   "RS0": {
    "RM-RS0": {
-    "axial": 30.5,
+    "axial": 30.3,
     "side": 0.8,
-    "N": -30.5,
+    "N": -30.3,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 30.0,
@@ -781,30 +781,30 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS0-P1": {
-    "axial": 302.6,
+    "axial": 300.9,
     "side": 1.6,
-    "N": -302.6,
+    "N": -300.9,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 95.0,
     "moment_axis": [
      0.2259,
      -0.9741,
-     -0.0011
+     -0.0
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS0-P2": {
-    "axial": 280.3,
+    "axial": 278.6,
     "side": 1.6,
-    "N": -280.3,
+    "N": -278.6,
     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
     "tag": "F",
     "moment": 98.0,
     "moment_axis": [
-     0.2262,
+     0.2264,
      0.9739,
-     0.0173
+     0.0163
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
@@ -837,9 +837,9 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS0-R0": {
-    "axial": 174.7,
+    "axial": 173.8,
     "side": 0.7,
-    "N": -174.7,
+    "N": -173.8,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
     "moment": 67.0,
@@ -851,25 +851,25 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS0-P3": {
-    "axial": 162.4,
+    "axial": 161.0,
     "side": 0.7,
-    "N": 162.4,
+    "N": 161.0,
     "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
     "tag": "F",
     "moment": 66.0,
     "moment_axis": [
      -0.1427,
      0.9898,
-     0.0
+     -0.0
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "RS1": {
    "RM-RS1": {
-    "axial": 30.5,
+    "axial": 30.3,
     "side": 0.8,
-    "N": -30.5,
+    "N": -30.3,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 30.0,
@@ -881,30 +881,30 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS1-P5": {
-    "axial": 280.5,
+    "axial": 278.8,
     "side": 1.6,
-    "N": -280.5,
+    "N": -278.8,
     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
     "tag": "F",
     "moment": 98.0,
     "moment_axis": [
-     -0.2262,
+     -0.2264,
      0.9739,
-     -0.0173
+     -0.0163
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS1-P6": {
-    "axial": 302.7,
+    "axial": 301.0,
     "side": 1.6,
-    "N": -302.7,
+    "N": -301.0,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 95.0,
     "moment_axis": [
      -0.2259,
      -0.9741,
-     0.0011
+     0.0
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
@@ -937,9 +937,9 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS1-R7": {
-    "axial": 174.6,
+    "axial": 173.7,
     "side": 0.7,
-    "N": -174.6,
+    "N": -173.7,
     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
     "tag": "F",
     "moment": 67.0,
@@ -951,102 +951,102 @@
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "RS1-P4": {
-    "axial": 162.6,
+    "axial": 161.2,
     "side": 0.7,
-    "N": 162.6,
+    "N": 161.2,
     "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
     "tag": "F",
     "moment": 66.0,
     "moment_axis": [
      0.1427,
      0.9898,
-     -0.0
+     0.0
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "NB": {
    "NB-R0": {
-    "axial": 57.1,
+    "axial": 56.8,
     "side": 0.6,
-    "N": 57.1,
+    "N": 56.8,
     "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     -0.6069,
-     0.498,
-     -0.6194
+     -0.6208,
+     0.4909,
+     -0.6113
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "NB-R7": {
-    "axial": 57.0,
+    "axial": 56.7,
     "side": 0.6,
-    "N": 57.0,
+    "N": 56.7,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     0.6079,
-     0.4956,
-     0.6203
+     0.6208,
+     0.4909,
+     0.6113
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BN0-NB": {
-    "axial": 137.0,
-    "side": 0.4,
-    "N": -137.0,
+    "axial": 136.5,
+    "side": 0.3,
+    "N": -136.5,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
-    "moment": 18.0,
+    "moment": 17.0,
     "moment_axis": [
-     -0.1662,
+     -0.1663,
      -0.9861,
      0.0
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BN1-NB": {
-    "axial": 136.5,
-    "side": 0.4,
-    "N": -136.5,
+    "axial": 136.0,
+    "side": 0.3,
+    "N": -136.0,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
-    "moment": 18.0,
+    "moment": 17.0,
     "moment_axis": [
-     0.1662,
-     -0.9861,
+     0.1672,
+     -0.9859,
      0.0
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "NB-K3": {
-    "axial": 122.5,
+    "axial": 120.5,
     "side": 0.1,
-    "N": -122.5,
+    "N": -120.5,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 7.0,
     "moment_axis": [
-     0.2837,
-     -0.1277,
-     0.9504
+     0.2573,
+     -0.1287,
+     0.9577
     ],
     "moment_case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)"
    },
    "NB-K0": {
-    "axial": 122.5,
+    "axial": 120.5,
     "side": 0.1,
-    "N": -122.5,
+    "N": -120.5,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 7.0,
     "moment_axis": [
-     -0.2706,
-     -0.1282,
-     -0.9541
+     -0.2573,
+     -0.1287,
+     -0.9577
     ],
     "moment_case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)"
    }
@@ -1055,428 +1055,428 @@
    "TB-P3": {
     "axial": 130.6,
     "side": 0.6,
-    "N": 130.6,
-    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+    "N": -130.6,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 27.0,
     "moment_axis": [
-     -0.4269,
-     -0.3717,
-     0.8244
+     -0.4487,
+     -0.3664,
+     0.8151
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "TB-P4": {
     "axial": 130.7,
     "side": 0.6,
-    "N": 130.7,
-    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+    "N": -130.7,
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 27.0,
     "moment_axis": [
-     0.4299,
-     -0.3711,
-     -0.8231
+     0.4487,
+     -0.3664,
+     -0.8151
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BT0-TB": {
-    "axial": 142.1,
-    "side": 1.1,
-    "N": -142.1,
-    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
-    "tag": "F",
-    "moment": 28.0,
-    "moment_axis": [
-     0.3486,
-     -0.9368,
-     0.029
-    ],
-    "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
-   },
-   "BT1-TB": {
-    "axial": 141.6,
-    "side": 1.1,
-    "N": -141.6,
+    "axial": 140.7,
+    "side": 1.0,
+    "N": -140.7,
     "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
     "tag": "F",
     "moment": 27.0,
     "moment_axis": [
-     -0.3466,
-     -0.9376,
-     -0.0292
+     0.3482,
+     -0.9371,
+     0.0259
+    ],
+    "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
+   },
+   "BT1-TB": {
+    "axial": 140.2,
+    "side": 1.0,
+    "N": -140.2,
+    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
+    "tag": "F",
+    "moment": 27.0,
+    "moment_axis": [
+     -0.3461,
+     -0.9378,
+     -0.0261
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    },
    "TB-K1": {
-    "axial": 141.4,
+    "axial": 139.2,
     "side": 0.2,
-    "N": -141.4,
+    "N": -139.2,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 23.0,
     "moment_axis": [
-     0.846,
-     -0.3682,
-     -0.3857
+     0.8556,
+     -0.3812,
+     -0.3502
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "TB-K2": {
-    "axial": 141.3,
+    "axial": 139.0,
     "side": 0.2,
-    "N": -141.3,
+    "N": -139.0,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 23.0,
     "moment_axis": [
-     -0.846,
-     -0.3682,
-     0.3857
+     -0.8556,
+     -0.3812,
+     0.3502
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "S0": {
    "S0-P1": {
-    "axial": 113.7,
+    "axial": 112.8,
     "side": 0.5,
-    "N": -113.7,
+    "N": -112.8,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
-    "moment": 31.0,
+    "moment": 30.0,
     "moment_axis": [
-     0.3637,
-     -0.4554,
-     -0.8126
+     0.3636,
+     -0.4661,
+     -0.8066
     ],
     "moment_case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)"
    },
    "S0-P2": {
-    "axial": 113.5,
-    "side": 0.5,
-    "N": 113.5,
+    "axial": 112.4,
+    "side": 0.4,
+    "N": 112.4,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
-    "moment": 27.0,
+    "moment": 26.0,
     "moment_axis": [
-     0.3743,
-     0.4042,
-     0.8346
+     0.3746,
+     0.4162,
+     0.8286
     ],
     "moment_case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)"
    },
    "SA0-S0": {
-    "axial": 174.5,
+    "axial": 173.4,
     "side": 0.2,
-    "N": -174.5,
+    "N": -173.4,
     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
     "tag": "F",
     "moment": 11.0,
     "moment_axis": [
-     -0.766,
-     -0.0631,
-     -0.6398
+     -0.7583,
+     -0.064,
+     -0.6487
     ],
     "moment_case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)"
    },
    "SB0-S0": {
-    "axial": 113.4,
+    "axial": 113.1,
     "side": 0.3,
-    "N": -113.4,
+    "N": -113.1,
     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
     "tag": "F",
-    "moment": 16.0,
+    "moment": 15.0,
     "moment_axis": [
-     0.9358,
-     -0.3525,
-     0.0064
+     -0.936,
+     0.351,
+     -0.0275
     ],
-    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
+    "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    },
    "S0-K0": {
-    "axial": 118.8,
+    "axial": 115.3,
     "side": 0.1,
-    "N": 118.8,
+    "N": 115.3,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 13.0,
     "moment_axis": [
-     -0.3644,
-     -0.8503,
-     -0.3796
+     -0.3812,
+     -0.8615,
+     -0.3354
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S0-K1": {
-    "axial": 134.3,
+    "axial": 132.1,
     "side": 0.2,
-    "N": -134.3,
+    "N": -132.1,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 16.0,
     "moment_axis": [
-     -0.3104,
-     0.9373,
-     0.1583
+     -0.3196,
+     0.9403,
+     0.1168
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "S1": {
    "S1-P6": {
-    "axial": 113.5,
+    "axial": 112.6,
     "side": 0.5,
-    "N": -113.5,
+    "N": -112.6,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
-    "moment": 31.0,
+    "moment": 30.0,
     "moment_axis": [
-     -0.3637,
-     -0.4554,
-     0.8126
+     -0.3636,
+     -0.4661,
+     0.8066
     ],
     "moment_case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)"
    },
    "S1-P5": {
-    "axial": 113.5,
-    "side": 0.5,
-    "N": 113.5,
+    "axial": 112.4,
+    "side": 0.4,
+    "N": 112.4,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
-    "moment": 27.0,
+    "moment": 26.0,
     "moment_axis": [
-     -0.3743,
-     0.4042,
-     -0.8346
+     -0.374,
+     0.4193,
+     -0.8273
     ],
     "moment_case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)"
    },
    "SA1-S1": {
-    "axial": 174.5,
+    "axial": 173.4,
     "side": 0.2,
-    "N": -174.5,
+    "N": -173.4,
     "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
     "tag": "F",
     "moment": 11.0,
     "moment_axis": [
-     0.766,
-     -0.0631,
-     0.6398
+     0.7583,
+     -0.064,
+     0.6487
     ],
     "moment_case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)"
    },
    "SB1-S1": {
-    "axial": 113.4,
+    "axial": 113.1,
     "side": 0.3,
-    "N": -113.4,
+    "N": -113.1,
     "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
     "tag": "F",
-    "moment": 16.0,
+    "moment": 15.0,
     "moment_axis": [
-     -0.9358,
-     -0.3525,
-     -0.0064
+     -0.9352,
+     -0.354,
+     -0.0067
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S1-K2": {
-    "axial": 134.2,
+    "axial": 131.9,
     "side": 0.2,
-    "N": -134.2,
+    "N": -131.9,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 16.0,
     "moment_axis": [
-     0.3107,
-     0.9382,
-     -0.1523
+     0.3198,
+     0.941,
+     -0.1107
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S1-K3": {
-    "axial": 118.9,
+    "axial": 115.3,
     "side": 0.1,
-    "N": 118.9,
+    "N": 115.3,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 13.0,
     "moment_axis": [
-     0.3655,
-     -0.8528,
-     0.3731
+     0.3756,
+     -0.8662,
+     0.3296
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "BN0": {
    "BN0-NB": {
-    "axial": 137.0,
-    "side": 0.4,
-    "N": -137.0,
+    "axial": 136.5,
+    "side": 0.3,
+    "N": -136.5,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
-    "moment": 29.0,
+    "moment": 28.0,
     "moment_axis": [
-     -0.1689,
-     -0.9855,
-     -0.0138
+     -0.1684,
+     -0.9856,
+     -0.0143
     ],
     "moment_case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)"
    }
   },
   "BN1": {
    "BN1-NB": {
-    "axial": 136.5,
-    "side": 0.4,
-    "N": -136.5,
+    "axial": 136.0,
+    "side": 0.3,
+    "N": -136.0,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
-    "moment": 29.0,
+    "moment": 28.0,
     "moment_axis": [
-     0.1689,
-     -0.9855,
-     0.0138
+     0.1684,
+     -0.9856,
+     0.0143
     ],
     "moment_case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)"
    }
   },
   "BT0": {
    "BT0-TB": {
-    "axial": 142.1,
-    "side": 1.1,
-    "N": -142.1,
+    "axial": 140.7,
+    "side": 1.0,
+    "N": -140.7,
     "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
     "tag": "F",
-    "moment": 64.0,
+    "moment": 61.0,
     "moment_axis": [
-     -0.3454,
-     0.9377,
-     -0.0391
+     0.3452,
+     -0.9378,
+     0.0374
     ],
-    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
+    "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    }
   },
   "BT1": {
    "BT1-TB": {
-    "axial": 141.6,
-    "side": 1.1,
-    "N": -141.6,
+    "axial": 140.2,
+    "side": 1.0,
+    "N": -140.2,
     "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
     "tag": "F",
-    "moment": 64.0,
+    "moment": 61.0,
     "moment_axis": [
-     0.3459,
-     0.9375,
-     0.0391
+     -0.3457,
+     -0.9376,
+     -0.0375
     ],
-    "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
+    "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    }
   },
   "SA0": {
    "SA0-S0": {
-    "axial": 174.5,
+    "axial": 173.4,
     "side": 0.2,
-    "N": -174.5,
+    "N": -173.4,
     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
     "tag": "F",
-    "moment": 23.0,
+    "moment": 22.0,
     "moment_axis": [
      -0.9998,
-     -0.0174,
-     -0.0087
+     -0.0181,
+     -0.009
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    }
   },
   "SB0": {
    "SB0-S0": {
-    "axial": 113.4,
+    "axial": 113.1,
     "side": 0.3,
-    "N": -113.4,
+    "N": -113.1,
     "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
     "tag": "F",
-    "moment": 27.0,
+    "moment": 26.0,
     "moment_axis": [
-     -0.9354,
-     0.3526,
-     -0.026
+     -0.9361,
+     0.3506,
+     -0.027
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    }
   },
   "SA1": {
    "SA1-S1": {
-    "axial": 174.5,
+    "axial": 173.4,
     "side": 0.2,
-    "N": -174.5,
+    "N": -173.4,
     "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
     "tag": "F",
-    "moment": 23.0,
+    "moment": 22.0,
     "moment_axis": [
-     0.9998,
-     -0.0175,
-     0.0088
+     0.9999,
+     -0.0137,
+     0.0091
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    }
   },
   "SB1": {
    "SB1-S1": {
-    "axial": 113.4,
+    "axial": 113.1,
     "side": 0.3,
-    "N": -113.4,
+    "N": -113.1,
     "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
     "tag": "F",
-    "moment": 27.0,
+    "moment": 26.0,
     "moment_axis": [
-     0.9352,
-     0.3531,
-     0.0263
+     0.936,
+     0.351,
+     0.0273
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1"
    }
   },
   "K0": {
    "S0-K0": {
-    "axial": 118.8,
+    "axial": 115.3,
     "side": 0.1,
-    "N": 118.8,
+    "N": 115.3,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 8.0,
     "moment_axis": [
-     0.2577,
-     -0.2705,
-     0.9276
+     0.2714,
+     -0.2456,
+     0.9306
     ],
     "moment_case": "crash 35 g dir (+0.00 +1.00 +0.00) on P1-P2-S0"
    },
    "NB-K0": {
-    "axial": 122.5,
+    "axial": 120.5,
     "side": 0.1,
-    "N": -122.5,
+    "N": -120.5,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 7.0,
     "moment_axis": [
-     -0.6839,
-     -0.2146,
-     -0.6973
+     -0.6746,
+     -0.2294,
+     -0.7016
     ],
     "moment_case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)"
    },
    "K0-P1": {
-    "axial": 60.0,
+    "axial": 60.9,
     "side": 0.8,
-    "N": -60.0,
+    "N": -60.9,
     "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
     "tag": "F",
     "moment": 27.0,
     "moment_axis": [
-     -0.6317,
-     0.6941,
-     -0.3452
+     -0.6395,
+     0.6876,
+     -0.3438
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
@@ -1488,225 +1488,225 @@
     "tag": "F",
     "moment": 37.0,
     "moment_axis": [
-     -0.6001,
-     0.7305,
-     0.3259
+     -0.5942,
+     0.7366,
+     0.3231
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BQ0-K0": {
-    "axial": 209.4,
+    "axial": 206.3,
     "side": 0.3,
-    "N": 209.4,
+    "N": 206.3,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 24.0,
     "moment_axis": [
-     0.7273,
-     -0.6862,
-     0.0164
+     0.7274,
+     -0.686,
+     0.0165
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BL0-K0": {
-    "axial": 143.7,
+    "axial": 142.3,
     "side": 0.4,
-    "N": 143.7,
+    "N": 142.3,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
-    "moment": 26.0,
+    "moment": 25.0,
     "moment_axis": [
      0.7029,
-     -0.7107,
-     0.0273
+     -0.7108,
+     0.0275
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "K1": {
    "S0-K1": {
-    "axial": 134.3,
+    "axial": 132.1,
     "side": 0.2,
-    "N": -134.3,
+    "N": -132.1,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 11.0,
     "moment_axis": [
-     -0.31,
-     0.9388,
-     0.1506
+     -0.3174,
+     0.9433,
+     0.097
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "TB-K1": {
-    "axial": 141.4,
+    "axial": 139.2,
     "side": 0.2,
-    "N": -141.4,
+    "N": -139.2,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 10.0,
     "moment_axis": [
-     0.9195,
-     -0.3256,
-     -0.2203
+     0.9253,
+     -0.3373,
+     -0.1735
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K1-P2": {
-    "axial": 54.3,
-    "side": 0.8,
-    "N": -54.3,
+    "axial": 54.0,
+    "side": 0.7,
+    "N": -54.0,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 24.0,
     "moment_axis": [
-     -0.7303,
-     -0.599,
-     0.3282
+     -0.7377,
+     -0.5927,
+     0.3233
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K1-P3": {
-    "axial": 62.2,
+    "axial": 61.5,
     "side": 1.0,
-    "N": -62.2,
+    "N": -61.5,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     -0.6366,
-     -0.6953,
-     -0.3337
+     -0.6317,
+     -0.7001,
+     -0.3329
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BQ1-K1": {
-    "axial": 243.4,
+    "axial": 244.5,
     "side": 0.6,
-    "N": -243.4,
-    "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+    "N": -244.5,
+    "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.68 -0.28)",
     "tag": "F",
     "moment": 35.0,
     "moment_axis": [
-     0.7608,
-     0.6378,
-     0.1201
+     0.7619,
+     0.6359,
+     0.1232
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "K2": {
    "TB-K2": {
-    "axial": 141.3,
+    "axial": 139.0,
     "side": 0.2,
-    "N": -141.3,
+    "N": -139.0,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 10.0,
     "moment_axis": [
-     -0.9195,
-     -0.3256,
-     0.2203
+     -0.9253,
+     -0.3373,
+     0.1735
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "S1-K2": {
-    "axial": 134.2,
+    "axial": 131.9,
     "side": 0.2,
-    "N": -134.2,
+    "N": -131.9,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 11.0,
     "moment_axis": [
-     0.31,
-     0.9388,
-     -0.1506
+     0.3174,
+     0.9433,
+     -0.097
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K2-P4": {
-    "axial": 62.2,
+    "axial": 61.6,
     "side": 1.0,
-    "N": -62.2,
+    "N": -61.6,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 32.0,
     "moment_axis": [
-     0.6347,
-     -0.6966,
-     0.3344
+     0.6337,
+     -0.6992,
+     0.3309
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "K2-P5": {
-    "axial": 54.3,
-    "side": 0.8,
-    "N": -54.3,
+    "axial": 54.0,
+    "side": 0.7,
+    "N": -54.0,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 24.0,
     "moment_axis": [
-     0.7303,
-     -0.599,
-     -0.3282
+     0.7387,
+     -0.5935,
+     -0.3196
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BQ2-K2": {
-    "axial": 243.3,
+    "axial": 244.5,
     "side": 0.6,
-    "N": -243.3,
-    "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+    "N": -244.5,
+    "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.28)",
     "tag": "F",
     "moment": 35.0,
     "moment_axis": [
-     -0.7593,
-     0.639,
-     -0.1232
+     -0.7607,
+     0.6373,
+     -0.1234
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "K3": {
    "S1-K3": {
-    "axial": 118.9,
+    "axial": 115.3,
     "side": 0.1,
-    "N": 118.9,
+    "N": 115.3,
     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
     "tag": "F",
     "moment": 8.0,
     "moment_axis": [
-     -0.2577,
-     -0.2705,
-     -0.9276
+     -0.2714,
+     -0.2456,
+     -0.9306
     ],
     "moment_case": "crash 35 g dir (+0.00 -1.00 +0.00) on P6-P5-S1"
    },
    "NB-K3": {
-    "axial": 122.5,
+    "axial": 120.5,
     "side": 0.1,
-    "N": -122.5,
+    "N": -120.5,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 7.0,
     "moment_axis": [
-     0.6839,
-     -0.2146,
-     0.6973
+     0.6746,
+     -0.2294,
+     0.7016
     ],
     "moment_case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)"
    },
    "K3-P6": {
-    "axial": 60.0,
+    "axial": 60.9,
     "side": 0.8,
-    "N": -60.0,
+    "N": -60.9,
     "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
     "tag": "F",
     "moment": 27.0,
     "moment_axis": [
-     0.6333,
-     0.6922,
-     0.3461
+     0.6412,
+     0.6856,
+     0.3447
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
@@ -1716,54 +1716,54 @@
     "N": -37.1,
     "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
     "tag": "F",
-    "moment": 37.0,
+    "moment": 36.0,
     "moment_axis": [
-     0.5984,
-     0.7317,
-     -0.3264
+     0.5959,
+     0.736,
+     -0.3213
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BQ3-K3": {
-    "axial": 208.1,
+    "axial": 205.0,
     "side": 0.3,
-    "N": 208.1,
+    "N": 205.0,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 24.0,
     "moment_axis": [
-     -0.7253,
-     -0.6882,
-     -0.0165
+     -0.7254,
+     -0.6881,
+     -0.0166
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    },
    "BL3-K3": {
-    "axial": 143.3,
+    "axial": 142.0,
     "side": 0.4,
-    "N": 143.3,
+    "N": 142.0,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
     "moment": 25.0,
     "moment_axis": [
-     -0.703,
+     -0.7029,
      -0.7108,
-     -0.0236
+     -0.0275
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "BQ0": {
    "BQ0-K0": {
-    "axial": 209.4,
+    "axial": 206.3,
     "side": 0.3,
-    "N": 209.4,
+    "N": 206.3,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 26.0,
     "moment_axis": [
-     0.7221,
-     -0.6918,
+     0.724,
+     -0.6897,
      0.0038
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
@@ -1771,63 +1771,63 @@
   },
   "BQ1": {
    "BQ1-K1": {
-    "axial": 243.4,
+    "axial": 244.5,
     "side": 0.6,
-    "N": -243.4,
-    "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+    "N": -244.5,
+    "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.68 -0.28)",
     "tag": "F",
     "moment": 43.0,
     "moment_axis": [
      0.7722,
-     0.6299,
-     0.084
+     0.6295,
+     0.0866
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "BQ2": {
    "BQ2-K2": {
-    "axial": 243.3,
+    "axial": 244.5,
     "side": 0.6,
-    "N": -243.3,
-    "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+    "N": -244.5,
+    "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.28)",
     "tag": "F",
     "moment": 43.0,
     "moment_axis": [
      -0.7714,
-     0.6307,
-     -0.0844
+     0.6303,
+     -0.087
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "BQ3": {
    "BQ3-K3": {
-    "axial": 208.1,
+    "axial": 205.0,
     "side": 0.3,
-    "N": 208.1,
+    "N": 205.0,
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
     "tag": "F",
     "moment": 26.0,
     "moment_axis": [
-     -0.7221,
-     -0.6917,
-     -0.0
+     -0.7241,
+     -0.6897,
+     -0.0038
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
    }
   },
   "BL0": {
    "BL0-K0": {
-    "axial": 143.7,
+    "axial": 142.3,
     "side": 0.4,
-    "N": 143.7,
+    "N": 142.3,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
     "moment": 28.0,
     "moment_axis": [
-     0.7034,
-     -0.7107,
+     0.7016,
+     -0.7125,
      0.0108
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
@@ -1835,15 +1835,15 @@
   },
   "BL3": {
    "BL3-K3": {
-    "axial": 143.3,
+    "axial": 142.0,
     "side": 0.4,
-    "N": 143.3,
+    "N": 142.0,
     "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
     "tag": "F",
-    "moment": 28.0,
+    "moment": 27.0,
     "moment_axis": [
-     -0.7016,
-     -0.7125,
+     -0.7034,
+     -0.7107,
      -0.0073
     ],
     "moment_case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3"
@@ -1855,10 +1855,10 @@
    "kind": "rod",
    "L": 66.9,
    "Pcr": 1053.6,
-   "compression": 203.3,
-   "euler": 0.12,
+   "compression": 201.3,
+   "euler": 0.11,
    "tension": 42.6,
-   "side": 1.1,
+   "side": 1.0,
    "moment": 38.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
    "euler_node": 0.19
@@ -1867,11 +1867,11 @@
    "kind": "rod",
    "L": 66.9,
    "Pcr": 1053.6,
-   "compression": 220.3,
+   "compression": 219.0,
    "euler": 0.13,
-   "tension": 49.8,
+   "tension": 50.5,
    "side": 1.0,
-   "moment": 38.0,
+   "moment": 37.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
    "euler_node": 0.21
   },
@@ -1879,11 +1879,11 @@
    "kind": "rod",
    "L": 66.9,
    "Pcr": 1053.6,
-   "compression": 220.5,
+   "compression": 219.1,
    "euler": 0.13,
-   "tension": 49.8,
+   "tension": 50.5,
    "side": 1.0,
-   "moment": 38.0,
+   "moment": 37.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
    "euler_node": 0.21
   },
@@ -1891,10 +1891,10 @@
    "kind": "rod",
    "L": 66.9,
    "Pcr": 1053.6,
-   "compression": 203.5,
+   "compression": 201.5,
    "euler": 0.12,
-   "tension": 42.5,
-   "side": 1.1,
+   "tension": 42.6,
+   "side": 1.0,
    "moment": 38.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
    "euler_node": 0.19
@@ -1903,9 +1903,9 @@
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 167.4,
+   "compression": 166.7,
    "euler": 0.33,
-   "tension": 50.1,
+   "tension": 49.6,
    "side": 1.8,
    "moment": 106.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -1915,21 +1915,21 @@
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 167.5,
+   "compression": 166.9,
    "euler": 0.33,
-   "tension": 50.1,
+   "tension": 49.6,
    "side": 1.8,
    "moment": 106.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
-   "euler_node": 0.44
+   "euler_node": 0.43
   },
   "RF-RM": {
    "kind": "rod",
    "L": 130.0,
    "Pcr": 278.6,
-   "compression": 25.3,
+   "compression": 25.2,
    "euler": 0.07,
-   "tension": 10.3,
+   "tension": 10.2,
    "side": 0.6,
    "moment": 59.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -1939,9 +1939,9 @@
    "kind": "rod",
    "L": 130.0,
    "Pcr": 278.6,
-   "compression": 27.5,
+   "compression": 27.4,
    "euler": 0.08,
-   "tension": 11.7,
+   "tension": 11.6,
    "side": 0.6,
    "moment": 59.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -1951,9 +1951,9 @@
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 179.4,
+   "compression": 179.2,
    "euler": 0.32,
-   "tension": 111.5,
+   "tension": 110.8,
    "side": 1.7,
    "moment": 107.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -1963,9 +1963,9 @@
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 179.5,
+   "compression": 179.3,
    "euler": 0.32,
-   "tension": 111.4,
+   "tension": 110.7,
    "side": 1.7,
    "moment": 107.0,
    "case": "corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)",
@@ -1975,9 +1975,9 @@
    "kind": "rod",
    "L": 130.0,
    "Pcr": 278.6,
-   "compression": 30.5,
+   "compression": 30.3,
    "euler": 0.09,
-   "tension": 23.5,
+   "tension": 23.1,
    "side": 0.8,
    "moment": 72.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
@@ -1987,9 +1987,9 @@
    "kind": "rod",
    "L": 130.0,
    "Pcr": 278.6,
-   "compression": 30.5,
+   "compression": 30.3,
    "euler": 0.09,
-   "tension": 23.5,
+   "tension": 23.1,
    "side": 0.8,
    "moment": 72.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
@@ -1999,49 +1999,49 @@
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 302.6,
+   "compression": 300.9,
    "euler": 0.43,
-   "tension": 91.1,
+   "tension": 91.3,
    "side": 1.6,
    "moment": 95.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
-   "euler_node": 0.79
+   "euler_node": 0.78
   },
   "RS0-P2": {
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 280.3,
+   "compression": 278.6,
    "euler": 0.4,
-   "tension": 70.4,
+   "tension": 70.3,
    "side": 1.6,
    "moment": 98.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
-   "euler_node": 0.73
+   "euler_node": 0.72
   },
   "RS1-P5": {
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 280.5,
+   "compression": 278.8,
    "euler": 0.4,
-   "tension": 70.4,
+   "tension": 70.3,
    "side": 1.6,
    "moment": 98.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
-   "euler_node": 0.73
+   "euler_node": 0.72
   },
   "RS1-P6": {
    "kind": "rod",
    "L": 110.6,
    "Pcr": 385.0,
-   "compression": 302.7,
+   "compression": 301.0,
    "euler": 0.43,
-   "tension": 91.0,
+   "tension": 91.2,
    "side": 1.6,
    "moment": 95.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
-   "euler_node": 0.79
+   "euler_node": 0.78
   },
   "NB-R0": {
    "kind": "rod",
@@ -2049,7 +2049,7 @@
    "Pcr": 246.7,
    "compression": 53.3,
    "euler": 0.17,
-   "tension": 57.1,
+   "tension": 56.8,
    "side": 0.6,
    "moment": 50.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
@@ -2059,9 +2059,9 @@
    "kind": "rod",
    "L": 138.2,
    "Pcr": 246.7,
-   "compression": 53.2,
+   "compression": 53.3,
    "euler": 0.17,
-   "tension": 57.0,
+   "tension": 56.7,
    "side": 0.6,
    "moment": 50.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -2071,46 +2071,46 @@
    "kind": "rod",
    "L": 118.1,
    "Pcr": 337.4,
-   "compression": 130.3,
+   "compression": 130.6,
    "euler": 0.27,
-   "tension": 130.6,
+   "tension": 128.6,
    "side": 0.6,
    "moment": 46.0,
-   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "euler_node": 0.39
   },
   "TB-P4": {
    "kind": "rod",
    "L": 118.1,
    "Pcr": 337.4,
-   "compression": 130.4,
+   "compression": 130.7,
    "euler": 0.27,
-   "tension": 130.7,
+   "tension": 128.6,
    "side": 0.6,
    "moment": 46.0,
-   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "euler_node": 0.39
   },
   "S0-P1": {
    "kind": "rod",
    "L": 118.1,
    "Pcr": 337.4,
-   "compression": 113.7,
+   "compression": 112.8,
    "euler": 0.23,
-   "tension": 97.1,
+   "tension": 94.9,
    "side": 0.5,
-   "moment": 38.0,
+   "moment": 39.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.34
+   "euler_node": 0.33
   },
   "S0-P2": {
    "kind": "rod",
    "L": 118.1,
    "Pcr": 337.4,
-   "compression": 100.6,
+   "compression": 102.6,
    "euler": 0.21,
-   "tension": 113.5,
-   "side": 0.5,
+   "tension": 112.4,
+   "side": 0.4,
    "moment": 37.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "euler_node": 0.3
@@ -2119,22 +2119,22 @@
    "kind": "rod",
    "L": 118.1,
    "Pcr": 337.4,
-   "compression": 113.5,
+   "compression": 112.6,
    "euler": 0.23,
-   "tension": 96.9,
+   "tension": 94.7,
    "side": 0.5,
-   "moment": 38.0,
+   "moment": 39.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.34
+   "euler_node": 0.33
   },
   "S1-P5": {
    "kind": "rod",
    "L": 118.1,
    "Pcr": 337.4,
-   "compression": 100.6,
+   "compression": 102.6,
    "euler": 0.21,
-   "tension": 113.5,
-   "side": 0.5,
+   "tension": 112.4,
+   "side": 0.4,
    "moment": 37.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "euler_node": 0.3
@@ -2143,11 +2143,11 @@
    "kind": "rod",
    "L": 129.0,
    "Pcr": 283.2,
-   "compression": 137.0,
+   "compression": 136.5,
    "euler": 0.35,
-   "tension": 73.2,
-   "side": 0.4,
-   "moment": 29.0,
+   "tension": 74.4,
+   "side": 0.3,
+   "moment": 28.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
    "euler_node": 0.48
   },
@@ -2155,11 +2155,11 @@
    "kind": "rod",
    "L": 129.0,
    "Pcr": 283.2,
-   "compression": 136.5,
+   "compression": 136.0,
    "euler": 0.35,
-   "tension": 72.9,
-   "side": 0.4,
-   "moment": 29.0,
+   "tension": 74.1,
+   "side": 0.3,
+   "moment": 28.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
    "euler_node": 0.48
   },
@@ -2167,11 +2167,11 @@
    "kind": "rod",
    "L": 86.2,
    "Pcr": 633.2,
-   "compression": 142.1,
+   "compression": 140.7,
    "euler": 0.18,
-   "tension": 50.7,
-   "side": 1.1,
-   "moment": 64.0,
+   "tension": 51.1,
+   "side": 1.0,
+   "moment": 61.0,
    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
    "euler_node": 0.22
   },
@@ -2179,11 +2179,11 @@
    "kind": "rod",
    "L": 86.2,
    "Pcr": 633.2,
-   "compression": 141.6,
+   "compression": 140.2,
    "euler": 0.18,
-   "tension": 50.4,
-   "side": 1.1,
-   "moment": 64.0,
+   "tension": 50.8,
+   "side": 1.0,
+   "moment": 61.0,
    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
    "euler_node": 0.22
   },
@@ -2191,23 +2191,23 @@
    "kind": "rod",
    "L": 133.1,
    "Pcr": 265.9,
-   "compression": 174.5,
+   "compression": 173.4,
    "euler": 0.5,
-   "tension": 58.5,
+   "tension": 59.3,
    "side": 0.2,
-   "moment": 23.0,
+   "moment": 22.0,
    "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
-   "euler_node": 0.66
+   "euler_node": 0.65
   },
   "SB0-S0": {
    "kind": "rod",
    "L": 127.8,
    "Pcr": 288.4,
-   "compression": 113.4,
-   "euler": 0.3,
-   "tension": 76.8,
+   "compression": 113.1,
+   "euler": 0.29,
+   "tension": 76.3,
    "side": 0.3,
-   "moment": 27.0,
+   "moment": 26.0,
    "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
    "euler_node": 0.39
   },
@@ -2215,23 +2215,23 @@
    "kind": "rod",
    "L": 133.1,
    "Pcr": 265.9,
-   "compression": 174.5,
+   "compression": 173.4,
    "euler": 0.5,
-   "tension": 58.4,
+   "tension": 59.2,
    "side": 0.2,
-   "moment": 23.0,
+   "moment": 22.0,
    "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
-   "euler_node": 0.66
+   "euler_node": 0.65
   },
   "SB1-S1": {
    "kind": "rod",
    "L": 127.8,
    "Pcr": 288.4,
-   "compression": 113.4,
-   "euler": 0.3,
-   "tension": 76.6,
+   "compression": 113.1,
+   "euler": 0.29,
+   "tension": 76.0,
    "side": 0.3,
-   "moment": 27.0,
+   "moment": 26.0,
    "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
    "euler_node": 0.39
   },
@@ -2241,7 +2241,7 @@
    "Pcr": 139.3,
    "compression": 92.6,
    "euler": 0.54,
-   "tension": 58.5,
+   "tension": 58.1,
    "side": 0.1,
    "moment": 28.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
@@ -2253,7 +2253,7 @@
    "Pcr": 139.3,
    "compression": 92.6,
    "euler": 0.54,
-   "tension": 58.5,
+   "tension": 58.0,
    "side": 0.1,
    "moment": 28.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -2265,7 +2265,7 @@
    "Pcr": 139.3,
    "compression": 80.9,
    "euler": 0.48,
-   "tension": 80.6,
+   "tension": 80.1,
    "side": 0.1,
    "moment": 29.0,
    "case": "corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)",
@@ -2277,7 +2277,7 @@
    "Pcr": 139.3,
    "compression": 80.8,
    "euler": 0.47,
-   "tension": 80.6,
+   "tension": 80.1,
    "side": 0.1,
    "moment": 29.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -2287,9 +2287,9 @@
    "kind": "rod",
    "L": 156.6,
    "Pcr": 192.0,
-   "compression": 174.7,
-   "euler": 0.64,
-   "tension": 151.2,
+   "compression": 173.8,
+   "euler": 0.63,
+   "tension": 149.0,
    "side": 0.7,
    "moment": 67.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -2299,141 +2299,141 @@
    "kind": "rod",
    "L": 156.6,
    "Pcr": 192.0,
-   "compression": 174.6,
-   "euler": 0.64,
-   "tension": 151.3,
+   "compression": 173.7,
+   "euler": 0.63,
+   "tension": 149.2,
    "side": 0.7,
    "moment": 67.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
-   "euler_node": 0.91
+   "euler_node": 0.9
   },
   "RS0-P3": {
    "kind": "rod",
    "L": 156.6,
    "Pcr": 192.0,
-   "compression": 153.0,
-   "euler": 0.56,
-   "tension": 162.4,
+   "compression": 151.1,
+   "euler": 0.55,
+   "tension": 161.0,
    "side": 0.7,
    "moment": 66.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
-   "euler_node": 0.8
+   "euler_node": 0.79
   },
   "RS1-P4": {
    "kind": "rod",
    "L": 156.6,
    "Pcr": 192.0,
-   "compression": 152.9,
-   "euler": 0.56,
-   "tension": 162.6,
+   "compression": 151.0,
+   "euler": 0.55,
+   "tension": 161.2,
    "side": 0.7,
    "moment": 66.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
-   "euler_node": 0.8
+   "euler_node": 0.79
   },
   "S0-K0": {
    "kind": "rod",
-   "L": 133.8,
-   "Pcr": 262.9,
-   "compression": 107.0,
-   "euler": 0.33,
-   "tension": 118.8,
+   "L": 132.2,
+   "Pcr": 269.5,
+   "compression": 106.5,
+   "euler": 0.32,
+   "tension": 115.3,
    "side": 0.1,
    "moment": 13.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
-   "euler_node": 0.41
+   "euler_node": 0.4
   },
   "S0-K1": {
    "kind": "rod",
-   "L": 133.8,
-   "Pcr": 262.9,
-   "compression": 134.3,
-   "euler": 0.41,
-   "tension": 116.1,
+   "L": 132.2,
+   "Pcr": 269.5,
+   "compression": 132.1,
+   "euler": 0.4,
+   "tension": 111.9,
    "side": 0.2,
    "moment": 16.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.51
+   "euler_node": 0.49
   },
   "TB-K1": {
    "kind": "rod",
-   "L": 133.8,
-   "Pcr": 262.9,
-   "compression": 141.4,
-   "euler": 0.43,
-   "tension": 140.6,
+   "L": 132.2,
+   "Pcr": 269.5,
+   "compression": 139.2,
+   "euler": 0.41,
+   "tension": 135.7,
    "side": 0.2,
    "moment": 23.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.54
+   "euler_node": 0.52
   },
   "TB-K2": {
    "kind": "rod",
-   "L": 133.8,
-   "Pcr": 262.9,
-   "compression": 141.3,
-   "euler": 0.43,
-   "tension": 140.4,
+   "L": 132.2,
+   "Pcr": 269.5,
+   "compression": 139.0,
+   "euler": 0.41,
+   "tension": 135.6,
    "side": 0.2,
    "moment": 23.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.54
+   "euler_node": 0.52
   },
   "S1-K2": {
    "kind": "rod",
-   "L": 133.8,
-   "Pcr": 262.9,
-   "compression": 134.2,
-   "euler": 0.41,
-   "tension": 115.9,
+   "L": 132.2,
+   "Pcr": 269.5,
+   "compression": 131.9,
+   "euler": 0.39,
+   "tension": 111.8,
    "side": 0.2,
    "moment": 16.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.51
+   "euler_node": 0.49
   },
   "S1-K3": {
    "kind": "rod",
-   "L": 133.8,
-   "Pcr": 262.9,
-   "compression": 107.0,
-   "euler": 0.33,
-   "tension": 118.9,
+   "L": 132.2,
+   "Pcr": 269.5,
+   "compression": 106.5,
+   "euler": 0.32,
+   "tension": 115.3,
    "side": 0.1,
    "moment": 13.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
-   "euler_node": 0.41
+   "euler_node": 0.4
   },
   "NB-K3": {
    "kind": "rod",
-   "L": 126.5,
-   "Pcr": 294.2,
-   "compression": 122.5,
-   "euler": 0.33,
-   "tension": 105.2,
+   "L": 124.8,
+   "Pcr": 302.3,
+   "compression": 120.5,
+   "euler": 0.31,
+   "tension": 102.2,
    "side": 0.1,
    "moment": 7.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.42
+   "euler_node": 0.4
   },
   "NB-K0": {
    "kind": "rod",
-   "L": 126.5,
-   "Pcr": 294.2,
-   "compression": 122.5,
-   "euler": 0.33,
-   "tension": 105.2,
+   "L": 124.8,
+   "Pcr": 302.3,
+   "compression": 120.5,
+   "euler": 0.31,
+   "tension": 102.2,
    "side": 0.1,
    "moment": 7.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.42
+   "euler_node": 0.4
   },
   "K0-P1": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
-   "compression": 60.0,
+   "L": 99.8,
+   "Pcr": 473.0,
+   "compression": 60.9,
    "euler": 0.09,
-   "tension": 33.6,
+   "tension": 33.7,
    "side": 0.8,
    "moment": 52.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
@@ -2441,71 +2441,71 @@
   },
   "K0-R0": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
+   "L": 99.8,
+   "Pcr": 473.0,
    "compression": 37.2,
    "euler": 0.06,
-   "tension": 36.4,
+   "tension": 36.3,
    "side": 1.1,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
    "euler_node": 0.08
   },
   "K1-P2": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
-   "compression": 54.3,
+   "L": 99.8,
+   "Pcr": 473.0,
+   "compression": 54.0,
    "euler": 0.08,
-   "tension": 42.0,
-   "side": 0.8,
+   "tension": 42.5,
+   "side": 0.7,
    "moment": 51.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "euler_node": 0.11
   },
   "K1-P3": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
-   "compression": 62.2,
+   "L": 99.8,
+   "Pcr": 473.0,
+   "compression": 61.5,
    "euler": 0.09,
-   "tension": 41.9,
+   "tension": 42.2,
    "side": 1.0,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "euler_node": 0.13
   },
   "K2-P4": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
-   "compression": 62.2,
-   "euler": 0.09,
-   "tension": 41.9,
+   "L": 99.8,
+   "Pcr": 473.0,
+   "compression": 61.6,
+   "euler": 0.1,
+   "tension": 42.1,
    "side": 1.0,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "euler_node": 0.13
   },
   "K2-P5": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
-   "compression": 54.3,
+   "L": 99.8,
+   "Pcr": 473.0,
+   "compression": 54.0,
    "euler": 0.08,
-   "tension": 42.0,
-   "side": 0.8,
+   "tension": 42.5,
+   "side": 0.7,
    "moment": 51.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "euler_node": 0.11
   },
   "K3-P6": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
-   "compression": 60.0,
+   "L": 99.8,
+   "Pcr": 473.0,
+   "compression": 60.9,
    "euler": 0.09,
-   "tension": 33.5,
+   "tension": 33.6,
    "side": 0.8,
    "moment": 52.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
@@ -2513,85 +2513,85 @@
   },
   "K3-R7": {
    "kind": "rod",
-   "L": 99.2,
-   "Pcr": 478.1,
+   "L": 99.8,
+   "Pcr": 473.0,
    "compression": 37.1,
    "euler": 0.06,
-   "tension": 36.5,
+   "tension": 36.3,
    "side": 1.1,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
    "euler_node": 0.08
   },
   "BQ0-K0": {
    "kind": "rod",
-   "L": 149.0,
-   "Pcr": 212.2,
-   "compression": 208.2,
-   "euler": 0.67,
-   "tension": 209.4,
+   "L": 145.6,
+   "Pcr": 222.1,
+   "compression": 204.9,
+   "euler": 0.63,
+   "tension": 206.3,
    "side": 0.3,
    "moment": 26.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.98
+   "euler_node": 0.92
   },
   "BQ1-K1": {
    "kind": "rod",
-   "L": 137.1,
-   "Pcr": 250.6,
-   "compression": 243.4,
-   "euler": 0.86,
-   "tension": 144.3,
+   "L": 133.8,
+   "Pcr": 263.1,
+   "compression": 244.5,
+   "euler": 0.82,
+   "tension": 138.2,
    "side": 0.6,
    "moment": 43.0,
-   "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
-   "euler_node": 0.97
+   "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.68 -0.28)",
+   "euler_node": 0.93
   },
   "BQ2-K2": {
    "kind": "rod",
-   "L": 137.1,
-   "Pcr": 250.6,
-   "compression": 243.3,
-   "euler": 0.86,
-   "tension": 144.1,
+   "L": 133.8,
+   "Pcr": 263.1,
+   "compression": 244.5,
+   "euler": 0.82,
+   "tension": 138.0,
    "side": 0.6,
    "moment": 43.0,
-   "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
-   "euler_node": 0.97
+   "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.28)",
+   "euler_node": 0.93
   },
   "BQ3-K3": {
    "kind": "rod",
-   "L": 149.0,
-   "Pcr": 212.2,
-   "compression": 206.9,
-   "euler": 0.67,
-   "tension": 208.1,
+   "L": 145.6,
+   "Pcr": 222.1,
+   "compression": 203.6,
+   "euler": 0.63,
+   "tension": 205.0,
    "side": 0.3,
    "moment": 26.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "euler_node": 0.98
+   "euler_node": 0.92
   },
   "BL0-K0": {
    "kind": "rod",
-   "L": 146.5,
-   "Pcr": 219.3,
-   "compression": 91.5,
+   "L": 143.0,
+   "Pcr": 230.2,
+   "compression": 94.9,
    "euler": 0.28,
-   "tension": 143.7,
+   "tension": 142.3,
    "side": 0.4,
    "moment": 28.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
-   "euler_node": 0.42
+   "euler_node": 0.41
   },
   "BL3-K3": {
    "kind": "rod",
-   "L": 146.5,
-   "Pcr": 219.3,
-   "compression": 90.2,
+   "L": 143.0,
+   "Pcr": 230.2,
+   "compression": 93.6,
    "euler": 0.28,
-   "tension": 143.3,
+   "tension": 142.0,
    "side": 0.4,
-   "moment": 28.0,
+   "moment": 27.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
    "euler_node": 0.41
   }
@@ -2609,12 +2609,12 @@
    "reactions": {
     "R0": -73.4,
     "R7": -73.0,
-    "NB": -150.3
+    "NB": -150.2
    }
   },
   {
    "name": "crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB",
-   "deflection_mm": 0.24,
+   "deflection_mm": 0.23,
    "worst_node": "NB",
    "touch": [
     "P3",
@@ -2624,7 +2624,7 @@
    "reactions": {
     "P3": -14.5,
     "P4": -14.1,
-    "TB": -268.1
+    "TB": -267.9
    }
   },
   {
@@ -2638,8 +2638,8 @@
    ],
    "reactions": {
     "P1": -11.5,
-    "P2": -17.1,
-    "S0": -268.1
+    "P2": -17.2,
+    "S0": -267.9
    }
   },
   {
@@ -2653,13 +2653,13 @@
    ],
    "reactions": {
     "P6": -11.5,
-    "P5": -17.1,
-    "S1": -268.1
+    "P5": -17.2,
+    "S1": -267.9
    }
   },
   {
    "name": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "deflection_mm": 0.31,
+   "deflection_mm": 0.3,
    "worst_node": "BT1",
    "touch": [
     "R0",
@@ -2677,14 +2677,14 @@
     "RS1"
    ],
    "reactions": {
-    "R0": -2.6,
-    "P1": -77.2,
-    "P2": -7.6,
-    "P3": -52.6,
-    "P4": -52.7,
-    "P5": -7.7,
-    "P6": -77.0,
-    "R7": -2.4,
+    "R0": -4.1,
+    "P1": -75.3,
+    "P2": -8.7,
+    "P3": -52.0,
+    "P4": -52.1,
+    "P5": -8.7,
+    "P6": -75.1,
+    "R7": -3.8,
     "RF": -3.1,
     "RM": -2.7,
     "RB": -3.3,
@@ -2694,7 +2694,7 @@
   },
   {
    "name": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
-   "deflection_mm": 1.3,
+   "deflection_mm": 1.29,
    "worst_node": "RM",
    "touch": [
     "K0",
@@ -2705,8 +2705,8 @@
    "reactions": {
     "K0": -73.1,
     "K1": -75.4,
-    "K2": -75.4,
-    "K3": -72.7
+    "K2": -75.5,
+    "K3": -72.6
    }
   },
   {
@@ -2723,7 +2723,7 @@
     "K0": -12.5,
     "K1": -12.9,
     "K2": -12.9,
-    "K3": -12.5
+    "K3": -12.4
    }
   },
   {
@@ -2740,7 +2740,7 @@
     "K0": -13.1,
     "K1": -14.3,
     "K2": -10.0,
-    "K3": -10.4
+    "K3": -10.3
    }
   },
   {
@@ -2757,7 +2757,7 @@
     "K0": -10.4,
     "K1": -10.0,
     "K2": -14.3,
-    "K3": -13.0
+    "K3": -13.1
    }
   },
   {
@@ -2771,10 +2771,10 @@
     "K3"
    ],
    "reactions": {
-    "K0": -16.3,
+    "K0": -16.4,
     "K1": -7.6,
     "K2": -13.2,
-    "K3": -10.6
+    "K3": -10.7
    }
   },
   {
@@ -2791,7 +2791,7 @@
     "K0": -7.2,
     "K1": -16.7,
     "K2": -11.1,
-    "K3": -12.8
+    "K3": -12.7
    }
   },
   {
@@ -2806,7 +2806,7 @@
    "reactions": {
     "P1": -2.0,
     "P2": -2.9,
-    "S0": -46.0
+    "S0": -45.9
    }
   },
   {
@@ -2821,7 +2821,7 @@
    "reactions": {
     "P6": -2.0,
     "P5": -2.9,
-    "S1": -46.0
+    "S1": -45.9
    }
   },
   {
@@ -2832,7 +2832,7 @@
     "R0"
    ],
    "reactions": {
-    "R0": -296.6
+    "R0": -296.5
    }
   },
   {
@@ -2843,7 +2843,7 @@
     "P1"
    ],
    "reactions": {
-    "P1": -296.6
+    "P1": -296.5
    }
   },
   {
@@ -2854,7 +2854,7 @@
     "P2"
    ],
    "reactions": {
-    "P2": -296.6
+    "P2": -296.5
    }
   },
   {
@@ -2865,7 +2865,7 @@
     "P3"
    ],
    "reactions": {
-    "P3": -296.6
+    "P3": -296.5
    }
   },
   {
@@ -2876,7 +2876,7 @@
     "P4"
    ],
    "reactions": {
-    "P4": -296.6
+    "P4": -296.5
    }
   },
   {
@@ -2887,7 +2887,7 @@
     "P5"
    ],
    "reactions": {
-    "P5": -296.6
+    "P5": -296.5
    }
   },
   {
@@ -2898,7 +2898,7 @@
     "P6"
    ],
    "reactions": {
-    "P6": -296.6
+    "P6": -296.5
    }
   },
   {
@@ -2909,7 +2909,7 @@
     "R7"
    ],
    "reactions": {
-    "R7": -296.6
+    "R7": -296.5
    }
   },
   {
@@ -2920,29 +2920,29 @@
     "TB"
    ],
    "reactions": {
-    "TB": -296.6
+    "TB": -296.5
    }
   },
   {
    "name": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
-   "deflection_mm": 0.08,
+   "deflection_mm": 0.07,
    "worst_node": "BN0",
    "touch": [
     "S0"
    ],
    "reactions": {
-    "S0": -296.6
+    "S0": -296.5
    }
   },
   {
    "name": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
-   "deflection_mm": 0.08,
+   "deflection_mm": 0.07,
    "worst_node": "BN1",
    "touch": [
     "S1"
    ],
    "reactions": {
-    "S1": -296.6
+    "S1": -296.5
    }
   },
   {
@@ -2953,7 +2953,7 @@
     "NB"
    ],
    "reactions": {
-    "NB": -296.6
+    "NB": -296.5
    }
   },
   {
@@ -2964,40 +2964,40 @@
     "K0"
    ],
    "reactions": {
-    "K0": -296.6
+    "K0": -296.5
    }
   },
   {
-   "name": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+   "name": "corner hit 35 g on K1 alone, dir (-0.67 +0.68 -0.28)",
    "deflection_mm": 0.38,
    "worst_node": "RM",
    "touch": [
     "K1"
    ],
    "reactions": {
-    "K1": -296.6
+    "K1": -296.5
    }
   },
   {
-   "name": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+   "name": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.28)",
    "deflection_mm": 0.38,
    "worst_node": "RM",
    "touch": [
     "K2"
    ],
    "reactions": {
-    "K2": -296.6
+    "K2": -296.5
    }
   },
   {
-   "name": "corner hit 35 g on K3 alone, dir (+0.69 -0.68 -0.27)",
+   "name": "corner hit 35 g on K3 alone, dir (+0.69 -0.67 -0.27)",
    "deflection_mm": 0.36,
    "worst_node": "RM",
    "touch": [
     "K3"
    ],
    "reactions": {
-    "K3": -296.6
+    "K3": -296.5
    }
   }
  ],
@@ -3006,11 +3006,11 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 203.3,
-   "side": 1.1,
+   "axial": 201.3,
+   "side": 1.0,
    "moment": 32.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
-   "bond": 0.72,
+   "bond": 0.71,
    "bear": 0.04,
    "collar": 0.02
   },
@@ -3018,7 +3018,7 @@
    "s0": 8.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 167.4,
+   "axial": 166.7,
    "side": 1.8,
    "moment": 88.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -3030,7 +3030,7 @@
    "s0": 8.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 57.1,
+   "axial": 56.8,
    "side": 0.6,
    "moment": 50.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
@@ -3042,11 +3042,11 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.7,
+   "axial": 173.8,
    "side": 0.7,
    "moment": 46.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.06,
    "collar": 0.03
   },
@@ -3056,7 +3056,7 @@
    "wall": 2.55,
    "axial": 37.2,
    "side": 1.1,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
    "bond": 0.13,
    "bear": 0.08,
@@ -3066,11 +3066,11 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 203.3,
-   "side": 1.1,
+   "axial": 201.3,
+   "side": 1.0,
    "moment": 38.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
-   "bond": 0.72,
+   "bond": 0.71,
    "bear": 0.05,
    "collar": 0.02
   },
@@ -3078,7 +3078,7 @@
    "s0": 12.5,
    "depth": 7.5,
    "wall": 2.55,
-   "axial": 302.6,
+   "axial": 300.9,
    "side": 1.6,
    "moment": 80.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
@@ -3090,9 +3090,9 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.7,
+   "axial": 112.8,
    "side": 0.5,
-   "moment": 38.0,
+   "moment": 39.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.4,
    "bear": 0.05,
@@ -3102,11 +3102,11 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 60.0,
+   "axial": 60.9,
    "side": 0.8,
    "moment": 52.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
-   "bond": 0.21,
+   "bond": 0.22,
    "bear": 0.06,
    "collar": 0.05
   },
@@ -3114,11 +3114,11 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 220.3,
+   "axial": 219.0,
    "side": 1.0,
-   "moment": 38.0,
+   "moment": 37.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
-   "bond": 0.78,
+   "bond": 0.77,
    "bear": 0.05,
    "collar": 0.02
   },
@@ -3126,7 +3126,7 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 280.3,
+   "axial": 278.6,
    "side": 1.6,
    "moment": 80.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
@@ -3138,8 +3138,8 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.5,
-   "side": 0.5,
+   "axial": 112.4,
+   "side": 0.4,
    "moment": 37.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.4,
@@ -3150,8 +3150,8 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 54.3,
-   "side": 0.8,
+   "axial": 54.0,
+   "side": 0.7,
    "moment": 51.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.19,
@@ -3162,11 +3162,11 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 220.3,
+   "axial": 219.0,
    "side": 1.0,
    "moment": 32.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
-   "bond": 0.78,
+   "bond": 0.77,
    "bear": 0.04,
    "collar": 0.02
   },
@@ -3174,7 +3174,7 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 179.4,
+   "axial": 179.2,
    "side": 1.7,
    "moment": 84.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -3189,7 +3189,7 @@
    "axial": 130.6,
    "side": 0.6,
    "moment": 46.0,
-   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.46,
    "bear": 0.05,
    "collar": 0.03
@@ -3198,7 +3198,7 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 162.4,
+   "axial": 161.0,
    "side": 0.7,
    "moment": 43.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
@@ -3210,9 +3210,9 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 62.2,
+   "axial": 61.5,
    "side": 1.0,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.22,
    "bear": 0.08,
@@ -3222,11 +3222,11 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 220.5,
+   "axial": 219.1,
    "side": 1.0,
    "moment": 32.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
-   "bond": 0.78,
+   "bond": 0.77,
    "bear": 0.04,
    "collar": 0.02
   },
@@ -3234,7 +3234,7 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 179.5,
+   "axial": 179.3,
    "side": 1.7,
    "moment": 84.0,
    "case": "corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)",
@@ -3249,7 +3249,7 @@
    "axial": 130.7,
    "side": 0.6,
    "moment": 46.0,
-   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.46,
    "bear": 0.05,
    "collar": 0.03
@@ -3258,11 +3258,11 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 162.6,
+   "axial": 161.2,
    "side": 0.7,
    "moment": 43.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
-   "bond": 0.58,
+   "bond": 0.57,
    "bear": 0.05,
    "collar": 0.02
   },
@@ -3270,9 +3270,9 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 62.2,
+   "axial": 61.6,
    "side": 1.0,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.22,
    "bear": 0.08,
@@ -3282,11 +3282,11 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 220.5,
+   "axial": 219.1,
    "side": 1.0,
-   "moment": 38.0,
+   "moment": 37.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
-   "bond": 0.78,
+   "bond": 0.77,
    "bear": 0.05,
    "collar": 0.02
   },
@@ -3294,7 +3294,7 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 280.5,
+   "axial": 278.8,
    "side": 1.6,
    "moment": 80.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
@@ -3306,8 +3306,8 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.5,
-   "side": 0.5,
+   "axial": 112.4,
+   "side": 0.4,
    "moment": 37.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.4,
@@ -3318,8 +3318,8 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 54.3,
-   "side": 0.8,
+   "axial": 54.0,
+   "side": 0.7,
    "moment": 51.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.19,
@@ -3330,11 +3330,11 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 203.5,
-   "side": 1.1,
+   "axial": 201.5,
+   "side": 1.0,
    "moment": 38.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
-   "bond": 0.72,
+   "bond": 0.71,
    "bear": 0.05,
    "collar": 0.02
   },
@@ -3342,7 +3342,7 @@
    "s0": 12.5,
    "depth": 7.5,
    "wall": 2.55,
-   "axial": 302.7,
+   "axial": 301.0,
    "side": 1.6,
    "moment": 80.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
@@ -3354,9 +3354,9 @@
    "s0": 12.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.5,
+   "axial": 112.6,
    "side": 0.5,
-   "moment": 38.0,
+   "moment": 39.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.4,
    "bear": 0.05,
@@ -3366,11 +3366,11 @@
    "s0": 5.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 60.0,
+   "axial": 60.9,
    "side": 0.8,
    "moment": 52.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
-   "bond": 0.21,
+   "bond": 0.22,
    "bear": 0.06,
    "collar": 0.05
   },
@@ -3378,11 +3378,11 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 203.5,
-   "side": 1.1,
+   "axial": 201.5,
+   "side": 1.0,
    "moment": 32.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
-   "bond": 0.72,
+   "bond": 0.71,
    "bear": 0.04,
    "collar": 0.02
   },
@@ -3390,7 +3390,7 @@
    "s0": 8.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 167.5,
+   "axial": 166.9,
    "side": 1.8,
    "moment": 88.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
@@ -3402,7 +3402,7 @@
    "s0": 8.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 57.0,
+   "axial": 56.7,
    "side": 0.6,
    "moment": 50.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -3414,11 +3414,11 @@
    "s0": 9.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.6,
+   "axial": 173.7,
    "side": 0.7,
    "moment": 46.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.06,
    "collar": 0.03
   },
@@ -3428,7 +3428,7 @@
    "wall": 2.55,
    "axial": 37.1,
    "side": 1.1,
-   "moment": 69.0,
+   "moment": 68.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
    "bond": 0.13,
    "bear": 0.08,
@@ -3438,7 +3438,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 167.4,
+   "axial": 166.7,
    "side": 1.8,
    "moment": 106.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -3450,7 +3450,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 167.5,
+   "axial": 166.9,
    "side": 1.8,
    "moment": 106.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
@@ -3462,7 +3462,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 25.3,
+   "axial": 25.2,
    "side": 0.6,
    "moment": 15.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -3498,7 +3498,7 @@
    "s0": 4.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 25.3,
+   "axial": 25.2,
    "side": 0.6,
    "moment": 59.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -3510,7 +3510,7 @@
    "s0": 4.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 27.5,
+   "axial": 27.4,
    "side": 0.6,
    "moment": 59.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -3522,7 +3522,7 @@
    "s0": 4.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 30.5,
+   "axial": 30.3,
    "side": 0.8,
    "moment": 72.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
@@ -3534,7 +3534,7 @@
    "s0": 4.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 30.5,
+   "axial": 30.3,
    "side": 0.8,
    "moment": 72.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
@@ -3546,7 +3546,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 27.5,
+   "axial": 27.4,
    "side": 0.6,
    "moment": 14.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -3558,7 +3558,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 179.4,
+   "axial": 179.2,
    "side": 1.7,
    "moment": 107.0,
    "case": "corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)",
@@ -3570,7 +3570,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 179.5,
+   "axial": 179.3,
    "side": 1.7,
    "moment": 107.0,
    "case": "corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)",
@@ -3606,7 +3606,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 30.5,
+   "axial": 30.3,
    "side": 0.8,
    "moment": 30.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
@@ -3618,7 +3618,7 @@
    "s0": 16.0,
    "depth": 7.5,
    "wall": 2.55,
-   "axial": 302.6,
+   "axial": 300.9,
    "side": 1.6,
    "moment": 95.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
@@ -3630,7 +3630,7 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 280.3,
+   "axial": 278.6,
    "side": 1.6,
    "moment": 98.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
@@ -3666,11 +3666,11 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.7,
+   "axial": 173.8,
    "side": 0.7,
    "moment": 67.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.08,
    "collar": 0.04
   },
@@ -3678,7 +3678,7 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 162.4,
+   "axial": 161.0,
    "side": 0.7,
    "moment": 66.0,
    "case": "corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)",
@@ -3690,7 +3690,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 30.5,
+   "axial": 30.3,
    "side": 0.8,
    "moment": 30.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
@@ -3702,7 +3702,7 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 280.5,
+   "axial": 278.8,
    "side": 1.6,
    "moment": 98.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
@@ -3714,7 +3714,7 @@
    "s0": 16.0,
    "depth": 7.5,
    "wall": 2.55,
-   "axial": 302.7,
+   "axial": 301.0,
    "side": 1.6,
    "moment": 95.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
@@ -3750,11 +3750,11 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.6,
+   "axial": 173.7,
    "side": 0.7,
    "moment": 67.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.08,
    "collar": 0.04
   },
@@ -3762,11 +3762,11 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 162.6,
+   "axial": 161.2,
    "side": 0.7,
    "moment": 66.0,
    "case": "corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)",
-   "bond": 0.58,
+   "bond": 0.57,
    "bear": 0.08,
    "collar": 0.04
   },
@@ -3777,7 +3777,7 @@
    "axial": 130.6,
    "side": 0.6,
    "moment": 27.0,
-   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.46,
    "bear": 0.03,
    "collar": 0.02
@@ -3789,7 +3789,7 @@
    "axial": 130.7,
    "side": 0.6,
    "moment": 27.0,
-   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.46,
    "bear": 0.03,
    "collar": 0.02
@@ -3798,9 +3798,9 @@
    "s0": 8.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 142.1,
-   "side": 1.1,
-   "moment": 28.0,
+   "axial": 140.7,
+   "side": 1.0,
+   "moment": 27.0,
    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
    "bond": 0.5,
    "bear": 0.04,
@@ -3810,8 +3810,8 @@
    "s0": 8.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 141.6,
-   "side": 1.1,
+   "axial": 140.2,
+   "side": 1.0,
    "moment": 27.0,
    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
    "bond": 0.5,
@@ -3822,11 +3822,11 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 141.4,
+   "axial": 139.2,
    "side": 0.2,
    "moment": 23.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.5,
+   "bond": 0.49,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -3834,11 +3834,11 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 141.3,
+   "axial": 139.0,
    "side": 0.2,
    "moment": 23.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.5,
+   "bond": 0.49,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -3846,9 +3846,9 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.7,
+   "axial": 112.8,
    "side": 0.5,
-   "moment": 31.0,
+   "moment": 30.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.4,
    "bear": 0.04,
@@ -3858,9 +3858,9 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.5,
-   "side": 0.5,
-   "moment": 27.0,
+   "axial": 112.4,
+   "side": 0.4,
+   "moment": 26.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.4,
    "bear": 0.03,
@@ -3870,11 +3870,11 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.5,
+   "axial": 173.4,
    "side": 0.2,
    "moment": 11.0,
    "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.01,
    "collar": 0.01
   },
@@ -3882,9 +3882,9 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.4,
+   "axial": 113.1,
    "side": 0.3,
-   "moment": 16.0,
+   "moment": 15.0,
    "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
    "bond": 0.4,
    "bear": 0.02,
@@ -3894,11 +3894,11 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 118.8,
+   "axial": 115.3,
    "side": 0.1,
    "moment": 13.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
-   "bond": 0.42,
+   "bond": 0.41,
    "bear": 0.02,
    "collar": 0.01
   },
@@ -3906,7 +3906,7 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 134.3,
+   "axial": 132.1,
    "side": 0.2,
    "moment": 16.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -3918,9 +3918,9 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.5,
+   "axial": 112.6,
    "side": 0.5,
-   "moment": 31.0,
+   "moment": 30.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
    "bond": 0.4,
    "bear": 0.04,
@@ -3930,9 +3930,9 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.5,
-   "side": 0.5,
-   "moment": 27.0,
+   "axial": 112.4,
+   "side": 0.4,
+   "moment": 26.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.4,
    "bear": 0.03,
@@ -3942,11 +3942,11 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.5,
+   "axial": 173.4,
    "side": 0.2,
    "moment": 11.0,
    "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.01,
    "collar": 0.01
   },
@@ -3954,9 +3954,9 @@
    "s0": 16.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.4,
+   "axial": 113.1,
    "side": 0.3,
-   "moment": 16.0,
+   "moment": 15.0,
    "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
    "bond": 0.4,
    "bear": 0.02,
@@ -3966,7 +3966,7 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 134.2,
+   "axial": 131.9,
    "side": 0.2,
    "moment": 16.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -3978,11 +3978,11 @@
    "s0": 7.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 118.9,
+   "axial": 115.3,
    "side": 0.1,
    "moment": 13.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
-   "bond": 0.42,
+   "bond": 0.41,
    "bear": 0.02,
    "collar": 0.01
   },
@@ -3990,7 +3990,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 57.1,
+   "axial": 56.8,
    "side": 0.6,
    "moment": 32.0,
    "case": "corner hit 35 g on R7 alone, dir (+0.80 -0.55 +0.22)",
@@ -4002,7 +4002,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 57.0,
+   "axial": 56.7,
    "side": 0.6,
    "moment": 32.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
@@ -4014,9 +4014,9 @@
    "s0": 17.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 137.0,
-   "side": 0.4,
-   "moment": 18.0,
+   "axial": 136.5,
+   "side": 0.3,
+   "moment": 17.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
    "bond": 0.48,
    "bear": 0.02,
@@ -4026,9 +4026,9 @@
    "s0": 17.5,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 136.5,
-   "side": 0.4,
-   "moment": 18.0,
+   "axial": 136.0,
+   "side": 0.3,
+   "moment": 17.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
    "bond": 0.48,
    "bear": 0.02,
@@ -4038,7 +4038,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 122.5,
+   "axial": 120.5,
    "side": 0.1,
    "moment": 7.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -4050,7 +4050,7 @@
    "s0": 8.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 122.5,
+   "axial": 120.5,
    "side": 0.1,
    "moment": 7.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -4062,9 +4062,9 @@
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 137.0,
-   "side": 0.4,
-   "moment": 29.0,
+   "axial": 136.5,
+   "side": 0.3,
+   "moment": 28.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
    "bond": 0.48,
    "bear": 0.03,
@@ -4074,9 +4074,9 @@
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 136.5,
-   "side": 0.4,
-   "moment": 29.0,
+   "axial": 136.0,
+   "side": 0.3,
+   "moment": 28.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
    "bond": 0.48,
    "bear": 0.03,
@@ -4086,35 +4086,35 @@
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 142.1,
-   "side": 1.1,
-   "moment": 64.0,
+   "axial": 140.7,
+   "side": 1.0,
+   "moment": 61.0,
    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
    "bond": 0.5,
-   "bear": 0.08,
-   "collar": 0.04
+   "bear": 0.07,
+   "collar": 0.03
   },
   "BT1 BT1-TB": {
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 141.6,
-   "side": 1.1,
-   "moment": 64.0,
+   "axial": 140.2,
+   "side": 1.0,
+   "moment": 61.0,
    "case": "corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)",
    "bond": 0.5,
-   "bear": 0.08,
-   "collar": 0.04
+   "bear": 0.07,
+   "collar": 0.03
   },
   "SA0 SA0-S0": {
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.5,
+   "axial": 173.4,
    "side": 0.2,
-   "moment": 23.0,
+   "moment": 22.0,
    "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -4122,11 +4122,11 @@
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 174.5,
+   "axial": 173.4,
    "side": 0.2,
-   "moment": 23.0,
+   "moment": 22.0,
    "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
-   "bond": 0.62,
+   "bond": 0.61,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -4134,35 +4134,35 @@
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.4,
+   "axial": 113.1,
    "side": 0.3,
-   "moment": 27.0,
+   "moment": 26.0,
    "case": "corner hit 35 g on S0 alone, dir (+0.01 +1.00 -0.03)",
    "bond": 0.4,
    "bear": 0.03,
-   "collar": 0.02
+   "collar": 0.01
   },
   "SB1 SB1-S1": {
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 113.4,
+   "axial": 113.1,
    "side": 0.3,
-   "moment": 27.0,
+   "moment": 26.0,
    "case": "corner hit 35 g on S1 alone, dir (+0.01 -1.00 -0.03)",
    "bond": 0.4,
    "bear": 0.03,
-   "collar": 0.02
+   "collar": 0.01
   },
   "K0 S0-K0": {
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 118.8,
+   "axial": 115.3,
    "side": 0.1,
    "moment": 8.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
-   "bond": 0.42,
+   "bond": 0.41,
    "bear": 0.01,
    "collar": 0.0
   },
@@ -4170,7 +4170,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 122.5,
+   "axial": 120.5,
    "side": 0.1,
    "moment": 7.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -4182,11 +4182,11 @@
    "s0": 9.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 60.0,
+   "axial": 60.9,
    "side": 0.8,
    "moment": 27.0,
    "case": "corner hit 35 g on P1 alone, dir (+0.56 +0.79 +0.22)",
-   "bond": 0.21,
+   "bond": 0.22,
    "bear": 0.03,
    "collar": 0.03
   },
@@ -4203,26 +4203,26 @@
    "collar": 0.04
   },
   "K0 BQ0-K0": {
-   "s0": 25.5,
+   "s0": 25.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 209.4,
+   "axial": 206.3,
    "side": 0.3,
    "moment": 24.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.74,
+   "bond": 0.73,
    "bear": 0.03,
    "collar": 0.01
   },
   "K0 BL0-K0": {
-   "s0": 25.5,
+   "s0": 25.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 143.7,
+   "axial": 142.3,
    "side": 0.4,
-   "moment": 26.0,
+   "moment": 25.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
-   "bond": 0.51,
+   "bond": 0.5,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -4230,7 +4230,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 134.3,
+   "axial": 132.1,
    "side": 0.2,
    "moment": 11.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -4242,11 +4242,11 @@
    "s0": 7.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 141.4,
+   "axial": 139.2,
    "side": 0.2,
    "moment": 10.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.5,
+   "bond": 0.49,
    "bear": 0.01,
    "collar": 0.01
   },
@@ -4254,19 +4254,19 @@
    "s0": 9.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 54.3,
-   "side": 0.8,
+   "axial": 54.0,
+   "side": 0.7,
    "moment": 24.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.19,
    "bear": 0.03,
-   "collar": 0.03
+   "collar": 0.02
   },
   "K1 K1-P3": {
    "s0": 9.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 62.2,
+   "axial": 61.5,
    "side": 1.0,
    "moment": 32.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
@@ -4278,10 +4278,10 @@
    "s0": 7.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 243.4,
+   "axial": 244.5,
    "side": 0.6,
    "moment": 35.0,
-   "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+   "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.68 -0.28)",
    "bond": 0.86,
    "bear": 0.04,
    "collar": 0.02
@@ -4290,11 +4290,11 @@
    "s0": 7.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 141.3,
+   "axial": 139.0,
    "side": 0.2,
    "moment": 10.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.5,
+   "bond": 0.49,
    "bear": 0.01,
    "collar": 0.01
   },
@@ -4302,7 +4302,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 134.2,
+   "axial": 131.9,
    "side": 0.2,
    "moment": 11.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -4314,7 +4314,7 @@
    "s0": 9.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 62.2,
+   "axial": 61.6,
    "side": 1.0,
    "moment": 32.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
@@ -4326,22 +4326,22 @@
    "s0": 9.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 54.3,
-   "side": 0.8,
+   "axial": 54.0,
+   "side": 0.7,
    "moment": 24.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
    "bond": 0.19,
    "bear": 0.03,
-   "collar": 0.03
+   "collar": 0.02
   },
   "K2 BQ2-K2": {
    "s0": 7.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 243.3,
+   "axial": 244.5,
    "side": 0.6,
    "moment": 35.0,
-   "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+   "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.28)",
    "bond": 0.86,
    "bear": 0.04,
    "collar": 0.02
@@ -4350,11 +4350,11 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 118.9,
+   "axial": 115.3,
    "side": 0.1,
    "moment": 8.0,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on K0-K1-K2-K3",
-   "bond": 0.42,
+   "bond": 0.41,
    "bear": 0.01,
    "collar": 0.0
   },
@@ -4362,7 +4362,7 @@
    "s0": 6.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 122.5,
+   "axial": 120.5,
    "side": 0.1,
    "moment": 7.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
@@ -4374,11 +4374,11 @@
    "s0": 9.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 60.0,
+   "axial": 60.9,
    "side": 0.8,
    "moment": 27.0,
    "case": "corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)",
-   "bond": 0.21,
+   "bond": 0.22,
    "bear": 0.03,
    "collar": 0.03
   },
@@ -4388,33 +4388,33 @@
    "wall": 2.55,
    "axial": 37.1,
    "side": 1.1,
-   "moment": 37.0,
+   "moment": 36.0,
    "case": "corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)",
    "bond": 0.13,
    "bear": 0.05,
    "collar": 0.04
   },
   "K3 BQ3-K3": {
-   "s0": 25.5,
+   "s0": 25.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 208.1,
+   "axial": 205.0,
    "side": 0.3,
    "moment": 24.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.74,
+   "bond": 0.73,
    "bear": 0.03,
    "collar": 0.01
   },
   "K3 BL3-K3": {
-   "s0": 25.5,
+   "s0": 25.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 143.3,
+   "axial": 142.0,
    "side": 0.4,
    "moment": 25.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
-   "bond": 0.51,
+   "bond": 0.5,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -4422,11 +4422,11 @@
    "s0": 0.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 209.4,
+   "axial": 206.3,
    "side": 0.3,
    "moment": 26.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.74,
+   "bond": 0.73,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -4434,10 +4434,10 @@
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 243.4,
+   "axial": 244.5,
    "side": 0.6,
    "moment": 43.0,
-   "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.69 -0.27)",
+   "case": "corner hit 35 g on K1 alone, dir (-0.67 +0.68 -0.28)",
    "bond": 0.86,
    "bear": 0.05,
    "collar": 0.02
@@ -4446,10 +4446,10 @@
    "s0": 1.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 243.3,
+   "axial": 244.5,
    "side": 0.6,
    "moment": 43.0,
-   "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.27)",
+   "case": "corner hit 35 g on K2 alone, dir (-0.67 -0.69 -0.28)",
    "bond": 0.86,
    "bear": 0.05,
    "collar": 0.02
@@ -4458,11 +4458,11 @@
    "s0": 0.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 208.1,
+   "axial": 205.0,
    "side": 0.3,
    "moment": 26.0,
    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6-R7-RF-RM-RB-RS0-RS1",
-   "bond": 0.74,
+   "bond": 0.73,
    "bear": 0.03,
    "collar": 0.01
   },
@@ -4470,11 +4470,11 @@
    "s0": 0.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 143.7,
+   "axial": 142.3,
    "side": 0.4,
    "moment": 28.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
-   "bond": 0.51,
+   "bond": 0.5,
    "bear": 0.03,
    "collar": 0.02
   },
@@ -4482,11 +4482,11 @@
    "s0": 0.0,
    "depth": 7.0,
    "wall": 2.55,
-   "axial": 143.3,
+   "axial": 142.0,
    "side": 0.4,
-   "moment": 28.0,
+   "moment": 27.0,
    "case": "corner hit 35 g on NB alone, dir (+0.97 -0.00 -0.26)",
-   "bond": 0.51,
+   "bond": 0.5,
    "bear": 0.03,
    "collar": 0.02
   }

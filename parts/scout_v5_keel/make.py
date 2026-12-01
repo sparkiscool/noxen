@@ -21,7 +21,7 @@ ahead of the strap's gap (at -52 they were inside it: no hole in the plate), the
 2.4, no windows beside the pack; a full front wall (the shear panel for the low spokes' and the nose forks' side loads) with a 12 x 13
 window for the pack's lead; a wedge ledge outside each wall under the strap's notch; the low walls 3.6 in the lead's bay; the oblique
 sockets' bores floored at the wall's face. 37.9 g before, 58.6 g now. Worst index 0.59 of 0.7 (a 35 g hit on one side node; 2.53 before the
-redraw), 0.35 of 0.5 landing (1.12 before); the pack's 175 g at 35 g on a wall 0.40, on its strap 0.27.
+redraw), 0.36 of 0.5 landing (1.12 before; the belly nodes at +-119.5 since the taper); the pack's 175 g at 35 g on a wall 0.40, on its strap 0.27.
 Print: top plate down (upside down), tree supports under the land and the cross bar, 0.2 layers, 4 walls, 40 % infill; ~3 h E."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, ROOT)
