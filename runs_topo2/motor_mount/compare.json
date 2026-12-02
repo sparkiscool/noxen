@@ -1,0 +1,302 @@
+{
+ "name": "motor_mount",
+ "h": 1.2,
+ "gen_cm3": 7.0,
+ "max_worst": 0.5,
+ "a": {
+  "cases": [
+   "thrust 13 N up",
+   "max thrust 20 N up",
+   "yaw torque 0.35 Nm",
+   "crash push 40 N +X on the motor",
+   "crash push 40 N -X on the motor",
+   "crash push 40 N +Y on the motor",
+   "crash push 40 N -Y on the motor",
+   "landing on the motor 60 N down",
+   "vibration 30 g + thrust"
+  ],
+  "compliance": [
+   0.013730228594907612,
+   0.03249758247315398,
+   0.2179198203196718,
+   1.5985023496366364,
+   1.5985023496366364,
+   1.5767033169993512,
+   1.5767033169993512,
+   0.2924782422583857,
+   0.019633450618025877
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "thrust 13 N up",
+     "cls": "flight",
+     "inlayer": 0.014,
+     "across": 0.031,
+     "at": [
+      -6.6,
+      -6.6,
+      18.4
+     ]
+    },
+    {
+     "case": "max thrust 20 N up",
+     "cls": "misuse",
+     "inlayer": 0.013,
+     "across": 0.03,
+     "at": [
+      -6.6,
+      -6.6,
+      18.4
+     ]
+    },
+    {
+     "case": "yaw torque 0.35 Nm",
+     "cls": "flight",
+     "inlayer": 0.064,
+     "across": 0.134,
+     "at": [
+      -4.2,
+      -10.2,
+      30.4
+     ]
+    },
+    {
+     "case": "crash push 40 N +X on the motor",
+     "cls": "crash",
+     "inlayer": 0.051,
+     "across": 0.116,
+     "at": [
+      -11.4,
+      6.6,
+      8.8
+     ]
+    },
+    {
+     "case": "crash push 40 N -X on the motor",
+     "cls": "crash",
+     "inlayer": 0.051,
+     "across": 0.116,
+     "at": [
+      11.4,
+      -6.6,
+      8.8
+     ]
+    },
+    {
+     "case": "crash push 40 N +Y on the motor",
+     "cls": "crash",
+     "inlayer": 0.05,
+     "across": 0.105,
+     "at": [
+      -7.8,
+      -7.8,
+      16.0
+     ]
+    },
+    {
+     "case": "crash push 40 N -Y on the motor",
+     "cls": "crash",
+     "inlayer": 0.05,
+     "across": 0.105,
+     "at": [
+      -7.8,
+      7.8,
+      16.0
+     ]
+    },
+    {
+     "case": "landing on the motor 60 N down",
+     "cls": "crash",
+     "inlayer": 0.018,
+     "across": 0.012,
+     "at": [
+      6.6,
+      -6.6,
+      18.4
+     ]
+    },
+    {
+     "case": "vibration 30 g + thrust",
+     "cls": "vibration",
+     "inlayer": 0.029,
+     "across": 0.064,
+     "at": [
+      -6.6,
+      -6.6,
+      18.4
+     ]
+    }
+   ],
+   "worst": 0.134,
+   "worst_case": "yaw torque 0.35 Nm",
+   "worst_at": [
+    -4.2,
+    -10.2,
+    30.4
+   ],
+   "ok": true
+  },
+  "mass_g": 17.35,
+  "overhang_mm2": 359.4,
+  "height_mm": 38.0,
+  "contact_mm2": 492.7,
+  "mesh": "parts/motor_mount/part.stl"
+ },
+ "b": {
+  "cases": [
+   "thrust 13 N up",
+   "max thrust 20 N up",
+   "yaw torque 0.35 Nm",
+   "crash push 40 N +X on the motor",
+   "crash push 40 N -X on the motor",
+   "crash push 40 N +Y on the motor",
+   "crash push 40 N -Y on the motor",
+   "landing on the motor 60 N down",
+   "vibration 30 g + thrust"
+  ],
+  "compliance": [
+   0.010597612346753703,
+   0.02508310614616248,
+   0.2039912708088761,
+   0.8508395727617319,
+   0.8508395727617319,
+   1.361343789941546,
+   1.361343789941546,
+   0.22574795531546257,
+   0.015613115393538062
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "thrust 13 N up",
+     "cls": "flight",
+     "inlayer": 0.01,
+     "across": 0.021,
+     "at": [
+      9.0,
+      4.2,
+      26.8
+     ]
+    },
+    {
+     "case": "max thrust 20 N up",
+     "cls": "misuse",
+     "inlayer": 0.009,
+     "across": 0.02,
+     "at": [
+      9.0,
+      4.2,
+      26.8
+     ]
+    },
+    {
+     "case": "yaw torque 0.35 Nm",
+     "cls": "flight",
+     "inlayer": 0.068,
+     "across": 0.118,
+     "at": [
+      4.2,
+      10.2,
+      30.4
+     ]
+    },
+    {
+     "case": "crash push 40 N +X on the motor",
+     "cls": "crash",
+     "inlayer": 0.053,
+     "across": 0.073,
+     "at": [
+      -13.8,
+      7.8,
+      8.8
+     ]
+    },
+    {
+     "case": "crash push 40 N -X on the motor",
+     "cls": "crash",
+     "inlayer": 0.053,
+     "across": 0.073,
+     "at": [
+      13.8,
+      -7.8,
+      8.8
+     ]
+    },
+    {
+     "case": "crash push 40 N +Y on the motor",
+     "cls": "crash",
+     "inlayer": 0.045,
+     "across": 0.103,
+     "at": [
+      -9.0,
+      -9.0,
+      8.8
+     ]
+    },
+    {
+     "case": "crash push 40 N -Y on the motor",
+     "cls": "crash",
+     "inlayer": 0.045,
+     "across": 0.105,
+     "at": [
+      9.0,
+      9.0,
+      8.8
+     ]
+    },
+    {
+     "case": "landing on the motor 60 N down",
+     "cls": "crash",
+     "inlayer": 0.012,
+     "across": 0.008,
+     "at": [
+      9.0,
+      4.2,
+      26.8
+     ]
+    },
+    {
+     "case": "vibration 30 g + thrust",
+     "cls": "vibration",
+     "inlayer": 0.02,
+     "across": 0.043,
+     "at": [
+      9.0,
+      9.0,
+      8.8
+     ]
+    }
+   ],
+   "worst": 0.118,
+   "worst_case": "yaw torque 0.35 Nm",
+   "worst_at": [
+    4.2,
+    10.2,
+    30.4
+   ],
+   "ok": true
+  },
+  "mass_g": 17.41,
+  "overhang_mm2": 221.3,
+  "height_mm": 38.0,
+  "contact_mm2": 495.0,
+  "mesh": "runs_topo2/motor_mount/motor_mount.stl"
+ },
+ "compliance_ratio_b_over_a": {
+  "pmean": 0.8041720433476326,
+  "per_case": [
+   0.772,
+   0.772,
+   0.936,
+   0.532,
+   0.532,
+   0.863,
+   0.863,
+   0.772,
+   0.795
+  ],
+  "max": 0.9360840629807625,
+  "min": 0.5322729572184492
+ }
+}

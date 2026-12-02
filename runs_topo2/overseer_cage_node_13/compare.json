@@ -1,0 +1,383 @@
+{
+ "name": "overseer_cage_node_13",
+ "h": 1.25,
+ "gen_cm3": 9.8,
+ "max_worst": 0.3,
+ "a": {
+  "cases": [
+   "frame tube 5-13 axial 91 N (pull-out)",
+   "frame tube 5-13 side 2.9 N",
+   "frame tube 13-14 axial 179 N (pull-out)",
+   "frame tube 13-14 side 0.1 N",
+   "frame tube 13-20 axial 125 N (pull-out)",
+   "frame tube 13-20 side 2.8 N",
+   "frame core tie rear.1 axial 251 N (pull-out)",
+   "frame core tie rear.1 side 0.2 N",
+   "frame core tie left.2 axial 259 N (pull-out)",
+   "frame core tie left.2 side 0.1 N",
+   "frame camera rod 13 axial 13 N (pull-out)",
+   "frame camera rod 13 side 0.2 N"
+  ],
+  "compliance": [
+   4.3471788909611275,
+   0.00439303822891138,
+   18.11549863842412,
+   1.2309882623775494e-05,
+   7.787982962805126,
+   0.0027879490303871204,
+   23.128904752142553,
+   1.2911610420183512e-05,
+   15.878959489482572,
+   1.769047406287059e-06,
+   0.08312722787078218,
+   1.773062409358107e-05
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "frame tube 5-13 axial 91 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.078,
+     "across": 0.053,
+     "at": [
+      -295.0,
+      160.5,
+      93.2
+     ]
+    },
+    {
+     "case": "frame tube 5-13 side 2.9 N",
+     "cls": "crash",
+     "inlayer": 0.003,
+     "across": 0.004,
+     "at": [
+      -300.0,
+      139.3,
+      70.7
+     ]
+    },
+    {
+     "case": "frame tube 13-14 axial 179 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.148,
+     "across": 0.087,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame tube 13-14 side 0.1 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame tube 13-20 axial 125 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.111,
+     "across": 0.067,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame tube 13-20 side 2.8 N",
+     "cls": "crash",
+     "inlayer": 0.002,
+     "across": 0.001,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame core tie rear.1 axial 251 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.205,
+     "across": 0.116,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame core tie rear.1 side 0.2 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame core tie left.2 axial 259 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.175,
+     "across": 0.09,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame core tie left.2 side 0.1 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -285.0,
+      149.3,
+      78.2
+     ]
+    },
+    {
+     "case": "frame camera rod 13 axial 13 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.012,
+     "across": 0.007,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    },
+    {
+     "case": "frame camera rod 13 side 0.2 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -283.8,
+      159.3,
+      80.7
+     ]
+    }
+   ],
+   "worst": 0.205,
+   "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+   "worst_at": [
+    -283.8,
+    159.3,
+    80.7
+   ],
+   "ok": true
+  },
+  "mass_g": 24.09,
+  "overhang_mm2": 689.8,
+  "height_mm": 60.6,
+  "contact_mm2": 0.0,
+  "mesh": "parts/overseer_cage_node_13/part.stl"
+ },
+ "b": {
+  "cases": [
+   "frame tube 5-13 axial 91 N (pull-out)",
+   "frame tube 5-13 side 2.9 N",
+   "frame tube 13-14 axial 179 N (pull-out)",
+   "frame tube 13-14 side 0.1 N",
+   "frame tube 13-20 axial 125 N (pull-out)",
+   "frame tube 13-20 side 2.8 N",
+   "frame core tie rear.1 axial 251 N (pull-out)",
+   "frame core tie rear.1 side 0.2 N",
+   "frame core tie left.2 axial 259 N (pull-out)",
+   "frame core tie left.2 side 0.1 N",
+   "frame camera rod 13 axial 13 N (pull-out)",
+   "frame camera rod 13 side 0.2 N"
+  ],
+  "compliance": [
+   4.270103662169118,
+   0.004134572827793568,
+   16.313962435251593,
+   1.0641825569571504e-05,
+   7.042310670565008,
+   0.0027261616801842986,
+   19.81006540587417,
+   9.798307929667272e-06,
+   13.557338986258657,
+   1.2027343710679924e-06,
+   0.0720731558854338,
+   1.4336517863150021e-05
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "frame tube 5-13 axial 91 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.079,
+     "across": 0.07,
+     "at": [
+      -296.3,
+      160.5,
+      90.7
+     ]
+    },
+    {
+     "case": "frame tube 5-13 side 2.9 N",
+     "cls": "crash",
+     "inlayer": 0.002,
+     "across": 0.004,
+     "at": [
+      -300.0,
+      139.3,
+      70.7
+     ]
+    },
+    {
+     "case": "frame tube 13-14 axial 179 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.126,
+     "across": 0.072,
+     "at": [
+      -308.8,
+      144.3,
+      86.9
+     ]
+    },
+    {
+     "case": "frame tube 13-14 side 0.1 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -285.0,
+      158.0,
+      85.7
+     ]
+    },
+    {
+     "case": "frame tube 13-20 axial 125 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.085,
+     "across": 0.041,
+     "at": [
+      -297.5,
+      161.8,
+      76.9
+     ]
+    },
+    {
+     "case": "frame tube 13-20 side 2.8 N",
+     "cls": "crash",
+     "inlayer": 0.002,
+     "across": 0.002,
+     "at": [
+      -285.0,
+      158.0,
+      85.7
+     ]
+    },
+    {
+     "case": "frame core tie rear.1 axial 251 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.161,
+     "across": 0.108,
+     "at": [
+      -297.5,
+      163.0,
+      89.4
+     ]
+    },
+    {
+     "case": "frame core tie rear.1 side 0.2 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -281.3,
+      158.0,
+      81.9
+     ]
+    },
+    {
+     "case": "frame core tie left.2 axial 259 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.123,
+     "across": 0.074,
+     "at": [
+      -297.5,
+      163.0,
+      89.4
+     ]
+    },
+    {
+     "case": "frame core tie left.2 side 0.1 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -281.3,
+      149.3,
+      79.4
+     ]
+    },
+    {
+     "case": "frame camera rod 13 axial 13 N (pull-out)",
+     "cls": "crash",
+     "inlayer": 0.01,
+     "across": 0.005,
+     "at": [
+      -297.5,
+      163.0,
+      89.4
+     ]
+    },
+    {
+     "case": "frame camera rod 13 side 0.2 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.0,
+     "at": [
+      -285.0,
+      158.0,
+      85.7
+     ]
+    }
+   ],
+   "worst": 0.161,
+   "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+   "worst_at": [
+    -297.5,
+    163.0,
+    89.4
+   ],
+   "ok": true
+  },
+  "mass_g": 24.1,
+  "overhang_mm2": 676.0,
+  "height_mm": 60.6,
+  "contact_mm2": 0.0,
+  "mesh": "runs_topo2/overseer_cage_node_13/overseer_cage_node_13.stl"
+ },
+ "compliance_ratio_b_over_a": {
+  "pmean": 0.8843736335079855,
+  "per_case": [
+   0.982,
+   0.941,
+   0.901,
+   0.864,
+   0.904,
+   0.978,
+   0.857,
+   0.759,
+   0.854,
+   0.68,
+   0.867,
+   0.809
+  ],
+  "max": 0.9822700581859496,
+  "min": 0.6798768460322582
+ }
+}

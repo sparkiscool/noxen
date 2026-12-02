@@ -36,6 +36,7 @@ def as_built(L, mesh):
         fixed_n |= fx.any(1).reshape(part.nshape)
     fl = floating_cells((A | L.solid).reshape(part.shape), fixed_n).ravel()
     A &= ~fl
+    A |= L.solid & ~fl  # drawn regions are printed as drawn; a voxeliser miss on their boundary must not read as void
     real = [c for c in L.cases if not c.tie]
     E = np.where(ins, getattr(part, "stiff", np.ones(part.nel)), np.where(A, 1.0, 1e-9))
     sol = Solver(part.shape, part.h, L.C, part.supports, active=(A | L.solid) & ~fl, backend="auto", log=lambda s_: None)
@@ -81,7 +82,7 @@ def main(argv=None):
     spec = R.load_part_dir(os.path.join(ROOT, "parts", a.name))
     pa = a.a or os.path.join(ROOT, "parts", a.name, "part.stl")
     out = a.out or os.path.join(ROOT, "runs_topo2", a.name)
-    pb = a.b or os.path.join(out, f"{a.name}.stl")
+    pb = a.b or os.path.join("runs_topo2", a.name, f"{a.name}.stl")
     part = spec["setup"](spec["h"])
     s = Settings(**dict(spec.get("settings", {})))
     L = Layout(part, gen_cm3=spec["gen_cm3"], settings=s, log=lambda s_: None)

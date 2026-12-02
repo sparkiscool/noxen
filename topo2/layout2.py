@@ -20,6 +20,8 @@ class Layout2(Layout):
     conn_ratio = 30.0     # limit on the connectivity measure (x its value with the whole design solid); set per run
     conn_ks = 1e-3
     conn_p = 8.0
+    local_key = "bolt"
+    local_w = 0.0
 
     # ---------------------------------------------------------------- cases: real only, bodies kept for connectivity
     def _cases(self):
@@ -39,6 +41,15 @@ class Layout2(Layout):
         self.conn_src = [b for b in bodies if b != self.conn_hub]
         self.connect = None
         self.conn_last = None
+        # local fastener cases (a bolt's pull or shear) are tiny loads on a few cells: their solid compliance is so
+        # small that, once the ties are gone, they lead the normalised p-mean and the part goes soft in flight and
+        # crash. Their strength is still held by the built hold's strength rows; only their stiffness weight drops.
+        loc = [c for c in self.cases if self.local_key in c.name.lower()]
+        if loc and len(loc) < len(self.cases) and self.local_w != 1.0:
+            for c in loc:
+                c.w = c.w * self.local_w
+            self.log(f"topo2: {len(loc)} local '{self.local_key}' cases weighted x{self.local_w} in the objective "
+                     f"(strength rows unchanged)")
         self.log(f"topo2: {n_tie} tie cases dropped; {len(self.conn_src)} drawn bodies held to body {self.conn_hub} by the "
                  f"connectivity row instead (limit {self.conn_ratio} x the all-solid measure)")
 

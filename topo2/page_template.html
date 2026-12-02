@@ -1,0 +1,142 @@
+<title>topo2 vs your optimizer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a test-bench sheet for a drone frame part, read fast
+   IDEA a lab comparison sheet: same part, two engines, measured on the same rig
+   PICTURE a scoreboard of change bars, part by part, for stiffness, peak stress, support area and run time
+   COLOUR steel panel, black ink, white, alarm red for anything worse
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT laptop: title and verdict across the top of a steel band, scoreboard full width under it; phone: title, scoreboard as one card per part */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4a535b,#a3adb5);--rule:light-dark(#b9c1c8,#363d44);--good:light-dark(#0b0d0f,#eef1f3);--bad:#e8251a;--card:light-dark(#f2f4f6,#1c2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--panel);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.lede{font-size:17px;color:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+.board{background:var(--bg);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.brow{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.brow:first-child{border-top:0}
+.brow>div{padding:12px 14px}
+.bhead>div{font-size:14px;font-weight:600;padding-block:10px}
+.bhead span{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pname{font-weight:600}
+.pname a{color:inherit;text-decoration:none}
+.pname a:hover{text-decoration:underline}
+.pname small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:linear-gradient(var(--rule),var(--rule)) 50% 0/1px 100% no-repeat}
+.bar{position:absolute;top:2px;height:10px}
+.v{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;white-space:nowrap;min-width:3.6em;text-align:right}
+.v.bad{color:var(--bad)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--ink)}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle}
+.part{border-top:1px solid var(--rule);padding-top:28px;margin-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 40px}
+.part:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.pics img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
+.pics figcaption{font-size:14px;font-weight:600;padding:8px 10px;background:var(--card);color:var(--ink)}
+.verdict{font-size:18px;font-weight:600;margin:10px 0 12px}
+.flag{border-left:3px solid var(--bad);padding:6px 0 6px 12px;margin:12px 0;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.spend{display:grid;gap:14px;margin-top:6px}
+.spend .lab{font-size:14px;font-weight:600;margin-bottom:4px}
+.stack{display:flex;height:28px;border-radius:4px;overflow:hidden;border:1px solid var(--rule)}
+.stack div{display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.alt{background:var(--panel)}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px;max-width:72ch}
+@media(max-width:860px){.head,.part,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bhead{display:none}.brow{grid-template-columns:minmax(0,1fr)}.brow>div{padding:6px 14px}.brow .pname{padding-top:14px}.cell::before{content:attr(data-l);grid-column:1/-1;font-size:13px;color:var(--mute)}.brow>div:last-child{padding-bottom:14px}}
+</style>
+
+<section class="band top"><div class="wrap">
+  <div class="head">
+    <div><h1 id="headline">topo2 vs your optimizer</h1></div>
+    <div><p class="lede" id="sub"></p><p class="small">Every part: same SPEC, loads, fixed regions and PCTG material, both engines run on the same machine, both STLs measured on the same solver.</p></div>
+  </div>
+  <div class="board" id="board" role="table" aria-label="Change from your engine to topo2"></div>
+  <div class="key"><span><i style="background:var(--good)"></i>better than yours</span><span><i style="background:var(--bad)"></i>worse than yours</span><span class="small">Bars go to 60%. Masses match within 0.1 g unless noted.</span></div>
+</div></section>
+
+<section class="band"><div class="wrap" id="parts"></div></section>
+
+<section class="band alt"><div class="wrap how">
+  <div>
+    <h2>One change: what the optimizer is asked to make stiff</h2>
+    <p>Your engine adds "tie" loads (3 forces and 3 moments on every drawn body) so separate bodies get joined. Your own README says the ties carry 92 to 96% of the objective, so most of the material goes to loads the drone never sees.</p>
+    <p>topo2 keeps only the real loads (thrust, yaw, crash, landing, vibration) and swaps the ties for one check that every drawn body has a solid path to the hub, done as a heat-flow test (the same trick your no-sealed-cavity row uses). Everything else is your engine, unchanged.</p>
+    <p>Small bolt pull and shear cases are left out of the stiffness goal but still count for strength. Without that, they took over the goal and made the rear arm worse.</p>
+  </div>
+  <div>
+    <div class="spend">
+      <div><div class="lab">Your engine: where the objective goes</div><div class="stack"><div style="width:6%;background:var(--ink);color:var(--bg)"></div><div style="width:94%;background:var(--bg);color:var(--ink)">ties 92 to 96%</div></div></div>
+      <div><div class="lab">topo2</div><div class="stack"><div style="width:100%;background:var(--ink);color:var(--bg)">real flight, crash, landing, vibration loads</div></div></div>
+    </div>
+    <h3 style="margin-top:28px;margin-bottom:8px">Risk to know</h3>
+    <ul id="risks">
+      <li>topo2 only gets stiff for loads in the list. Your ties made parts stiffer in every direction, which also covered loads nobody wrote down. If a part sees something the SPEC misses (clamp preload, a weird crash angle), check it.</li>
+      <li>Support area here is overhang in the best flat pose at 40 degrees, from your prepare_part tool. Real slicer supports may differ.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Sources</h2>
+  <ul class="small" style="color:var(--ink)">
+    <li>Li, Chen, Liu, Tong 2016, Structural topology optimization considering connectivity constraint, Struct Multidisc Optim 54:971 (heat-flow connectivity).</li>
+    <li>Liu, Li, Chen, Tong, Cheng 2015, virtual temperature method for enclosed voids in additive manufacturing, Front Mech Eng 10:126.</li>
+    <li>Wang, Lazarov, Sigmund 2011, robust three-field formulation (already in your engine).</li>
+    <li>Yago, Cante, Lloberas-Valls, Oliver 2022, Topology optimization methods for 3D structural problems: a comparative study, Arch Comput Methods Eng 29:1525 (why topo2 stays on SIMP).</li>
+    <li>Giraldo-Londono, Paulino 2020, Proc R Soc A 476:20190861 and Langelaar 2016, Addit Manuf 12:60 (next steps: lightest part under a stress limit, and an overhang filter).</li>
+  </ul>
+  <p class="small" style="margin-top:14px" id="where">Code and numbers: branch claude/topo2 in noxen, folders topo2/ and runs_topo2/.</p>
+</div></section>
+
+<script>
+{
+const D=/*DATA*/null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pg=D.page||{};
+if(pg.headline)document.getElementById("headline").textContent=pg.headline;
+if(pg.sub)document.getElementById("sub").textContent=pg.sub;
+const fmt=v=>v==null?"n/a":(v>0?"+":v<0?"−":"")+Math.abs(v)+"%";
+const bar=v=>{if(v==null)return"";const w=Math.min(Math.abs(v),60)/60*50;const col=v>=0?"var(--good)":"var(--bad)";return v>=0?`<div class="bar" style="left:50%;width:${w}%;background:${col}"></div>`:`<div class="bar" style="right:50%;width:${w}%;background:${col}"></div>`};
+const M=D.metrics;
+let h=`<div class="brow bhead" role="row"><div>Part</div>${M.map(m=>`<div>${esc(m[0])}<span>${esc(m[1])}</span></div>`).join("")}</div>`;
+h+=D.rows.map(r=>`<div class="brow" role="row"><div class="pname"><a href="#${esc(r.part)}">${esc(r.label)}</a><small>${esc(r.mass[0])} g yours, ${esc(r.mass[1])} g topo2</small></div>${r.vals.map((v,i)=>`<div class="cell" data-l="${esc(M[i][0])}"><div class="track">${bar(v)}</div><div class="v ${v!=null&&v<0?"bad":""}">${fmt(v)}</div></div>`).join("")}</div>`).join("");
+document.getElementById("board").innerHTML=h;
+const nm={bolt:"bolt pull and shear",flight:"flight",crash:"crash",misuse:"max thrust",vibration:"vibration",landing:"landing",other:"other"};
+document.getElementById("parts").innerHTML=D.rows.map(r=>{
+  const n=r.note||{};
+  const rr=r.raw;
+  return `<article class="part" id="${esc(r.part)}">
+  <div class="pics"><figure><img src="img/${esc(r.part)}_yours.png" alt="${esc(r.label)} from your engine"><figcaption>Yours</figcaption></figure><figure><img src="img/${esc(r.part)}_topo2.png" alt="${esc(r.label)} from topo2"><figcaption>topo2</figcaption></figure></div>
+  <div><h2>${esc(r.label)}</h2>
+  ${n.verdict?`<p class="verdict">${esc(n.verdict)}</p>`:""}
+  ${n.flag?`<p class="flag">${esc(n.flag)}</p>`:""}
+  <div class="scroll"><table><thead><tr><th></th><th>Yours</th><th>topo2</th><th>Change</th></tr></thead><tbody>
+  <tr><td>Mass</td><td class="n">${esc(r.mass[0])} g</td><td class="n">${esc(r.mass[1])} g</td><td class="n"></td></tr>
+  <tr><td>Peak stress index</td><td class="n">${esc(rr[1][0])}</td><td class="n">${esc(rr[1][1])}</td><td class="n">${fmt(r.vals[1])}</td></tr>
+  <tr><td>Support area, mm²</td><td class="n">${esc(rr[2][0])}</td><td class="n">${esc(rr[2][1])}</td><td class="n">${fmt(r.vals[2])}</td></tr>
+  <tr><td>Run time, s</td><td class="n">${esc(rr[3][0])}</td><td class="n">${esc(rr[3][1])}</td><td class="n">${fmt(r.vals[3])}</td></tr>
+  ${Object.entries(r.byclass).map(([k,v])=>`<tr><td>Stiffness, ${esc(nm[k]||k)} loads</td><td></td><td></td><td class="n">${fmt(Math.round(v*100))}</td></tr>`).join("")}
+  </tbody></table></div></div></article>`}).join("");
+}
+</script>
