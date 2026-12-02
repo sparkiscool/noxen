@@ -82,12 +82,13 @@ class Scene:
         self.parts, self.frames, self.duration, self.series_ = [], None, 0.0, []
         self.views = {}
 
-    def part(self, name, mesh, group="part", color=None, printed=True, faces=30000, note="", opacity=None, segs=None, print_url=None, weigh=True):
+    def part(self, name, mesh, group="part", color=None, printed=True, faces=30000, note="", opacity=None, segs=None, print_url=None, weigh=True, mass_g=None, qty=1):
         """mesh: trimesh in world coords at the identity pose. Same mesh object under several names is embedded once.
         segs: [(member, p0, p1, cut_mm[, old_mm])] for a mesh of many rods, so a click on the page names the rod and its cut length.
         print_url: the part's full print mesh (tools/print_mesh.py), linked when the part is clicked.
-        weigh=False: a printed part whose mesh is not its shape (a setup placeholder, tools/build_site.py) adds no mass."""
-        self.parts.append(dict(name=name, mesh=mesh, group=group, color=color, printed=printed, faces=faces, note=note, opacity=opacity, print_url=print_url, weigh=weigh,
+        weigh=False: a printed part whose mesh is not its shape (a setup placeholder, tools/build_site.py) adds no mass.
+        mass_g, qty: the part's mass as made (one piece) and how many are printed; the page weighs the mesh volume x qty, and mass_g x qty where the mesh is no closed volume (else the part would drop out of every total)."""
+        self.parts.append(dict(name=name, mesh=mesh, group=group, color=color, printed=printed, faces=faces, note=note, opacity=opacity, print_url=print_url, weigh=weigh, mass_g=mass_g, qty=qty,
                                segs=[[n, *map(lambda v: round(float(v), 2), (*a, *b)), round(float(L), 1), *w] for n, a, b, L, *w in (segs or [])]))
         return self
 
@@ -127,13 +128,15 @@ class Scene:
                 meshes[key]["mass"] = round(vol * RHO.get(self.material, 1.27e-3), 1) if (vol and p["printed"] and p.get("weigh", True)) else None
             parts.append(dict(name=p["name"], mesh=key, group=p["group"], color=p["color"] or PALETTE[k % len(PALETTE)],
                               printed=bool(p["printed"]), note=p["note"], opacity=p.get("opacity"), segs=p.get("segs") or None,
-                              print=p.get("print_url")))
+                              print=p.get("print_url"), qty=p.get("qty", 1),
+                              mass=(round((meshes[key]["mass"] if meshes[key]["mass"] else p["mass_g"]) * p.get("qty", 1), 1)
+                                    if p["printed"] and p.get("weigh", True) and (p.get("mass_g") or meshes[key]["mass"]) else None)))
         names = [p["name"] for p in self.parts]
         F = np.zeros((len(self.frames), len(names), 16), np.float32)
         for i, fr in enumerate(self.frames):
             for j, nm in enumerate(names):
                 F[i, j] = (as_matrix(fr[nm]) if nm in fr else np.eye(4)).ravel()
-        total = sum(v["mass"] for v in meshes.values() if v["mass"]) if meshes else 0
+        total = sum(p["mass"] for p in parts if p["mass"])      # one sum of each printed part's mass x its quantity: the header, the chip and the groups all read it
         return dict(title=self.title, subtitle=self.subtitle, material=self.material, duration=self.duration,
                     n_frames=len(self.frames), parts=parts, meshes=meshes,
                     frames=base64.b64encode(F.tobytes()).decode(), series=self.series_, views=self.views,

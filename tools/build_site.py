@@ -256,7 +256,8 @@ def artifact_page(a, S, meshes, commit, path, fitrep=None):
     import math
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from motion import Scene
-    listed = sum(p.get("mass_g") or 0 for p in S["parts"])
+    qty = {(p.get("id") or p["name"]): p.get("qty", 1) for p in a["parts"]}
+    listed = sum((p.get("mass_g") or 0) * qty.get(p["id"], 1) for p in S["parts"])
     sub = f"{a.get('note', '').split('. ')[0]}. {len(S['parts'])} parts, {listed:.0f} g listed"
     if a.get("mass_budget_g"):
         sub += f" of {a['mass_budget_g']} g budget"
@@ -285,7 +286,7 @@ def artifact_page(a, S, meshes, commit, path, fitrep=None):
             continue
         s.part(nm, meshes[pid], group=p.get("group", "part"), color=col, opacity=op,
                printed=p.get("material") in ("PETG", "PCTG", "TPU") and p.get("role") != "bought", note=nt, segs=segs.get(pid),
-               print_url=url)
+               print_url=url, mass_g=q.get("mass_g") if q.get("role") != "bought" else None, qty=p.get("qty", 1))
     for nm, m, col, op in overlays(a.get("overlays", {})):
         s.part(nm, m, group="views", color=col, printed=False, opacity=op)
     names = [p["name"] for p in s.parts]

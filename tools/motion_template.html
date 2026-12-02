@@ -172,14 +172,14 @@ let printedOnly = false, explode = 0;
 const panel = $('parts');
 for (const g of gkeys) {
   const d = document.createElement('div'); d.className = 'grp';
-  const mass = groups[g].reduce((s, n) => s + (D.meshes[objs[n].part.mesh].mass || 0), 0);
+  const mass = groups[g].reduce((s, n) => s + (objs[n].part.mass || 0), 0);
   d.innerHTML = '<header><span>' + g + (mass ? ' <span class="mass">' + mass.toFixed(1) + ' g</span>' : '') + '</span><label><input type="checkbox" checked> show</label></header><ul></ul>';
   const ul = d.querySelector('ul'); const gcb = d.querySelector('header input');
   for (const n of groups[g]) {
     const p = objs[n].part, m = D.meshes[p.mesh];
     const li = document.createElement('li');
     li.innerHTML = '<input type="checkbox" checked><i style="background:' + p.color + '"></i><span class="nm" title="' + (p.note || '') + '">' + n + '</span>' +
-      (p.printed ? '<span class="mass">' + (m.mass != null ? m.mass.toFixed(1) + ' g' : '') + '</span>' : '<span class="bought">bought</span>');
+      (p.printed ? '<span class="mass">' + (p.mass != null ? p.mass.toFixed(1) + ' g' + (p.qty > 1 ? ' (' + p.qty + ' x ' + (p.mass / p.qty).toFixed(1) + ')' : '') : '') + '</span>' : '<span class="bought">bought</span>');
     const cb = li.querySelector('input'); cb.onchange = () => { objs[n].on = cb.checked; li.classList.toggle('off', !cb.checked); apply(); };
     objs[n].li = li; objs[n].cb = cb; ul.appendChild(li);
   }
