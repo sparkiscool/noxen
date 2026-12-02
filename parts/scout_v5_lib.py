@@ -114,6 +114,26 @@ def root_fillets():
     return U(out)
 
 
+ARM_WALL, ARM_CAV_S, ARM_CAV_R, VENT_R = 3.6, 26.0, 21.0, 1.5                    # the front arms' closed cavity: walls 3.6 all round (the slab's own octagon offset in), from 26 out from the root to 21 from the motor's axis, a O3.0 vent up from the bed face at its pad end (a closed void fails the solid check)
+
+
+def arm_cavity(k):
+    """the hollow of a front arm: the arm's section (its chamfers too) offset in by ARM_WALL, lofted along the arm in convex pieces. The voxel FE (tools/scout_v5_stress.py,
+    2 Dec) reads the arms 0.48 of 0.5 with it (0.47 solid), 3.3 g lighter; walls 3.3 read 0.49-0.51, 3.0 0.50, 2.6 0.53; a cavity open at the top, a T, an I and a U fail (1.3, 1.3, 0.65, 2.8), a box with square corners 0.59"""
+    a, d, n, L = S.arm_frame(k); s1 = L - ARM_CAV_R; out = []
+    def inner(s):
+        q = a + d * s; sec = S.arm_section(k, s, S.arm_w(k, s))
+        pc = np.array([[(np.array(p_[:2]) - q) @ n, p_[2]] for p_ in sec])
+        pol = mf.CrossSection([pc]).offset(-ARM_WALL, mf.JoinType.Miter, 2.0, 8).to_polygons()[0]
+        return [list(a + d * s + n * float(x)) + [float(z)] for x, z in pol]
+    ss = np.linspace(ARM_CAV_S, s1, 8)
+    for sa, sb in zip(ss[:-1], ss[1:]):                                              # each piece runs 0.3 into the next (pieces that only share a face leave slivers in the union)
+        out.append(hull_pts(inner(sa) + inner(min(sb + 0.3, s1))))
+    c = a + d * (s1 - 3.0)
+    out.append(cyl(float(c[0]), float(c[1]), -1.0, ARM_WALL + 2.0, VENT_R, 16))
+    return U(out)
+
+
 def chassis():
     K = SOCK(); m = S.chassis(K)
     solid, cuts = [], []
@@ -193,6 +213,7 @@ def chassis():
     lw = S.LEAD_WIN; cuts.append(box(S.XO - S.WALL - 4.0, S.XO + 15.0, lw["y"][0], lw["y"][1], lw["z"][0], lw["z"][1]))   # the lights' leads' window through the nose beam beside the boom's socket (nothing cut from the beam's top)
     cuts.append(hull_pts([[x, y, z] for x in (S.XA - 1.3, S.AFT_BAY[0] + 0.01) for y, z in ((26.9, RADXA_POST_Z), (26.9, 40.0), (33.0, 40.0), (33.0, S.WALL_Z))]))   # the window's ends sloped up to the wall's top (a square corner beside each aft arm's root: 1.6 of 0.5)
     cuts.append(hull_pts([[x, -y, z] for x in (S.XA - 1.3, S.AFT_BAY[0] + 0.01) for y, z in ((26.9, RADXA_POST_Z), (26.9, 40.0), (33.0, 40.0), (33.0, S.WALL_Z))]))
+    cuts += [arm_cavity(k) for k in range(4) if S.MOTORS[k][0] > 0]               # the front arms' hollows (2 Dec)
     out = (m + U(solid)) - U(cuts)
     return out ^ box(-S.BED, S.BED, -S.BED, S.BED, 0.0, 100.0)
 

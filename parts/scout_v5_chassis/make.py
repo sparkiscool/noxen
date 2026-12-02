@@ -33,6 +33,9 @@ one motor's full thrust x 1.5 (464 cells over) and 1.16 of 0.7 under a hand's 50
   the nose beam +3.5, the aft arms' roots and the sill +3, the floor +1.5; the nose wall's inner 2.0 and the ramps came off. It is not as
   light as it was: the flight target is 0.5 of a fatigue allowable that is a quarter of the lower-bound strength (4.25 MPa in-layer), and
   at that the front arms' own section reads 0.47.
+Third pass (2 Dec, Spark: lighter arms "while being strong"): each front arm hollow, walls 3.6 all round (its own section offset in, chamfers too), from 26 out
+from the root to 21 from the motor's axis, an O3.0 vent up from the bed face at its pad end: 131.1 g (-3.3), arms 0.48 of 0.5, hand 0.69 of 0.7, every case as before.
+Compared at their lightest passing size (voxel FE): a T 1.31, an I 0.65, a U 2.8, a closed box with square corners 0.59, a top-open pocket 1.3; a brace or a spar saves less than it weighs.
 Hand calc (PCTG lower bound 40 MPa in-layer, 20 across; x 0.85; flight / 4 for fatigue: 8.5 MPa in-layer, target 0.5: 4.25 MPa):
   - a front arm's root, one motor at 17.7 N, 75.5 out: 1336 N mm on 28 x 15.2 (Z 1078 mm3): 1.2 MPa; with the 11 N imbalance and 0.13 N m
     across it (960 N mm on Z 1986): 1.7 MPa at the corner the chamfer removes. Margin 2.5 on the target; 26 from the motor (17 x 12.5,
