@@ -725,6 +725,9 @@ def checks(S, M, cg=None):
     return out
 
 
+MOTOR_MESHES = ("parts/scout_motor_1/part.stl", "parts/scout_motor_2/part.stl", "parts/scout_motor_3/part.stl", "parts/scout_motor_4/part.stl")   # the EMAX 2004's CAD, named in full so tools/sweep.py sees them in use
+
+
 def write(S):
     M = {}
     M["chassis"] = tm(chassis(S)); M["lid"] = tm(lid()); M["keel"] = tm(keel(S))
@@ -732,7 +735,7 @@ def write(S):
     M["camera"] = tm(camera_local().transform(pose(0.0)[:3, :4])); M["servo"] = tm(servo_local().transform(servo_T()[:3, :4]))
     M["boom"] = trimesh.creation.cylinder(radius=BOOM["r"], segment=[(BOOM["x0"], 0, BOOM["z"]), (BOOM["x1"], 0, BOOM["z"])], sections=32)
     for k, (mx, my) in enumerate(MOTORS, 1):
-        m = trimesh.load(os.path.join(ROOT, "parts", f"scout_motor_{k}", "part.stl"), force="mesh")
+        m = trimesh.load(os.path.join(ROOT, MOTOR_MESHES[k - 1]), force="mesh")
         m.apply_translation([np.sign(mx) * (HUB - 54.1), np.sign(my) * (HUB - 54.1), PAD_T - 22.0]); M[f"motor_{k}"] = m
         M[f"prop_{k}"], M[f"blades_{k}"] = prop(mx, my)
     M["fc"] = place("fc", lo=(-18.0, FLOOR + 0.5))
