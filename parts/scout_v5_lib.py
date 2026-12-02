@@ -51,7 +51,7 @@ def _port_dir(k, u, K, nm=None):
     tip's way to it clear of the other collars and the sole for PORT_REACH and out of the hub within the cut's length (until the plain nodes the direction was taken blind:
     on RF, RB, RS0, RS1, K0 and K3 a port ran into the next socket's bore). No such direction: the make fails."""
     u = np.asarray(u, float)
-    if k in S.PRINTED:
+    if k in S.PRINTED_ALL:
         d = np.array([0, 0, 1.0]) - u[2] * u
         return d / np.linalg.norm(d)
     c = S.P(k); H = S.node_hub(k, K); ms = S.members(k); s = K[(k, nm)]; ro = S.BORE_R + s["wall"]
@@ -229,8 +229,8 @@ def lid():
 
 def keel():
     K = SOCK(); m = S.keel(K); cuts = []
-    for k in S.PRINTED:
-        if S.PRINTED[k] == "scout_v5_keel":
+    for k in S.PRINTED_ALL:
+        if S.PRINTED_ALL[k] == "scout_v5_keel":
             (nm, _, _), = S.members(k); cuts += socket_details(k, nm, K)
     fx = S.PX1 + 3.5                                                               # the flow sensor's window is the open bottom; its lead up through the land
     cuts.append(box(fx + 5.0, fx + 11.0, 9.0, 13.0, -36.0, -32.0))

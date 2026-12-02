@@ -505,6 +505,26 @@ def head_model(h=0.75, log=print):
     m.case("flight 4 g: the head on the saddle", "flight", [(sad, (0, 0, -mv[0] * G * 4.0), mv[1], None)], accel=(0, 0, -4.0), group="flight")
     m.case(f"handling: {HD.HAND_N:.0f} N a hand on the camera, down", "crash", [(sad, (0, 0, -HD.HAND_N), mv[1], None)], group="handling")
     m.case(f"assembly: the SG90's tab screw driven, {HD.TORQUE_NM['M2']} N m", "crash", [(sad, (0, 0, 0), None, tuple(T[:3, 1] * HD.TORQUE_NM["M2"] * 1000.0))], group="assembly")
+    # the four stays (2 Dec, tools/scout_v5_head_mount.py): each case again with the stays' own end forces on their sockets, the boom's bore holding the rest
+    import scout_v5_head_mount as HM
+    HM.tie_loads(); K_ = S.sockets(json.load(open(os.path.join(ROOT, "systems", "scout_v5.cage_loads.json")))["node_loads"])
+    skt = {}
+    for k_, pid_ in S.HEAD_PRINTED.items():
+        if pid_ != "scout_v5_head_frame":
+            continue
+        (nm_, o_, u_), = S.members(k_); s_ = K_[(k_, nm_)]
+        skt[nm_] = (m.nodes(along(S.P(k_), u_, s_["s0"], s_["s0"] + s_["depth"], S.BORE_R + s_["wall"] + 0.3) - along(S.P(k_), u_, -5, 40, S.BORE_R), f"stay socket {k_}"), S.P(k_))
+    dirs = {tuple(np.round(d, 2).tolist()): d for d in HM.cl.crash_dirs()}
+    for cname, fs in HM.tie_loads.cases.items():
+        ld = [(skt[r_][0], np.asarray(f_[0]), skt[r_][1], tuple(f_[1])) for r_, f_ in fs.items()]
+        if cname.startswith("crash"):
+            d = np.asarray(eval(cname.split("g ", 1)[1]), float)
+            m.case(f"stays on, {cname}: the head ({mv[0]:.0f} g) on the saddle", "crash", [(sad, mv[0] * G * 35.0 * d, mv[1], None)] + ld, accel=d * 35.0, group="crash 35 g")
+        elif cname.startswith("flight"):
+            m.case(f"stays on, {cname}: the head on the saddle", "flight", [(sad, (0, 0, -mv[0] * G * 4.0), mv[1], None)] + ld, accel=(0, 0, -4.0), group="flight")
+        else:
+            dd = {"down": (0, 0, -1), "up": (0, 0, 1), "left": (0, 1, 0), "right": (0, -1, 0), "back": (-1, 0, 0)}[cname.split(" on the")[0].split()[-1]]
+            m.case(f"stays on, handling: {cname}", "crash", [(sad, np.asarray(dd, float) * HD.HAND_N, mv[1], None)] + ld, group="handling")
 
     def region(c):
         return "boom socket and block" if c[0] < x1 + 6.0 else "saddle"

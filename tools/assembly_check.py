@@ -33,6 +33,22 @@ caught only by hand. Every part had passed its own gates.) The gate on the parts
                 page's placeholder (parts/<p>/placeholder.stl, tools/build_site.py: everything the run may fill, less every cut),
                 not as the last run's mesh of an older setup; the report's "setup_room" says so. Where a tool passes, a skin of the
                 room under ROOM_SKIN thick (two cuts a hair apart) is no material.
+  sweeps        (2 Dec, Spark: "a final installation and collisions check ... every electric component": the pair rule only sees pairs with a printed
+                part, so a prop's disc never met the light strips, the wires or the carbon rods.) Declared swept volumes (a prop's disc with its
+                +-2 mm of z, the nod's envelope: "body" as a path's) against EVERY part, bought, cage or printed, `ignore` its own: any overlap
+                over the tolerance FAILS; the nearest part's gap is reported.
+  cables        (2 Dec) a cable has a route (a polyline), a diameter, and a bend: every corner must fit a bend radius of 3 x its diameter inside
+                the route's own segments (tangent length r tan(turn / 2) within half of each neighbouring segment), and the tube of its diameter
+                along the route stands clear of every part in place at its `order` and of the other cables, `ends` (the parts it is made fast
+                to) and `ignore` excepted. `loops`: a cable between a fixed point and a point that turns with a part (the camera's USB lead over
+                the nod): its length L must give a bend radius of at least 3 x its diameter at the SHORTEST chord of the turn (the arc of
+                length L on that chord), reach the longest, and the arc, bulged toward `up`, stands clear of every part at every nod.
+                `plugs`: a connector's body swept out from its mated seat along its way out for its mating length plus 5 mm
+                (a finger's room): clear of every part in place.
+  rods          (2 Dec) a rod bonded in a socket at each end of a closed frame: the last rod of a loop has to be put in with both nodes fixed. A
+                rod can be sprung in only when the chord it must shorten by the shallower socket's depth costs a bending strain under half its
+                cap (`rods`: cap_strain 1.5 %, E: a 3.0 carbon rod); a rod that cannot is reported with its strain and the method the drone
+                declares for it ("method": spring | telescope | squeeze). `gate: false` reports without failing (a bench coupon decides).
   print-ready   a printed part named in any failing pair, mate, path or fastener is not print-ready (the page says so on its line and in the
                 drone's assembly report; tools/build_site.py), whatever its own gates say.
 
@@ -260,6 +276,199 @@ def fasteners(A, M, MM, first, tol, bad, rooms=()):
     return rows
 
 
+# ---- swept volumes, cables, plugs, rods (2 Dec) -----------------------------------------------------------------------------------------
+def _pcs(I, n=2):
+    return pieces(I, n)
+
+
+def sweeps(A, M, MM, tol, bad):
+    """a declared swept volume against every part there is (bought and cage parts too): (rows)"""
+    import manifold3d as mf
+    rows = []
+    for sw in A.get("sweeps", []):
+        body = PATHS.body(sw); bb = np.asarray(body.bounding_box(), float)
+        row = dict(name=sw["name"], ok=True, hits=[], nearest=None, why=sw.get("why"))
+        near = (1e9, None)
+        for i in M:
+            if i in sw.get("ignore", []):
+                continue
+            bi = M[i].bounds
+            if np.any(np.minimum(bi[1], bb[3:] + 20.0) <= np.maximum(bi[0], bb[:3] - 20.0)):
+                continue
+            I = body ^ MM[i]; v = float(I.volume())
+            if v > tol:
+                row["hits"].append(dict(part=i, mm3=round(v, 2), pieces=_pcs(I)))
+                bad(i, f"sweep '{sw['name']}': {v:.1f} mm3 inside it")
+            else:
+                g = float(body.min_gap(MM[i], 20.0))
+                if g < near[0]:
+                    near = (g, i)
+        row["nearest"] = dict(part=near[1], gap_mm=round(near[0], 2)) if near[1] else None
+        row["ok"] = not row["hits"]
+        rows.append(row)
+    return rows
+
+
+def _tube(pts, r, n=24):
+    import manifold3d as mf
+    import trimesh
+    pcs = []
+    for a, b in zip(pts[:-1], pts[1:]):
+        if np.linalg.norm(np.asarray(b) - np.asarray(a)) > 1e-6:
+            pcs.append(PATHS._man(trimesh.creation.cylinder(radius=r, segment=[a, b], sections=n)))
+    pcs += [mf.Manifold.sphere(r, n).translate([float(v) for v in q]) for q in pts]
+    return mf.Manifold.batch_boolean(pcs, mf.OpType.Add)
+
+
+def bend_issues(route, d, k=3.0):
+    """the corners of a polyline whose bend radius k x d does not fit: [(vertex index, turn deg, tangent length needed, room)]"""
+    P = np.asarray(route, float); out = []
+    for j in range(1, len(P) - 1):
+        a, b = P[j] - P[j - 1], P[j + 1] - P[j]; la, lb = np.linalg.norm(a), np.linalg.norm(b)
+        th = float(np.arccos(np.clip(a @ b / (la * lb), -1, 1)))
+        if th < 1e-3:
+            continue
+        t = k * d * np.tan(th / 2.0)
+        room = min(la if j == 1 else la / 2.0, lb if j == len(P) - 2 else lb / 2.0)
+        if t > room + 1e-9:
+            out.append((j, round(float(np.degrees(th)), 1), round(float(t), 1), round(float(room), 1)))
+    return out
+
+
+def loop_radius(chord, length):
+    """the radius of the circular arc of `length` on a chord (the loop a cable makes between two points), from L = R phi, c = 2 R sin(phi / 2)"""
+    if length <= chord + 1e-9:
+        return float("inf")
+    lo, hi = 1e-6, 2 * np.pi - 1e-6                                   # phi: c / L = sin(phi / 2) / (phi / 2), falling from 1 at 0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if np.sin(mid / 2) / (mid / 2) > chord / length:
+            lo = mid
+        else:
+            hi = mid
+    return float(length / (0.5 * (lo + hi)))
+
+
+def _arc(a, b, length, up, n=24):
+    """points of the circular arc of `length` from a to b, bulged toward `up`"""
+    a, b = np.asarray(a, float), np.asarray(b, float); c = float(np.linalg.norm(b - a)); R = loop_radius(c, length)
+    if not np.isfinite(R):
+        return [a, b], R
+    phi = length / R; u = (b - a) / c; w = np.asarray(up, float) - (np.asarray(up, float) @ u) * u
+    w = w / np.linalg.norm(w) if np.linalg.norm(w) > 1e-6 else np.cross(u, [0, 0, 1.0]) / np.linalg.norm(np.cross(u, [0, 0, 1.0]))
+    cen = (a + b) / 2 - w * (R * np.cos(phi / 2)) if phi < np.pi else (a + b) / 2 - w * (R * np.cos(phi / 2))
+    th = np.linspace(-phi / 2, phi / 2, n)
+    return [cen + R * (np.sin(t) * u + np.cos(t) * w) for t in th], R
+
+
+def cables(A, M, MM, first, tol, bad):
+    """routes, loops and plugs: (cable rows, loop rows, plug rows)"""
+    import manifold3d as mf
+    crow, lrow, prow = [], [], []
+    tubes = {}
+    for c in A.get("cables", []):
+        d = float(c["d_mm"]); k = float(c.get("bend_k", 3.0)); r = d / 2.0
+        row = dict(name=c["name"], d_mm=d, bend_k=k, ok=True, bends=[], hits=[], why=c.get("why"))
+        for j, th, t, room in bend_issues(c["route"], d, k):
+            row["bends"].append(dict(vertex=j, turn_deg=th, tangent_mm=t, room_mm=room))
+        tube = _tube(c["route"], r); tubes[c["name"]] = tube
+        tb = np.asarray(tube.bounding_box(), float)
+        present = [i for i in M if first.get(i, -1e9) <= c.get("order", 0) and i not in c.get("ends", []) and i not in c.get("ignore", [])]
+        if c.get("against") is not None:
+            present = [i for i in c["against"] if i in M]
+        for i in present:
+            bi = M[i].bounds
+            if np.any(np.minimum(bi[1], tb[3:]) <= np.maximum(bi[0], tb[:3])):
+                continue
+            I = tube ^ MM[i]; v = float(I.volume())
+            if v > tol:
+                row["hits"].append(dict(part=i, mm3=round(v, 2), pieces=_pcs(I)))
+                bad(i, f"cable '{c['name']}' (O{d:g}) runs through it: {v:.1f} mm3")
+        row["ok"] = not row["bends"] and not row["hits"]
+        if row["bends"]:
+            for b_ in row["bends"]:
+                for i in c.get("blame", []):
+                    bad(i, f"cable '{c['name']}': corner {b_['vertex']} needs {b_['tangent_mm']} mm of straight for its {k:g} x O{d:g} bend, has {b_['room_mm']}")
+        crow.append(row)
+    names = list(tubes)
+    for x in range(len(names)):
+        for y in range(x + 1, len(names)):
+            v = float((tubes[names[x]] ^ tubes[names[y]]).volume())
+            cx = next(c for c in A["cables"] if c["name"] == names[x]); cy = next(c for c in A["cables"] if c["name"] == names[y])
+            if v > tol and not (cx.get("bundle") and cx.get("bundle") == cy.get("bundle")):
+                for rw in crow:
+                    if rw["name"] in (names[x], names[y]):
+                        rw["ok"] = False; rw["hits"].append(dict(part=f"cable {names[y] if rw['name'] == names[x] else names[x]}", mm3=round(v, 2)))
+    for lp in A.get("loops", []):
+        d = float(lp["d_mm"]); k = float(lp.get("bend_k", 3.0)); Lc = float(lp["length_mm"]); r = d / 2.0
+        a = np.asarray(lp["a"], float); bl = np.asarray(lp["b_local"], float); t = lp["turn"]
+        row = dict(name=lp["name"], d_mm=d, length_mm=Lc, ok=True, why=lp.get("why"), hits=[])
+        chords, rads, hits = [], [], []
+        degs = np.arange(float(min(t["deg"])), float(max(t["deg"])) + 0.01, float(lp.get("step_deg", 5.0)))
+        ride = [i for i in lp.get("ride", []) if i in M]
+        for dg in degs:
+            T = PATHS._rot(t["axis"], t["at"], float(dg)); b = (T @ np.r_[bl, 1.0])[:3]
+            chords.append(float(np.linalg.norm(b - a)))
+            pts, R = _arc(a, b, Lc, lp.get("up", [0, 0, 1]))
+            rads.append(R)
+            tube = _tube(pts, r); tb = np.asarray(tube.bounding_box(), float)
+            for i in M:
+                if i in lp.get("ends", []) or i in lp.get("ignore", []):
+                    continue
+                Mi = MM[i].transform(T[:3, :].tolist()) if i in ride else MM[i]
+                bi = np.asarray(Mi.bounding_box(), float)
+                if np.any(np.minimum(bi[3:], tb[3:]) <= np.maximum(bi[:3], tb[:3])):
+                    continue
+                v = float((tube ^ Mi).volume())
+                if v > tol:
+                    hits.append((i, round(v, 2), float(dg)))
+        row.update(chord_min=round(min(chords), 1), chord_max=round(max(chords), 1), radius_min=round(min(rads), 1), radius_need=round(k * d, 1))
+        row["too_short"] = Lc < max(chords) * 1.02
+        seen = {}
+        for i, v, dg in hits:
+            seen[i] = max(seen.get(i, (0, 0)), (v, dg))
+        row["hits"] = [dict(part=i, mm3=v, at_nod=dg) for i, (v, dg) in seen.items()]
+        row["ok"] = bool(min(rads) >= k * d - 1e-9 and not row["too_short"] and not row["hits"])
+        for i in lp.get("blame", []):
+            if not row["ok"]:
+                bad(i, f"loop '{lp['name']}': bend radius {row['radius_min']} of {row['radius_need']} at its shortest chord {row['chord_min']}, longest {row['chord_max']}, length {Lc:g}"
+                    + (f", through {', '.join(h['part'] for h in row['hits'])}" if row["hits"] else ""))
+        lrow.append(row)
+    for pg in A.get("plugs", []):
+        body = PATHS.body(pg); u = _unit(pg["out"]); L = float(pg.get("len_mm", 0.0)) + float(pg.get("finger_mm", 5.0))
+        row = dict(name=pg["name"], ok=True, hits=[], sweep_mm=round(L, 1), why=pg.get("why"))
+        steps = [body.translate((u * s_).tolist()) for s_ in np.arange(0.0, L + 0.01, 1.0)]
+        for i in M:
+            if i in pg.get("ends", []) or i in pg.get("ignore", []):
+                continue
+            worst = 0.0
+            for st in steps:
+                bb = np.asarray(st.bounding_box(), float); bi = M[i].bounds
+                if np.any(np.minimum(bi[1], bb[3:]) <= np.maximum(bi[0], bb[:3])):
+                    continue
+                v = float((st ^ MM[i]).volume())
+                worst = max(worst, v)
+            if worst > tol:
+                row["hits"].append(dict(part=i, mm3=round(worst, 2)))
+                bad(i, f"plug '{pg['name']}' blocked by it ({worst:.1f} mm3 within its mating length + 5)")
+        row["ok"] = not row["hits"]
+        prow.append(row)
+    return crow, lrow, prow
+
+
+def rod_fit(A):
+    """the rods rule: [(row)], gate. Each rod is `rods.list` {name, length_mm (floor to floor), depth_a, depth_b}: the strain of bowing it in"""
+    R = A.get("rods")
+    if not R:
+        return [], True, None
+    cap = float(R.get("cap_strain_pct", 1.5)); dia = float(R.get("rod_d_mm", 3.0)); rows = []
+    for q in R.get("list", []):
+        L = float(q["length_mm"]); sh = min(float(q["depth_a"]), float(q["depth_b"]))
+        s = float(np.sqrt(3.0 * sh * L / 8.0)); eps = 100.0 * (dia / 2.0) * 8.0 * s / L ** 2
+        rows.append(dict(name=q["name"], length_mm=round(L, 1), shorten_mm=sh, sag_mm=round(s, 1), strain_pct=round(eps, 2), springs_in=bool(eps <= cap / 2.0)))
+    return rows, bool(R.get("gate", True)), R.get("method")
+
+
 def setup_room(src):
     """(trimesh, manifold, label) of a generated part's setup room when the page draws its placeholder (tools/build_site.py
     setup_placeholder: no mesh of its current setup, and placeholder.stl is of that setup), else None"""
@@ -322,8 +531,10 @@ def run(drone, log=print, _proto=None):
     A = dict(a.get("assembly") or {})
     for g in A.get("generate", []):
         extra = _fn(g)(a)
-        for k in ("paths", "contacts", "mates", "fasteners"):
+        for k in ("paths", "contacts", "mates", "fasteners", "sweeps", "cables", "loops", "plugs"):
             A[k] = list(A.get(k, [])) + list(extra.get(k, []))
+        if extra.get("rods"):
+            A["rods"] = extra["rods"]
         if extra.get("order"):
             A["order"] = dict(A.get("order") or {}, **extra["order"])
     tol = float(A.get("fit_tol_mm3", 0.5))
@@ -504,12 +715,18 @@ def run(drone, log=print, _proto=None):
         for r in [p["part"]] + list(p.get("with", [])):
             first[r] = p.get("order", 0) if r not in seen else min(first[r], p.get("order", 0)); seen.add(r)
     frows = fasteners(A, M, MM, first, tol, bad, rooms)
+    swrows = sweeps(A, M, MM, tol, bad)
+    crows, lrows, plrows = cables(A, M, MM, first, tol, bad)
+    rodrows, rod_gate, rod_method = rod_fit(A)
+    rods_ok = (not rodrows) or (not rod_gate) or all(r["springs_in"] for r in rodrows) or bool(rod_method)
 
-    ok = (all(r["ok"] for r in pairs) and all(r["ok"] for r in mrows) and all(r["ok"] for r in prow) and all(r["ok"] for r in rrows)
+    ok = (all(r["ok"] for r in swrows) and all(r["ok"] for r in crows) and all(r["ok"] for r in lrows) and all(r["ok"] for r in plrows) and rods_ok
+          and all(r["ok"] for r in pairs) and all(r["ok"] for r in mrows) and all(r["ok"] for r in prow) and all(r["ok"] for r in rrows)
           and all(r["ok"] for r in frows))
     gate = not a.get("archived")                              # every live drone gates (design chat 15 Nov: project-wide); archived ones only report
     rep = dict(drone=drone, ok=bool(ok), gate=gate, fit_tol_mm3=tol, fit_table=FIT.table(), grow_mm=FIT.GROW, parts_checked=len(M), printed=sorted(printed),
                skipped=skipped, pairs=sorted(pairs, key=lambda r: (r["ok"], -r["mm3"])), mates=mrows, paths=prow, riders=rrows, fasteners=frows,
+               sweeps=swrows, cables=crows, loops=lrows, plugs=plrows, rods=dict(rows=rodrows, method=rod_method, gate=rod_gate, ok=rods_ok),
                setup_room=rooms, tools_unchecked=bool(A.get("paths")) and not A.get("fasteners"),
                not_print_ready={k: v for k, v in sorted(blame.items())} if gate else {},
                would_block={} if gate else {k: v for k, v in sorted(blame.items())}, seconds=round(time.time() - t0, 1), placed=stage_of)
@@ -551,6 +768,26 @@ def summary(rep):
                              f"{b['mm3']} mm3, {b['from_mm']} mm from the head, at {(b['pieces'] or [{}])[0].get('at')}")
                 if not w["blocked_by"]:
                     L.append(f"  TOOL  '{r['name']}' ({r['part']}): {w.get('why')}")
+    for r in rep.get("sweeps", []):
+        for h in r["hits"]:
+            L.append(f"  SWEEP '{r['name']}' through {h['part']}: {h['mm3']} mm3 at {(h['pieces'] or [{}])[0].get('at')}")
+    for r in rep.get("cables", []):
+        for b in r["bends"]:
+            L.append(f"  CABLE '{r['name']}' (O{r['d_mm']:g}): corner {b['vertex']} ({b['turn_deg']} deg) needs {b['tangent_mm']} mm of straight route for {r['bend_k']:g} x O, has {b['room_mm']}")
+        for h in r["hits"]:
+            L.append(f"  CABLE '{r['name']}' (O{r['d_mm']:g}) runs through {h['part']}: {h['mm3']} mm3")
+    for r in rep.get("loops", []):
+        if not r["ok"]:
+            L.append(f"  LOOP  '{r['name']}' (O{r['d_mm']:g}, {r['length_mm']:g} long): chord {r['chord_min']}..{r['chord_max']}, bend radius {r['radius_min']} of {r['radius_need']}"
+                     + (", too short for its longest chord" if r.get("too_short") else "") + "".join(f", through {h['part']} ({h['mm3']} mm3 at nod {h['at_nod']:g})" for h in r["hits"]))
+    for r in rep.get("plugs", []):
+        for h in r["hits"]:
+            L.append(f"  PLUG  '{r['name']}' blocked by {h['part']}: {h['mm3']} mm3 within {r['sweep_mm']} mm of its way out")
+    rd = rep.get("rods") or {}
+    if rd.get("rows"):
+        bad_ = [r for r in rd["rows"] if not r["springs_in"]]
+        L.append(f"  RODS  {len(bad_)} of {len(rd['rows'])} rods cannot be sprung in (bowing strain over half the rod's cap: {max(r['strain_pct'] for r in rd['rows']):.2f} % at most, "
+                 f"{min(r['strain_pct'] for r in rd['rows']):.2f} % least); method declared: {rd.get('method') or 'none'}" + ("" if rd.get("gate", True) else " (reported, not gated)"))
     for i, why in (rep.get("setup_room") or {}).items():
         L.append(f"  {i}: checked as its setup's room ({why})")
     n = sum(1 for r in rep["paths"] if r["ok"]); fr = rep.get("fasteners", [])

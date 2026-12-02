@@ -68,7 +68,7 @@ def paths():
                    **{"with": [f"scout_v5_led_strip_{side}"]}, why="the strip already stuck in its channel on the bench; the saddles' slots over the 3.0 rod, a dab of G/flex in each"),
               dict(name=f"light lead {side} laid on its member, the nose node's rod to the front hub and the hub's rod up to the keel", part=f"scout_v5_led_lead_{side}", order=61, out=[0, 0, 1], length_mm=8.0, fit="close", into=["scout_v5_cage_rods"],
                    why="the two-wire lead from the strip's lower end round its member, down it, along the rod to the front hub and up the hub's rod to the keel: laid on top of each rod from above and tied"),
-              dict(name=f"light lead {side} under the nose and in through the plug's slot", part=f"scout_v5_led_wire_{side}", order=61, out=[1, 0, 0], length_mm=12.0, fit="close", into=[CH],
+              dict(name=f"light lead {side} under the nose and in through the plug's slot", part=f"scout_v5_led_wire_{side}", order=61, out=[1, 0, 0], length_mm=4.0, fit="close", into=[CH],
                    why="taped under the nose, up in front of the boom block and through the window in the nose beam beside the boom's socket: it draws back out forward")]
     for k in range(1, 5):
         P.append(down(f"scout_v5_motor_{k}", 6, 10, "slide", [CH], "the 2004 down on its pad"))
@@ -151,8 +151,39 @@ def fasteners():
     return F
 
 
+def sweeps():
+    """each prop's disc +-2 mm of z against everything (2 Dec): the disc's own motor, prop and blades ignored"""
+    import scout_v5_shape as S
+    return [dict(name=f"prop {i + 1} disc, z +-2", body={"cylinder": {"p0": R((mx, my, S.Z_PROP - 2.0)), "p1": R((mx, my, S.Z_PROP + 2.0)), "r": S.PROP_R}},
+                 ignore=[f"scout_v5_{n}_{i + 1}" for n in ("prop", "motor", "blades")], why="the swept disc of the 5.1 in prop with 2 mm of z each way, against every part: strips, wires, carriers, the cage's rods, the lid")
+            for i, (mx, my) in enumerate(S.MOTORS)]
+
+
+def loops():
+    """the camera's USB lead over the nod (E: O3.0, 24 AWG with its shield): from a clip on the head frame's block to the camera's back"""
+    import scout_v5_shape as S
+    return [dict(name="camera USB lead, the nod's service loop", d_mm=3.0, length_mm=LEAD_LOOP_MM, a=R(LEAD_CLIP), b_local=R(S.AXIS + np.array([14.0, 0.0, 0.0])),
+                 turn={"axis": [0, 1, 0], "at": R(S.AXIS), "deg": [-S.NOD[1], -S.NOD[0]]}, ride=[CR, CAM, HORN], ends=[CR, CAM, HF], ignore=[],
+                 blame=[CR, HF], up=[0, 0, 1], why="the lead leaves the camera's back (turns with the cradle) and is clipped to the head frame's block: its bend radius at the shortest chord over the nod must be 3 x its diameter")]
+
+
+def rods_rule():
+    import scout_v5_shape as S
+    L = json.load(open(os.path.join(ROOT, "systems", "scout_v5.cage_loads.json")))["node_loads"]
+    K = S.sockets(L); ends = S.rod_ends(K); lst = []
+    for nm, (a_, b_) in ends.items():
+        i, j = nm.split("-")
+        lst.append(dict(name=nm, length_mm=float(np.linalg.norm(b_ - a_)), depth_a=K[(i, nm)]["depth"], depth_b=K[(j, nm)]["depth"]))
+    return dict(list=lst, cap_strain_pct=1.5, rod_d_mm=3.0, gate=False, method=None,
+                note="E: a 3.0 carbon rod's flexural strain at its 1.83 GPa strength / 120 GPa. Every rod goes between two bonded sockets; the cage is a closed frame, so the last rod of every loop is put in with both nodes fixed. Unproven: a coupon (three nodes, three rods, the shortest rod) decides the method (dry-fit expanded and squeezed home with the resin wet, or one deeper telescoping socket a rod).")
+
+
+LEAD_CLIP = (84.5, 0.0, 15.0)                      # the clip on the head frame's block (E): the USB lead's fixed end
+LEAD_LOOP_MM = 55.0
+
+
 def generate(a):
-    return dict(paths=paths(), fasteners=fasteners(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20})
+    return dict(paths=paths(), fasteners=fasteners(), sweeps=sweeps(), loops=loops(), rods=rods_rule(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20})
 
 
 def timeline(a):

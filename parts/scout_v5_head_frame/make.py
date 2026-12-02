@@ -14,6 +14,14 @@ frame), print/scout_v5_head_frame.stl, preview.png, the horn's page mesh (parts/
     to the saddle's full 26.3 where it meets it (second stress pass, 1 Dec, tools/scout_v5_stress.py with this part's own layers, along y:
     a 14 wide block met the saddle's back in a square corner each side: a hand's 50 N on the camera 2.15 of 0.7 there, the belly crash
     1.01; fanned: 0.58 and 0.27, +1.8 g. A fan 21 wide still left the corner: 0.92).
+  Stays (2 Dec, Spark: "this camera mount does not look stable at all ... make the camera mounted to an actual rod like a node"): four 3.0 carbon rods
+    from sockets on this part's back (two on top at y +-9.4, z 8; two low at y +-6, z -14: HT0 / HT1, HU0 / HU1; collars out of the block's aft face) to
+    sockets in the keel's front wall (KT0 / KT1 at z -8, KU0 / KU1 at z -17.5, y +-19), 3.2 bores 7.0 deep, the port, the three pockets and the grooves of
+    every node socket (parts/scout_v5_lib.py socket_details), sized from tools/scout_v5_head_mount.py's worst end force (the hand's 50 N, 125 N a rod).
+    The boom's first mode alone is 81 Hz (sway y), with the stays 516 Hz (roll about the boom; tools/scout_v5_head_mount.py).
+  Lead clip (2 Dec): the camera's USB lead (O3, E) is tied to a post on the block's top, x 80.5..88.5, 4 wide each side, 6.2 high over the block, a 3.4 x 1.6 slot
+    across it (2.0 under, 2.6 over, 2.3 each side of it): its service loop to the camera's back over the nod has a bend radius of 18 mm at its shortest
+    chord (tools/assembly_check.py loops; the lead's keep-out was never drawn in v5).
 Hand calc (PCTG 45 MPa in-layer, ~20 across the layers, topo/material.py):
   - 35 g crash of the head beyond the socket (SG90 10 g, camera 45, cradle 10, frame 12 = 77 g): 26 N, its CG 22 ahead of the socket's
     floor and 14 under the boom: 26 x 26 = 690 N mm on the block's least section, 14 x 12 at the saddle's back (Z 336 mm3): 2.1 MPa
@@ -32,6 +40,7 @@ import numpy as np, trimesh                                                     
 from parts.scout_v5_head_lib import (S, V5, box, U, ycyl, to_tm, man, place, in_L, gap, camera_local, horn_local, servo_local, servo_frame, servo_T, lead_local,   # noqa: E402
                                      stop_lugs_local, STOP, YS, YB, Y_W0, SG, SAD, CLR, BORE, TAP2, HOLE_Z, PCTG)
 from parts.cage_node_lib import socket_cuts, port_cut                                           # noqa: E402
+from parts.scout_v5_lib import SOCK, socket_details                                              # noqa: E402
 
 PILOT = 5.6                                                                                     # the tab pilot's depth (an M2 x 8 through the 2.5 tab)
 BLOCK_Y = 7.0
@@ -67,7 +76,12 @@ def frame():
     pocket = in_L(box(-SG["x"] - CLR, SG["x"] + CLR, YB - CLR, 40.0, SG["tab_z"][0] - CLR, 60.0))   # the SG90's lane, down from above: nothing of the block in it
     from parts.scout_v5_head_lib import H, R0
     case = U([place(box(R0 - 0.4, R0 + 19.0, -H - 0.4, H + 0.4, -H - 0.4, H), float(d)) for d in (S.HEAD["range"][0] - STOP["over"] - 1.0, S.HEAD["range"][0] - STOP["over"])])   # the case's back bottom edge on the low stop: the front wall's foot relieved 0.4 round it
-    return (in_L(sad) + sock + (blk - pocket)) - in_L(scut) - U(cuts) - case
+    K = SOCK(); stays = [k for k in V5.PRINTED_ALL if V5.PRINTED_ALL[k] == "scout_v5_head_frame"]
+    collars = [V5.printed_socket(k, K)[0] for k in stays]                                      # the four stays' sockets (2 Dec): collars out of the block's aft face toward the keel
+    for k in stays:
+        (nm, _, _), = V5.members(k); cuts += socket_details(k, nm, K)
+    lug = box(80.5, 88.5, -4.0, 4.0, 9.0, 18.4) - box(82.8, 86.2, -5.0, 5.0, 14.2, 15.8)            # the USB lead's clip: a post on the block's top with a 3.4 x 1.6 slot across it for a 2.5 zip tie (tools/scout_v5_fit.py LEAD_CLIP)
+    return (in_L(sad) + sock + U(collars) + lug + (blk - pocket)) - in_L(scut) - U(cuts) - case
 
 
 if __name__ == "__main__":

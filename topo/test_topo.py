@@ -2181,6 +2181,53 @@ def t_assembly_tool_access():
         check("assembly tool access", False, repr(e)[:200])
 
 
+def t_assembly_installation():
+    """sweeps, cables, loops, plugs and rods (tools/assembly_check.py; 2 Dec, Spark: "a final installation and collisions check for everything ... every electric
+    component"; the pair rule saw only pairs with a printed part, so a prop's disc never met the strips, the wires or the rods; nothing checked a lead's bend,
+    the camera's lead over the nod, a plug's finger room or a rod's way into its second socket). A swept disc against a BOUGHT part (no printed one in the pair)
+    FAILS, clear of it passes. A cable's 90 deg corner with 4 mm of straight either side FAILS for O3 (3 x O3 = 9 mm radius needs 9 mm), long legs pass; a cable
+    through a part FAILS. A loop on a chord of 5 mm at length 40 has radius under 9: FAILS; on a 25 mm chord at 40: passes; a loop shorter than its longest chord
+    FAILS. A plug's way out blocked within its mating length + 5 FAILS. A 130 mm rod between 7 mm sockets bows to 1.3 % (not half the cap: cannot be sprung in); a 300 mm rod can."""
+    try:
+        import json as _j, os, tempfile, trimesh
+        import manifold3d as mf
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+        import assembly_check as AC
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "systems"))
+        cube = lambda x0, x1, y0, y1, z0, z1: mf.Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
+        shapes = {"strip": cube(10, 12, -2, 2, -1, 1), "wall": cube(-30, 30, 8, 10, -20, 20)}
+        for nm, m in shapes.items():
+            os.makedirs(os.path.join(d, "parts", nm))
+            trimesh.Trimesh(np.asarray(m.to_mesh().vert_properties)[:, :3], np.asarray(m.to_mesh().tri_verts)).export(os.path.join(d, "parts", nm, "part.stl"))
+        disc = lambda r_: {"cylinder": {"p0": [0, 0, -2], "p1": [0, 0, 2], "r": r_}}
+        root, AC.ROOT = AC.ROOT, d
+        try:
+            def go(asm):
+                _j.dump({"parts": [{"id": "strip", "mesh": "parts/strip/part.stl", "role": "bought"}, {"id": "wall", "mesh": "parts/wall/part.stl", "role": "bought"}], "assembly": asm}, open(os.path.join(d, "systems", "t.assembly.json"), "w"))
+                return AC.run("t", log=lambda s_: None)
+            r0 = go({"sweeps": [{"name": "disc", "body": disc(15.0), "ignore": ["wall"]}]})              # reaches the bought strip at x 10..12
+            r1 = go({"sweeps": [{"name": "disc", "body": disc(8.0), "ignore": ["wall"]}]})
+            r2 = go({"cables": [{"name": "c", "d_mm": 3.0, "route": [[0, 0, 20], [4, 0, 20], [4, 4, 20]], "against": []}]})
+            r3 = go({"cables": [{"name": "c", "d_mm": 3.0, "route": [[0, 0, 20], [30, 0, 20], [30, 30, 20]], "against": []}]})
+            r4 = go({"cables": [{"name": "c", "d_mm": 3.0, "route": [[0, 0, 0], [20, 0, 0]], "against": ["strip"]}]})
+            lp = lambda a_, L_: {"loops": [{"name": "l", "d_mm": 3.0, "length_mm": L_, "a": a_, "b_local": [30, 0, 30], "turn": {"axis": [0, 1, 0], "at": [0, 0, 30], "deg": [-10, 10]}, "ride": [], "ends": []}]}
+            r5 = go(lp([25, 0, 30], 40.0)); r6 = go(lp([5, 0, 30], 40.0)); r7 = go(lp([-40, 0, 30], 40.0))
+            r8 = go({"plugs": [{"name": "p", "body": {"box": [-3, 3, -3, 3, 5, 8]}, "out": [1, 0, 0], "len_mm": 5.0, "ends": []}]})
+            r9 = go({"plugs": [{"name": "p", "body": {"box": [-3, 3, -3, 3, 5, 8]}, "out": [0, 1, 0], "len_mm": 5.0, "ends": []}]})
+        finally:
+            AC.ROOT = root
+        rr = AC.rod_fit({"rods": {"list": [dict(name="a", length_mm=130.0, depth_a=7.0, depth_b=7.0), dict(name="b", length_mm=300.0, depth_a=7.0, depth_b=7.0)]}})[0]
+        ok = (not r0["ok"] and r0["sweeps"][0]["hits"][0]["part"] == "strip" and r1["ok"] and not r2["ok"] and r2["cables"][0]["bends"] and r3["ok"] and not r4["ok"]
+              and not r5["ok"] and r6["ok"] and not r7["ok"] and r7["loops"][0]["too_short"] is True and r8["ok"] and not r9["ok"] and r9["plugs"][0]["hits"][0]["part"] == "wall"
+              and (not rr[0]["springs_in"]) and rr[1]["springs_in"] and abs(rr[0]["strain_pct"] - 1.3) < 0.15 and "SWEEP" in AC.summary(r0) and "CABLE" in AC.summary(r2))
+        check("assembly installation: a swept disc through a bought part, a cable's corner without its bend radius, a cable through a part, a loop under 3 x its "
+              "diameter at its shortest chord, a plug with no finger room fail; a long rod cannot be sprung in at 130 mm and can at 300",
+              bool(ok), f"{[r['ok'] for r in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9)]} {[x['strain_pct'] for x in rr]}")
+    except Exception as e:
+        traceback.print_exc()
+        check("assembly installation", False, repr(e)[:200])
+
+
 def t_queue_settings():
     """print_queue add refuses a settings line under the profile's infill (2 Dec: four Scout v5 jobs said 40 % infill for parts the stress test rates solid)"""
     try:
@@ -2202,6 +2249,7 @@ def main():
     for t in (t_ke, t_voxelise, t_matvec, t_transfer, t_galerkin, t_mg_vs_direct, t_mma, t_calibration, t_gradients, t_masked_neck, t_gate_ties, t_neck, t_skin_core, t_near_symmetry, t_gate_specks, t_export_cleanup, t_organic_drawn_walls, t_audit_drawn_wall_large, t_gate_drawn_body, t_gate_thin_ok, t_export_mesh, t_export_fallback, t_export_pinch, t_setup_sha, t_setup_reads, t_early_check, t_strength_floating, t_floating_load, t_audit_plate, t_audit_block_measure, t_audit_drawn_thin, t_audit_parity, t_audit_env_neck, t_audit_lone_post, t_audit_load_room, t_audit_held_load, t_audit_interface_case, t_audit_cell_thick, t_audit_solid_ok, t_design_hash, t_coarse_setup_fails, t_audit_room_full, t_audit_bed, t_memory_gate, t_gate_memory, t_build_memory_gate, t_build_memory_tall, t_built_hold, t_released_check, t_no_cavity, t_audit_path, t_audit_path_riders, t_audit_neighbours, t_audit_fit, t_path_sweep_gap):
         t()
     t_assembly_riders()
+    t_assembly_installation()
     t_assembly_tool_access()
     t_queue_settings()
     if not quick:

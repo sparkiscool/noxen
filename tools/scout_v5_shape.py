@@ -156,12 +156,21 @@ NODES = {
     "K0": (KF[0], KF[1], ZB), "K1": (KA[0], KA[1], ZB), "K2": (KA[0], -KA[1], ZB), "K3": (KF[0], -KF[1], ZB), "K4": (FLAT, 0, NB_Z),
     "BN0": (KX1, KY, RAIL_Z), "BN1": (KX1, -KY, RAIL_Z), "BQ0": (KX1 - 4.2, YKW, SPOKE_Z), "BQ3": (KX1 - 4.2, -YKW, SPOKE_Z),
     "BQ1": (BQ_AFT_X, YKW, SPOKE_Z), "BQ2": (BQ_AFT_X, -YKW, SPOKE_Z), "BL1": (PX1 + KEEL_W / 2, YKW, RAIL_Z), "BL2": (PX1 + KEEL_W / 2, -YKW, RAIL_Z),
+    # the head's four stays (2 Dec, Spark: "this camera mount does not look stable at all ... make the camera mounted to an actual rod like a node"):
+    # two pairs of 3.0 rods from sockets on the head frame's back to sockets on the keel's front wall, so the head hangs on the boom AND four
+    # triangulated members into the keel (the boom alone: first mode 81 Hz, sway 25 N/mm; tools/scout_v5_head_mount.py)
+    "HT0": (96.0, 9.4, 8.0), "HT1": (96.0, -9.4, 8.0), "HU0": (98.0, 6.0, -13.5), "HU1": (98.0, -6.0, -13.5),
+    "KT0": (KX1 - 0.3, 18.2, -8.0), "KT1": (KX1 - 0.3, -18.2, -8.0),
 }
+HEAD_PRINTED = {"HT0": "scout_v5_head_frame", "HT1": "scout_v5_head_frame", "HU0": "scout_v5_head_frame", "HU1": "scout_v5_head_frame",
+                "KT0": "scout_v5_keel", "KT1": "scout_v5_keel"}
+HEAD_RODS = [("HT0", "KT0"), ("HT1", "KT1"), ("HU0", "K0"), ("HU1", "K3")]
 PRINTED = {"BT0": "scout_v5_chassis", "BT1": "scout_v5_chassis", "SA0": "scout_v5_chassis", "SA1": "scout_v5_chassis", "SB0": "scout_v5_chassis", "SB1": "scout_v5_chassis",
            "BN0": "scout_v5_keel", "BN1": "scout_v5_keel", "BQ0": "scout_v5_keel", "BQ1": "scout_v5_keel", "BQ2": "scout_v5_keel", "BQ3": "scout_v5_keel", "BL1": "scout_v5_keel", "BL2": "scout_v5_keel"}
 BELLY = ("K0", "K1", "K2", "K3", "K4")             # the landing nodes: a sole under each. The frame model's flat landing stands on the four hubs K0..K3 (the nose node shares it on the ground: less on each)
-OBLIQUE = ("BN0", "BN1", "BQ0", "BQ3", "BL1", "BL2")            # sockets well off square to the keel's wall: their bores' floors at the wall's face (a floor 1.0 out left a 5 mm lump on the 2.4 wall: the solid check's neck rule)
-NODE_PARTS = [k for k in NODES if k not in PRINTED]
+OBLIQUE = ("BN0", "BN1", "BQ0", "BQ3", "BL1", "BL2", "KT0", "KT1")            # sockets well off square to the keel's wall: their bores' floors at the wall's face (a floor 1.0 out left a 5 mm lump on the 2.4 wall: the solid check's neck rule)
+NODE_PARTS = [k for k in NODES if k not in PRINTED and k not in HEAD_PRINTED]
+PRINTED_ALL = {**PRINTED, **HEAD_PRINTED}
 RODS = [("R0", "P1"), ("P2", "P3"), ("P4", "P5"), ("P6", "R7"),                                                            # the ring, open at the nose and tail flats
         ("RF", "R0"), ("RF", "R7"), ("RF", "RM"), ("RM", "RB"), ("RB", "P3"), ("RB", "P4"), ("RM", "RS0"), ("RM", "RS1"),
         ("RS0", "P1"), ("RS0", "P2"), ("RS1", "P5"), ("RS1", "P6"),                                                         # the flat roof
@@ -172,7 +181,7 @@ RODS = [("R0", "P1"), ("P2", "P3"), ("P4", "P5"), ("P6", "R7"),                 
         ("S0", "W0"), ("S0", "W1"), ("TB", "W1"), ("TB", "W2"), ("S1", "W2"), ("S1", "W3"), ("K4", "W3"), ("K4", "W0"),     # the waist's belt
         ("BN0", "K0"), ("BQ0", "K0"), ("BN1", "K3"), ("BQ3", "K3"), ("BQ1", "K1"), ("BL1", "K1"), ("BQ2", "K2"), ("BL2", "K2"),   # each hub on the keel: two short rods
         ("K0", "W0"), ("K0", "K4"), ("K0", "S0"), ("K3", "W3"), ("K3", "K4"), ("K3", "S1"),                                 # a hub's three rods out to the waist: its tip node, the nose node (aft: the tail node), its side node
-        ("K1", "W1"), ("K1", "TB"), ("K1", "S0"), ("K2", "W2"), ("K2", "TB"), ("K2", "S1")]
+        ("K1", "W1"), ("K1", "TB"), ("K1", "S0"), ("K2", "W2"), ("K2", "TB"), ("K2", "S1")] + HEAD_RODS
 ROD_R, BORE_R = 1.5, FIT.bore(3.0, "bond") / 2    # 3.0 rod in a 3.2 bore (the fit table's bond)
 BOOM_BORE = FIT.bore(6.0, "bond") / 2
 ROD_G_MM = 0.011
@@ -275,7 +284,7 @@ def socket_start(k):
     """where each bore's floor is, out from the node's centre: far enough that two bores keep 2.0 of wall between them
     (2 s sin(theta / 2) >= 2 (bore + pocket) + 2.0), 4.5 at the least; a printed socket's floor is SOCK_FLOOR off its wall's face"""
     ms = members(k)
-    if k in PRINTED:
+    if k in PRINTED_ALL:
         return {nm: (0.0 if k in OBLIQUE else SOCK_FLOOR) for nm, _, _ in ms}
     out = {}
     for nm, _, u in ms:
@@ -297,13 +306,13 @@ def sockets(loads=None):
             f = (loads or {}).get(k, {}).get(nm) or {}
             ax, sd, mo = f.get("axial", 0.0), f.get("side", 0.0), f.get("moment", 0.0)
             d = socket_depth(ax, sd, mo)
-            w, me = collar_wall(mo, sd, d, rise=float(u[2]) if k not in PRINTED else 0.0)
+            w, me = collar_wall(mo, sd, d, rise=float(u[2]) if k not in PRINTED_ALL else 0.0)
             sD = RESIN_BEAR_MPA * 3.0
             out[(k, nm)] = dict(u=u, s0=s0[nm], depth=d, wall=w, axial=ax, side=sd, moment=mo, case=f.get("case", ""),
                                 bond=round(abs(ax) / (BOND_N_PER_MM * (d - LIP_MM)), 2),
                                 bear=round((6 * abs(mo) / (3.0 * d * d) + 4 * abs(sd) / (3.0 * d)) / RESIN_BEAR_MPA, 2),
                                 collar=round(me / (math.pi * ((2 * (BORE_R + w)) ** 4 - (2 * (BORE_R + GROOVE_D)) ** 4) / (32.0 * 2 * (BORE_R + w)))
-                                             / (XT_MPA + (ZT_MPA - XT_MPA) * (float(u[2]) ** 2 if k not in PRINTED else 0.0)), 2))
+                                             / (XT_MPA + (ZT_MPA - XT_MPA) * (float(u[2]) ** 2 if k not in PRINTED_ALL else 0.0)), 2))
     return out
 
 
@@ -460,9 +469,9 @@ def keel(S):
     cuts += [cyl(x, y, -10, 1, FIT.bore(3.0, "screw") / 2, 24) for x, y in KEEL_BOLTS]
     cuts.append(box(STRAP[0], STRAP[1], -yo - wt - 6, yo + wt + 6, -KEEL_T - 0.6, 0.1))                                  # the strap's gap: the plate open across its whole width, 3.0 under the chassis' floor
     room = box(x0 + KEEL_W, x1 - KEEL_W, -yi, yi, KEEL_Z0 - 1.0, -KEEL_T)                                               # the pack's and the flow sensor's bay: no collar stands in it
-    for k in PRINTED:
-        if PRINTED[k] == "scout_v5_keel":
-            c, b = printed_socket(k, S); solid.append(c - room if k[:2] in ("BQ", "BL") else c); cuts.append(b)
+    for k in PRINTED_ALL:
+        if PRINTED_ALL[k] == "scout_v5_keel":
+            c, b = printed_socket(k, S); solid.append(c - room if k[:2] in ("BQ", "BL", "KT", "KU") else c); cuts.append(b)
             if k[:2] in ("BN", "BL"):                                               # a low socket's root: a cone from the wall out onto the collar (the rod's end moment bends the collar at the wall: 0.93 of 0.7 on a plain root)
                 (nm, o, u), = members(k); ro = BORE_R + S[(k, nm)]["wall"]; e1 = np.cross(u, [0, 0, 1.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1)
                 ring = lambda s_, r: [P(k) + u * s_ + r * (math.cos(t) * e1 + math.sin(t) * e2) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)]
@@ -574,9 +583,10 @@ def lead_runs(side):
     cage = [P(a) + u * (lo - 2.0) + f * (LED["off"] + LED["floor"]) + t_ * 5.6, P(a) + u * (lo - 4.0) + f * 0.5 + t_ * 5.0, P(a) + u * (lo - 6.0) - f * o + t_ * 2.5,   # off the strip's end pads at the bar's lower upper corner, over the member's top to behind it
             P(a) + u * (lo - 8.0) - f * o, P(a) + u * 27.0 - f * o,                                                                                 # down behind the member
             P(a) + uk * 27.0 + out_ * o, P(hub_) - uk * 24.0 + out_ * o,                                                                            # across to the hub's rod, along its outboard side
+            P(hub_) + uk * (-14.0) + np.array([0, 0, 13.0]) + out_ * 0.0, P(hub_) + np.array([0, 0, 13.0]),                                           # up over the hub's top, above the stay's collar (2 Dec: it leaves the hub inboard and up)
             P(hub_) + us * 24.0 + top(us) * o, P(bq) - us * 12.0 + top(us) * o]                                                                     # across to the hub's upper rod and up on top of it
     k = 0 if side == "l" else 1; rx, ry = LEAD_RISE[k], LEAD_SLOT[1] - 2.5 * k; ux = XO + 6.0
-    body = [cage[-1], np.array([ux + 4.4, 27.0 if side == "l" else -27.0, -1.5]), np.array([rx, ry, -2.5])]   # under the nose: taped under the plug block (left) or the nose beam (right)
+    body = [cage[-1], np.array([ux + 4.4, 27.0 if side == "l" else -27.0, -1.1]), np.array([rx, ry, -1.1])]   # under the nose: taped under the plug block (left) or the nose beam (right)
     body += [np.array([rx, ry, LEAD_SLOT[2]]), np.array([XO - WALL - 5.5, ry, LEAD_SLOT[2]])]
     return cage, body
 
@@ -624,10 +634,10 @@ def frame_check(core_g, core_cg):
     every hull node alone, landing 6 g on the four belly nodes, rough landings 6 g, a landing on each side face; the core one rigid body
     at its CG, the printed sockets stiff to it"""
     import io, contextlib, scout_cage as sc, scout_cage_loads as sl
-    sc.NODES, sc.RODS, sc.TIES, sc.TIE_ROOTS = {("K%d" % BELLY.index(k) if k in BELLY else k): v for k, v in NODES.items()}, list(RODS), [], {}
+    sc.NODES, sc.RODS, sc.TIES, sc.TIE_ROOTS = {("K%d" % BELLY.index(k) if k in BELLY else k): v for k, v in NODES.items() if k not in HEAD_PRINTED}, [r for r in RODS if r not in HEAD_RODS], [], {}   # the head's stays are tools/scout_v5_head_mount.py's
     sc.PRINTED = dict(PRINTED)
     sc.BASE = {}                                                                    # nothing of the body lands: the belly nodes K0..K3 are the model's skids
-    sc.BRIDGES = []; sc.GROUPS = sc._groups(); sc.GROUP_OF = {k: g for g in sc.GROUPS for k in g}; sc.RODS_CARBON = list(RODS)
+    sc.BRIDGES = []; sc.GROUPS = sc._groups(); sc.GROUP_OF = {k: g for g in sc.GROUPS for k in g}; sc.RODS_CARBON = list(sc.RODS)
     sl.core_mass = lambda: (core_g, np.asarray(core_cg, float))
     log = []
     with contextlib.redirect_stdout(io.StringIO()):
@@ -959,6 +969,11 @@ def appendix(S, rec, chk, mass, cg, core):
     open(os.path.join(ROOT, "systems", "scout_v5.appendix.html"), "w").write("\n".join(h) + "\n")
 
 
+# what the drawn assembly has no mesh for, counted in the balance (E, 2 Dec: Spark "make sure the weight balance is perfect"): (g, point)
+EXTRAS = {"hook-and-loop strap (Apex RC 3020, 16 x 200)": (5.0, (PACK_X, 0.0, -20.0)), "the camera's USB lead, 230 along the boom to the Radxa (24 AWG)": (7.0, (40.0, 0.0, 9.0)),
+          "the SG90's lead": (1.5, (60.0, 0.0, 9.0)), "G/flex in 156 sockets (0.08 g each)": (12.5, (0.0, 0.0, 0.0)), "screws, inserts, tape": (9.0, (0.0, 0.0, 5.0))}
+
+
 def mass_cg(rows, M, skip=()):
     g, s = 0.0, np.zeros(3)
     for r in rows:
@@ -967,6 +982,9 @@ def mass_cg(rows, M, skip=()):
             continue
         m = M[nm]; c = m.center_mass if (m.is_watertight and abs(m.volume) > 1e-6) else m.bounds.mean(0)
         g += r["mass_g"]; s += r["mass_g"] * np.asarray(c)
+    if not skip:                                                                   # the whole drone: the extras too (the core's and the cage's own sums leave them out)
+        for gx, at in EXTRAS.values():
+            g += gx; s += gx * np.asarray(at, float)
     return g, s / g
 
 
@@ -975,6 +993,8 @@ if __name__ == "__main__":
     M = write(S); rows = entries(M, S, None)
     core = mass_cg(rows, M, skip=("cage_rods", "node_"))
     rec, log = frame_check(*core)
+    import scout_v5_head_mount as HM
+    rec["node_loads"].update(HM.tie_loads())                                      # the head's stays at the head's cases (35 g crash, the hand's 50 N on the camera)
     S = sockets(rec["node_loads"])                                                # the sockets at their loads; the masses barely move: one pass
     M = write(S); rows = entries(M, S, rec)
     mass, cg = mass_cg(rows, M)
@@ -985,6 +1005,9 @@ if __name__ == "__main__":
     for ln in log:
         print("  | " + ln)
     ends = rod_ends(S)
+    for a_, b_ in HEAD_RODS:                                                         # the head's stays: the head mount model's worst end force (a push either way), not the cage's
+        nm = f"{a_}-{b_}"; ld = rec["node_loads"][a_][nm]
+        rec["rods"][nm] = dict(compression=ld["axial"], tension=ld["axial"], axial=ld["axial"], moment=ld["moment"], euler=0.0, case=ld["case"], note="tools/scout_v5_head_mount.py tie_loads")
     for nm, (a_, b_) in ends.items():                                               # Euler on the cut length, floor to floor, pinned (the appendix's; the frame model's own line takes node to node)
         rec["rods"][nm]["euler_node"] = rec["rods"][nm]["euler"]; L_ = float(np.linalg.norm(b_ - a_))
         rec["rods"][nm]["euler"] = round(rec["rods"][nm]["compression"] / (math.pi ** 2 * 120e3 * (math.pi / 4 * 1.5 ** 4) / L_ ** 2), 2)
