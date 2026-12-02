@@ -18,7 +18,7 @@ python tools/print_queue.py list                                  # print jobs: 
 ## The stages
 - CONCEPT: `tools/<drone>_shape.py` holds the layout and every interface (bolts, sockets, rods, keep-outs, each part's assembly path and
   order), the frame model's loads, and the simulations a mechanism needs. Bought parts are chosen here, each with an Amazon listing.
-- PROTOTYPE: every new part, or a changed interface, starts as a drawn `make.py` (pattern `parts/scout_v4_probe_bench_turret/make.py`):
+- PROTOTYPE: every new part, or a changed interface, starts as a drawn `make.py` (pattern `parts/scout_v5_head_frame/make.py`):
   simple generous sections sized by a hand calculation with margin, written in its docstring; every hole, bore, slot, sleeve and press
   fit from the printer fit table (`systems/fit_table.json`, from Spark's coupons; `topo/fit.py`, the audit refuses a setup's hand-drawn one); its assembly path declared. It is print-ready when
   the solid check and the assembly check pass (CI makes, checks and publishes every changed `make.py` on a push: `tools/make_parts.py`): on the release that hour and queued (`tools/print_queue.py add <part> --orient --supports
@@ -52,7 +52,7 @@ python tools/print_queue.py list                                  # print jobs: 
 
 ## Design rules
 - PCTG for every printed part (Spark 8 Nov: 10-20x PETG's impact toughness; PETG settings +10 C; `topo/material.py`, E numbers until a coupon), TPU 95A feet, nothing under 2 mm (one exception: the camera M2 insert posts, Ø5.6 round Ø3.2, 1.2 wall, Spark 29 Oct by coupon), Bambu A1 mini 180 cube, the largest flat face down, layers along the part's bending wherever a load path allows.
-- 3 mm and 6 mm carbon only; sockets 3.2 / 6.2 from the fit table, each with a Ø2.5 resin port (one 14 G blunt tip) 1.5 above its floor out between the members and three 0.3 resin pockets along the bore (`cage_node_lib.port_cut` / `socket_cuts(pockets=3)`, Spark 5-8 Nov); socket depth from its load (the G/flex rule in the v4 node lib).
+- 3 mm and 6 mm carbon only; sockets 3.2 / 6.2 from the fit table, each with a Ø2.5 resin port (one 14 G blunt tip) 1.5 above its floor out between the members and three 0.3 resin pockets along the bore (`cage_node_lib.port_cut` / `socket_cuts(pockets=3)`, Spark 5-8 Nov); socket depth from its load (the G/flex rule: `socket_depth` in `tools/scout_v5_shape.py`).
 - Numbers come from `systems/dimensions.md`, tagged M measured, C CAD, E estimate. Every bought part is proposed with an Amazon listing (Spark 29 Oct); a distributor-only part is the fallback, never the proposal.
 
 ## Changing the workflow (Spark, 28 Oct)

@@ -4,7 +4,7 @@ CG ray leaves through, a pulled contact node lifts off).
 
 Model: every cage rod and tie a 3.0 solid carbon beam (E 120 GPa); the plate with everything on and under it (motors, pack,
 units, electronics) one rigid body at its CG, hung on the tie roots, the runner corners and the printed nodes NB / TB (in the nose and tail units,
-scout_cage.PRINTED) by stiff links; masses from systems/scout.assembly.json
+scout_cage.PRINTED) by stiff links; masses from the caller (core_mass)
 (cage nodes 5 g each, rods and ties 0.011 g/mm, half to each end).
 Joints: a 3.0 rod in a 10 deep PETG socket turns against the socket wall: k_theta ~ E_petg L^3 / 12 ~ 230 N m/rad (Winkler, E),
 5..12x the rod's own 4EI/L (19 N m/rad at 100 mm, 42 at 45), so rigid joints read the frame right to the rods' compliance; what
@@ -18,7 +18,7 @@ end shears and moments against the socket, free-free modes (lumped masses; the f
 number), and the pin-jointed count: a closed shell of n nodes needs 3n - 6 rods to stand with pins alone; every rod short of
 that is one hinge the PETG sockets must hold (Spark 4 Nov: "not triangulated enough").
 Run: python tools/scout_cage_loads.py [--dry] [--add A-B,C-D] [--drop A-B]   (what-ifs on the rod list, dry only)
-Writes systems/scout.cage_loads.json (the record) and prints the report.
+Writes systems/scout_v5.cage_loads.json (the record) and prints the report.
 """
 import json, os, sys
 import numpy as np
@@ -28,8 +28,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import cage_loads as cl                                      # noqa: E402
 import scout_cage as sc                                      # noqa: E402
 
-OUT_PATH = os.path.join(ROOT, "systems", "scout.cage_loads.json")
-ASM_PATH = os.path.join(ROOT, "systems", "scout.assembly.json")
+OUT_PATH = os.path.join(ROOT, "systems", "scout_v5.cage_loads.json")
 ROD_G_MM, NODE_G = 0.011, 5.0
 BRIDGE = dict(E=2100.0, A=np.pi * 4.0 ** 2, I=np.pi / 4 * 4.0 ** 4); BRIDGE_G_MM = 0.064   # a printed PETG bridge between two merged nodes (sc.BRIDGES), O8 solid (E)
 CAP = dict(pull_out=940.0, side=1200.0, moment_socket=2000.0, moment_rod=2650.0)    # N, N, N mm, N mm (E, docstring)
@@ -37,18 +36,9 @@ ROUGH_G, ROUGH_DEG = 6.0, 20.0
 
 
 def core_mass():
-    """the plate and everything on or under it: mass and CG from the assembly (every part but the cage)"""
-    import assembly as A, system_check as sck
-    asm = A.load(ASM_PATH)
-    asm.data["parts"] = [p for p in asm.parts if not p["id"].startswith("scout_cage")]   # the cage (rods, nodes: boxes until their runs land) is not the core
-    rows = sck.mass_cg(asm.parts, asm.meshes())["parts"]
-    by = {p["name"]: p["id"] for p in asm.parts}
-    m, s = 0.0, np.zeros(3)
-    for r in rows:
-        if by[r["name"]].startswith("scout_cage"):
-            continue
-        m += r["mass_g"]; s += r["mass_g"] * np.asarray(r["cg"], float)
-    return m, s / m
+    """the plate and everything on or under it: mass and CG. Set by the caller (tools/scout_v5_shape.py frame_check sets
+    scout_cage_loads.core_mass to its own); the Scout v21 assembly it once read went to archive/ on 2 Dec"""
+    raise RuntimeError("scout_cage_loads.core_mass: the caller sets it (a function returning (grams, cg))")
 
 
 def build(nodes, rods, ties, core):

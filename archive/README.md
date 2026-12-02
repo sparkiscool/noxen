@@ -41,3 +41,17 @@ A sweep moves a folder here when it is mesh-only and nothing draws, names or reg
   systems/overseer.assembly.json dropped them, so its make.py (still importing cage_foot_lib's removed NECK_R) failed every
   drawn-parts run. Its make.py keeps PRINTED, the printed node commits the v8 rods and cut points come from (the nodes 2-5
   feedback.md notes name it at its old path). Its print files stay on the `meshes` release.
+
+2 Dec (Spark: "lets clean up all old designs going forward what we have now is the new design"; the Overseer stays live, with whatever it shares
+with the box; `python tools/sweep.py --archive-system ...` made the move, paths kept under archive/):
+- Systems: `scout`, `scout_v4`, `scout_v4_bench`, `box`, `swap_arm`, `latch6`, `latch7`, `latch7_both`, `xswap`, `probe_sim` (their assembly, check,
+  appendix and record files under `archive/systems/`), the workflow `.github/workflows/box.yml` (`archive/.github/workflows/`), the probe bench pages
+  (`archive/artifacts/`). Every part folder, lib and tool only they used is under `archive/parts/` and `archive/tools/`: the Scout v3/v4 frames, nodes,
+  probe and bench, the box's funnel, arm v8, stand v2 and dome, latch v5 to v7 with their `latch7_ov_*` Overseer-side parts and generator, xswap.
+  Their print meshes stay on the `meshes` release.
+- Stayed live: `systems/latch7_overseer.assembly.json` and `parts/latch7_overseer/` (as they were, off the page; `tools/latch7_overseer_motion.py`),
+  `parts/scout_v4_probe_mech_lib.py` and `tools/scout_v4_shape.py` (the desktop dual-board case imports them), `parts/scout_v4_radxa_zero_3w`, `scout_v4_xr2`
+  and `scout_v4_flow_mtf_02p` (Scout v5 places them), `tools/scout_cage.py` and `tools/scout_cage_loads.py` (Scout v5's frame model; their Scout v21
+  command line, funnel check and cut list went away with the old Scouts).
+- Print queue: the ready jobs of these parts were cancelled.
+

@@ -109,8 +109,6 @@ jobs:
           for i in 1 2 3 4 5 6 7 8; do
             if git push -q; then
               gh workflow run site.yml
-              # the box's check when one of its streams' drawn parts was made (box.yml: funnel, latch, arm, stand, dome)
-              echo " ${{ steps.make.outputs.made }} " | grep -Eq ' (box_|latch7)' && gh workflow run box.yml || true
               exit 0
             fi
             git fetch -q origin main
