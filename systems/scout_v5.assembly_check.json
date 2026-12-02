@@ -1,6 +1,6 @@
 {
  "drone": "scout_v5",
- "ok": true,
+ "ok": false,
  "gate": true,
  "fit_tol_mm3": 0.5,
  "fit_table": [
@@ -8482,13 +8482,84 @@
  ],
  "cables": [
   {
+   "name": "motor 1 lead to the FC's corner pad",
+   "d_mm": 1.3,
+   "bend_k": 3.0,
+   "ok": true,
+   "bends": [],
+   "hits": [],
+   "why": "three 24 AWG wires flat side by side, lying on the groove's floor under the lid, then down to the pad: the route plus 8 to strip and solder within the motor's own 120",
+   "len_mm": 76.4,
+   "slack_mm": 8.0,
+   "needs_mm": 84.4,
+   "lead_mm": 120.0,
+   "short": false
+  },
+  {
+   "name": "motor 2 lead to the FC's corner pad",
+   "d_mm": 1.3,
+   "bend_k": 3.0,
+   "ok": true,
+   "bends": [],
+   "hits": [],
+   "why": "three 24 AWG wires flat side by side, lying on the groove's floor under the lid, then down to the pad: the route plus 8 to strip and solder within the motor's own 120",
+   "len_mm": 87.6,
+   "slack_mm": 8.0,
+   "needs_mm": 95.6,
+   "lead_mm": 120.0,
+   "short": false
+  },
+  {
+   "name": "motor 3 lead to the FC's corner pad",
+   "d_mm": 1.3,
+   "bend_k": 3.0,
+   "ok": true,
+   "bends": [],
+   "hits": [],
+   "why": "three 24 AWG wires flat side by side, lying on the groove's floor under the lid, then down to the pad: the route plus 8 to strip and solder within the motor's own 120",
+   "len_mm": 76.4,
+   "slack_mm": 8.0,
+   "needs_mm": 84.4,
+   "lead_mm": 120.0,
+   "short": false
+  },
+  {
+   "name": "motor 4 lead to the FC's corner pad",
+   "d_mm": 1.3,
+   "bend_k": 3.0,
+   "ok": true,
+   "bends": [],
+   "hits": [],
+   "why": "three 24 AWG wires flat side by side, lying on the groove's floor under the lid, then down to the pad: the route plus 8 to strip and solder within the motor's own 120",
+   "len_mm": 87.6,
+   "slack_mm": 8.0,
+   "needs_mm": 95.6,
+   "lead_mm": 120.0,
+   "short": false
+  },
+  {
+   "name": "pack lead to the XT60W-F at the plug",
+   "d_mm": 3.1,
+   "bend_k": 3.0,
+   "ok": true,
+   "bends": [],
+   "hits": [],
+   "why": "out of the pack's front end over its lip, through the keel's front-wall window (y 2..14, z -20..-7), forward under the plug's block, up in front of it and back into the F's back",
+   "len_mm": 121.0,
+   "slack_mm": 0.0,
+   "needs_mm": 121.0,
+   "lead_mm": null,
+   "short": false
+  },
+  {
    "name": "camera USB lead over the lid to the Radxa",
    "d_mm": 3.0,
    "bend_k": 3.0,
    "ok": true,
    "bends": [],
    "hits": [],
-   "why": "the lead runs outside the tub (the FC bay has 2.2 over the board and 2.0 beside it: no room for O3): over the lid, round the tail, plugged in from behind"
+   "why": "the lead runs outside the tub (the FC bay has 2.2 over the board and 2.0 beside it: no room for O3): over the lid, round the tail, plugged in from behind",
+   "len_mm": 226.2
   }
  ],
  "loops": [
@@ -8517,6 +8588,18 @@
  ],
  "windows": [
   {
+   "name": "arm-root groove under the lid (each of the four)",
+   "w_mm": 5.0,
+   "h_mm": 1.0,
+   "stack_mm": 1.3,
+   "leads": [
+    "motor lead, wire 1",
+    "motor lead, wire 2",
+    "motor lead, wire 3"
+   ],
+   "ok": false
+  },
+  {
    "name": "nose beam window",
    "w_mm": 4.699999999999999,
    "h_mm": 2.200000000000001,
@@ -8537,6 +8620,160 @@
     "camera USB lead"
    ],
    "ok": true
+  },
+  {
+   "name": "lead 'flow lead'",
+   "ok": false,
+   "why": "no route into its enclosure: no declared window carries it"
+  }
+ ],
+ "power": [
+  {
+   "name": "battery -> XT60W-M -> FC pads: hover",
+   "supply_a": 35.0,
+   "derate": 0.8,
+   "load_a": 11.4,
+   "limit_a": 28.0,
+   "unknown": false,
+   "ok": true,
+   "loads": [
+    [
+     "4 motors",
+     10.4,
+     "E"
+    ],
+    [
+     "UBEC + FC",
+     1.0,
+     "E"
+    ]
+   ],
+   "why": "the XT60W's 35 A continuous (M: Amass XT60W-F manual, 12 AWG; a reseller says 30) x 0.8; hover 811 g"
+  },
+  {
+   "name": "battery -> XT60W-M -> FC pads: 1.5 x hover thrust",
+   "supply_a": 35.0,
+   "derate": 1.0,
+   "load_a": 20.1,
+   "limit_a": 35.0,
+   "unknown": false,
+   "ok": true,
+   "loads": [
+    [
+     "4 motors",
+     19.1,
+     "E"
+    ],
+    [
+     "UBEC + FC",
+     1.0,
+     "E"
+    ]
+   ],
+   "why": "the dynamic case for seconds: the connector's full continuous rating"
+  },
+  {
+   "name": "battery -> XT60W-M: full throttle (needs a thrust cap or the XT60W's burst rating)",
+   "supply_a": null,
+   "derate": 0.8,
+   "load_a": 134.0,
+   "limit_a": null,
+   "unknown": true,
+   "ok": true,
+   "loads": [
+    [
+     "4 motors",
+     133.0,
+     "E"
+    ],
+    [
+     "UBEC + FC",
+     1.0,
+     "E"
+    ]
+   ],
+   "why": "133 A is 89 C of a 1500 mAh pack and 3.8 x the XT60W's 35 A: nobody has read the pack's C rating or a burst rating for the W plug; PX4's thrust limit (MPC_THR_MAX) keeps it under both"
+  },
+  {
+   "name": "one ESC channel at full throttle (3000 KV)",
+   "supply_a": 35.0,
+   "derate": 1.0,
+   "load_a": 33.3,
+   "limit_a": 35.0,
+   "unknown": false,
+   "ok": true,
+   "loads": [
+    [
+     "motor",
+     33.3,
+     "E"
+    ]
+   ],
+   "why": "MicoAir743v2-AIO-35A: 35 A continuous x 4 (M, micoair.com), 'good cooling required'"
+  },
+  {
+   "name": "FC 5 V BEC (2 A, M micoair.com)",
+   "supply_a": 2.0,
+   "derate": 0.8,
+   "load_a": 0.64,
+   "limit_a": 1.6,
+   "unknown": false,
+   "ok": true,
+   "loads": [
+    [
+     "FC itself",
+     0.2,
+     "E"
+    ],
+    [
+     "XR2 (ESP32-C3 + LR1121)",
+     0.12,
+     "E"
+    ],
+    [
+     "MTF-02P flow",
+     0.07,
+     "E"
+    ],
+    [
+     "2 LED strips (0.6 W each, listing)",
+     0.24,
+     "E"
+    ],
+    [
+     "LED switch",
+     0.01,
+     "E"
+    ]
+   ],
+   "why": "the receiver, the flow sensor and the lights: the strips' + and the switch's supply on this one rail, the servo and the Radxa not"
+  },
+  {
+   "name": "UBEC 5 V (5 A: the label has not been read)",
+   "supply_a": 5.0,
+   "derate": 0.8,
+   "load_a": 2.65,
+   "limit_a": 4.0,
+   "unknown": false,
+   "ok": true,
+   "loads": [
+    [
+     "Radxa Zero 3W, loaded",
+     1.5,
+     "E"
+    ],
+    [
+     "camera on the Radxa's host port (its 0.5 A limit, M radxa)",
+     0.5,
+     "M"
+    ],
+    [
+     "SG90 at its stall",
+     0.65,
+     "M"
+    ]
+   ],
+   "why": "the SG90 at its hard stop is 0.65 A (M datasheet, 4.8 V); Radxa docs ask for a 5 V 2 A source (M)"
   }
  ],
  "rods": {
@@ -9174,6 +9411,6 @@
  "tools_unchecked": false,
  "not_print_ready": {},
  "would_block": {},
- "seconds": 12.2,
+ "seconds": 15.0,
  "placed": {}
 }
