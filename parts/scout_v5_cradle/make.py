@@ -19,7 +19,7 @@ Hand calc (PCTG 45 MPa in-layer, ~20 across; topo/material.py):
   - handling: a 20 N finger on the lens, 33 ahead of the axis: 330 N mm an arm on 3.0 x 30^2 / 6: 0.7 MPa. Margin > 50. Sideways on a
     rail's front end, 16 out: 320 N mm on a 2.2 x 41 wall: 9.7 MPa in-layer. Margin 4.6 (the case, once in, carries it).
 Print: on its +y face (the horn's side) flat on the bed: the arms' and rails' bending is in their layers; tree supports under the -y
-rail and arm (37 up); 0.2 layers, 4 walls, 40 % infill (E ~1 h)."""
+rail and arm (37 up); the repo's print profile (print/profiles: 0.12 layers, 3 walls, 100 % infill, solid as the stress test rates it; the sliced file is what prints, whatever a queue line says) (E ~1 h)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "parts"))
@@ -68,5 +68,5 @@ if __name__ == "__main__":
     drone = to_tm(place(c, np.degrees(S.TILT)))
     pr = to_tm(c); pr.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0])); pr.apply_translation(-pr.bounds[0])   # +y face on the bed
     from parts.scout_v5_lib import save                                                    # noqa: E402
-    res = save("scout_v5_cradle", pr, drone, "+y face (the horn's side) down, tree supports under the -y rail and arm, ~1 h")
+    res = save("scout_v5_cradle", pr, drone, "+y face (the horn's side) down, tree supports under the -y rail and arm, solid (100 % infill, print profile), ~1 h")
     sys.exit(0 if res == "PASS" else 1)

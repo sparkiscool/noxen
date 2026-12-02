@@ -50,8 +50,8 @@ Plug: the XT60W-M (15.5 x 8.1 x 17, E) slid from the front into a pocket 16.1 x 
 it (4.0) takes the push, the glue the pull.
 Sockets: bores 3.2 (bond), depth and wall per socket from the frame model (systems/scout_v5.cage_loads.json), each with its O2.5 port
 on top and three 0.3 pockets; the boom's 6.2 x 15, its port up through the block's full height.
-Print: floor down, no supports (the sockets' crowns are teardrops; the plug's pocket roof is a 16 bridge), 0.2 layers, 4 walls, 40 %
-infill, 100 % under the motor pads (a modifier O30 at each); ~9 h E. Inserts: the FC's and the Radxa's from above, the four keel bosses'
+Print: floor down, no supports (the sockets' crowns are teardrops; the plug's pocket roof is a 16 bridge), the repo's print profile (print/profiles: 0.12 layers, 3 walls, 100 % infill, solid as the stress test rates it; the sliced file is what prints, whatever a queue line says); ~11 h E (5 min a gram,
+the slicer's own times for v4 parts). Inserts: the FC's and the Radxa's from above, the four keel bosses'
 from below (the chassis turned over)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, ROOT)
@@ -59,5 +59,5 @@ from parts.scout_v5_lib import chassis, tm, save, laid                          
 
 if __name__ == "__main__":
     t = tm(chassis())
-    ok = save("scout_v5_chassis", laid(t), t, "floor down, no supports, 100 % infill under the motor pads, ~9 h")
+    ok = save("scout_v5_chassis", laid(t), t, "floor down, no supports, solid (100 % infill, print profile), ~11 h")
     sys.exit(0 if ok == "PASS" else 1)

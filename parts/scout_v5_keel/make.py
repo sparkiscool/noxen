@@ -29,7 +29,7 @@ further forward (the balance). Drawn for the hubs' loads: a gusset in each front
 up the walls to the plate (the lead passes through it), a cone round each low socket's root, the lead's window with its corners cut off.
 58.1 g. Worst index 0.66 of 0.7 (a 35 g hit on the nose node alone, at the front hub's low socket; 1.05 without the gussets and cones),
 0.34 of 0.5 (a rough landing); the lips and land 0.58, the side walls 0.36, the strap's notches 0.18.
-Print: top plate down (upside down), tree supports under the land and the cross bar, 0.2 layers, 4 walls, 40 % infill; ~3 h E."""
+Print: top plate down (upside down), tree supports under the land and the cross bar, the repo's print profile (print/profiles: 0.12 layers, 3 walls, 100 % infill, solid as the stress test rates it; the sliced file is what prints, whatever a queue line says); ~4.8 h E."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, ROOT)
 import numpy as np, trimesh                                                        # noqa: E402
@@ -38,4 +38,4 @@ from parts.scout_v5_lib import keel, tm, save, laid                             
 if __name__ == "__main__":
     t = tm(keel())
     pr = laid(t, trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
-    sys.exit(0 if save("scout_v5_keel", pr, t, "top plate down, tree supports under the land and the cross bar, ~3 h") == "PASS" else 1)
+    sys.exit(0 if save("scout_v5_keel", pr, t, "top plate down, tree supports under the land and the cross bar, solid (100 % infill, print profile), ~4.8 h") == "PASS" else 1)

@@ -92,6 +92,19 @@ def find(key):
     return hit
 
 
+def check_settings(settings):
+    """The settings line a job is queued with against what is printed (2 Dec: four Scout v5 jobs said '4 walls, 40 % infill' while the stress test and
+    the hand calcs rate the part solid, and the file Spark's computer prints is sliced with print/profiles, whose sparse_infill_density is 100 %: the
+    line described a print nobody makes). Any infill % under the profile's is refused; returns the problems."""
+    import re
+    try:
+        dens = float(json.load(open(os.path.join(ROOT, "print", "profiles", "pctg_process_0.12.json")))["sparse_infill_density"].strip("%"))
+    except Exception:
+        dens = 100.0
+    low = sorted({float(x) for pair in re.findall(r"(\d+(?:\.\d+)?) ?% ?infill|infill[^,;.]{0,12}?(\d+(?:\.\d+)?) ?%", settings, re.I) for x in pair if x})
+    return [f"settings say {v:g} % infill but the slice that prints uses {dens:g} % (print/profiles) and the stress test and hand calcs rate a part solid: write the profile's settings" for v in low if v < dens]
+
+
 def log(j, status, note=None):
     j["status"] = status
     j.setdefault("history", []).append(f"{now()} {status}" + (f": {note}" if note else ""))
@@ -114,6 +127,9 @@ def main():
     o = ap.parse_args()
 
     if o.cmd == "add":
+        bad = check_settings(o.settings)
+        if bad:
+            sys.exit("refused: " + "; ".join(bad))
         url, sha = resolve(o.name)
         stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
         j = {"id": f"{stamp}-{o.name}", "part": o.name, "url": url, "sha256": sha, "qty": o.qty,

@@ -24,7 +24,7 @@ Hand calc (PCTG 45 MPa in-layer, ~20 across the layers, topo/material.py):
   - SG90 stall 0.18 N m about the shaft on the two broad walls: 6.7 MPa in-layer. Margin 6.7.
   - the stops: 400 N mm (35 g on the cradle and camera) at r 7.65: 52 N on a lug's top face: bearing 11.6 MPa in-layer: margin 3.9.
 Print: its -y face (the saddle's back) on the bed; tree supports under the block and the socket; the idler's bore and the tab's
-pilot stand upright; 0.2 layers, 4 walls, 40 % infill (E ~1.5 h)."""
+pilot stand upright; the repo's print profile (print/profiles: 0.12 layers, 3 walls, 100 % infill, solid as the stress test rates it; the sliced file is what prints, whatever a queue line says) (E ~1.5 h)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "parts"))
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     tm = to_tm(fr)
     pr = tm.copy(); pr.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])); pr.apply_translation(-pr.bounds[0])   # its -y face on the bed
     from parts.scout_v5_lib import save                                                         # noqa: E402
-    res = save("scout_v5_head_frame", pr, tm, f"-y face (the saddle's back) down, tree supports under the block and the socket, ~1.5 h; its checks {'PASS' if ok else 'FAIL'}")
+    res = save("scout_v5_head_frame", pr, tm, f"-y face (the saddle's back) down, tree supports under the block and the socket, solid (100 % infill, print profile), ~1.5 h; its checks {'PASS' if ok else 'FAIL'}")
     os.makedirs(os.path.join(ROOT, "parts", "scout_v5_horn"), exist_ok=True)
     to_tm(place(horn, 0.0)).export(os.path.join(ROOT, "parts", "scout_v5_horn", "part.stl"))     # the SG90's horn, a part of its own: it turns with the cradle
     sys.exit(0 if ok and res == "PASS" else 1)

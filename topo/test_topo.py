@@ -2181,6 +2181,21 @@ def t_assembly_tool_access():
         check("assembly tool access", False, repr(e)[:200])
 
 
+def t_queue_settings():
+    """print_queue add refuses a settings line under the profile's infill (2 Dec: four Scout v5 jobs said 40 % infill for parts the stress test rates solid)"""
+    try:
+        import os
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+        import print_queue as PQ
+        bad = [PQ.check_settings(t) for t in ("PCTG, 0.2 layers, 4 walls, 40 % infill", "40 % infill, 100 % under the motor pads", "infill 30 %")]
+        good = [PQ.check_settings(t) for t in ("PCTG 0.12 layers, 3 walls, 100 % infill", "solid, print profile", "")]
+        check("print queue: a settings line with infill under the print profile's 100 % is refused, 100 % or none passes",
+              all(bad) and not any(good), f"{[len(b) for b in bad]} {[len(g) for g in good]}")
+    except Exception as e:
+        traceback.print_exc()
+        check("print queue settings", False, repr(e)[:200])
+
+
 def main():
     quick = "--quick" in sys.argv
     t0 = time.time()
@@ -2188,6 +2203,7 @@ def main():
         t()
     t_assembly_riders()
     t_assembly_tool_access()
+    t_queue_settings()
     if not quick:
         t_end_to_end()
         t_slender_arm_gap()
