@@ -38,12 +38,7 @@ Cage   the FULL cage (Spark 1 Dec, from underneath: "it should be more of a full
        open at the nose and tail flats for the camera) and the flat roof in its plane, now a truss: the diamond RF-RS0-RB-RS1 round the
        spine and the hoop, and a diagonal from RS0 / RS1 to the far ring corner of each quadrant (a push on one ring corner moved it 49 mm
        in the half cage's unbraced roof: the roof bent as a five-bar loop; braced 0.6). Middle: the side and tail nodes S0 / S1 / TB at
-       z -6 on forks to sockets in the chassis' walls (v4's bolt forks, 14 Nov), the nose node NB at z -44 on two forks from the keel, under
-       the camera's view. Bottom (new): four belly nodes K0..K3 at (+-119.5, +-119.5, -50) under the props' outer halves, each with a drawn
-       sole 7 under its centre: the Scout LANDS ON THEM (239 square: the keel's TPU feet were 19 mm apart across and are gone), the keel
-       14 clear of the ground. A belt S0-K0-NB-K3-S1-K2-TB-K1 closes the bottom's rim, two posts from every K up to its ring corners close
-       the sides, and each K hangs on the keel by a spoke up to a socket under the chassis' floor (the front two by a second, low one):
-       the landing's and a belly hit's way into the body. The top stays FLAT and loses its mast (Spark 1 Dec: "I just don't like the completely
+       z -6 on forks to sockets in the chassis' walls (v4's bolt forks, 14 Nov). Bottom: THE HUG (below). The top stays FLAT and loses its mast (Spark 1 Dec: "I just don't like the completely
        flat look Unless that's optimal"): every roof rod crosses a disc, so none may be under z 42.2, and the roof sits at 42.5 (was 44);
        a crown (RM 12 / 25 up) puts a ceiling hit on RM alone: 24 / 19 mm and Euler 2.7 / 1.4 against the flat truss' 0.2 mm and 0.9, 12-25
        taller and 31-35 g heavier; a rim curved down breaks the 12 mm rule (11.0) and moves 12 mm.
@@ -51,8 +46,22 @@ Cage   the FULL cage (Spark 1 Dec, from underneath: "it should be more of a full
        the appendix): each belly node is the only cage point under its prop's tip, so the hull's face from the ring's corner down to it and
        its two posts must both pass 12 from the disc: +-119.1 is the least, and it stood at +-122. Now +-119.5 (hull 12.1, posts 12.1). The side
        and tail nodes stay at 155: their fans pass the discs' flanks at 12.0. Further in takes a second ring of four nodes under the props'
-       tips (a 216 x 128 base stands, tip-over 49 deg) and costs 19 to 26 g of cage: not taken (the cage may not get heavier). The mast (v5's flat roof sagged 20-33 mm
+       tips (a 216 x 128 base stands, tip-over 49 deg) and costs 19 to 26 g of cage: not taken then, taken with the hug. The mast (v5's flat roof sagged 20-33 mm
        without it) is not needed over the truss and the posts: without it Euler 0.90, 1.3 mm, 6 g of cage and the chassis' four outriggers less.
+       THE HUG (Spark 1 Dec: "this could definitely be more compact It needs to hug the body more tightly", the side profile as well as the
+       bottom; mass may rise for it; the study: the appendix, "The hug"). Two tiers. The wide one is the props': the ring and roof at z 42.5
+       (0.3 over the lowest a rod may cross a disc), the flats at 155 (a rod at the discs' level 12 from them: 155.0), and a WAIST of seven
+       nodes at z -6: S0 / S1 / TB at the flats and W0..W3 under the props' tips at (+-131.5, +-131.5) (131.4 is the least: their posts up to
+       the ring pass the tips at 12.0), as high as the hull rule lets seven nodes sit (props inside the hull 12.07: at z 0 it is 10.7). Below
+       the waist the cage leaves the props and goes straight to the body: four HUBS K0..K3 beside the keel at (45 / -43, +-46, -45), each on
+       two short rods from the keel (a socket on its wall under the chassis' floor and a low one where a cross wall holds the side wall), and the nose node K4 at (155, 0, -45) under
+       the head (the head's lowest sweep is z -37.5; with its 3 inside the hull the nose can be no higher). All five stand on a sole 7 under
+       their centres: the Scout LANDS ON THEM, z -52 (was -57), 88 x 92 between the hubs (was 239 square), the keel 9 clear of the ground. From each hub three rods run out to the waist
+       (its tip node W, its side node S, the tail node TB or the nose node K4): every push on the waist or the belly goes down a straight
+       rod of 119 to 129 mm into a hub and through 30 to 53 mm of rod into the keel. A belt S0-W0-K4-W3-S1-W2-TB-W1 closes the waist, two
+       posts from every W up to its ring corners close the sides. No rod of this set comes out without a rod over Euler 1 or a corner hit
+       over 1 mm. A higher waist needs a node under every ring corner as well (an octagon of eight at z 12): 28 nodes, ~300 g of cage,
+       and it does not stand (corner hits 5 to 23 mm, the chassis' forks at 470 to 610 N): not taken.
        The frame model (tools/scout_cage_loads.py: 35 g crash in 14 directions, a 35 g corner hit on every hull node alone, landings 6 g
        on the belly nodes, rough and on a side; the core one rigid body at its CG) gives every rod its force, end moment and Euler ratio
        and every socket its depth and wall (parts/scout_v4_node_lib.py's G/flex and collar rules, by hand): systems/scout_v5.cage_loads.json,
@@ -89,12 +98,13 @@ KEEL_BOLTS = [(22.4, 6.0), (22.4, -6.0), (-48.0, 15.0), (-48.0, -15.0)]         
 KEEL_BORE = 6.1                                    # the keel bosses' bores: blind, up from the floor's underside (the M3 x 5.7 insert set from below, flush; the M3 x 8 ends at 5.6), 2.0 of boss over them. Through bores with the insert set from above until the second stress pass: a hole through the top of the land the bolt's pull bends (1.3 of 0.5 at its edge), and the iron's way cut into the nose wall
 # ---- battery, keel -----------------------------------------------------------------------------------------------------------
 PACK = dict(L=70.0, W=33.0, H=32.0, m=165.0, m_plug=10.0)                          # dimensions.md A (P); parts/latch7 geom
-PACK_X = -57.0                                     # the pack's centre: set by the balance (printed below)
+PACK_X = -48.5                                     # the pack's centre: set by the balance (printed below); -57 until the hug (the hubs' pairs sit aft of the old belly nodes' and the nose forks are gone)
 KEEL_T, FOAM, KEEL_W = 2.4, 2.0, 2.4
+GUS = dict(front=7.0, z=-27.0, lip=(2.0, 11.0), flare=(3.0, 7.0))   # the keel's shape for the hubs' sockets: the front corners' gussets' leg and top; the gussets over the lip's ends, wide at the plate and at the lip's top; a cone round each low socket's root (how much wider than the collar at the wall, how far out it ends)
 PACK_TOP = -KEEL_T - FOAM
-STRAP = (PACK_X - 11.5, PACK_X + 5.5)               # the strap's gap across the keel's plate (17 for the 16 strap), aft of the aft keel bolts
+STRAP = (-68.5, -51.5)                              # the strap's gap across the keel's plate (17 for the 16 strap), aft of the aft keel bolts
 RAIL_Z = -38.5                                     # the nose forks' sockets: the keel's bottom corners
-NB_Z = -44.0                                       # the nose node: under the camera's view and the head's nod, the forks sloping 2 deg down to it
+NB_Z = -45.0                                       # the nose node K4 and the four hubs: as high as the head's lowest sweep (z -37.5) lets the hull's nose come with 3 to spare (at -44 it is 2.7); -44 for the node NB until the hug
 KEEL_Z0 = RAIL_Z - 4.2
 TAB_L = {-1: 12.0, 1: 9.5}                         # the tab holes' lengths back from the wall's outer face: the outboard one (in line with the side wall) no longer than its lead needs to turn inboard
 TAB_R = 2.3                                        # the plug's tab holes through the nose wall: O4.6 for the O3.6 tabs and a 12 AWG lead's 4.0 sleeve (E)
@@ -111,8 +121,8 @@ BOOM = dict(z=6.1, r=3.0, x0=FC_BAY[1] + WALL + 1.0, x1=94.0, depth=15.0)       
 # ---- lights (Spark 1 Dec: "the light strips go on the front side on the left and right side of the camera at the edge of those nodes Going
 # from top to bottom") -------------------------------------------------------------------------------------------------------------
 LED = dict(w=8.0, t=1.5, cut=25.0, n=3, w_per_m=8.0,   # Clearhill 5 V COB (B0F1YPP6QS, the v4 probe's): 8 wide, cut every 25: three segments a side, 75 long
-           floor=2.0, lip=(2.0, 2.2), off=5.8, sad=(8.0, 22.0), over=1.0, lead_r=1.0)   # the carrier: a 2.0 floor 5.8 in front of the rod's axis (clear of the nodes' collars: it is longer than the post's free 70), a 2.0 x 2.2 lip each side (the camera's side shades the lens), two 8 long saddles 22 either side of the middle
-LED_POSTS = (("l", "K0", "R0"), ("r", "K3", "R7"))  # the two front posts: a strip on each, facing forward
+           floor=2.0, lip=(2.0, 2.2), off=1.8, sad=(8.0, 22.0), over=1.0, lead_r=1.0, up=0.0)   # the carrier: a 2.0 floor 1.8 in front of the rod's axis, the rod seated on it (5.8, clear of the nodes' collars, on the 101 posts until the hug: the bar was longer than their free 70), a 2.0 x 2.2 lip each side (the camera's side shades the lens), two 8 long saddles 22 either side of the middle
+LED_POSTS = (("l", "K4", "R0"), ("r", "K4", "R7"))  # the two front members left and right of the camera, from the nose node up to the ring's front corners (139 long, in the nose flat's plane): a strip on each, facing forward. The posts K0-R0 / K3-R7 until the hug
 # ---- cage ------------------------------------------------------------------------------------------------------------------------
 FLAT = HUB + R_KEEP + KEEP                         # 155.0
 CH_LINE = 2 * HUB + (R_KEEP + KEEP) * math.sqrt(2)  # 262.7
@@ -124,41 +134,45 @@ XA, YA = AFT_BAY[0] - WALL, AFT_BAY[2] + WALL
 KY = PACK["W"] / 2 + 0.5 + KEEL_W + 2.3            # the keel's fork sockets' |y| (21.7: the collar clear of the pack)
 KX1 = 28.0                                         # the keel's front face: the pack in its aft end, the flow sensor between
 PX1 = PACK_X + PACK["L"] / 2 + 0.5                 # the pack's front lip's inner face
-QK, ZB = 119.5, -50.0                              # the belly nodes K0..K3: (+-QK, +-QK, ZB); the landing gear. As far in as the 12 mm rules let one node under each prop's tip come (119.1: the hull's face from the ring's corner to it, and its posts; 122 until the taper study)
-SOLE = (8.0, 7.0)                                  # a belly node's sole pad: O16, its flat face 7.0 under the node's centre (z -57): the node prints on it
+QW, ZW = 131.5, -7.0                               # the waist's tip nodes W0..W3: (+-QW, +-QW, ZW), under the props' tips, 1.0 under the side and tail nodes (level with them a belt rod's bore floor lay in the node's level plane: a zero-thickness shell in S0's and TB's mesh, the solid check); their posts up to the ring pass the tips at 12.0 (131.4 is the least)
+ZB = NB_Z                                          # the belly: the four hubs K0..K3 beside the keel and the nose node K4, all on the landing plane's level
+KF, KA = (45.0, 46.0), (-43.0, 46.0)               # the hubs: (x, |y|) of the front pair and the aft pair: beside the keel's front end and beside the aft keel bolts, 88 x 92 between them (42 is the least |y| that stands; 46 keeps free rod between a hub's sockets and the keel's)
+SOLE = (8.0, 7.0)                                  # a belly node's sole pad: O16, its flat face 7.0 under the node's centre (z -52): the node prints on it
 YKW = PACK["W"] / 2 + 0.5 + KEEL_W                 # the keel's side walls' outer faces
 KX0 = PACK_X - PACK["L"] / 2 - 0.5 - KEEL_W        # the keel's aft face
-BQ_AFT_X = -43.0                                   # the aft belly spokes' sockets: beside the aft keel bolts, ahead of the strap's gap (9 inside the aft face until the stress test: the plate is cut through between there and the bolts)
+BQ_AFT_X = KA[0]                                   # the aft hubs' upper sockets: beside the aft keel bolts, ahead of the strap's gap (aft of the gap the plate is cut through: sockets there, and a low socket on the pack's bare wall, read 2.9 of 0.7 in the stress test). Their low sockets: on the side walls at the pack's front lip, where the lip and the land hold the wall
 SPOKE_Z = -5.0                                     # the belly spokes' upper sockets: under the chassis' floor, their collars' tops under z 0
 NODES = {
     "R0": (FLAT, YC, ZR), "P1": (YC, FLAT, ZR), "P2": (-YC, FLAT, ZR), "P3": (-FLAT, YC, ZR),
     "P4": (-FLAT, -YC, ZR), "P5": (-YC, -FLAT, ZR), "P6": (YC, -FLAT, ZR), "R7": (FLAT, -YC, ZR),
     "RF": (XR, 0, ZR), "RM": (0.0, 0, ZR), "RB": (-XR, 0, ZR), "RS0": (0.0, XR, ZR), "RS1": (0.0, -XR, ZR),
-    "TB": (-FLAT, 0, ZF), "S0": (0.0, FLAT, ZF), "S1": (0.0, -FLAT, ZF), "NB": (FLAT, 0, NB_Z),
-    # the sockets printed into the chassis (z ZF, in its layers) and the keel (z RAIL_Z): the points on their outer faces
-    "BN0": (KX1, KY, RAIL_Z), "BN1": (KX1, -KY, RAIL_Z), "BT0": (XA, 30.0, ZS), "BT1": (XA, -30.0, ZS),
-    "SA0": (2.0, YO, ZS), "SA1": (2.0, -YO, ZS), "SB0": (-45.0, YA, ZS), "SB1": (-45.0, -YA, ZS),
-    # the belly (the full cage): the four landing nodes, and their spokes' sockets on the keel: the upper ones on the side walls 4.2 inside the front face and
-    # 9 inside the aft face, the front pair's low ones on the side walls beside the nose forks'
-    "K0": (QK, QK, ZB), "K1": (-QK, QK, ZB), "K2": (-QK, -QK, ZB), "K3": (QK, -QK, ZB),
-    "BQ0": (KX1 - 4.2, YKW, SPOKE_Z), "BQ1": (BQ_AFT_X, YKW, SPOKE_Z), "BQ2": (BQ_AFT_X, -YKW, SPOKE_Z), "BQ3": (KX1 - 4.2, -YKW, SPOKE_Z),
-    "BL0": (18.0, YKW, RAIL_Z), "BL3": (18.0, -YKW, RAIL_Z),
+    "TB": (-FLAT, 0, ZF), "S0": (0.0, FLAT, ZF), "S1": (0.0, -FLAT, ZF),
+    "W0": (QW, QW, ZW), "W1": (-QW, QW, ZW), "W2": (-QW, -QW, ZW), "W3": (QW, -QW, ZW),
+    # the sockets printed into the chassis (z ZS, in its layers): the points on their outer faces
+    "BT0": (XA, 30.0, ZS), "BT1": (XA, -30.0, ZS), "SA0": (2.0, YO, ZS), "SA1": (2.0, -YO, ZS), "SB0": (-45.0, YA, ZS), "SB1": (-45.0, -YA, ZS),
+    # the belly (the hug): the four hubs and the nose node, the five landing nodes; and the hubs' sockets on the keel: a front hub's on the
+    # front face's bottom corner and on the side wall under the chassis' floor; an aft hub's on the side wall under the floor beside the aft
+    # keel bolt and a low one at the pack's front lip
+    "K0": (KF[0], KF[1], ZB), "K1": (KA[0], KA[1], ZB), "K2": (KA[0], -KA[1], ZB), "K3": (KF[0], -KF[1], ZB), "K4": (FLAT, 0, NB_Z),
+    "BN0": (KX1, KY, RAIL_Z), "BN1": (KX1, -KY, RAIL_Z), "BQ0": (KX1 - 4.2, YKW, SPOKE_Z), "BQ3": (KX1 - 4.2, -YKW, SPOKE_Z),
+    "BQ1": (BQ_AFT_X, YKW, SPOKE_Z), "BQ2": (BQ_AFT_X, -YKW, SPOKE_Z), "BL1": (PX1 + KEEL_W / 2, YKW, RAIL_Z), "BL2": (PX1 + KEEL_W / 2, -YKW, RAIL_Z),
 }
-PRINTED = {"BN0": "scout_v5_keel", "BN1": "scout_v5_keel", "BT0": "scout_v5_chassis", "BT1": "scout_v5_chassis",
-           "SA0": "scout_v5_chassis", "SA1": "scout_v5_chassis", "SB0": "scout_v5_chassis", "SB1": "scout_v5_chassis",
-           "BQ0": "scout_v5_keel", "BQ1": "scout_v5_keel", "BQ2": "scout_v5_keel", "BQ3": "scout_v5_keel", "BL0": "scout_v5_keel", "BL3": "scout_v5_keel"}
-BELLY = ("K0", "K1", "K2", "K3")
-OBLIQUE = ("BQ0", "BQ3", "BL0", "BL3")             # sockets 45 deg to the keel's wall: their bores' floors at the wall's face (a floor 1.0 out left a 5 mm lump on the 2.4 wall: the solid check's neck rule)
+PRINTED = {"BT0": "scout_v5_chassis", "BT1": "scout_v5_chassis", "SA0": "scout_v5_chassis", "SA1": "scout_v5_chassis", "SB0": "scout_v5_chassis", "SB1": "scout_v5_chassis",
+           "BN0": "scout_v5_keel", "BN1": "scout_v5_keel", "BQ0": "scout_v5_keel", "BQ1": "scout_v5_keel", "BQ2": "scout_v5_keel", "BQ3": "scout_v5_keel", "BL1": "scout_v5_keel", "BL2": "scout_v5_keel"}
+BELLY = ("K0", "K1", "K2", "K3", "K4")             # the landing nodes: a sole under each. The frame model's flat landing stands on the four hubs K0..K3 (the nose node shares it on the ground: less on each)
+OBLIQUE = ("BN0", "BN1", "BQ0", "BQ3", "BL1", "BL2")            # sockets well off square to the keel's wall: their bores' floors at the wall's face (a floor 1.0 out left a 5 mm lump on the 2.4 wall: the solid check's neck rule)
 NODE_PARTS = [k for k in NODES if k not in PRINTED]
 RODS = [("R0", "P1"), ("P2", "P3"), ("P4", "P5"), ("P6", "R7"),                                                            # the ring, open at the nose and tail flats
         ("RF", "R0"), ("RF", "R7"), ("RF", "RM"), ("RM", "RB"), ("RB", "P3"), ("RB", "P4"), ("RM", "RS0"), ("RM", "RS1"),
         ("RS0", "P1"), ("RS0", "P2"), ("RS1", "P5"), ("RS1", "P6"),                                                         # the flat roof
-        ("NB", "R0"), ("NB", "R7"), ("TB", "P3"), ("TB", "P4"), ("S0", "P1"), ("S0", "P2"), ("S1", "P6"), ("S1", "P5"),     # the end Vs and side fans
-        ("BN0", "NB"), ("BN1", "NB"), ("BT0", "TB"), ("BT1", "TB"), ("SA0", "S0"), ("SB0", "S0"), ("SA1", "S1"), ("SB1", "S1"),   # the forks
         ("RF", "RS0"), ("RF", "RS1"), ("RB", "RS0"), ("RB", "RS1"), ("RS0", "R0"), ("RS1", "R7"), ("RS0", "P3"), ("RS1", "P4"),   # the roof's truss: the diamond and a diagonal a quadrant
-        ("S0", "K0"), ("S0", "K1"), ("TB", "K1"), ("TB", "K2"), ("S1", "K2"), ("S1", "K3"), ("NB", "K3"), ("NB", "K0"),     # the belly's belt
-        ("K0", "P1"), ("K0", "R0"), ("K1", "P2"), ("K1", "P3"), ("K2", "P4"), ("K2", "P5"), ("K3", "P6"), ("K3", "R7"),     # the posts
-        ("BQ0", "K0"), ("BQ1", "K1"), ("BQ2", "K2"), ("BQ3", "K3"), ("BL0", "K0"), ("BL3", "K3")]                           # the belly spokes from the keel
+        ("K4", "R0"), ("K4", "R7"), ("TB", "P3"), ("TB", "P4"), ("S0", "P1"), ("S0", "P2"), ("S1", "P6"), ("S1", "P5"),     # the nose's V (the light strips' members) and the tail and side fans
+        ("BT0", "TB"), ("BT1", "TB"), ("SA0", "S0"), ("SB0", "S0"), ("SA1", "S1"), ("SB1", "S1"),                           # the forks from the chassis
+        ("W0", "R0"), ("W0", "P1"), ("W1", "P2"), ("W1", "P3"), ("W2", "P4"), ("W2", "P5"), ("W3", "P6"), ("W3", "R7"),     # the posts: every tip node up to its two ring corners
+        ("S0", "W0"), ("S0", "W1"), ("TB", "W1"), ("TB", "W2"), ("S1", "W2"), ("S1", "W3"), ("K4", "W3"), ("K4", "W0"),     # the waist's belt
+        ("BN0", "K0"), ("BQ0", "K0"), ("BN1", "K3"), ("BQ3", "K3"), ("BQ1", "K1"), ("BL1", "K1"), ("BQ2", "K2"), ("BL2", "K2"),   # each hub on the keel: two short rods
+        ("K0", "W0"), ("K0", "K4"), ("K0", "S0"), ("K3", "W3"), ("K3", "K4"), ("K3", "S1"),                                 # a hub's three rods out to the waist: its tip node, the nose node (aft: the tail node), its side node
+        ("K1", "W1"), ("K1", "TB"), ("K1", "S0"), ("K2", "W2"), ("K2", "TB"), ("K2", "S1")]
 ROD_R, BORE_R = 1.5, FIT.bore(3.0, "bond") / 2    # 3.0 rod in a 3.2 bore (the fit table's bond)
 BOOM_BORE = FIT.bore(6.0, "bond") / 2
 ROD_G_MM = 0.011
@@ -294,7 +308,8 @@ def sockets(loads=None):
 
 
 HUB_FLAT, SOLE_T = 0.05, 3.0                       # a node whose rods all lie within 3 deg of one level plane gets a puck for a hub; a belly node's sole pad's thickness
-HUB_PUCK = ("NB",)                                 # and the nose node (four of its six rods level, its floors 8 out): a ball round them (O18.2) hangs to 3.9 over the landing plane, of the 5 the belly crash needs; a puck keeps 8.9
+HUB_R_MAX = 8.0                                    # a ball no larger than O16: on a node whose every rod has a close neighbour (the waist's S0 / S1 / TB with eight rods, the nose node: nearest floor 8 to 11 out) a ball round the nearest floor is O22 to O24, 10 to 12 g, and buries the floors' resin ports in itself (a sealed void: the solid check); there every floor stands on its own collar
+HUB_PUCK = ()                                      # nodes given a puck although their rods are not level (the nose node NB until the hug: K4 has a sole pad under its hub, as every landing node)
 
 
 def node_hub(k, S):
@@ -302,10 +317,12 @@ def node_hub(k, S):
     straight tubes, no hulls): dict(kind, R, ro). A BALL at the node's centre, or for a node whose rods all lie in one level plane (the roof's
     RF, RM, RB, RS0, RS1) and for the nose node NB (HUB_PUCK) a PUCK on z as tall as a collar is wide (flat on the bed). R: the hub holds the nearest socket's floor with its
     full collar round it (R^2 = s0^2 + ro^2 at the least s0, up to the next 0.1). A floor further out (pushed out by a close neighbour: the
-    2.0 between two bores) stands on its own collar, solid from the hub to its floor: a hub round the furthest floor would be O50 on K0."""
+    2.0 between two bores) stands on its own collar, solid from the hub to its floor: a hub round the furthest floor would be O50 on a node with a close pair. A ball is never
+    larger than HUB_R_MAX: where even the nearest floor lies further out, that one stands on its own collar too."""
     ms = members(k); ro = max(BORE_R + S[(k, nm)]["wall"] for nm, _, _ in ms)
     R = math.ceil(math.hypot(min(S[(k, nm)]["s0"] for nm, _, _ in ms), ro) * 10.0 - 1e-9) / 10.0
-    return dict(kind="disc" if (k in HUB_PUCK or all(abs(u[2]) < HUB_FLAT for _, _, u in ms)) else "ball", R=R, ro=ro)
+    kind = "disc" if (k in HUB_PUCK or all(abs(u[2]) < HUB_FLAT for _, _, u in ms)) else "ball"
+    return dict(kind=kind, R=min(R, HUB_R_MAX) if kind == "ball" else R, ro=ro)
 
 
 def node_body(k, S):
@@ -418,7 +435,11 @@ def keel(S):
     """the battery tray, as strengthened by the stress test (tools/scout_v5_stress.py, 1 Dec: with the belly spokes on it the first keel read 2.5 of
     0.7): side walls 3.2 at the plate tapering to 2.4 at the bottom, no windows beside the pack (35 g of pack on one wall), a full front wall
     (the shear panel that takes the low spokes' and the nose forks' side loads up to the plate) with a window for the pack's lead, a wedge
-    ledge outside each wall under the strap's notch (the wall's top chord across the gap in the plate)"""
+    ledge outside each wall under the strap's notch (the wall's top chord across the gap in the plate). The hug (1 Dec): its eight sockets are the
+    four hubs': a front hub's on the front face's bottom corner and under the floor on the side wall, an aft hub's under the floor beside the
+    aft keel bolt and low on the side wall at the pack's front lip (never aft of the strap's gap, never low on the pack's bare wall: 2.9 of
+    0.7 there); a gusset in each front corner of the bay, the front lip's top a shallow U up the walls to the plate, a cone round each low
+    socket's root, the lead's window with its corners cut off (1.05 of 0.7 without them, 0.66 with)"""
     x0, x1 = KX0, KX1; yi = PACK["W"] / 2 + 0.5; yo = YKW; wt = 0.8
     solid = [box(min(x0, KEEL_BOLTS[2][0] - 6.0), max(x1, KEEL_BOLTS[0][0] + 6.0), -yo - wt, yo + wt, -KEEL_T, 0.0)]
     for s in (1, -1):
@@ -429,14 +450,24 @@ def keel(S):
               box(PX1, PX1 + 20.0, -yo, yo, -35.5, -33.1),                                                                # the flow sensor's tape land, wall to wall
               box(x1 - KEEL_W, x1, -yo, yo, KEEL_Z0, 0.0)]                                                                # the front wall, full height
     solid += [box(PX1, x1, *sorted((s * (yi - 1.2), s * yi)), KEEL_Z0, -29.0) for s in (1, -1)]                           # the walls 3.6 low in the lead's bay, where the low spokes' sockets and the land pull on them (a rough landing)
+    for s in (1, -1):                                                                                                    # the hug's hubs (stress test, 1 Dec: 1.05 and 0.89 of 0.7 without them): a gusset in each front corner of the bay, behind the front hub's low socket,
+        solid.append(hull_pts([[x, s * y, z] for z in (KEEL_Z0, GUS["z"]) for x, y in ((x1 - KEEL_W + 0.1, yi + 0.1), (x1 - KEEL_W - GUS["front"], yi + 0.1), (x1 - KEEL_W + 0.1, yi - GUS["front"]))]))
+        g0, g1 = GUS["lip"]                                                                                              # and one over each end of the pack's front lip, from its top up the wall to the plate, behind the aft hub's low socket (the pack's lead passes between them)
+        solid.append(hull_pts([[x, s * y, z] for x in (PX1, PX1 + KEEL_W) for y, z in ((yi + 0.1, -KEEL_T + 0.1), (yi - g0, -KEEL_T + 0.1), (yi - g1, -20.1), (yi + 0.1, -20.1))]))
     cuts = [box(PX1 + 12.0, x1 - 16.0, *sorted((s * (yi - 1), s * (yo + 3))), -27.0, -11.0) for s in (1, -1)]             # a window each side of the lead's bay (none beside the pack)
-    cuts.append(box(x1 - KEEL_W - 1.0, x1 + 1.0, 2.0, 14.0, -20.0, -KEEL_T - 4.6))                                       # the pack's lead out through the front wall, towards the plug
+    c_ = 3.0; wy, wz = (2.0, 14.0), (-20.0, -KEEL_T - 4.6)                                                               # the pack's lead out through the front wall, towards the plug: a window with its corners cut off 3.0 (square corners until the hug: 0.70 of 0.7 at one with a hub's rods on the wall)
+    cuts.append(hull_pts([[x, y, z] for x in (x1 - KEEL_W - 1.0, x1 + 1.0) for y, z in ((wy[0] + c_, wz[0]), (wy[1] - c_, wz[0]), (wy[1], wz[0] + c_), (wy[1], wz[1] - c_), (wy[1] - c_, wz[1]), (wy[0] + c_, wz[1]), (wy[0], wz[1] - c_), (wy[0], wz[0] + c_))]))
     cuts += [cyl(x, y, -10, 1, FIT.bore(3.0, "screw") / 2, 24) for x, y in KEEL_BOLTS]
     cuts.append(box(STRAP[0], STRAP[1], -yo - wt - 6, yo + wt + 6, -KEEL_T - 0.6, 0.1))                                  # the strap's gap: the plate open across its whole width, 3.0 under the chassis' floor
     room = box(x0 + KEEL_W, x1 - KEEL_W, -yi, yi, KEEL_Z0 - 1.0, -KEEL_T)                                               # the pack's and the flow sensor's bay: no collar stands in it
     for k in PRINTED:
         if PRINTED[k] == "scout_v5_keel":
             c, b = printed_socket(k, S); solid.append(c - room if k[:2] in ("BQ", "BL") else c); cuts.append(b)
+            if k[:2] in ("BN", "BL"):                                               # a low socket's root: a cone from the wall out onto the collar (the rod's end moment bends the collar at the wall: 0.93 of 0.7 on a plain root)
+                (nm, o, u), = members(k); ro = BORE_R + S[(k, nm)]["wall"]; e1 = np.cross(u, [0, 0, 1.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1)
+                ring = lambda s_, r: [P(k) + u * s_ + r * (math.cos(t) * e1 + math.sin(t) * e2) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)]
+                cone = hull_pts(ring(-3.0, ro + GUS["flare"][0]) + ring(GUS["flare"][1], ro))
+                solid.append((cone - room) ^ box(x0, x1, -yo - 20, yo + 20, KEEL_Z0, 0.0))
     return U(solid) - U(cuts)
 
 
@@ -490,7 +521,7 @@ def led_frame(side):
     """a front post's frame: (the strip's middle on the rod's axis, u along the rod (up), f forward square to it, w across)"""
     _, a, b = next(t for t in LED_POSTS if t[0] == side); u = P(b) - P(a); L = float(np.linalg.norm(u)); u /= L
     f = np.array([1.0, 0, 0]) - u[0] * u; f /= np.linalg.norm(f)
-    return (P(a) + P(b)) / 2, u, f, np.cross(u, f)
+    return (P(a) + P(b)) / 2 + u * LED["up"], u, f, np.cross(u, f)
 
 
 def _led_T(side):
@@ -505,7 +536,7 @@ def led_carrier_local():
     ws = FIT.across(LED["w"], "slide"); W = ws / 2 + LED["lip"][0]; L = LED["n"] * LED["cut"] / 2 + LED["over"]; x0 = LED["off"]; x1 = x0 + LED["floor"]
     bar = box(x0, x1, -W, W, -L, L) + box(x1 - 0.1, x1 + LED["lip"][1], -W, -ws / 2, -L, L) + box(x1 - 0.1, x1 + LED["lip"][1], ws / 2, W, -L, L)
     sw = FIT.across(2 * ROD_R, "slide") / 2; sad = []; t = 2.0
-    for zc in (-LED["sad"][1], LED["sad"][1]):                                      # a saddle: two 2.0 cheeks back past the rod and a 2.0 web the rod seats on: a box section with the floor, every wall 2.0 (no lump on the 2.0 bar)
+    for zc in (-LED["sad"][1], LED["sad"][1]):                                      # a saddle: two 2.0 cheeks back past the rod; the rod seats on the floor bar itself (LED["off"] 1.8: the members K4-R0 / K4-R7 are 139 long, the 77 bar stands clear of both nodes' collars; 5.8 with a web of its own on the 101 posts until the hug)
         z0, z1 = zc - LED["sad"][0] / 2, zc + LED["sad"][0] / 2
         sad += [box(-ROD_R - 0.4, x0 + 0.1, sy * sw if sy > 0 else -sw - t, sw + t if sy > 0 else -sw, z0, z1) for sy in (1, -1)] + [box(sw, sw + t, -sw - 0.1, sw + 0.1, z0, z1)]
     return bar + U(sad)
@@ -530,14 +561,20 @@ LEAD_RISE = (XO + 11.0 + 2.2, XO + 11.0 + 2.2)        # the two risers' x (left 
 
 
 def lead_runs(side):
-    """a strip's two-wire lead as two runs of points: (on the cage: from behind the carrier's lower end round the post, across to the belly
-    spoke 42 from the node and up it), (on the body: under the nose, up in front of the boom block and in through the window beside the boom's socket)"""
-    _, a, b = next(t for t in LED_POSTS if t[0] == side); sy = 1.0 if side == "l" else -1.0; bq = "BQ0" if side == "l" else "BQ3"
-    c, u, f, w = led_frame(side); us = P(bq) - P(a); Ls = float(np.linalg.norm(us)); us /= Ls
-    n = np.cross(u, us) * sy; n /= np.linalg.norm(n); o = 3.0 * n                  # beside both rods, on the side away from the prop
-    Lp = float(np.linalg.norm(P(b) - P(a)))
-    inb = -w * sy                                                                  # the side the lead is laid on from: inboard, away from both rods' other side
-    cage = [P(a) + u * 17.5 + f * 4.6, P(a) + u * 19.0 + inb * 4.6, P(a) + u * 21.0 - f * 4.2, P(a) + us * 42.0 + o, P(bq) - us * 15.0 + o]   # from behind the carrier's lower end round the post, across to the spoke and up it
+    """a strip's two-wire lead as two runs of points: (on the cage: off the strip's lower end, round the bar's end over the member's top to
+    behind it, down behind it, across to the rod from the nose node to the front hub and along its outboard side, across to the hub's rod
+    up to the keel and up on top of it; clear of the nodes' collars, and every piece free to lift straight up: it is laid on from above),
+    (on the body: under the nose, up in front of the boom block and in through the window beside the boom's socket)"""
+    _, a, b = next(t for t in LED_POSTS if t[0] == side); sy = 1.0 if side == "l" else -1.0; hub_, bq = ("K0", "BQ0") if side == "l" else ("K3", "BQ3")
+    c, u, f, w = led_frame(side); Lp = float(np.linalg.norm(P(b) - P(a))); lo = Lp / 2 + LED["up"] - LED["n"] * LED["cut"] / 2 - LED["over"]   # the bar's lower end, from the nose node
+    top = lambda d: (lambda n: n / np.linalg.norm(n))(np.array([0, 0, 1.0]) - d[2] * d)                # square to a rod, as near up as it goes
+    uk = P(hub_) - P(a); Lk = float(np.linalg.norm(uk)); uk /= Lk; us = P(bq) - P(hub_); Ls = float(np.linalg.norm(us)); us /= Ls
+    out_ = np.cross(uk, [0, 0, 1.0]) * sy; out_ /= np.linalg.norm(out_); out_ *= np.sign(out_[1] * sy)   # level, square to the hub's rod, outboard
+    o = 3.3; t_ = top(u)
+    cage = [P(a) + u * (lo - 2.0) + f * (LED["off"] + LED["floor"]) + t_ * 5.6, P(a) + u * (lo - 4.0) + f * 0.5 + t_ * 5.0, P(a) + u * (lo - 6.0) - f * o + t_ * 2.5,   # off the strip's end pads at the bar's lower upper corner, over the member's top to behind it
+            P(a) + u * (lo - 8.0) - f * o, P(a) + u * 27.0 - f * o,                                                                                 # down behind the member
+            P(a) + uk * 27.0 + out_ * o, P(hub_) - uk * 24.0 + out_ * o,                                                                            # across to the hub's rod, along its outboard side
+            P(hub_) + us * 24.0 + top(us) * o, P(bq) - us * 12.0 + top(us) * o]                                                                     # across to the hub's upper rod and up on top of it
     k = 0 if side == "l" else 1; rx, ry = LEAD_RISE[k], LEAD_SLOT[1] - 2.5 * k; ux = XO + 6.0
     body = [cage[-1], np.array([ux + 4.4, 27.0 if side == "l" else -27.0, -1.5]), np.array([rx, ry, -2.5])]   # under the nose: taped under the plug block (left) or the nose beam (right)
     body += [np.array([rx, ry, LEAD_SLOT[2]]), np.array([XO - WALL - 5.5, ry, LEAD_SLOT[2]])]
@@ -638,7 +675,7 @@ def checks(S, M, cg=None):
     out["camera view"] = ("clear" if not blk else "BLOCKED: " + ", ".join(sorted(blk)[:6]), f"61 x 50 deg over the nod {NOD[0]:.0f}..+{NOD[1]:.0f}: every rod, a 7 mm ball at every node, the disc rims")
     mov = tm(cradle_local() + camera_local())
     v = np.vstack([trimesh.transform_points(mov.vertices, pose(d)) for d in np.arange(NOD[0], NOD[1] + 0.1, 2.5)])
-    out["head in the cage"] = (f"x <= {v[:, 0].max():.1f} (nose flat {FLAT:.0f}), z {v[:, 2].min():.1f}..{v[:, 2].max():.1f} (NB {NB_Z}, roof {ZR})",
+    out["head in the cage"] = (f"x <= {v[:, 0].max():.1f} (nose flat {FLAT:.0f}), z {v[:, 2].min():.1f}..{v[:, 2].max():.1f} (the nose node {NB_Z}, roof {ZR})",
                                "OK: 3 inside" if v[:, 0].max() <= FLAT - 3 and v[:, 2].max() <= ZR - 3 and v[:, 2].min() >= NB_Z + 3 else "OUTSIDE")
     out["head to discs"] = (round(min(disc_dist(p) for p in v[::7]), 1), "the nodding cradle and camera to the swept discs (r 64.7 + 4, +-4): need 5")
     top = max(M[k].bounds[1][2] for k in ("chassis", "lid"))
@@ -650,7 +687,7 @@ def checks(S, M, cg=None):
     low = min(m.bounds[0][2] for nm, m in M.items() if not nm.startswith(("node_k", "cage_rods")))
     out["lands on the cage"] = (round(low - (ZB - SOLE[1]), 1), f"the lowest of everything but the belly nodes (z {low:.1f}) over their soles' plane z {ZB - SOLE[1]:.1f} (need 5: the frame model's 35 g belly crash moves them under 1)")
     lp = np.vstack([trimesh.transform_points(tm(led_carrier_local() + led_strip_local()).vertices, _led_T(sd)) for sd, _, _ in LED_POSTS])
-    out["lights to discs"] = (round(min(disc_dist(p) for p in lp), 1), "the carriers and strips to the swept discs (need 8: they stand in front of posts that are 12 off)")
+    out["lights to discs"] = (round(min(disc_dist(p) for p in lp), 1), "the carriers and strips to the swept discs (need 8: they stand in front of members that are 12 off)")
     lv = [f"{nod:.0f}" for nod in np.arange(NOD[0], NOD[1] + 0.1, 2.5) if any(in_view(p, nod) for p in lp[::3])]
     behind = []
     for sd, _, _ in LED_POSTS:
@@ -662,9 +699,11 @@ def checks(S, M, cg=None):
     hc = hull_clear()
     out["props inside the hull"] = (round(hc[0], 1), "a flat wall or floor from any direction meets the cage first by this much (the half cage: -5.8, a prop first on a tilted corner landing); need 12 (the belly nodes are as far in as this lets them come)")
     out["head inside the hull"] = (round(hc[1], 1), "the nodding camera and cradle, the same (need 3)")
-    ks = [P(k) for k in BELLY]; hw = min(min(abs(k[0]), abs(k[1])) for k in ks); cgz = cg[2] if cg is not None else 0.0; hh = cgz - (ZB - SOLE[1])
-    out["tip-over"] = (f"{math.degrees(math.atan(hw / hh)):.1f} deg", f"the slope (or a side load of {hw / hh:.2f} g) that tips it over an edge of the {2 * hw:g} square the soles stand on, the CG {hh:.1f} over them; the frame model's rough landings come down 20 deg tipped: "
-                       f"{(hw / hh) / math.tan(math.radians(20.0)):.1f} times that slope's tangent")
+    from scipy.spatial import ConvexHull
+    ks = np.array([P(k)[:2] for k in BELLY]); cgz = cg[2] if cg is not None else 0.0; cgxy = np.asarray(cg[:2], float) if cg is not None else np.zeros(2); hh = cgz - (ZB - SOLE[1])
+    hw = float(min(-(eq[:2] @ cgxy + eq[2]) for eq in ConvexHull(ks).equations))    # from the CG's plumb line to the nearest edge of the polygon the soles' centres stand on
+    out["tip-over"] = (f"{math.degrees(math.atan(hw / hh)):.1f} deg", f"the slope (or a side load of {hw / hh:.2f} g) that tips it over the nearest edge of the polygon its {len(BELLY)} soles stand on ({ks[:, 0].max() - ks[:, 0].min():g} x {ks[:, 1].max() - ks[:, 1].min():g}; "
+                       f"that edge {hw:.1f} from the CG's plumb line), the CG {hh:.1f} over them; need 35 deg; the frame model's rough landings come down 20 deg tipped: {(hw / hh) / math.tan(math.radians(20.0)):.1f} times that slope's tangent. Tipped over, it lies on the waist: every prop stays 12 inside the hull")
     return out
 
 
@@ -765,8 +804,9 @@ def entries(M, S, rec):
     add("flow", "flow MTF-02P", "bought", "electronics", "#2b5d8a", 1.5, "P", "on hand; under its tape land at the keel's front bottom, looking down")
     L = sum(float(np.linalg.norm(b - a)) for a, b in rod_ends(S).values())
     add("cage_rods", f"full cage v5, rods (3.0 carbon): {len(RODS)} rods, {L / 1000:.2f} m, cut floor to floor", "cage", "cage", "#2b2b2b", L * ROD_G_MM, "C",
-        f"{BOUGHT['rod3']}; resin {BOUGHT['resin']}; ring at z {ZR} (flats {FLAT:.0f}, open at the nose and tail) and the roof's truss, side and tail nodes at z {ZF}, the nose node NB at z {NB_Z}, four belly nodes at (+-{QK:g}, +-{QK:g}, {ZB:.0f}) the drone lands on, "
-        f"a belt between them, two posts from each up to the ring; forks to the chassis' 6 sockets and the keel's 2, six belly spokes to the keel; the cut list is in the appendix")
+        f"{BOUGHT['rod3']}; resin {BOUGHT['resin']}; ring at z {ZR} (flats {FLAT:.0f}, open at the nose and tail) and the roof's truss, the waist at z {ZF}: side and tail nodes at the flats and four tip nodes at (+-{QW:g}, +-{QW:g}) with a belt between them and two posts from each tip node up to the ring; "
+        f"the belly hugs the body: four hubs beside the keel at ({KF[0]:g} / {KA[0]:g}, +-{KF[1]:g}, {ZB:.0f}) on two short rods each from the keel's 8 sockets, the nose node at ({FLAT:.0f}, 0, {NB_Z:.0f}), three rods from every hub out to the waist; "
+        f"the drone lands on the five; forks to the chassis' 6 sockets; the cut list is in the appendix")
     for k in NODE_PARTS:
         ms = members(k)
         add(f"node_{k.lower()}", f"cage node {k}: a plain hub and {len(ms)} straight socket collars (drawn)", "structure", "cage", "#eef2f5", g(f"node_{k.lower()}"), "C",
@@ -774,14 +814,14 @@ def entries(M, S, rec):
     amp = LED["n"] * LED["cut"] / 1000 * LED["w_per_m"] / 5.0
     for side, a_, b_ in LED_POSTS:
         sd = "left" if side == "l" else "right"
-        add(f"led_carrier_{side}", f"light carrier, {sd}: the strip's channel on the front post {a_}-{b_} (CONCEPT envelope; next: make.py)", "structure", "lights", "#e8e2d0", g(f"led_carrier_{side}"), "C",
+        add(f"led_carrier_{side}", f"light carrier, {sd}: the strip's channel on the front member {a_}-{b_} (CONCEPT envelope; next: make.py)", "structure", "lights", "#e8e2d0", g(f"led_carrier_{side}"), "C",
             f"a {LED['floor']} floor bar {2 * LED['n'] * LED['cut'] / 2 + 2 * LED['over']:.0f} long with a {LED['lip'][0]} x {LED['lip'][1]} lip each side (the strip's slot {FIT.across(LED['w'], 'slide'):.1f}, the fit table's slide), two saddles pushed onto the 3.0 rod from the front "
-            f"(slot {FIT.across(2 * ROD_R, 'slide'):.1f}) and bonded with the cage's resin; the strip's adhesive on the floor's flat face, never on the rod; faces forward, 19 deg down (square to the leaning post); PCTG", "PCTG")
+            f"(slot {FIT.across(2 * ROD_R, 'slide'):.1f}) and bonded with the cage's resin; the strip's adhesive on the floor's flat face, never on the rod; faces straight forward (the member lies in the nose flat's plane), leaning 39 deg in from the vertical beside the camera; PCTG", "PCTG")
         add(f"led_strip_{side}", f"light strip, {sd}: Clearhill 5 V COB, {LED['n']} x {LED['cut']:.0f} = {LED['n'] * LED['cut']:.0f} x {LED['w']:.0f}, 4000 K, CRI 90", "bought", "lights", "#fff4c2", LED["n"] * LED["cut"] * 0.012, "E",
-            f"{BOUGHT['led']}; {LED['n'] * LED['cut'] / 1000 * LED['w_per_m']:.1f} W, {amp * 1000:.0f} mA at 5 V a side ({2 * amp * 1000:.0f} mA both: the FC's 5 V BEC gives 2 A); on the carrier's flat floor by its own adhesive, top to bottom of the front post, "
+            f"{BOUGHT['led']}; {LED['n'] * LED['cut'] / 1000 * LED['w_per_m']:.1f} W, {amp * 1000:.0f} mA at 5 V a side ({2 * amp * 1000:.0f} mA both: the FC's 5 V BEC gives 2 A); on the carrier's flat floor by its own adhesive, top to bottom of the front member, "
             "behind the lens' plane at every nod (no direct light into the lens) and outside its view")
-        add(f"led_lead_{side}", f"light lead, {sd}, on the cage: two 28 AWG silicone wires from the strip's lower end down the post and up the belly spoke", "bought", "lights", "#c0392b", 0.9, "E",
-            "tied to the rods with the cage's resin dabs or 2.5 mm ties, on the side away from the prop")
+        add(f"led_lead_{side}", f"light lead, {sd}, on the cage: two 28 AWG silicone wires from the strip's lower end down its member, along the rod from the nose node to the front hub and up the hub's rod to the keel", "bought", "lights", "#c0392b", 0.9, "E",
+            "tied on top of the rods with the cage's resin dabs or 2.5 mm ties")
         add(f"led_wire_{side}", f"light lead, {sd}, on the body: under the nose, up in front of the boom block and in through the window in the nose beam beside the boom's socket to the switch", "bought", "lights", "#c0392b", 0.6, "E",
             "taped under the nose beam and the plug block; in the tub it runs with the XT60's leads past the FC to the switch on the UBEC")
     add("led_switch", "light switch: 3-5 V RC switch (on over 1.5 ms) on a spare FC output", "bought", "lights", "#2b5d8a", 2.0, "E",
@@ -837,7 +877,27 @@ also carried the probe. The mast was there because the unbraced flat roof sagged
 <p>Why it was that wide, and why it stays nearly so: the props are near the top, but a flat floor at any tilt has to meet the cage 12 mm before a prop. Under each prop's tip the cage has one point, its belly node, so the hull's face from the ring's
 corner edge (16 out from the tip, 20 above its swept band) down to that node may lean in 10.6 deg and no more: at z -50 that is +-119.1, and the two posts up from the node pass the disc at 12.0 there too. It stood at +-122, 2.9 from both limits; it is now at +-119.5.
 The side and tail nodes cannot follow: their fans run along the flats past the discs' flanks at exactly 12.0. The bottom can only come in under the props below a second ring of nodes (z -6 to +10, where the rule no longer reaches): that works
-(a 216 x 128 base, every case within its target) but is four more nodes and 19 to 26 g, a tip-over angle of 49 deg instead of 65 (the slope that tips it over an edge of its base, the CG 55 over the soles), and front posts too short for the light strips. Not taken: the cage may not get heavier.</p>"""
+(a 216 x 128 base, every case within its target) but is four more nodes and 19 to 26 g, a tip-over angle of 49 deg instead of 65 (the slope that tips it over an edge of its base, the CG 55 over the soles), and front posts too short for the light strips. Not taken then (the cage was not to get heavier); taken with the hug, below.</p>
+<h3>The hug: how tightly the cage can follow the body (1 Dec, Spark: "this could definitely be more compact It needs to hug the body more tightly"; the side profile as well as the bottom; mass may rise for it)</h3>
+<table><tr><th>same frame model, same cases; alternatives' cage g on the concept nodes (the drawn ones weigh 3 % less)</th><th>outline: top / front / side (node centres, mm)</th><th>nodes / rods</th><th>cage g</th><th>all up g</th>
+<th>worst rod: Euler floor to floor / node to node / bending</th><th>sockets: bond / bearing / collar</th><th>a corner hit mm</th><th>a face mm</th><th>tip-over</th><th>props: rods / hull (need 12)</th><th>camera inside the hull (need 3); view</th><th>verdict</th></tr>
+<tr><td>the cage as it was: one tier, belly nodes at +-119.5</td><td>310 x 310 octagon / 310 wide from z 42.5 to -6, 239 at -50, soles -57 / the same</td><td>21 / 62</td><td>171.7 (176.0 concept)</td><td>776</td><td>0.82 / 0.93 / 0.02</td><td>0.99 / 0.13 / 0.07</td><td>0.38</td><td>1.29</td>
+<td>65.3 deg</td><td>12.0 / 12.4</td><td>4.6; clear</td><td>passes; a box 239 square under a body 42 wide</td></tr>
+<tr><td>two tiers, the lower ring round the keel and the head: a waist S0 / S1 / TB + four tip nodes at z -6, belly nodes at the nose (155, +-40) and beside the keel's aft end (-82, +-40), every waist and belly node on spokes from the keel</td>
+<td>310 x 310 / 310 wide to z -6, 80 at -43, soles -50 / 310 long to -6, 237 at -43</td><td>24 / 75</td><td class='bad'>217.2 (+41)</td><td>820</td><td>0.73 / <span class='bad'>1.08</span> / 0.03</td><td>0.99 / 0.20 / 0.09</td><td>0.58</td><td>1.22</td><td>39.4 deg</td><td>12.0 / 12.1</td><td>4.7; clear</td>
+<td>stands floor to floor only, and two rods meet the aft tip nodes 13 deg apart (their floors 55 mm out): not buildable as a plain node. Without that pair: Euler 1.18, a corner hit 2.6 mm, the chassis' forks 372 N (their sockets hold 282): fails</td></tr>
+<tr><td><b>the hug (chosen; the tightest that passes): the same waist, tip nodes at z -7; four hubs beside the keel at (45 / -43, +-46, -45), two short rods each from the keel, three rods each out to the waist; the nose node at (155, 0, -45); the five land</b></td>
+<td>310 x 310 / 310 wide to z -6, 92 at -45, soles -52 / 310 long to -6, 88 at -45 with the nose node at 155</td><td>25 / 74</td><td>194.3 (+22.6; 200.9 concept)</td><td>797 (+21)</td><td>0.65 / 0.93 / 0.09</td><td>1.00 / 0.64 / 0.27</td><td>0.72</td><td>1.24</td><td>40.1 deg</td><td>12.0 / 12.3</td><td>4.1; clear</td>
+<td>passes; no rod of it comes out without a rod over Euler 1 or a corner hit over 1 mm</td></tr>
+<tr><td>a higher waist: a node under every ring corner as well (an octagon of eight at z 12, the side and tail nodes raised to it), the same belly</td><td>310 x 310 / 310 wide to z +12 only, 80 at -43 / the same</td><td>28 / 81</td><td class='bad'>264.4 (+88)</td><td>867</td>
+<td class='bad'>1.55 / 1.85 / 0.34</td><td>1.00 / 0.99 / 0.90</td><td class='bad'>4.8 (5 to 23 without the panels' diagonals)</td><td>1.15</td><td>39.0 deg</td><td>12.0 / 12.6</td><td>4.7; clear</td>
+<td>fails: the corners are 189 mm from the keel, no spoke reaches them; the chassis' forks carry 470 to 610 N (their sockets hold 282), so the chassis would be redrawn as well</td></tr></table>
+<p>What limits the hug, face by face. <b>Top</b>: every roof rod crosses a disc, and a rod over a disc may not be under z 42.2: the roof is at 42.5 and stays. <b>Sides, nose, tail at the props' level</b>: a rod level with a disc must be 12 from it: the flats
+are at 155.0 and the tip nodes at 131.5 (131.4), and stay; the nose flat is also 4.3 in front of the lens. <b>The waist</b> (how far down the wide tier comes): the hull between the ring and seven waist nodes must pass 12 from the discs' flanks: with the
+side and tail nodes at z -6 (their forks are printed into the chassis) and the tip nodes at -7 it is 12.3; at z 0 it is 10.7. Higher takes the octagon above, which does not stand. <b>Below the waist</b> nothing of the props reaches, and the cage goes
+straight to the body: the base is 88 x 92 between the hubs (it was 239 square). <b>Bottom</b>: the head's lowest sweep is z -37.5 and it must stay 3 inside the hull, so the nose node is at -45 (at -44 it is 2.7); the hubs stand on the same plane, soles at
+-52 (they were at -57), the keel 9 over the ground. <b>The base's width</b>: 42 a side is the least that stands; at 46 a hub's low rod from the keel still has free length between its sockets. Tip-over is 40 deg (65 before; 35 needed): past it
+the Scout lies on its waist, every prop still 12 inside the hull. The cost: four more nodes and twelve more rods, 22.6 g of cage, 21 g all up (the keel is 0.5 g lighter, the light carriers 1 g).</p>"""
 
 
 def stress_html():
@@ -868,8 +928,8 @@ def appendix(S, rec, chk, mass, cg, core):
     h = ["<style>.v5 table{border-collapse:collapse;font-size:12px;margin:8px 0}.v5 td,.v5 th{border:1px solid #8884;padding:2px 6px;text-align:right}.v5 td:first-child,.v5 th:first-child{text-align:left}.v5 .bad{color:#c0392b;font-weight:600}</style>",
          "<div class='v5'><h2>Scout v5: the cage's structural layout (concept, 1 Dec)</h2>",
          f"<p>Nothing is generated. 3.0 carbon rods in drawn PCTG socket nodes; every rod at least {KEEP:.0f} mm from the swept discs. The full cage (Spark 1 Dec): the ring and the flat roof's truss at z {ZR} (the lowest a rod may cross a disc), "
-         f"the side and tail nodes at z {ZF} on forks to sockets in the chassis' walls, the nose node NB at z {NB_Z} on two forks from the keel, under the camera's view; four belly nodes at (+-{QK:g}, +-{QK:g}, {ZB:.0f}) the drone lands on, a belt between them, "
-         f"two posts from each up to the ring, six belly spokes to the keel. The body: {mass:.0f} g all up (E), CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}).</p>" + STUDY + stress_html(),
+         f"the side and tail nodes at z {ZF} on forks to sockets in the chassis' walls, and four tip nodes under the props' tips at (+-{QW:g}, +-{QW:g}, {ZW:g}), a belt between them and two posts from each tip node up to the ring: the waist. Below it the cage hugs the body (Spark 1 Dec): four hubs beside the keel at "
+         f"({KF[0]:g} / {KA[0]:g}, +-{KF[1]:g}, {ZB:.0f}), each on two short rods from the keel, and the nose node at ({FLAT:.0f}, 0, {NB_Z:.0f}) under the head; three rods from every hub out to the waist; the drone lands on the five. The body: {mass:.0f} g all up (E), CG ({cg[0]:+.1f}, {cg[1]:+.1f}, {cg[2]:.1f}).</p>" + STUDY + stress_html(),
          f"<p>Loads: the frame model (tools/scout_cage_loads.py): the core ({core[0]:.0f} g, rigid, at its CG) inside the cage of beams with rigid joints; a 35 g stop in 14 directions onto the hull face the CG leaves through, a 35 g corner hit on every hull node alone, a 6 g flat landing on the belly nodes, 6 g on each side face and "
          f"6 g rough landings tipped 20 deg. First elastic mode {rec['modes_hz'][0]:.0f} Hz; {rec['pin_jointed']['hinges']} hinge(s) the sockets hold (pin-jointed count).</p>",
          "<h3>Checks</h3><table><tr><th>check</th><th>value</th><th>note</th></tr>"]

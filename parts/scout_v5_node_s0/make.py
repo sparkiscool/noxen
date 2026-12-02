@@ -1,10 +1,10 @@
-"""Scout v5 cage node S0, PROTOTYPE (1 Dec, drawn; Spark: "for now let's just go non-topology generated"): 6 sockets for the 3.0 rods
-S0-P1, S0-P2, SA0-S0, SB0-S0, S0-K0, S0-K1, as tools/scout_v5_shape.py lays them out.
+"""Scout v5 cage node S0, PROTOTYPE (1 Dec, drawn; Spark: "for now let's just go non-topology generated"): a SIDE node of the waist, at (0, 155, -6) on a flat: its fan up to the ring, two forks from the chassis, the waist's belt, and a rod from each hub on its side.
+8 sockets for the 3.0 rods S0-P1, S0-P2, SA0-S0, SB0-S0, S0-W0, S0-W1, K0-S0, K1-S0, as tools/scout_v5_shape.py lays them out.
 Geometry: parts/scout_v5_lib.py node("S0"), drawn plainly (Spark 1 Dec: "the nodes look like it's generated ... We're still just building
-the structure"): ONE hub, a BALL O17.2 at the node's centre, sized to hold the nearest socket's floor with its full collar
+the structure"): ONE hub, a BALL O16.0 at the node's centre, sized to hold the nearest socket's floor with its full collar
 round it; and ONE straight round collar a socket from the hub to its mouth, O8.3 outside all the way (bore 3.2 + 2 x wall). Nothing else:
 no hull, web or cone between the collars (until 1 Dec the core was a convex hull over a ball on every floor: it read as generated).
-The floors of SA0-S0, SB0-S0 lie beyond the hub (pushed out by a close neighbour: 2.0 between two bores): each on its own collar, solid
+The floors of S0-P1, S0-P2, SA0-S0, SB0-S0, S0-W0, S0-W1, K1-S0 lie beyond the hub (pushed out by a close neighbour: 2.0 between two bores): each on its own collar, solid
 from the hub to its floor (as a bar in bending at the hub: the "stem" index below).
 Every bore: the fit table's bond 3.2, two resin grooves, a lead-in, three 0.3 pockets (socket_cuts(pockets=3)) and an O2.5 port 1.5 above its
 floor out between the members, clear of every other bore by 2.0 (port_cut, parts/cage_node_lib.py).

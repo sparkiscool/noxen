@@ -1,7 +1,7 @@
 """Scout v5 cage node P1, PROTOTYPE (1 Dec, drawn; Spark: "for now let's just go non-topology generated"): 4 sockets for the 3.0 rods
-R0-P1, RS0-P1, S0-P1, K0-P1, as tools/scout_v5_shape.py lays them out.
+R0-P1, RS0-P1, S0-P1, W0-P1, as tools/scout_v5_shape.py lays them out.
 Geometry: parts/scout_v5_lib.py node("P1"), drawn plainly (Spark 1 Dec: "the nodes look like it's generated ... We're still just building
-the structure"): ONE hub, a BALL O13.8 at the node's centre, sized to hold the nearest socket's floor with its full collar
+the structure"): ONE hub, a BALL O15.6 at the node's centre, sized to hold the nearest socket's floor with its full collar
 round it; and ONE straight round collar a socket from the hub to its mouth, O8.3 outside all the way (bore 3.2 + 2 x wall). Nothing else:
 no hull, web or cone between the collars (until 1 Dec the core was a convex hull over a ball on every floor: it read as generated).
 The floors of RS0-P1, S0-P1 lie beyond the hub (pushed out by a close neighbour: 2.0 between two bores): each on its own collar, solid

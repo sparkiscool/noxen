@@ -20,8 +20,15 @@ Full cage and stress test (1 Dec, tools/scout_v5_stress.py; systems/scout_v5.str
 ahead of the strap's gap (at -52 they were inside it: no hole in the plate), the front pair at y +-6; side walls 3.2 at the plate tapering to
 2.4, no windows beside the pack; a full front wall (the shear panel for the low spokes' and the nose forks' side loads) with a 12 x 13
 window for the pack's lead; a wedge ledge outside each wall under the strap's notch; the low walls 3.6 in the lead's bay; the oblique
-sockets' bores floored at the wall's face. 37.9 g before, 58.6 g now. Worst index 0.59 of 0.7 (a 35 g hit on one side node; 2.53 before the
-redraw), 0.36 of 0.5 landing (1.12 before; the belly nodes at +-119.5 since the taper); the pack's 175 g at 35 g on a wall 0.40, on its strap 0.27.
+sockets' bores floored at the wall's face. 37.9 g before, 58.6 g then.
+The hug (1 Dec, Spark: "It needs to hug the body more tightly"): the cage's belly is now four hubs beside the keel, each on two short rods from
+it, so its eight sockets are theirs: a front hub's on the front face's bottom corner (the nose forks' old place) and under the floor on the
+side wall; an aft hub's under the floor beside the aft keel bolt and low on the side wall at the pack's front lip. Never aft of the strap's
+gap (the plate is cut through there) and never low on the pack's bare wall: so placed the stress test read 2.9 of 0.7. The pack sits 8.5
+further forward (the balance). Drawn for the hubs' loads: a gusset in each front corner of the bay, the pack's front lip's top a shallow U
+up the walls to the plate (the lead passes through it), a cone round each low socket's root, the lead's window with its corners cut off.
+58.1 g. Worst index 0.66 of 0.7 (a 35 g hit on the nose node alone, at the front hub's low socket; 1.05 without the gussets and cones),
+0.34 of 0.5 (a rough landing); the lips and land 0.58, the side walls 0.36, the strap's notches 0.18.
 Print: top plate down (upside down), tree supports under the land and the cross bar, 0.2 layers, 4 walls, 40 % infill; ~3 h E."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, ROOT)

@@ -9,8 +9,8 @@ layout's and the drawn parts' own numbers (tools/scout_v5_shape.py, parts/scout_
   40  the lid down, 3 x M2 self-tappers
    9  the light switch taped on the UBEC
   50  the cage: every rod end out of its socket along the rod (each bore open from its floor past its mouth)
-  60  the lights: each carrier (its strip stuck in) pushed onto its front post from the front; 61 each lead laid on the post and the belly
-      spoke from the side away from the prop, then under the nose, up in front of the boom block and in through the window beside the boom's socket (drawn
+  60  the lights: each carrier (its strip stuck in) pushed onto its front member (K4-R0 / K4-R7) from the front; 61 each lead laid on top of
+      the member, the rod to the front hub and the hub's rod up to the keel, then under the nose, up in front of the boom block and in through the window beside the boom's socket (drawn
       back out forward)
  100  the head's nod, through everything
  200  the props (2 x M2 each from above, through the roof)
@@ -63,12 +63,11 @@ def paths():
                into=[CH], why="with the roof over it the lid lifts 0.4 off its screws' bosses and slides out aft, under the roof and over the tail fork"),
           down("scout_v5_led_switch", 9, 8, "close", [CH], "the RC switch taped on the UBEC's top, under the lid")]
     for side, a_, b_ in S.LED_POSTS:
-        c_, u_, f_, w_ = S.led_frame(side); cage, body = S.lead_runs(side); us = S.P("BQ0" if side == "l" else "BQ3") - S.P(a_); us /= np.linalg.norm(us)
-        n_ = np.cross(u_, us) * (1.0 if side == "l" else -1.0); n_ /= np.linalg.norm(n_)
-        P += [dict(name=f"light carrier {side} pushed onto its post from the front", part=f"scout_v5_led_carrier_{side}", order=60, out=R(f_), length_mm=9.0, fit="slide", into=["scout_v5_cage_rods"],
+        c_, u_, f_, w_ = S.led_frame(side); cage, body = S.lead_runs(side)
+        P += [dict(name=f"light carrier {side} pushed onto its member from the front", part=f"scout_v5_led_carrier_{side}", order=60, out=R(f_), length_mm=9.0, fit="slide", into=["scout_v5_cage_rods"],
                    **{"with": [f"scout_v5_led_strip_{side}"]}, why="the strip already stuck in its channel on the bench; the saddles' slots over the 3.0 rod, a dab of G/flex in each"),
-              dict(name=f"light lead {side} laid on the post and the belly spoke", part=f"scout_v5_led_lead_{side}", order=61, out=R(-w_ * (1.0 if side == "l" else -1.0)), length_mm=8.0, fit="close", into=["scout_v5_cage_rods"],
-                   why="the two-wire lead from behind the carrier's lower end round the post and along the belly spoke, laid on from the inboard side and tied"),
+              dict(name=f"light lead {side} laid on its member, the nose node's rod to the front hub and the hub's rod up to the keel", part=f"scout_v5_led_lead_{side}", order=61, out=[0, 0, 1], length_mm=8.0, fit="close", into=["scout_v5_cage_rods"],
+                   why="the two-wire lead from the strip's lower end round its member, down it, along the rod to the front hub and up the hub's rod to the keel: laid on top of each rod from above and tied"),
               dict(name=f"light lead {side} under the nose and in through the plug's slot", part=f"scout_v5_led_wire_{side}", order=61, out=[1, 0, 0], length_mm=12.0, fit="close", into=[CH],
                    why="taped under the nose, up in front of the boom block and through the window in the nose beam beside the boom's socket: it draws back out forward")]
     for k in range(1, 5):
@@ -99,10 +98,10 @@ def fasteners():
         for k, (dx, dy) in enumerate([(a_, b_) for a_ in (-6.0, 6.0) for b_ in (-6.0, 6.0)]):
             F.append(dict(name=f"motor {i + 1} screw {k + 1}", part=CH, kind="M2 cap", order=6, at=R((mx + dx, my + dy, -2.0)), approach=[0, 0, -1], len_mm=6,
                           why="M2 x 10 up through the solid pad into the motor's base, the hex key from below"))
-            t = np.array([-np.sign(my), np.sign(mx), 0.0]) / np.sqrt(2.0)                # across the arm's diagonal: the belly spoke runs under it
+            t = np.array([-np.sign(my), np.sign(mx), 0.0]) / np.sqrt(2.0)                # across the arm's diagonal: the hub's rod to the tip node runs under it
             F.append(dict(name=f"motor {i + 1} screw {k + 1}, the cage on (a motor changed after a crash)", part=CH, kind="M2 cap", order=206, len_mm=6,
                           ways=[dict(at=R((mx + dx, my + dy, -2.0)), approach=R(v / np.linalg.norm(v))) for v in ([0, 0, -1.0], t * 0.21 + [0, 0, -1.0], -t * 0.21 + [0, 0, -1.0], t * 0.47 + [0, 0, -1.0], -t * 0.47 + [0, 0, -1.0])],
-                          why="the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"))
+                          why="the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"))
     for k, (x, y) in enumerate(LB.FC_POSTS):
         F.append(dict(name=f"FC screw {k + 1}", part="scout_v5_fc", kind="M3 cap", order=10, at=R((x, y, LB.FC_POST_Z + 1.6 + 2.0 + 3.0)), approach=[0, 0, 1], len_mm=5.7,
                       why="M3 x 8 down through the FC's grommet into the post's insert"))

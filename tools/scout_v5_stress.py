@@ -294,7 +294,7 @@ def chassis_model(h=1.4, log=print):
     core = S.mass_cg(A["parts"], Mm, skip=("cage_rods", "node_"))
     fr, lump, pid, keys = sl.build(sc.NODES, sc.RODS, sc.TIES, core); ic = fr.node(core[1], tol=1e-6)
     led_g = sum(p_["mass_g"] for p_ in A["parts"] if p_["id"][9:].startswith(("led_carrier", "led_strip", "led_lead")))
-    cg_ = {k: lump[pid[k]] - (sl.NODE_G if k in S.PRINTED else 0.0) + (led_g / 4.0 if k in ("K0", "R0", "K3", "R7") else 0.0) for k in keys}   # g at each cage node: its own 5 and half of each rod; a printed socket's point: half its rod; the lights on their posts' nodes
+    cg_ = {k: lump[pid[k]] - (sl.NODE_G if k in S.PRINTED else 0.0) + led_g / 4.0 * sum(k in t_[1:] for t_ in S.LED_POSTS) for k in keys}   # g at each cage node: its own 5 and half of each rod; a printed socket's point: half its rod; the lights on their posts' nodes
     cpos = {k: np.asarray(fr.pts[pid[k]], float) for k in keys}
     log(f"  the cage as the frame model lumps it: {sum(cg_.values()):.0f} g (the parts weigh {cage_g:.0f} g)")
     own = np.where(m.cells & m.rate)[0]; own_g = MAT.density * 1e-3 * m.p.h ** 3
