@@ -4,7 +4,7 @@ A1 mini's 180: the tub round the FC, the UBEC, the Radxa and the XR2 (floor 2.0,
 cage's 6 fork sockets, the head boom's socket and the XT60W-M's pocket on the nose. Layout and interfaces: tools/scout_v5_shape.py;
 geometry: parts/scout_v5_lib.py chassis(). Drawn: python parts/scout_v5_chassis/make.py writes part.stl, print/scout_v5_chassis.stl, preview.png.
 Motor mounts (the Overseer's arm broke at the motor, parts/overseer_arm_rear/feedback.md: "The ENTIRE motor mount must be solid"): a solid
-O30 x 7.0 pad under the 2004's whole base, 4 x O2.4 (the fit table's screw) on the 12 x 12 pattern, an O6 hole for the shaft's clip, the
+O26.4 x 7.0 pad (O30 until 2 Dec) under the 2004's whole base (r 12.3), 4 x O2.4 (the fit table's screw) on the 12 x 12 pattern, an O6 hole for the shaft's clip, the
 pad's rim run tangent into the arm. M2 x 10 socket caps up from below, 3.0 into the motor's base. The layers lie along every arm.
 Second stress pass (1 Dec, tools/scout_v5_stress.py with its cases corrected, its docstring; voxel FE of this mesh, PCTG at its lower bound,
 targets 0.5 flight with the fatigue factor / 0.7 crash and handling; systems/scout_v5.stress.json). The 114 g chassis read 1.43 of 0.5 under
@@ -36,6 +36,11 @@ one motor's full thrust x 1.5 (464 cells over) and 1.16 of 0.7 under a hand's 50
 Third pass (2 Dec, Spark: lighter arms "while being strong"): each front arm hollow, walls 3.6 all round (its own section offset in, chamfers too), from 26 out
 from the root to 21 from the motor's axis, an O3.0 vent up from the bed face at its pad end: 131.1 g (-3.3), arms 0.48 of 0.5, hand 0.69 of 0.7, every case as before.
 Compared at their lightest passing size (voxel FE): a T 1.31, an I 0.65, a U 2.8, a closed box with square corners 0.59, a top-open pocket 1.3; a brace or a spar saves less than it weighs.
+Fourth pass (2 Dec, Spark: "conserve more thrust from the props by deleting material under it or making it more aerodynamic"; tools/scout_v5_downwash.py): the props' slipstream
+(momentum theory, 2.05 N a motor) pushes on everything under the discs: 8.9 % of hover thrust, the arms' flat tops 2.2 %, the pads' rims 0.8 %. Now the pad O26.4 (0.9 of rim beyond the
+motor's r 12.3; its ribs' ends kept where they were, a step 1.8 nearer read 1.05 of 0.5 at an aft arm's bed corner) and the arms' tops rounded to R 7 instead of the 4.0 chamfers: 125.6 g (-5.5),
+every region as before (arms 0.48 of 0.5, hand 0.69 of 0.7). Narrower arms (w 14 -> 11 at the tip, 0.67) and three slots through each front arm (0.81) fail the flight target, an arm
+deeper than the bed's z 0 allows would hang below the print bed: not taken. Hand calc, pad: M2 edge distance 13.2 - 8.5 = 4.7 (2.4 d), 13 N a screw into 84 mm2 of shear cone: margin 9.
 Hand calc (PCTG lower bound 40 MPa in-layer, 20 across; x 0.85; flight / 4 for fatigue: 8.5 MPa in-layer, target 0.5: 4.25 MPa):
   - a front arm's root, one motor at 17.7 N, 75.5 out: 1336 N mm on 28 x 15.2 (Z 1078 mm3): 1.2 MPa; with the 11 N imbalance and 0.13 N m
     across it (960 N mm on Z 1986): 1.7 MPa at the corner the chamfer removes. Margin 2.5 on the target; 26 from the motor (17 x 12.5,

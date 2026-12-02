@@ -16,7 +16,7 @@ Body   chassis: a T-shaped tub (floor 2.0, walls 2.4 to z 15.2) with the four ar
        the forks' bending in its layers. FC bay x -19.5..25 (|y| 20): the FC MicoAir743 AIO on 4 M3 posts. Aft bay x -72.5..-19.5
        (|y| 33.5): the UBEC across the floor behind the FC, the Radxa Zero 3W across on 4 M2.5 posts with the XR2 flat on the floor
        under it. Lid: a 2.0 plate on the walls' top (z 17.2: 9 under the prop plane, 5 under the swept band).
-       Arms from the tub's corners to solid O30 x 7 pads at (+-74.3, +-74.3): M2 x 10 up through the pad, 3 into the 2004's base.
+       Arms from the tub's corners to solid O26.4 x 7 pads at (+-74.3, +-74.3): M2 x 10 up through the pad, 3 into the 2004's base.
        Hand calc (PCTG in-layer 45 MPa, topo/material.py; fatigue knock-down 0.25 for the motor's running loads):
          handling 50 N on a front pad, 60 from the root: 3000 N mm on 16 x 8 (Z 171 mm3) = 17.6 MPa: margin 2.6
          full thrust 7 N + 35 g x 21 g motor and prop 7.2 N, 60 arm: 852 N mm = 5.0 MPa against 0.25 x 45 = 11.3: margin 2.3
@@ -82,7 +82,8 @@ PCTG = 1.23e-3                                    # g / mm3 (topo/material.py)
 PROP_D, HUB = 129.4, 74.3
 PROP_R = PROP_D / 2
 MOTORS = [(HUB, -HUB), (-HUB, HUB), (HUB, HUB), (-HUB, -HUB)]                       # PX4 quad X, as v4
-PAD_T, PAD_R = 7.0, 15.0                           # the solid motor pad: O30 x 7 (M2 x 10: 3 into the 2004's base)
+RIB_BACK = 29.0                                    # the pad's ribs end this far back from the motor's axis (15 + 14 until the pad was slimmed: the end of the rib is a step in the arm's bed corners, and moved 1.8 closer it read 1.05 of 0.5 there)
+PAD_T, PAD_R = 7.0, 13.2                           # the solid motor pad: O26.4 x 7 under the 2004's whole base (r 12.3): 0.9 of rim, no flat ring in the slipstream (O30 until 2 Dec: tools/scout_v5_downwash.py). M2 x 10: 3 into the 2004's base
 MOTOR_H = 19.2                                     # ECO II 2004: pad top to the prop plane (listing, E)
 Z_PROP = PAD_T + MOTOR_H                           # 26.2
 R_KEEP, Z_SWEEP, KEEP = PROP_R + 4.0, 4.0, 12.0    # the cage rule's disc, every rod 12 from it (as v3 / v4)
@@ -91,7 +92,7 @@ BED = 89.3                                         # the A1 mini's 180 less 1.4:
 FLOOR, WALL, WALL_Z, LID_T = 2.0, 2.4, 15.2, 2.0
 FC_BAY = (-19.5, 25.0, 20.0)                       # inside: x0, x1, |y|
 AFT_BAY = (-72.5, -19.5, 33.5)
-ARM = dict(w=18.0, w_aft=18.0, w1=15.0, w1_aft=14.5, h=15.2, h_aft=13.5, mid=12.5, mid_aft=12.0, mid_r=26.0, seat=14.0, cham=4.0, flare=((28.0, 25.0), (31.0, 16.0)))   # the arm: 16 wide and the wall's full 15.2 deep at its root, tapering (10.5 deep 24 from the motor's axis) to the pad's 7.0 where the motor's base (r 12.4) starts, 14 wide there; corners chamfered 4.0. 16 x 8 at first; 15 x 13.5 with a ramp up the wall after the first stress pass (0.83 of 0.5 in the arm, at the ramp's end)
+ARM = dict(rt=7.0, w=18.0, w_aft=18.0, w1=15.0, w1_aft=14.5, h=15.2, h_aft=13.5, mid=12.5, mid_aft=12.0, mid_r=26.0, seat=14.0, cham=4.0, flare=((28.0, 25.0), (31.0, 16.0)))   # the arm: 16 wide and the wall's full 15.2 deep at its root, tapering (10.5 deep 24 from the motor's axis) to the pad's 7.0 where the motor's base (r 12.4) starts, 14 wide there; corners chamfered 4.0. 16 x 8 at first; 15 x 13.5 with a ramp up the wall after the first stress pass (0.83 of 0.5 in the arm, at the ramp's end)
 ARM_ROOT = [(FC_BAY[1] + WALL - 6.0, -(FC_BAY[2] + WALL - 2.0)), (AFT_BAY[0] + 9.0, AFT_BAY[2] + WALL - 2.0),
             (FC_BAY[1] + WALL - 6.0, FC_BAY[2] + WALL - 2.0), (AFT_BAY[0] + 9.0, -(AFT_BAY[2] + WALL - 2.0))]   # per motor, inside the wall
 KEEL_BOLTS = [(22.4, 6.0), (22.4, -6.0), (-48.0, 15.0), (-48.0, -15.0)]            # 4 x M3 x 8 up into inserts in O8.4 floor bosses (1 Dec: the aft pair was at x -52, inside the strap's gap: the plate had no hole there and the keel hung on the front two; the front pair at y +-12, the left boss half cut away by the plug's slot)
@@ -396,6 +397,11 @@ def arm_section(k, s, w, h=None, grow=0.0):
     """the arm's section s out from its root: w wide, its four corners cut off (ARM["cham"] on top, 3.0 on the bed), so the corner where the
     thrust's and the imbalance's bending add up is not there"""
     a, d, n, L = arm_frame(k); h = arm_h(k, s) if h is None else h; ct = min(ARM["cham"], h / 3.0); cb = 3.0; q = a + d * s; w2 = w / 2 + grow
+    rt = min(ARM.get("rt", 0.0), w2, h - cb - 1.0)                                    # a rounded nose (the flow's side) instead of the top chamfers: radius rt
+    if rt > ct:
+        arc = [(w2 - rt + rt * math.cos(t), h - rt + rt * math.sin(t)) for t in np.linspace(0.0, math.pi / 2, 7)]
+        top = arc + [(-x, z) for x, z in arc[::-1]]
+        return [list(q + n * t) + [z] for t, z in [(-w2 + cb, 0.0), (w2 - cb, 0.0), (w2, cb)] + top + [(-w2, cb)]]
     return [list(q + n * t) + [z] for t, z in ((-w2 + cb, 0.0), (w2 - cb, 0.0), (w2, cb), (w2, h - ct), (w2 - ct, h), (-w2 + ct, h), (-w2, h - ct), (-w2, cb))]
 
 
@@ -405,7 +411,7 @@ def arm(k):
     a, d, n, L = arm_frame(k); mx, my = MOTORS[k]; b = np.array([mx, my]); w1 = arm_w(k, L)
     s1, s2 = L - ARM["mid_r"], L - ARM["seat"]; wm = arm_w(k, s1); sf = ARM["flare"][0 if mx > 0 else 1][1]
     fil = [[mx + PAD_R * math.cos(t), my + PAD_R * math.sin(t), z] for t in np.linspace(0, 2 * math.pi, 48, endpoint=False) for z in (0.0, PAD_T)]
-    back = [list(b - d * (PAD_R + 14.0) + n * s * (w1 / 2 + 0.4)) + [z] for s in (1, -1) for z in (0.0, PAD_T)]   # the pad's ribs: its rim run tangent into the arm 14 back
+    back = [list(b - d * RIB_BACK + n * s * (w1 / 2 + 0.4)) + [z] for s in (1, -1) for z in (0.0, PAD_T)]   # the pad's ribs: its rim run tangent into the arm 14 back
     e = 0.3                                                                          # each piece runs 0.3 into the next (two hulls that only share a face leave a zero-thickness shell in the union)
     sec = lambda s_: arm_section(k, s_, arm_w(k, s_), arm_h(k, max(s_, 0.0)))
     cuts_ = sorted({-1.0, sf, s1, s2}); pieces = [hull_pts(sec(a_) + sec(min(b_ + e, s2))) for a_, b_ in zip(cuts_[:-1], cuts_[1:])]
@@ -974,7 +980,7 @@ EXTRAS = {"hook-and-loop strap (Apex RC 3020, 16 x 200)": (5.0, (PACK_X, 0.0, -2
           "the SG90's lead": (1.5, (40.0, -8.0, 9.0)), "G/flex in 156 sockets (0.08 g each)": (12.5, (0.0, 0.0, 0.0)), "screws, inserts, tape": (9.0, (0.0, 0.0, 5.0))}
 
 
-def mass_cg(rows, M, skip=()):
+def mass_cg(rows, M, skip=(), extras=None):
     g, s = 0.0, np.zeros(3)
     for r in rows:
         nm = r["id"][len("scout_v5_"):]
@@ -982,7 +988,7 @@ def mass_cg(rows, M, skip=()):
             continue
         m = M[nm]; c = m.center_mass if (m.is_watertight and abs(m.volume) > 1e-6) else m.bounds.mean(0)
         g += r["mass_g"]; s += r["mass_g"] * np.asarray(c)
-    if not skip:                                                                   # the whole drone: the extras too (the core's and the cage's own sums leave them out)
+    if (not skip) if extras is None else extras:                                   # the whole drone: the extras too (the core's and the cage's own sums, and a motor's own mass, leave them out)
         for gx, at in EXTRAS.values():
             g += gx; s += gx * np.asarray(at, float)
     return g, s / g

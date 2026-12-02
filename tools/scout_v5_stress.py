@@ -254,7 +254,7 @@ def chassis_model(h=1.4, log=print):
             m.sock_nodes[k] = m.nodes(along(S.P(k), u, s["s0"], s["s0"] + s["depth"], S.BORE_R + s["wall"] + 0.3) - along(S.P(k), u, -5, 40, S.BORE_R), f"socket {k}")
     head = mass_of(A, Mm, ("camera", "servo", "horn", "cradle", "head_frame", "boom", "led_strip_l", "led_strip_r"))
     head = (head[0] - 2 * 0.9, head[1])
-    carried = [("motor %d" % (i + 1), pad[i], S.mass_cg([p for p in A["parts"] if p["id"][9:] in (f"motor_{i + 1}", f"blades_{i + 1}")], Mm)) for i in range(4)]
+    carried = [("motor %d" % (i + 1), pad[i], S.mass_cg([p for p in A["parts"] if p["id"][9:] in (f"motor_{i + 1}", f"blades_{i + 1}")], Mm, extras=False)) for i in range(4)]   # a motor and its blades: not the drone's extras (2 Dec: mass_cg added the extras to each, 57 g a motor, and the balance check failed at 4.0 %)
     carried += [("FC", fc, mass_of(A, Mm, ("fc",))), ("Radxa", rx, mass_of(A, Mm, ("radxa",))), ("UBEC, XR2, switch", fl, mass_of(A, Mm, ("ubec", "xr2", "led_switch"))),
                 ("XT60", blk, mass_of(A, Mm, ("xt60",))), ("lid", lb, mass_of(A, Mm, ("lid",))), ("head and boom", bs, mass_of(A, Mm, ("camera", "servo", "horn", "cradle", "head_frame", "boom")))]
     mass_carried = sum(c[2][0] for c in carried)
