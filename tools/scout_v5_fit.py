@@ -211,7 +211,11 @@ def cables():
 
 
 def plugs():
-    return [dict(name="USB-C plug into the Radxa's port (before the lid)", body={"box": [-93.5, -71.5, -18.0, -6.0, 9.6, 16.1]}, out=[-1, 0, 0], len_mm=6.5, ends=["scout_v5_radxa"],
+    import scout_v5_shape as S
+    ux = S.USB_WIN["x"]; cx = (ux[0] + ux[1]) / 2
+    return [dict(name="USB-C plug into the FC's port (lid off, cage on)", body={"box": [cx - 6.0, cx + 6.0, -18.0 - 22.0, -18.0, 8.85, 15.35]}, out=[0, -1, 0], len_mm=6.5, ends=["scout_v5_fc"], ignore=[LID],
+                 why="E: the FC's USB-C on its -y edge (the maker's page: USB-C on one edge, the battery pads on the next; which side and where along it: Spark's photo), a plug's overmold 12 x 6.5 x 22 centred on the port (board top 10.5 + the receptacle's half), out through the wall's notch, 6.5 of shell and 5 of finger"),
+            dict(name="USB-C plug into the Radxa's port (before the lid)", body={"box": [-93.5, -71.5, -18.0, -6.0, 9.6, 16.1]}, out=[-1, 0, 0], len_mm=6.5, ends=["scout_v5_radxa"],
                  why="E: a USB-C plug's 8.4 x 2.6 shell 6.5 into the port on the Radxa's aft edge (port at y -12, E), its overmold 12 x 6.5 x 22 through the aft wall's window, then 5 mm of finger")]
 
 
@@ -223,6 +227,7 @@ def windows():
                  leads=[dict(name="motor lead, wire 1", w=MOTOR_WIRE_D, h=MOTOR_WIRE_D), dict(name="motor lead, wire 2", w=MOTOR_WIRE_D, h=MOTOR_WIRE_D), dict(name="motor lead, wire 3", w=MOTOR_WIRE_D, h=MOTOR_WIRE_D)]),
             dict(name="nose beam window", w_mm=lw["y"][1] - lw["y"][0], h_mm=lw["z"][1] - lw["z"][0],
                  leads=[dict(name="SG90 lead", w=3.6, h=1.2), dict(name="light lead l", w=2.0, h=1.0), dict(name="light lead r", w=2.0, h=1.0)]),
+            dict(name="flow lead hole (keel plate and floor)", w_mm=S.FLOW_HOLE["x"][1] - S.FLOW_HOLE["x"][0], h_mm=S.FLOW_HOLE["y"][1] - S.FLOW_HOLE["y"][0], leads=[dict(name="flow lead", w=5.0, h=1.5)]),
             dict(name="aft wall window (the Radxa's ports)", w_mm=54.0, h_mm=30.0, leads=[dict(name="camera USB lead", w=12.0, h=6.5)])]
 
 
@@ -254,7 +259,7 @@ def leads_needed():
     return [dict(lead="motor lead, wire 1", window="arm-root groove under the lid (each of the four)"), dict(lead="motor lead, wire 2", window="arm-root groove under the lid (each of the four)"),
             dict(lead="motor lead, wire 3", window="arm-root groove under the lid (each of the four)"), dict(lead="SG90 lead", window="nose beam window"), dict(lead="light lead l", window="nose beam window"), dict(lead="light lead r", window="nose beam window"),
             dict(lead="camera USB lead", window="aft wall window (the Radxa's ports)"),
-            dict(lead="flow lead", window="floor lead hole (none drawn)")]
+            dict(lead="flow lead", window="flow lead hole (keel plate and floor)")]
 
 
 def rods_rule():

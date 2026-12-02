@@ -57,6 +57,10 @@ Sockets: bores 3.2 (bond), depth and wall per socket from the frame model (syste
 on top and three 0.3 pockets; the boom's 6.2 x 15, its port up through the block's full height.
 Print: floor down, no supports (the sockets' crowns are teardrops; the plug's pocket roof is a 16 bridge), the repo's print profile (print/profiles: 0.12 layers, 3 walls, 100 % infill, solid as the stress test rates it; the sliced file is what prints, whatever a queue line says); ~11 h E (5 min a gram,
 the slicer's own times for v4 parts). Inserts: the FC's and the Radxa's from above, the four keel bosses'
+Fifth pass (2 Dec, the electronics check, tools/scout_v5_fit.py windows / plugs): the motor leads' groove 1.6 deep (three O1.3 wires abreast, E; 1.0 before: they did not fit under the lid);
+a 6 x 3 hole through the floor (and the keel's plate) for the flow sensor's lead, between the front keel bosses; a 12.8 wide notch from the -y wall's top down to z 8.4 (through the corner gusset
+behind it) for the FC's USB-C plug, lid off, cage on, its forward end sloped 22 deg off the horizontal and a 4 thick sill under it to the foot's flange (a square end beside the socket SA1 read 1.96 of 0.7, 40 deg 0.94, 60 deg
+with no sill 0.75 of 0.5; with the sill 52 deg 0.51, 68 deg 0.47). 124.0 g (-1.6). Every region within its target (systems/scout_v5.stress.json).
 from below (the chassis turned over)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, ROOT)

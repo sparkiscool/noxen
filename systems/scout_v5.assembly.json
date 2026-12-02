@@ -55,7 +55,7 @@
 "group": "frame",
 "color": "#d9d2c3",
 "mesh": "parts/scout_v5_chassis/part.stl",
-"mass_g": 125.6,
+"mass_g": 124.0,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
@@ -87,7 +87,7 @@
 "group": "battery",
 "color": "#9fb4cc",
 "mesh": "parts/scout_v5_keel/part.stl",
-"mass_g": 58.7,
+"mass_g": 58.6,
 "tag": "C",
 "owner": "scout v5",
 "version": "prototype 1 Dec",
@@ -393,7 +393,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; MicoAir743v2-AIO-35A (https://micoair.com/flightcontroller_micoair743v2_aio_35a/): 36 x 36 x 8, 10 g, 4 x O3 on 25.5 square (M); 4 x 35 A continuous ESC, 2-6S, DShot, 'good cooling required' (M); 5 V 2 A BEC for the FC, the XR2, the flow sensor and the lights (M, 0.64 A E); M5 / M6 are one output group (50 Hz PWM, 3.3 V): the SG90 on M5, the light switch on M6 (M). 36 x 36 at the origin on 4 M3 posts (grommets), component side up, its battery pads' edge to the nose: the XT60's two 14 AWG leads (tabs 7.2 apart at y 12.4 and 19.6) run 7 mm to them, a 220 uF 35 V cap lies flat across the pads; motor leads in over the arm-root grooves to the FC's corner pads (E: the pad layout is not on the maker's page, Spark: a photo of the board). Its USB-C has no plug room in place (2.0 to the side walls, 7.0 to the nose wall, 3.5 to the UBEC): the FC comes out (lid off aft, 4 screws) to flash"
+"note": "on hand; MicoAir743v2-AIO-35A (https://micoair.com/flightcontroller_micoair743v2_aio_35a/): 36 x 36 x 8, 10 g, 4 x O3 on 25.5 square (M); 4 x 35 A continuous ESC, 2-6S, DShot, 'good cooling required' (M); 5 V 2 A BEC for the FC, the XR2, the flow sensor and the lights (M, 0.64 A E); M5 / M6 are one output group (50 Hz PWM, 3.3 V): the SG90 on M5, the light switch on M6 (M). 36 x 36 at the origin on 4 M3 posts (grommets), component side up, its battery pads' edge to the nose: the XT60's two 14 AWG leads (tabs 7.2 apart at y 12.4 and 19.6) run 7 mm to them, a 220 uF 35 V cap lies flat across the pads; motor leads in over the arm-root grooves to the FC's corner pads (E: the pad layout is not on the maker's page, Spark: a photo of the board). Its USB-C (E: on the -y edge, the battery pads on the next edge; Spark: a photo of the board says which side and where along it) has its plug's way out through a 12.8 wide notch in the -y wall's top (x -15.9..-3.1, down to z 8.4, its forward end sloped, a sill under it): with the lid off and the cage on a plug's overmold 12 x 6.5 x 22 goes in and out (assembly check PLUG: mating length 6.5 + 5 of finger); the FC stays in to configure and flash"
 },
 {
 "id": "scout_v5_ubec",
@@ -449,7 +449,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; MicoAir MTF-02P: 21.6 x 16 x 6.5, 1.5 g, SH1.0-4P on a short edge, flow FOV 42 deg (M micoair.com), 5 V from the FC; under its tape land at the keel's front bottom, looking down. Its lead has NO way into the tub yet (assembly check: 'flow lead' has no window): a 6 x 3 hole through the keel's top plate and the chassis' floor beside the lead's bay, a plug in the FC's port"
+"note": "on hand; MicoAir MTF-02P: 21.6 x 16 x 6.5, 1.5 g, SH1.0-4P on a short edge, flow FOV 42 deg (M micoair.com), 5 V from the FC; under its tape land at the keel's front bottom, looking down. Its lead goes up through the land's slot into the keel's bay, then through a 6 x 3 hole in the keel's top plate and the chassis' floor (x 18.6..24.6, y +-1.5: between the front keel bosses, in front of the FC), to a plug in the FC's port"
 },
 {
 "id": "scout_v5_cage_rods",

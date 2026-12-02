@@ -32,7 +32,7 @@ LID_SCREWS = [(-30.0, S.YA + 0.6), (-30.0, -S.YA - 0.6), (S.XO + 1.2, -14.0)]   
 TAP2 = FIT.bore(2.0, "tap")
 SILL = 5.5                                                                         # the window sill's flange, out from the aft wall
 ROOT_R = 12.0                                                                      # the plan radius every corner between an arm and the tub's walls is rounded to, the arm's full depth
-LEAD_Z = S.WALL_Z - 1.0                                                            # the motor leads' groove's floor
+LEAD_Z = S.WALL_Z - 1.6                                                            # the motor leads' groove's floor: 1.6 under the lid for three O1.3 wires side by side (E) with 0.3 to spare (1.0 until the electronics check, 2 Dec)
 RIB_Z = 7.6                                                                        # the aft keel bosses' lands under the Radxa (its board's underside at 9.46; 6.2 until the second stress pass: depth is what the keel's pull on a bolt needs there)
 ROOT_RIB = 6.0                                                                     # the arm roots' ribs inside the tub: under the FC's corners and the Radxa
 
@@ -208,6 +208,10 @@ def chassis():
     cuts += [S.along((S.XO + 0.5, S.PLUG_Y + s_ * 3.6, S.PLUG_Z), (-1, 0, 0), 0.0, S.TAB_L[s_], S.TAB_R, 24) for s_ in (1, -1)]         # the plug's two tabs through a hole each in the thickened wall
     pw, pd = FIT.across(S.XT60["W"], "slide"), FIT.across(S.XT60["D"], "slide")                                              # what the stress test's added solids may not fill: the plug's pocket, the keel bolts' holes and the iron's way to them, the sockets' bores
     cuts += [box(S.XO, S.XO + S.PLUG_ROOF, S.PLUG_Y - pw / 2, S.PLUG_Y + pw / 2, S.PLUG_Z - pd / 2, S.PLUG_Z + pd / 2), box(S.XO + S.PLUG_ROOF - 0.01, S.XO + S.XT60["body"] + 1.0, S.PLUG_Y - pw / 2, S.PLUG_Y + pw / 2, S.PLUG_Z - pd / 2, 40.0)]
+    cuts.append(box(*S.FLOW_HOLE["x"], *S.FLOW_HOLE["y"], -1.0, S.FLOOR + 3.0))    # the flow sensor's lead up through the floor (the keel's plate has the same hole under it)
+    ux = S.USB_WIN["x"]; z0 = S.USB_WIN["z0"]; y0 = S.YO - 0.1; solid.append(box(ux[0], ux[1] + 2.0, -(y0 + 4.0), -y0, 0.0, z0))   # a sill under the notch, outside the wall to the foot's flange: the notch took the top flange beside the socket SA1 (1.96 of 0.7 at its corner), the sill carries what the flange did
+    ux = S.USB_WIN["x"]; z0 = S.USB_WIN["z0"]; xs_ = ux[1] + (16.0 - z0) * math.tan(math.radians(S.USB_WIN["slope"]))
+    cuts.append(hull_pts([[x, y, z] for y in (-S.YO - 14.0, -(S.FC_BAY[2] - 1.5)) for x, z in ((ux[0], z0), (ux[1], z0), (xs_, 16.0), (ux[0], 16.0))]))   # the FC's USB-C plug's way out through the -y wall: a notch from the wall's top down to the plug's underside (lid off), its forward end sloped 30 deg off the vertical (a square corner read 1.96 of 0.7 beside the socket SA1)
     cuts += [cyl(x, y, -1.0, S.KEEL_BORE, FIT.insert("M3") / 2, 24) for x, y in S.KEEL_BOLTS]   # the keel bosses' blind bores (inserts set from below)
     cuts += [S.printed_socket(k, K)[1] for k in S.PRINTED if S.PRINTED[k] == "scout_v5_chassis"]
     lw = S.LEAD_WIN; cuts.append(box(S.XO - S.WALL - 4.0, S.XO + 15.0, lw["y"][0], lw["y"][1], lw["z"][0], lw["z"][1]))   # the lights' leads' window through the nose beam beside the boom's socket (nothing cut from the beam's top)
@@ -235,6 +239,7 @@ def keel():
             (nm, _, _), = S.members(k); cuts += socket_details(k, nm, K)
     fx = S.PX1 + 3.5                                                               # the flow sensor's window is the open bottom; its lead up through the land
     cuts.append(box(fx + 5.0, fx + 11.0, 9.0, 13.0, -36.0, -32.0))
+    cuts.append(box(*S.FLOW_HOLE["x"], *S.FLOW_HOLE["y"], -S.KEEL_T - 1.0, 0.1))     # and up through the top plate, under the chassis' floor hole
     return m - U(cuts)
 
 
