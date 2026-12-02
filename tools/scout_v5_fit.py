@@ -167,8 +167,46 @@ def loops():
                  blame=[CR, HF], up=[0, 0, 1], why="the lead leaves the camera's back (turns with the cradle) and is clipped to the head frame's block: its bend radius at the shortest chord over the nod must be 3 x its diameter")]
 
 
+MOTOR_WIRE_D = 1.3                                  # E: the ECO II 2004's 24 AWG silicone wire (EMAX / racedayquads: 120 mm, 24 AWG); Spark: one reading with calipers
+MOTOR_LEAD_MM = 120.0                               # M: the lead the motor brings (listing)
+
+
+def motor_cables():
+    """each motor's three wires (a bundle: they run together) from the base's rim over the arm's top to the groove (z LEAD_Z + half a wire: lying on its floor), through the wall
+    and over the tub's parts to the FC's corner pad (E: the AIO's 4 ESC pads sit at its corners, board top z 8.1)"""
+    import scout_v5_shape as S
+    import parts.scout_v5_lib as LB
+    out = []
+    for k, (mx, my) in enumerate(S.MOTORS):
+        a = np.array(S.ARM_ROOT[k]); m = np.array([mx, my]); d = (m - a) / np.linalg.norm(m - a)
+        zg = LB.LEAD_Z + MOTOR_WIRE_D / 2; zt = 13.6
+        rim = m - d * 12.3; inn = a - d * 8.0; pad = np.array([np.sign(mx) * 15.0, np.sign(my) * 15.0])
+        pts = [(rim[0], rim[1], S.PAD_T + 0.7), (a[0], a[1], zg), (inn[0], inn[1], zt)]
+        dd = np.linalg.norm(pad - inn)
+        if dd > 12.0:                                                                  # an aft lead crosses the Radxa and the UBEC at z 13.6 and comes down only at the FC
+            pre = pad + (inn - pad) / dd * 7.0; pts.append((pre[0], pre[1], zt))
+        pts.append((pad[0], pad[1], 9.0))
+        out.append(dict(name=f"motor {k + 1} lead to the FC's corner pad", d_mm=MOTOR_WIRE_D, route=[R(q) for q in pts], order=62, bundle=f"motor{k + 1}", lead_mm=MOTOR_LEAD_MM, slack_mm=8.0,
+                        ends=[f"scout_v5_motor_{k + 1}", "scout_v5_fc", CH], ignore=[CH], bend_k=3.0,
+                        why="three 24 AWG wires flat side by side, lying on the groove's floor under the lid, then down to the pad: the route plus 8 to strip and solder within the motor's own 120"))
+    return out
+
+
+PACK_LEAD_MM = None                                 # nobody has read the pack's lead (a 4S 1500's is typically 100 mm of 14 AWG): the check reports the length the route needs
+
+
+def pack_cable():
+    """the pack's lead (14 AWG, O3.1, 3 x O bends) from its front end through the keel's front-wall window, forward under the plug's block, up in front of it and back to the XT60W-F's back, the F pushed
+    home on the drone's M (every flight, with the whole drone built)"""
+    import scout_v5_shape as S
+    x0 = S.PX1 - 0.5; xb = S.XO + 0.3 + 33.0                                      # the lead's root on the pack's front end; the home F's back (the mated pair 33.0 long: M, Amass manual)
+    pts = [(x0, 8.0, -13.5), (S.KX1 - 2.0, 8.0, -13.5), (xb + 14.0, 16.0, -13.5), (xb + 14.0, 16.0, S.PLUG_Z), (xb + 3.0, S.PLUG_Y, S.PLUG_Z)]
+    return dict(name="pack lead to the XT60W-F at the plug", d_mm=3.1, route=[R(q) for q in pts], order=205, bend_k=3.0, lead_mm=PACK_LEAD_MM, slack_mm=0.0, ends=["scout_v5_pack", "scout_v5_xt60"], ignore=[CH, KEEL],
+                why="out of the pack's front end over its lip, through the keel's front-wall window (y 2..14, z -20..-7), forward under the plug's block, up in front of it and back into the F's back")
+
+
 def cables():
-    return [dict(name="camera USB lead over the lid to the Radxa", d_mm=3.0, route=usb_route(), order=62, ends=[CR, CAM, HF, "scout_v5_radxa"], blame=[LID],
+    return motor_cables() + [pack_cable()] + [dict(name="camera USB lead over the lid to the Radxa", d_mm=3.0, route=usb_route(), order=62, ends=[CR, CAM, HF, "scout_v5_radxa"], blame=[LID],
                  why="the lead runs outside the tub (the FC bay has 2.2 over the board and 2.0 beside it: no room for O3): over the lid, round the tail, plugged in from behind")]
 
 
@@ -179,15 +217,44 @@ def plugs():
 
 def windows():
     import scout_v5_shape as S
+    import parts.scout_v5_lib as LB
     lw = S.LEAD_WIN
-    return [dict(name="nose beam window", w_mm=lw["y"][1] - lw["y"][0], h_mm=lw["z"][1] - lw["z"][0],
+    return [dict(name="arm-root groove under the lid (each of the four)", w_mm=5.0, h_mm=round(S.WALL_Z - LB.LEAD_Z, 2),
+                 leads=[dict(name="motor lead, wire 1", w=MOTOR_WIRE_D, h=MOTOR_WIRE_D), dict(name="motor lead, wire 2", w=MOTOR_WIRE_D, h=MOTOR_WIRE_D), dict(name="motor lead, wire 3", w=MOTOR_WIRE_D, h=MOTOR_WIRE_D)]),
+            dict(name="nose beam window", w_mm=lw["y"][1] - lw["y"][0], h_mm=lw["z"][1] - lw["z"][0],
                  leads=[dict(name="SG90 lead", w=3.6, h=1.2), dict(name="light lead l", w=2.0, h=1.0), dict(name="light lead r", w=2.0, h=1.0)]),
             dict(name="aft wall window (the Radxa's ports)", w_mm=54.0, h_mm=30.0, leads=[dict(name="camera USB lead", w=12.0, h=6.5)])]
 
 
+# the electrical budget (2 Dec, tools/assembly_check.py power()): amps at the battery's 16.8 V, tags M maker, E estimate
+MASS_KG, N_MOT = 0.811, 4
+I_HOV = 2.6                                         # E per motor at 203 g (811 g / 4): EMAX's 3000 KV table, Gemfan SL5125, 16 V: 1090 g at 30.2 A, power ~ thrust^1.5 -> 30.2 x (203/1090)^1.5 = 2.4, 2.6 with the 5 % for 16.8 V; a lower KV is lower
+I_FULL = 33.3                                       # E per motor at full throttle, 3000 KV (the worst KV): 30.2 A at 16 V x (16.8 / 16)^2
+AVIONICS_A = 1.0                                    # E at the battery: the UBEC's ~3 A x 5 V / 14.8 V / 0.9 at its mean (Radxa 1.2, camera 0.4, servo 0.2) + the FC 0.15
+
+
+def power():
+    hov = N_MOT * I_HOV + AVIONICS_A; dyn = N_MOT * I_HOV * 1.5 ** 1.5 + AVIONICS_A         # 1.5 x hover thrust (dimensions.md L's dynamic case): power ~ thrust^1.5
+    return [dict(name="battery -> XT60W-M -> FC pads: hover", supply_a=35.0, loads=[dict(name="4 motors", a=round(N_MOT * I_HOV, 1), tag="E"), dict(name="UBEC + FC", a=AVIONICS_A, tag="E")],
+                 why="the XT60W's 35 A continuous (M: Amass XT60W-F manual, 12 AWG; a reseller says 30) x 0.8; hover 811 g"),
+            dict(name="battery -> XT60W-M -> FC pads: 1.5 x hover thrust", supply_a=35.0, derate=1.0, loads=[dict(name="4 motors", a=round(N_MOT * I_HOV * 1.5 ** 1.5, 1), tag="E"), dict(name="UBEC + FC", a=AVIONICS_A, tag="E")],
+                 why="the dynamic case for seconds: the connector's full continuous rating"),
+            dict(name="battery -> XT60W-M: full throttle (needs a thrust cap or the XT60W's burst rating)", supply_a=None, loads=[dict(name="4 motors", a=round(N_MOT * I_FULL, 0), tag="E"), dict(name="UBEC + FC", a=AVIONICS_A, tag="E")],
+                 why="133 A is 89 C of a 1500 mAh pack and 3.8 x the XT60W's 35 A: nobody has read the pack's C rating or a burst rating for the W plug; PX4's thrust limit (MPC_THR_MAX) keeps it under both"),
+            dict(name="one ESC channel at full throttle (3000 KV)", supply_a=35.0, derate=1.0, loads=[dict(name="motor", a=I_FULL, tag="E")], why="MicoAir743v2-AIO-35A: 35 A continuous x 4 (M, micoair.com), 'good cooling required'"),
+            dict(name="FC 5 V BEC (2 A, M micoair.com)", supply_a=2.0, loads=[dict(name="FC itself", a=0.2, tag="E"), dict(name="XR2 (ESP32-C3 + LR1121)", a=0.12, tag="E"), dict(name="MTF-02P flow", a=0.07, tag="E"),
+                                                                 dict(name="2 LED strips (0.6 W each, listing)", a=0.24, tag="E"), dict(name="LED switch", a=0.01, tag="E")],
+                 why="the receiver, the flow sensor and the lights: the strips' + and the switch's supply on this one rail, the servo and the Radxa not"),
+            dict(name="UBEC 5 V (5 A: the label has not been read)", supply_a=5.0, loads=[dict(name="Radxa Zero 3W, loaded", a=1.5, tag="E"), dict(name="camera on the Radxa's host port (its 0.5 A limit, M radxa)", a=0.5, tag="M"),
+                                                                                     dict(name="SG90 at its stall", a=0.65, tag="M")],
+                 why="the SG90 at its hard stop is 0.65 A (M datasheet, 4.8 V); Radxa docs ask for a 5 V 2 A source (M)")]
+
+
 def leads_needed():
-    return [dict(lead="SG90 lead", window="nose beam window"), dict(lead="light lead l", window="nose beam window"), dict(lead="light lead r", window="nose beam window"),
-            dict(lead="camera USB lead", window="aft wall window (the Radxa's ports)")]
+    return [dict(lead="motor lead, wire 1", window="arm-root groove under the lid (each of the four)"), dict(lead="motor lead, wire 2", window="arm-root groove under the lid (each of the four)"),
+            dict(lead="motor lead, wire 3", window="arm-root groove under the lid (each of the four)"), dict(lead="SG90 lead", window="nose beam window"), dict(lead="light lead l", window="nose beam window"), dict(lead="light lead r", window="nose beam window"),
+            dict(lead="camera USB lead", window="aft wall window (the Radxa's ports)"),
+            dict(lead="flow lead", window="floor lead hole (none drawn)")]
 
 
 def rods_rule():
@@ -216,7 +283,7 @@ LEAD_LOOP_MM = 55.0
 
 
 def generate(a):
-    return dict(paths=paths(), fasteners=fasteners(), sweeps=sweeps(), loops=loops(), cables=cables(), plugs=plugs(), windows=windows(), leads_needed=leads_needed(), rods=rods_rule(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20})
+    return dict(paths=paths(), fasteners=fasteners(), sweeps=sweeps(), loops=loops(), cables=cables(), plugs=plugs(), windows=windows(), leads_needed=leads_needed(), rods=rods_rule(), power=power(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20})
 
 
 def timeline(a):

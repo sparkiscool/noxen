@@ -2214,6 +2214,10 @@ def t_assembly_installation():
             r5 = go(lp([25, 0, 30], 40.0)); r6 = go(lp([5, 0, 30], 40.0)); r7 = go(lp([-40, 0, 30], 40.0))
             r8 = go({"plugs": [{"name": "p", "body": {"box": [-3, 3, -3, 3, 5, 8]}, "out": [1, 0, 0], "len_mm": 5.0, "ends": []}]})
             r9 = go({"plugs": [{"name": "p", "body": {"box": [-3, 3, -3, 3, 5, 8]}, "out": [0, 1, 0], "len_mm": 5.0, "ends": []}]})
+            r10 = go({"cables": [{"name": "m", "d_mm": 1.3, "route": [[0, 0, 20], [60, 0, 20], [60, 60, 20]], "against": [], "lead_mm": 120.0, "slack_mm": 8.0}]})       # 120 + 8 of 120 FAILS
+            r11 = go({"cables": [{"name": "m", "d_mm": 1.3, "route": [[0, 0, 20], [60, 0, 20], [60, 40, 20]], "against": [], "lead_mm": 120.0, "slack_mm": 8.0}]})       # 100 + 8 passes
+            r12 = go({"power": [{"name": "rail", "supply_a": 5.0, "loads": [{"name": "a", "a": 2.5}, {"name": "b", "a": 1.6}]}, {"name": "unread", "supply_a": None, "loads": [{"name": "c", "a": 9.0}]}]})   # 4.1 of 5 x 0.8 FAILS
+            r13 = go({"power": [{"name": "rail", "supply_a": 5.0, "loads": [{"name": "a", "a": 2.5}, {"name": "b", "a": 1.4}]}]})                                                             # 3.9 of 4.0 passes
         finally:
             AC.ROOT = root
         wn = AC.windows({"windows": [{"name": "w", "w_mm": 4.7, "h_mm": 2.2, "leads": [dict(name="a", w=3.6, h=1.2), dict(name="b", w=2.0, h=1.0), dict(name="c", w=2.0, h=1.0)]}],
@@ -2224,10 +2228,11 @@ def t_assembly_installation():
         rr = AC.rod_fit({"rods": {"list": [dict(name="a", length_mm=130.0, depth_a=7.0, depth_b=7.0), dict(name="b", length_mm=300.0, depth_a=7.0, depth_b=7.0)]}})[0]
         ok = (not r0["ok"] and r0["sweeps"][0]["hits"][0]["part"] == "strip" and r1["ok"] and not r2["ok"] and r2["cables"][0]["bends"] and r3["ok"] and not r4["ok"]
               and not r5["ok"] and r6["ok"] and not r7["ok"] and r7["loops"][0]["too_short"] is True and r8["ok"] and not r9["ok"] and r9["plugs"][0]["hits"][0]["part"] == "wall"
-              and (not rr[0]["springs_in"]) and rr[1]["springs_in"] and ok_w and abs(rr[0]["strain_pct"] - 1.3) < 0.15 and "SWEEP" in AC.summary(r0) and "CABLE" in AC.summary(r2))
+              and (not rr[0]["springs_in"]) and rr[1]["springs_in"] and ok_w and abs(rr[0]["strain_pct"] - 1.3) < 0.15 and "SWEEP" in AC.summary(r0) and "CABLE" in AC.summary(r2)
+              and not r10["ok"] and r10["cables"][0]["short"] and "LEAD" in AC.summary(r10) and r11["ok"] and not r12["ok"] and r12["power"][1]["unknown"] and "POWER" in AC.summary(r12) and r13["ok"])
         check("assembly installation: a swept disc through a bought part, a cable's corner without its bend radius, a cable through a part, a loop under 3 x its "
-              "diameter at its shortest chord, a plug with no finger room, a lead too big for its opening or with no opening fail; a long rod cannot be sprung in at 130 mm and can at 300",
-              bool(ok), f"{[r['ok'] for r in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9)]} {[x['strain_pct'] for x in rr]}")
+              "diameter at its shortest chord, a plug with no finger room, a lead too big for its opening or with no opening, a lead shorter than its route, a rail loaded past 80 % of its rating fail; a long rod cannot be sprung in at 130 mm and can at 300",
+              bool(ok), f"{[r['ok'] for r in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13)]} {[x['strain_pct'] for x in rr]}")
     except Exception as e:
         traceback.print_exc()
         check("assembly installation", False, repr(e)[:200])

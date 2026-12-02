@@ -45,7 +45,7 @@
 ]
 ]
 },
-"note": "Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -163..163 x -163..163 x -52..50 mm, ~832 g (E; printed 354 g), CG (+0.6, -0.1, -0.7). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py",
+"note": "Scout v5, drawn prototypes on the concept layout (1 Dec, Spark: like the Overseer, one camera on the front on a tilt servo, a body that wraps round the electronics, as light as possible; nothing generated; the cage's structural layout first; a plain plug in a small holder, no latch): -163..163 x -163..163 x -52..50 mm, ~832 g (E; printed 354 g), CG (+0.6, -0.1, -0.7). Every printed part is a drawn make.py (PROTOTYPE, parts/scout_v5_lib.py, parts/scout_v5_head_lib.py); print-ready when its solid check and the assembly check pass. tools/scout_v5_shape.py Hardware bill (fasteners the build uses, E counts; only the 16 motor screws have a listing, Spark picks one M2 / M2.5 / M3 screw kit with an Amazon listing): M2 x 10 socket cap 16 (motors, listed); M2 x 5 8 (props); M3 x 8 cap 9 (FC 4, keel 4, camera idler 1); M2.5 x 5 4 (Radxa); M2 x 8 self-tapper 3 (lid) + 1 (SG90 tab) + 2 (horn); M3 / M2.5 / M2 heat-set inserts 4 + 4 + 4 (kit B0GYSWFVG7); 220 uF 35 V cap 1 (on hand); 14 AWG silicone red / black 0.3 m, 22-26 AWG for the Radxa, servo and receiver leads, 28 AWG for the strips.",
 "mass_budget_g": null,
 "parts": [
 {
@@ -107,7 +107,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; centred at x -48.5 for the balance, its lead out the front end up to the plug on the nose wall; strap: https://www.amazon.com/dp/B01F7MEDW6 (Apex RC 3020, 5 x 16 x 200 rubberized hook-and-loop pack straps)"
+"note": "on hand; centred at x -48.5 for the balance, its lead out the front end up to the plug on the nose wall; strap: https://www.amazon.com/dp/B01F7MEDW6 (Apex RC 3020, 5 x 16 x 200 rubberized hook-and-loop pack straps). Unread on the pack (Spark, one look): the C rating (full throttle is 133 A = 89 C: a thrust cap, PX4 MPC_THR_MAX, keeps a 1500 mAh pack and the 35 A plug inside their ratings), its plug's gender (D17: the drone's plug is the M, so the pack must carry the F) and its lead's length (the route to the plug's back is 121 mm of 14 AWG: a 100 mm lead is too short)"
 },
 {
 "id": "scout_v5_xt60",
@@ -121,7 +121,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B0DZ288QD2 (ELFCULB Amass XT60W pairs, bought 10 Nov); slid into the pocket from the front (slide fit 16.1 x 8.7) and epoxied; its two tabs back through their holes in the wall, the leads soldered on inside, to the FC's pads; the pack's XT60W-F plugs in from the front, a thumb above and a finger below"
+"note": "https://www.amazon.com/dp/B0DZ288QD2 (ELFCULB Amass XT60W pairs, bought 10 Nov); slid into the pocket from the front (slide fit 16.1 x 8.7) and epoxied; its two tabs back through their holes in the wall, the leads soldered on inside, to the FC's pads; the pack's XT60W-F plugs in from the front, a thumb above and a finger below; the XT60W pair (M Amass XT60W-F manual): 35 A continuous at 12 AWG (one reseller says 30), 80 V, 20.2 x 15.5 x 8.1 each half, 33.0 mated; the leads are 14 AWG (O3.1 E: a 12 AWG's O4.0 does not bend inside the 7 mm between the nose wall and the FC); the pair is the same pin as a plain XT60"
 },
 {
 "id": "scout_v5_head_frame",
@@ -165,7 +165,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B0FLX58WKZ (Arducam 12MP autofocus USB, metal case; bought); 36 square, 18 deep (E), lens (148, 0, 0) parked level; 61 x 50 deg, nothing of the drone in it over the whole nod; its USB lead back along the boom to the Radxa"
+"note": "https://www.amazon.com/dp/B0FLX58WKZ (Arducam 12MP autofocus USB, metal case; bought); 36 square, 18 deep (E), lens (148, 0, 0) parked level; 61 x 50 deg, nothing of the drone in it over the whole nod; its USB lead back along the boom to the Radxa; the listing's page could not be opened here (503): the size, the mass and the USB-C plug are E until Spark measures the camera (the repo's other camera numbers are for the DECXIN); powered from the Radxa's host port (500 mA at most, M)"
 },
 {
 "id": "scout_v5_servo",
@@ -179,7 +179,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B0FGQ432JP (Miuzei SG90, 3 pack); its shaft on the tilt axis, direct drive; signal from the FC, 5 V from the UBEC"
+"note": "https://www.amazon.com/dp/B0FGQ432JP (Miuzei SG90, 3 pack); its shaft on the tilt axis, direct drive; signal from the FC, 5 V from the UBEC; SG90 (M typical datasheet): 22.2 x 11.8 x 31 over the ears, 9 g, 4.8-6 V, stall 0.65 A at 4.8 V, 1.8 kg cm; its 3-wire lead is cut: signal onto the FC's M5 pad, + and - onto the UBEC's pads (no plug)"
 },
 {
 "id": "scout_v5_horn",
@@ -221,7 +221,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors); M: 12 x 12 pattern, 1.5 mm T-mount shaft, 12N14P, 4-6S, 18 g with its leads (120 mm of 24 AWG silicone, about O1.3 E); KV is not on record (D19: 3000 KV is the worst: 1090 g and 30 A at 16 V with the 5125, 33 A at 16.8 V): Spark reads one motor's label; the M2 x 10 goes 3.0 into the base (C: 10 - 7.0 of pad): the base's thread depth is unread, a dry fit on one motor shows the tip clear of the winding"
 },
 {
 "id": "scout_v5_prop_1",
@@ -250,7 +250,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack)"
+"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack); check the page before buying: the 5125 is sold with a 1.5 mm T-mount hole and with a 5 mm hole, and this listing's title says 2204-2206: it must be the 1.5 mm one (M getfpv.com); 2 x M2 x 5 a prop (8: no listing yet, see the hardware note); 2.5 pitch, 5.1 in, 3 blade (M)"
 },
 {
 "id": "scout_v5_motor_2",
@@ -264,7 +264,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors); M: 12 x 12 pattern, 1.5 mm T-mount shaft, 12N14P, 4-6S, 18 g with its leads (120 mm of 24 AWG silicone, about O1.3 E); KV is not on record (D19: 3000 KV is the worst: 1090 g and 30 A at 16 V with the 5125, 33 A at 16.8 V): Spark reads one motor's label; the M2 x 10 goes 3.0 into the base (C: 10 - 7.0 of pad): the base's thread depth is unread, a dry fit on one motor shows the tip clear of the winding"
 },
 {
 "id": "scout_v5_prop_2",
@@ -293,7 +293,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack)"
+"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack); check the page before buying: the 5125 is sold with a 1.5 mm T-mount hole and with a 5 mm hole, and this listing's title says 2204-2206: it must be the 1.5 mm one (M getfpv.com); 2 x M2 x 5 a prop (8: no listing yet, see the hardware note); 2.5 pitch, 5.1 in, 3 blade (M)"
 },
 {
 "id": "scout_v5_motor_3",
@@ -307,7 +307,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors); M: 12 x 12 pattern, 1.5 mm T-mount shaft, 12N14P, 4-6S, 18 g with its leads (120 mm of 24 AWG silicone, about O1.3 E); KV is not on record (D19: 3000 KV is the worst: 1090 g and 30 A at 16 V with the 5125, 33 A at 16.8 V): Spark reads one motor's label; the M2 x 10 goes 3.0 into the base (C: 10 - 7.0 of pad): the base's thread depth is unread, a dry fit on one motor shows the tip clear of the winding"
 },
 {
 "id": "scout_v5_prop_3",
@@ -336,7 +336,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack)"
+"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack); check the page before buying: the 5125 is sold with a 1.5 mm T-mount hole and with a 5 mm hole, and this listing's title says 2204-2206: it must be the 1.5 mm one (M getfpv.com); 2 x M2 x 5 a prop (8: no listing yet, see the hardware note); 2.5 pitch, 5.1 in, 3 blade (M)"
 },
 {
 "id": "scout_v5_motor_4",
@@ -350,7 +350,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors)"
+"note": "on hand (EMAX ECO II 2004, from the Scout v3 / v4); on its pad at (+-74.3, +-74.3), base z 7.0; 4 x M2 x 10: https://www.amazon.com/dp/B07CPG7YQC (100 x M2 x 10 socket head cap screws, DIN 912, class 12.9: 16 for the motors); M: 12 x 12 pattern, 1.5 mm T-mount shaft, 12N14P, 4-6S, 18 g with its leads (120 mm of 24 AWG silicone, about O1.3 E); KV is not on record (D19: 3000 KV is the worst: 1090 g and 30 A at 16 V with the 5125, 33 A at 16.8 V): Spark reads one motor's label; the M2 x 10 goes 3.0 into the base (C: 10 - 7.0 of pad): the base's thread depth is unread, a dry fit on one motor shows the tip clear of the winding"
 },
 {
 "id": "scout_v5_prop_4",
@@ -379,7 +379,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack)"
+"note": "https://www.amazon.com/dp/B094VKG28Q (Gemfan Hurricane SL 5125, 16 pack); check the page before buying: the 5125 is sold with a 1.5 mm T-mount hole and with a 5 mm hole, and this listing's title says 2204-2206: it must be the 1.5 mm one (M getfpv.com); 2 x M2 x 5 a prop (8: no listing yet, see the hardware note); 2.5 pitch, 5.1 in, 3 blade (M)"
 },
 {
 "id": "scout_v5_fc",
@@ -393,7 +393,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; 36 x 36 at the origin on 4 M3 posts (25.5 square, grommets), component side up; motor leads out through the walls at the arm roots"
+"note": "on hand; MicoAir743v2-AIO-35A (https://micoair.com/flightcontroller_micoair743v2_aio_35a/): 36 x 36 x 8, 10 g, 4 x O3 on 25.5 square (M); 4 x 35 A continuous ESC, 2-6S, DShot, 'good cooling required' (M); 5 V 2 A BEC for the FC, the XR2, the flow sensor and the lights (M, 0.64 A E); M5 / M6 are one output group (50 Hz PWM, 3.3 V): the SG90 on M5, the light switch on M6 (M). 36 x 36 at the origin on 4 M3 posts (grommets), component side up, its battery pads' edge to the nose: the XT60's two 14 AWG leads (tabs 7.2 apart at y 12.4 and 19.6) run 7 mm to them, a 220 uF 35 V cap lies flat across the pads; motor leads in over the arm-root grooves to the FC's corner pads (E: the pad layout is not on the maker's page, Spark: a photo of the board). Its USB-C has no plug room in place (2.0 to the side walls, 7.0 to the nose wall, 3.5 to the UBEC): the FC comes out (lid off aft, 4 screws) to flash"
 },
 {
 "id": "scout_v5_ubec",
@@ -407,7 +407,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; across the floor behind the FC on tape"
+"note": "on hand; a 5 V 5 A UBEC: its label is unread (dimensions.md Q4: makers 43-50 x 17-25 x 7-10, 11-21 g; the drawn 17 x 61 x 8, 15 g is E): Spark reads its input range (it must take 4S, 16.8 V: a 2-6S label) and its size; across the floor behind the FC on tape; its 5 V to the Radxa's GPIO pads 2 / 4 and the SG90, its input from the FC's battery pads. Budget (assembly check POWER): Radxa 1.5 + camera 0.5 + SG90 stall 0.65 = 2.65 A of 5 (80 % = 4.0)"
 },
 {
 "id": "scout_v5_radxa",
@@ -421,7 +421,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; across the aft bay on 4 M2.5 posts, its ports' edge at the aft wall's window (E: which way round is the drawn part's)"
+"note": "on hand; Radxa Zero 3W: 65 x 30, 4 x O2.8 on 57.85 x 22.85 (M Radxa STEP, 22 Oct); 5 V only (M docs.radxa.com: a 5 V 2 A source asked, the brief says 1 A), from the UBEC onto the header's pads 2 / 4 and 6 (the board has no header); USB-C 2 is the host for the camera, 500 mA at most (M); its UART to the FC's UART4 on the header's pads; across the aft bay on 4 M2.5 posts, its ports' edge at the aft wall's window (E: which way round is the drawn part's)"
 },
 {
 "id": "scout_v5_xr2",
@@ -435,7 +435,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; flat on the floor under the Radxa on tape"
+"note": "on hand; RadioMaster XR2 Nano 2.4 GHz ELRS (M radiomasterrc.com, getfpv.com): 16 x 12 x 6, 0.8 g, an integrated tower antenna, 5 V, CRSF on the FC's GPS port (UART3, set RC_CRSF_PRT_CFG). The drawn mesh (34.5 x 13 x 4, the v4 'XR2 + antenna') is not that shape: Spark says which receiver it is. Flat on the floor under the Radxa on tape: its antenna sits under the Radxa's ground plane and inside the carbon cage (E, an RF risk that no check sees): a range test before the first flight; if the link drops, the XR2 goes on the lid's top in the central strip (|y| < 9.6: no disc reaches it) with a 6 x 2 slot for its leads"
 },
 {
 "id": "scout_v5_flow",
@@ -449,7 +449,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "on hand; under its tape land at the keel's front bottom, looking down"
+"note": "on hand; MicoAir MTF-02P: 21.6 x 16 x 6.5, 1.5 g, SH1.0-4P on a short edge, flow FOV 42 deg (M micoair.com), 5 V from the FC; under its tape land at the keel's front bottom, looking down. Its lead has NO way into the tub yet (assembly check: 'flow lead' has no window): a 6 x 3 hole through the keel's top plate and the chassis' floor beside the lead's bay, a plug in the FC's port"
 },
 {
 "id": "scout_v5_cage_rods",
@@ -991,7 +991,7 @@
 "owner": "scout v5",
 "version": "concept 1 Dec",
 "source": "tools/scout_v5_shape.py",
-"note": "https://www.amazon.com/dp/B0CQY4MH9G (Mwrode 3-5 V RC switch, 2 A, on over 1.5 ms; found by search on 1 Dec, the page not opened: check before buying); the DRV8833 is gone with the probe: the strips' + on the FC's 5 V, their - through this switch, its signal on a spare FC PWM output (M5..M8: an RC AUX passthrough in PX4, so a transmitter switch or the Radxa turns the lights on); 240 mA of its 2 A; taped on the UBEC's top under the lid (size E)"
+"note": "https://www.amazon.com/dp/B0CQY4MH9G (Mwrode 3-5 V RC switch, 2 A, on over 1.5 ms; found by search on 1 Dec, the page not opened: check before buying); the DRV8833 is gone with the probe: the strips' + on the FC's 5 V, their - through this switch, its signal on a spare FC PWM output (M5..M8: an RC AUX passthrough in PX4, so a transmitter switch or the Radxa turns the lights on); 240 mA of its 2 A; taped on the UBEC's top under the lid (size E); powered from the FC's 5 V with the strips (one rail, one ground); 3-5 V, 2 A, on above 1.5 ms is the class every 3-5 V RC switch listing gives (PowerHobby, Ayzeze: M), this listing's page is unread; M6's 3.3 V signal is inside its 3-5 V"
 }
 ],
 "assembly": {

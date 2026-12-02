@@ -369,6 +369,13 @@ def cables(A, M, MM, first, tol, bad):
     for c in A.get("cables", []):
         d = float(c["d_mm"]); k = float(c.get("bend_k", 3.0)); r = d / 2.0
         row = dict(name=c["name"], d_mm=d, bend_k=k, ok=True, bends=[], hits=[], why=c.get("why"))
+        R_ = np.asarray(c["route"], float); row["len_mm"] = round(float(np.linalg.norm(np.diff(R_, axis=0), axis=1).sum()), 1)
+        if "lead_mm" in c:                                         # the lead the part brings (a motor's 120): the route plus the stripping and soldering slack must be within it; null = nobody has read it: the length it needs is reported
+            row["slack_mm"] = float(c.get("slack_mm", 8.0)); row["needs_mm"] = round(row["len_mm"] + row["slack_mm"], 1)
+            row["lead_mm"] = None if c["lead_mm"] is None else float(c["lead_mm"]); row["short"] = bool(row["lead_mm"] is not None and row["needs_mm"] > row["lead_mm"] + 1e-9)
+            if row["short"]:
+                for i in c.get("blame", []):
+                    bad(i, f"lead '{c['name']}': its route is {row['len_mm']} mm, plus {row['slack_mm']:g} to strip and solder, of the {row['lead_mm']:g} the part brings")
         for j, th, t, room in bend_issues(c["route"], d, k):
             row["bends"].append(dict(vertex=j, turn_deg=th, tangent_mm=t, room_mm=room))
         tube = _tube(c["route"], r); tubes[c["name"]] = tube
@@ -384,7 +391,7 @@ def cables(A, M, MM, first, tol, bad):
             if v > tol:
                 row["hits"].append(dict(part=i, mm3=round(v, 2), pieces=_pcs(I)))
                 bad(i, f"cable '{c['name']}' (O{d:g}) runs through it: {v:.1f} mm3")
-        row["ok"] = not row["bends"] and not row["hits"]
+        row["ok"] = not row["bends"] and not row["hits"] and not row.get("short")
         if row["bends"]:
             for b_ in row["bends"]:
                 for i in c.get("blame", []):
@@ -454,6 +461,18 @@ def cables(A, M, MM, first, tol, bad):
         row["ok"] = not row["hits"]
         prow.append(row)
     return crow, lrow, prow
+
+
+def power(A):
+    """the electrical budget (2 Dec, Spark: "the electrical system adds up"): `power`: [{name, supply_a, derate, loads: [{name, a, tag}], why}]; a rail or link passes when its loads
+    sum to at most supply_a x derate (default 0.8: nothing runs its rating continuously); supply_a null = the rating is not known: reported as unknown, it does not pass silently"""
+    rows = []
+    for p in A.get("power", []):
+        tot = round(sum(float(l["a"]) for l in p.get("loads", [])), 3); sup = p.get("supply_a"); der = float(p.get("derate", 0.8))
+        known = sup is not None
+        rows.append(dict(name=p["name"], supply_a=sup, derate=der, load_a=tot, limit_a=round(float(sup) * der, 3) if known else None, unknown=not known,
+                         ok=bool(not known or tot <= float(sup) * der + 1e-9), loads=[(l["name"], l["a"], l.get("tag", "E")) for l in p.get("loads", [])], why=p.get("why")))
+    return rows
 
 
 def windows(A):
@@ -553,7 +572,7 @@ def run(drone, log=print, _proto=None):
     A = dict(a.get("assembly") or {})
     for g in A.get("generate", []):
         extra = _fn(g)(a)
-        for k in ("paths", "contacts", "mates", "fasteners", "sweeps", "cables", "loops", "plugs", "windows", "leads_needed"):
+        for k in ("paths", "contacts", "mates", "fasteners", "sweeps", "cables", "loops", "plugs", "windows", "leads_needed", "power"):
             A[k] = list(A.get(k, [])) + list(extra.get(k, []))
         if extra.get("rods"):
             A["rods"] = extra["rods"]
@@ -741,15 +760,16 @@ def run(drone, log=print, _proto=None):
     crows, lrows, plrows = cables(A, M, MM, first, tol, bad)
     rodrows, rod_gate, rod_method = rod_fit(A)
     winrows = windows(A)
+    pwrows = power(A)
     rods_ok = (not rodrows) or (not rod_gate) or all(r["springs_in"] for r in rodrows) or bool(rod_method)
 
-    ok = (all(r["ok"] for r in swrows) and all(r["ok"] for r in crows) and all(r["ok"] for r in lrows) and all(r["ok"] for r in plrows) and all(r["ok"] for r in winrows) and rods_ok
+    ok = (all(r["ok"] for r in swrows) and all(r["ok"] for r in crows) and all(r["ok"] for r in lrows) and all(r["ok"] for r in plrows) and all(r["ok"] for r in winrows) and all(r["ok"] for r in pwrows) and rods_ok
           and all(r["ok"] for r in pairs) and all(r["ok"] for r in mrows) and all(r["ok"] for r in prow) and all(r["ok"] for r in rrows)
           and all(r["ok"] for r in frows))
     gate = not a.get("archived")                              # every live drone gates (design chat 15 Nov: project-wide); archived ones only report
     rep = dict(drone=drone, ok=bool(ok), gate=gate, fit_tol_mm3=tol, fit_table=FIT.table(), grow_mm=FIT.GROW, parts_checked=len(M), printed=sorted(printed),
                skipped=skipped, pairs=sorted(pairs, key=lambda r: (r["ok"], -r["mm3"])), mates=mrows, paths=prow, riders=rrows, fasteners=frows,
-               sweeps=swrows, cables=crows, loops=lrows, plugs=plrows, windows=winrows, rods=dict(rows=rodrows, method=rod_method, gate=rod_gate, ok=rods_ok),
+               sweeps=swrows, cables=crows, loops=lrows, plugs=plrows, windows=winrows, power=pwrows, rods=dict(rows=rodrows, method=rod_method, gate=rod_gate, ok=rods_ok),
                setup_room=rooms, tools_unchecked=bool(A.get("paths")) and not A.get("fasteners"),
                not_print_ready={k: v for k, v in sorted(blame.items())} if gate else {},
                would_block={} if gate else {k: v for k, v in sorted(blame.items())}, seconds=round(time.time() - t0, 1), placed=stage_of)
@@ -809,6 +829,16 @@ def summary(rep):
     for r in rep.get("windows", []):
         if not r["ok"]:
             L.append(f"  LEADS {r['name']}: " + (r.get("why") or f"{', '.join(r['leads'])} stack {r['stack_mm']} mm in a {r['w_mm']} x {r['h_mm']} opening"))
+    for r in rep.get("power", []):
+        if r.get("unknown"):
+            L.append(f"  POWER {r['name']}: {r['load_a']} A against a rating nobody has read yet (needs the label)")
+        elif not r["ok"]:
+            L.append(f"  POWER {r['name']}: {r['load_a']} A of {r['supply_a']} A x {r['derate']:g} = {r['limit_a']} A ({', '.join(f'{n} {a:g}' for n, a, _ in r['loads'])})")
+    for r in rep.get("cables", []):
+        if r.get("short"):
+            L.append(f"  LEAD  '{r['name']}': route {r['len_mm']} mm + {r['slack_mm']:g} of the {r['lead_mm']:g} the part brings")
+        elif "lead_mm" in r and r["lead_mm"] is None:
+            L.append(f"  LEAD  '{r['name']}': needs {r['needs_mm']} mm of lead (route {r['len_mm']} + {r['slack_mm']:g}); nobody has read the part's own")
     rd = rep.get("rods") or {}
     if rd.get("rows"):
         bad_ = [r for r in rd["rows"] if not r["springs_in"]]
