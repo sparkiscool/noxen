@@ -2216,12 +2216,17 @@ def t_assembly_installation():
             r9 = go({"plugs": [{"name": "p", "body": {"box": [-3, 3, -3, 3, 5, 8]}, "out": [0, 1, 0], "len_mm": 5.0, "ends": []}]})
         finally:
             AC.ROOT = root
+        wn = AC.windows({"windows": [{"name": "w", "w_mm": 4.7, "h_mm": 2.2, "leads": [dict(name="a", w=3.6, h=1.2), dict(name="b", w=2.0, h=1.0), dict(name="c", w=2.0, h=1.0)]}],
+                         "leads_needed": [dict(lead="a", window="w")]})
+        wn_big = AC.windows({"windows": [{"name": "w", "w_mm": 4.7, "h_mm": 2.2, "leads": [dict(name="usb", w=3.0, h=3.0)]}]})
+        wn_none = AC.windows({"windows": [{"name": "w", "w_mm": 4.7, "h_mm": 2.2, "leads": []}], "leads_needed": [dict(lead="usb", window="w")]})
+        ok_w = all(r_["ok"] for r_ in wn) and not wn_big[0]["ok"] and not wn_none[-1]["ok"]
         rr = AC.rod_fit({"rods": {"list": [dict(name="a", length_mm=130.0, depth_a=7.0, depth_b=7.0), dict(name="b", length_mm=300.0, depth_a=7.0, depth_b=7.0)]}})[0]
         ok = (not r0["ok"] and r0["sweeps"][0]["hits"][0]["part"] == "strip" and r1["ok"] and not r2["ok"] and r2["cables"][0]["bends"] and r3["ok"] and not r4["ok"]
               and not r5["ok"] and r6["ok"] and not r7["ok"] and r7["loops"][0]["too_short"] is True and r8["ok"] and not r9["ok"] and r9["plugs"][0]["hits"][0]["part"] == "wall"
-              and (not rr[0]["springs_in"]) and rr[1]["springs_in"] and abs(rr[0]["strain_pct"] - 1.3) < 0.15 and "SWEEP" in AC.summary(r0) and "CABLE" in AC.summary(r2))
+              and (not rr[0]["springs_in"]) and rr[1]["springs_in"] and ok_w and abs(rr[0]["strain_pct"] - 1.3) < 0.15 and "SWEEP" in AC.summary(r0) and "CABLE" in AC.summary(r2))
         check("assembly installation: a swept disc through a bought part, a cable's corner without its bend radius, a cable through a part, a loop under 3 x its "
-              "diameter at its shortest chord, a plug with no finger room fail; a long rod cannot be sprung in at 130 mm and can at 300",
+              "diameter at its shortest chord, a plug with no finger room, a lead too big for its opening or with no opening fail; a long rod cannot be sprung in at 130 mm and can at 300",
               bool(ok), f"{[r['ok'] for r in (r0, r1, r2, r3, r4, r5, r6, r7, r8, r9)]} {[x['strain_pct'] for x in rr]}")
     except Exception as e:
         traceback.print_exc()

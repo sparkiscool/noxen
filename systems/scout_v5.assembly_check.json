@@ -8480,7 +8480,17 @@
    "why": "the swept disc of the 5.1 in prop with 2 mm of z each way, against every part: strips, wires, carriers, the cage's rods, the lid"
   }
  ],
- "cables": [],
+ "cables": [
+  {
+   "name": "camera USB lead over the lid to the Radxa",
+   "d_mm": 3.0,
+   "bend_k": 3.0,
+   "ok": true,
+   "bends": [],
+   "hits": [],
+   "why": "the lead runs outside the tub (the FC bay has 2.2 over the board and 2.0 beside it: no room for O3): over the lid, round the tail, plugged in from behind"
+  }
+ ],
  "loops": [
   {
    "name": "camera USB lead, the nod's service loop",
@@ -8496,7 +8506,39 @@
    "too_short": false
   }
  ],
- "plugs": [],
+ "plugs": [
+  {
+   "name": "USB-C plug into the Radxa's port (before the lid)",
+   "ok": true,
+   "hits": [],
+   "sweep_mm": 11.5,
+   "why": "E: a USB-C plug's 8.4 x 2.6 shell 6.5 into the port on the Radxa's aft edge (port at y -12, E), its overmold 12 x 6.5 x 22 through the aft wall's window, then 5 mm of finger"
+  }
+ ],
+ "windows": [
+  {
+   "name": "nose beam window",
+   "w_mm": 4.699999999999999,
+   "h_mm": 2.200000000000001,
+   "stack_mm": 2.2,
+   "leads": [
+    "SG90 lead",
+    "light lead l",
+    "light lead r"
+   ],
+   "ok": true
+  },
+  {
+   "name": "aft wall window (the Radxa's ports)",
+   "w_mm": 54.0,
+   "h_mm": 30.0,
+   "stack_mm": 6.5,
+   "leads": [
+    "camera USB lead"
+   ],
+   "ok": true
+  }
+ ],
  "rods": {
   "rows": [
    {
@@ -9132,6 +9174,6 @@
  "tools_unchecked": false,
  "not_print_ready": {},
  "would_block": {},
- "seconds": 11.2,
+ "seconds": 12.2,
  "placed": {}
 }

@@ -224,6 +224,7 @@ def lid():
     cuts = [cyl(x, y, z0 - 1, z1 + 1, FIT.bore(2.0, "screw") / 2, 16) for x, y in LID_SCREWS]
     cuts += [box(x - 1.5, x + 1.5, -12.0, 12.0, z0 - 1, z1 + 1) for x in (-12.0, -4.0, 4.0, 12.0)]   # vents over the FC
     cuts += [box(x - 1.5, x + 1.5, -24.0, 24.0, z0 - 1, z1 + 1) for x in (-62.0, -54.0, -46.0)]      # and over the Radxa
+    cuts.append(box(-77.0, -70.5, -19.0, -5.0, z0 - 1, z1 + 1))                                       # the USB plug's overmold 12 x 6.5 (16.1 high) under the lid's aft edge (2 Dec)
     return (S.lid() + U(ears)) - U(cuts)
 
 

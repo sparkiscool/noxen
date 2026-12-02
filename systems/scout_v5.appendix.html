@@ -1,6 +1,6 @@
 <style>.v5 table{border-collapse:collapse;font-size:12px;margin:8px 0}.v5 td,.v5 th{border:1px solid #8884;padding:2px 6px;text-align:right}.v5 td:first-child,.v5 th:first-child{text-align:left}.v5 .bad{color:#c0392b;font-weight:600}</style>
 <div class='v5'><h2>Scout v5: the cage's structural layout (concept, 1 Dec)</h2>
-<p>Nothing is generated. 3.0 carbon rods in drawn PCTG socket nodes; every rod at least 12 mm from the swept discs. The full cage (Spark 1 Dec): the ring and the flat roof's truss at z 42.5 (the lowest a rod may cross a disc), the side and tail nodes at z -6.0 on forks to sockets in the chassis' walls, and four tip nodes under the props' tips at (+-131.5, +-131.5, -7), a belt between them and two posts from each tip node up to the ring: the waist. Below it the cage hugs the body (Spark 1 Dec): four hubs beside the keel at (45 / -43, +-46, -45), each on two short rods from the keel, and the nose node at (155, 0, -45) under the head; three rods from every hub out to the waist; the drone lands on the five. The body: 837 g all up (E), CG (+1.0, +0.1, -0.8).</p><h3>Half cage against full cage (1 Dec)</h3>
+<p>Nothing is generated. 3.0 carbon rods in drawn PCTG socket nodes; every rod at least 12 mm from the swept discs. The full cage (Spark 1 Dec): the ring and the flat roof's truss at z 42.5 (the lowest a rod may cross a disc), the side and tail nodes at z -6.0 on forks to sockets in the chassis' walls, and four tip nodes under the props' tips at (+-131.5, +-131.5, -7), a belt between them and two posts from each tip node up to the ring: the waist. Below it the cage hugs the body (Spark 1 Dec): four hubs beside the keel at (45 / -43, +-46, -45), each on two short rods from the keel, and the nose node at (155, 0, -45) under the head; three rods from every hub out to the waist; the drone lands on the five. The body: 838 g all up (E), CG (+0.6, -0.1, -0.7).</p><h3>Half cage against full cage (1 Dec)</h3>
 <table><tr><th>same frame model, same cases</th><th>half cage (as queued)</th><th>full cage (this design)</th></tr>
 <tr><td>cage: rods + nodes</td><td>36 rods 3.31 m 36 g + 17 nodes 55 g = 92 g</td><td>62 rods 6.6 m 73 g + 21 nodes 105 g = 178 g (+86)</td></tr>
 <tr><td>chassis / keel / feet / lights</td><td>98 g (with the mast's outriggers) / 38 g / 4 g / none</td><td>114 g / 59 g / none (lands on the cage) / 15 g: +48 g, of it +33 g the stress test's strengthening, +15 g the lights</td></tr>
@@ -78,7 +78,7 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>lights and the lens</td><td>out of view; lens 12.8 behind the strips' faces</td><td style='text-align:left'>the strips emit forward of their faces: the lens is behind that plane at every nod (need > 0), so no direct light reaches it; the carriers' lips shade it too</td></tr>
 <tr><td>props inside the hull</td><td>12.3</td><td style='text-align:left'>a flat wall or floor from any direction meets the cage first by this much (the half cage: -5.8, a prop first on a tilted corner landing); need 12 (the belly nodes are as far in as this lets them come)</td></tr>
 <tr><td>head inside the hull</td><td>4.1</td><td style='text-align:left'>the nodding camera and cradle, the same (need 3)</td></tr>
-<tr><td>tip-over</td><td>40.7 deg</td><td style='text-align:left'>the slope (or a side load of 0.86 g) that tips it over the nearest edge of the polygon its 5 soles stand on (198 x 92; that edge 44.0 from the CG's plumb line), the CG 51.2 over them; need 35 deg; the frame model's rough landings come down 20 deg tipped: 2.4 times that slope's tangent. Tipped over, it lies on the waist: every prop stays 12 inside the hull</td></tr>
+<tr><td>tip-over</td><td>40.3 deg</td><td style='text-align:left'>the slope (or a side load of 0.85 g) that tips it over the nearest edge of the polygon its 5 soles stand on (198 x 92; that edge 43.6 from the CG's plumb line), the CG 51.3 over them; need 35 deg; the frame model's rough landings come down 20 deg tipped: 2.3 times that slope's tangent. Tipped over, it lies on the waist: every prop stays 12 inside the hull</td></tr>
 </table><h3>Cases</h3><table><tr><th>case</th><th>cage deflection mm</th><th>worst node</th><th>largest rod force N</th></tr>
 <tr><td>crash 35 g dir (+1.00 +0.00 +0.00) on R0-R7-K4</td><td>0.33</td><td>TB</td><td>SA0-S0 174</td></tr>
 <tr><td>crash 35 g dir (-1.00 +0.00 +0.00) on P3-P4-TB</td><td>0.16</td><td>K4</td><td>BT0-TB -103</td></tr>
@@ -94,9 +94,9 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>rough landing 6 g dir (-0.34 +0.00 -0.94) on K4-K0-K3-K1-K2</td><td>0.20</td><td>RM</td><td>BQ1-K1 -15</td></tr>
 <tr><td>side landing 6 g dir (+0.00 +1.00 +0.00) on P1-P2-S0</td><td>0.02</td><td>S1</td><td>SA0-S0 -30</td></tr>
 <tr><td>side landing 6 g dir (+0.00 -1.00 +0.00) on P6-P5-S1</td><td>0.02</td><td>S0</td><td>SA1-S1 -30</td></tr>
-<tr><td>corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)</td><td>0.30</td><td>RM</td><td>RS0-R0 -178</td></tr>
+<tr><td>corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)</td><td>0.30</td><td>RM</td><td>RS0-R0 -177</td></tr>
 <tr><td>corner hit 35 g on P1 alone, dir (+0.56 +0.80 +0.22)</td><td>0.32</td><td>RM</td><td>RS0-P1 -304</td></tr>
-<tr><td>corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)</td><td>0.29</td><td>RM</td><td>RS0-P2 -310</td></tr>
+<tr><td>corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)</td><td>0.29</td><td>RM</td><td>RS0-P2 -309</td></tr>
 <tr><td>corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)</td><td>0.27</td><td>RM</td><td>RB-P3 -196</td></tr>
 <tr><td>corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)</td><td>0.27</td><td>RM</td><td>RB-P4 -196</td></tr>
 <tr><td>corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)</td><td>0.29</td><td>RM</td><td>RS1-P5 -310</td></tr>
@@ -121,21 +121,21 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>P6-R7</td><td>50.9</td><td>208</td><td class=''>0.11</td><td>46</td><td>34</td><td class=''>0.01</td><td>17.2</td><td style='text-align:left'>corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)</td></tr>
 <tr><td>RF-R0</td><td>96.1</td><td>166</td><td class=''>0.33</td><td>66</td><td>103</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)</td></tr>
 <tr><td>RF-R7</td><td>96.1</td><td>166</td><td class=''>0.33</td><td>66</td><td>103</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on R7 alone, dir (+0.80 -0.56 +0.22)</td></tr>
-<tr><td>RF-RM</td><td>117.5</td><td>22</td><td class=''>0.07</td><td>9</td><td>57</td><td class=''>0.01</td><td>13.5</td><td style='text-align:left'>corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)</td></tr>
+<tr><td>RF-RM</td><td>117.5</td><td>22</td><td class=''>0.07</td><td>9</td><td>57</td><td class=''>0.01</td><td>13.5</td><td style='text-align:left'>corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)</td></tr>
 <tr><td>RM-RB</td><td>117.5</td><td>24</td><td class=''>0.07</td><td>11</td><td>57</td><td class=''>0.01</td><td>13.5</td><td style='text-align:left'>corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)</td></tr>
 <tr><td>RB-P3</td><td>92.1</td><td>196</td><td class=''>0.35</td><td>99</td><td>103</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)</td></tr>
 <tr><td>RB-P4</td><td>92.1</td><td>196</td><td class=''>0.35</td><td>99</td><td>103</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)</td></tr>
 <tr><td>RM-RS0</td><td>117.5</td><td>32</td><td class=''>0.09</td><td>19</td><td>71</td><td class=''>0.01</td><td>13.5</td><td style='text-align:left'>corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)</td></tr>
 <tr><td>RM-RS1</td><td>117.5</td><td>32</td><td class=''>0.09</td><td>19</td><td>71</td><td class=''>0.01</td><td>13.5</td><td style='text-align:left'>corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)</td></tr>
 <tr><td>RS0-P1</td><td>82.1</td><td>304</td><td class=''>0.43</td><td>57</td><td>94</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P1 alone, dir (+0.56 +0.80 +0.22)</td></tr>
-<tr><td>RS0-P2</td><td>82.1</td><td>310</td><td class=''>0.44</td><td>52</td><td>94</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)</td></tr>
+<tr><td>RS0-P2</td><td>82.1</td><td>309</td><td class=''>0.44</td><td>52</td><td>94</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)</td></tr>
 <tr><td>RS1-P5</td><td>82.1</td><td>310</td><td class=''>0.44</td><td>52</td><td>94</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)</td></tr>
-<tr><td>RS1-P6</td><td>82.1</td><td>304</td><td class=''>0.44</td><td>57</td><td>94</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)</td></tr>
+<tr><td>RS1-P6</td><td>82.1</td><td>304</td><td class=''>0.43</td><td>57</td><td>94</td><td class=''>0.02</td><td>12.5</td><td style='text-align:left'>corner hit 35 g on P6 alone, dir (+0.56 -0.80 +0.22)</td></tr>
 <tr><td>RF-RS0</td><td>166.3</td><td>91</td><td class=''>0.54</td><td>63</td><td>28</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on R7 alone, dir (+0.80 -0.56 +0.22)</td></tr>
 <tr><td>RF-RS1</td><td>166.3</td><td>91</td><td class=''>0.54</td><td>63</td><td>28</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)</td></tr>
 <tr><td>RB-RS0</td><td>166.3</td><td>90</td><td class=''>0.53</td><td>77</td><td>28</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)</td></tr>
 <tr><td>RB-RS1</td><td>166.3</td><td>90</td><td class=''>0.53</td><td>77</td><td>28</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)</td></tr>
-<tr><td>RS0-R0</td><td>131.1</td><td>178</td><td class=''>0.65</td><td>149</td><td>63</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)</td></tr>
+<tr><td>RS0-R0</td><td>131.1</td><td>177</td><td class=''>0.65</td><td>149</td><td>63</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on R0 alone, dir (+0.80 +0.55 +0.22)</td></tr>
 <tr><td>RS1-R7</td><td>131.1</td><td>177</td><td class=''>0.65</td><td>150</td><td>63</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on R7 alone, dir (+0.80 -0.56 +0.22)</td></tr>
 <tr><td>RS0-P3</td><td>131.1</td><td>161</td><td class=''>0.59</td><td>158</td><td>63</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)</td></tr>
 <tr><td>RS1-P4</td><td>131.1</td><td>161</td><td class=''>0.59</td><td>158</td><td>63</td><td class=''>0.01</td><td>12.3</td><td style='text-align:left'>corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)</td></tr>
@@ -146,12 +146,12 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>S0-P1</td><td>92.6</td><td>74</td><td class=''>0.13</td><td>85</td><td>37</td><td class=''>0.01</td><td>12.0</td><td style='text-align:left'>corner hit 35 g on P2 alone, dir (-0.55 +0.80 +0.23)</td></tr>
 <tr><td>S0-P2</td><td>92.6</td><td>71</td><td class=''>0.13</td><td>81</td><td>37</td><td class=''>0.01</td><td>12.0</td><td style='text-align:left'>corner hit 35 g on W1 alone, dir (-0.71 +0.71 -0.03)</td></tr>
 <tr><td>S1-P6</td><td>92.6</td><td>74</td><td class=''>0.13</td><td>85</td><td>37</td><td class=''>0.01</td><td>12.0</td><td style='text-align:left'>corner hit 35 g on P5 alone, dir (-0.55 -0.80 +0.23)</td></tr>
-<tr><td>S1-P5</td><td>92.6</td><td>70</td><td class=''>0.13</td><td>81</td><td>37</td><td class=''>0.01</td><td>12.0</td><td style='text-align:left'>corner hit 35 g on W2 alone, dir (-0.70 -0.71 -0.03)</td></tr>
+<tr><td>S1-P5</td><td>92.6</td><td>70</td><td class=''>0.13</td><td>80</td><td>37</td><td class=''>0.01</td><td>12.0</td><td style='text-align:left'>corner hit 35 g on W2 alone, dir (-0.70 -0.71 -0.03)</td></tr>
 <tr><td>BT0-TB</td><td>71.7</td><td>110</td><td class=''>0.12</td><td>54</td><td>24</td><td class=''>0.00</td><td>17.3</td><td style='text-align:left'>corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)</td></tr>
 <tr><td>BT1-TB</td><td>71.7</td><td>110</td><td class=''>0.12</td><td>54</td><td>24</td><td class=''>0.00</td><td>17.3</td><td style='text-align:left'>corner hit 35 g on TB alone, dir (-1.00 -0.00 -0.03)</td></tr>
 <tr><td>SA0-S0</td><td>116.1</td><td>181</td><td class=''>0.52</td><td>231</td><td>30</td><td class=''>0.01</td><td>21.0</td><td style='text-align:left'>corner hit 35 g on K4 alone, dir (+0.96 -0.00 -0.27)</td></tr>
 <tr><td>SB0-S0</td><td>110.8</td><td>88</td><td class=''>0.23</td><td>100</td><td>32</td><td class=''>0.01</td><td>17.3</td><td style='text-align:left'>corner hit 35 g on P3 alone, dir (-0.80 +0.56 +0.23)</td></tr>
-<tr><td>SA1-S1</td><td>116.1</td><td>181</td><td class=''>0.52</td><td>231</td><td>30</td><td class=''>0.01</td><td>21.0</td><td style='text-align:left'>corner hit 35 g on K4 alone, dir (+0.96 -0.00 -0.27)</td></tr>
+<tr><td>SA1-S1</td><td>116.1</td><td>181</td><td class=''>0.52</td><td>230</td><td>30</td><td class=''>0.01</td><td>21.0</td><td style='text-align:left'>corner hit 35 g on K4 alone, dir (+0.96 -0.00 -0.27)</td></tr>
 <tr><td>SB1-S1</td><td>110.8</td><td>88</td><td class=''>0.23</td><td>100</td><td>32</td><td class=''>0.01</td><td>17.3</td><td style='text-align:left'>corner hit 35 g on P4 alone, dir (-0.80 -0.56 +0.23)</td></tr>
 <tr><td>W0-R0</td><td>47.7</td><td>65</td><td class=''>0.03</td><td>40</td><td>75</td><td class=''>0.02</td><td>14.3</td><td style='text-align:left'>corner hit 35 g on W0 alone, dir (+0.71 +0.70 -0.03)</td></tr>
 <tr><td>W0-P1</td><td>47.2</td><td>59</td><td class=''>0.03</td><td>38</td><td>55</td><td class=''>0.01</td><td>14.3</td><td style='text-align:left'>corner hit 35 g on P1 alone, dir (+0.56 +0.80 +0.22)</td></tr>
@@ -169,12 +169,12 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>S1-W3</td><td>114.1</td><td>184</td><td class=''>0.51</td><td>104</td><td>15</td><td class=''>0.00</td><td>28.7</td><td style='text-align:left'>corner hit 35 g on W3 alone, dir (+0.71 -0.71 -0.03)</td></tr>
 <tr><td>K4-W3</td><td>118.4</td><td>171</td><td class=''>0.51</td><td>124</td><td>18</td><td class=''>0.00</td><td>32.3</td><td style='text-align:left'>corner hit 35 g on W3 alone, dir (+0.71 -0.71 -0.03)</td></tr>
 <tr><td>K4-W0</td><td>118.4</td><td>171</td><td class=''>0.51</td><td>124</td><td>18</td><td class=''>0.00</td><td>32.3</td><td style='text-align:left'>corner hit 35 g on W0 alone, dir (+0.71 +0.70 -0.03)</td></tr>
-<tr><td>BN0-K0</td><td>20.9</td><td>281</td><td class=''>0.03</td><td>174</td><td>453</td><td class=''>0.09</td><td>60.7</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
+<tr><td>BN0-K0</td><td>20.9</td><td>281</td><td class=''>0.03</td><td>174</td><td>452</td><td class=''>0.09</td><td>60.7</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
 <tr><td>BQ0-K0</td><td>43.0</td><td>150</td><td class=''>0.06</td><td>160</td><td>117</td><td class=''>0.02</td><td>27.8</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
 <tr><td>BN1-K3</td><td>20.9</td><td>280</td><td class=''>0.03</td><td>174</td><td>452</td><td class=''>0.09</td><td>60.7</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
 <tr><td>BQ3-K3</td><td>43.0</td><td>150</td><td class=''>0.06</td><td>160</td><td>117</td><td class=''>0.02</td><td>27.8</td><td style='text-align:left'>crash 35 g dir (+0.00 +0.00 +1.00) on R0-P1-P2-P3-P4-P5-P6</td></tr>
 <tr><td>BQ1-K1</td><td>41.0</td><td>157</td><td class=''>0.06</td><td>73</td><td>56</td><td class=''>0.01</td><td>28.0</td><td style='text-align:left'>corner hit 35 g on K1 alone, dir (-0.56 +0.60 -0.58)</td></tr>
-<tr><td>BL1-K1</td><td>35.5</td><td>194</td><td class=''>0.05</td><td>109</td><td>101</td><td class=''>0.02</td><td>62.2</td><td style='text-align:left'>corner hit 35 g on K1 alone, dir (-0.56 +0.60 -0.58)</td></tr>
+<tr><td>BL1-K1</td><td>35.5</td><td>194</td><td class=''>0.05</td><td>109</td><td>100</td><td class=''>0.02</td><td>62.2</td><td style='text-align:left'>corner hit 35 g on K1 alone, dir (-0.56 +0.60 -0.58)</td></tr>
 <tr><td>BQ2-K2</td><td>41.0</td><td>157</td><td class=''>0.06</td><td>73</td><td>56</td><td class=''>0.01</td><td>28.0</td><td style='text-align:left'>corner hit 35 g on K2 alone, dir (-0.55 -0.60 -0.57)</td></tr>
 <tr><td>BL2-K2</td><td>35.5</td><td>195</td><td class=''>0.05</td><td>109</td><td>101</td><td class=''>0.02</td><td>62.2</td><td style='text-align:left'>corner hit 35 g on K2 alone, dir (-0.55 -0.60 -0.57)</td></tr>
 <tr><td>K0-W0</td><td>114.9</td><td>135</td><td class=''>0.38</td><td>185</td><td>91</td><td class=''>0.02</td><td>31.8</td><td style='text-align:left'>corner hit 35 g on K4 alone, dir (+0.96 -0.00 -0.27)</td></tr>
@@ -185,7 +185,7 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>K3-S1</td><td>107.7</td><td>76</td><td class=''>0.19</td><td>101</td><td>83</td><td class=''>0.02</td><td>40.4</td><td style='text-align:left'>corner hit 35 g on W3 alone, dir (+0.71 -0.71 -0.03)</td></tr>
 <tr><td>K1-W1</td><td>116.3</td><td>200</td><td class=''>0.57</td><td>126</td><td>27</td><td class=''>0.01</td><td>31.7</td><td style='text-align:left'>corner hit 35 g on W1 alone, dir (-0.71 +0.71 -0.03)</td></tr>
 <tr><td>K1-TB</td><td>107.7</td><td>63</td><td class=''>0.16</td><td>102</td><td>16</td><td class=''>0.00</td><td>40.2</td><td style='text-align:left'>corner hit 35 g on W1 alone, dir (-0.71 +0.71 -0.03)</td></tr>
-<tr><td>K1-S0</td><td>103.5</td><td>171</td><td class=''>0.39</td><td>114</td><td>37</td><td class=''>0.01</td><td>40.6</td><td style='text-align:left'>crash 35 g dir (-0.58 +0.58 -0.58) on TB-K2-K1</td></tr>
+<tr><td>K1-S0</td><td>103.5</td><td>171</td><td class=''>0.39</td><td>113</td><td>37</td><td class=''>0.01</td><td>40.6</td><td style='text-align:left'>crash 35 g dir (-0.58 +0.58 -0.58) on TB-K2-K1</td></tr>
 <tr><td>K2-W2</td><td>116.3</td><td>200</td><td class=''>0.57</td><td>126</td><td>27</td><td class=''>0.01</td><td>31.7</td><td style='text-align:left'>corner hit 35 g on W2 alone, dir (-0.70 -0.71 -0.03)</td></tr>
 <tr><td>K2-TB</td><td>107.7</td><td>63</td><td class=''>0.16</td><td>102</td><td>16</td><td class=''>0.00</td><td>40.2</td><td style='text-align:left'>corner hit 35 g on W2 alone, dir (-0.70 -0.71 -0.03)</td></tr>
 <tr><td>K2-S1</td><td>103.5</td><td>143</td><td class=''>0.32</td><td>113</td><td>37</td><td class=''>0.01</td><td>40.6</td><td style='text-align:left'>crash 35 g dir (-0.58 +0.58 -0.58) on TB-K2-K1</td></tr>
@@ -196,7 +196,7 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 </table><h3>Nodes: a hand calculation per socket</h3><p>Depth: the largest of 7.0, the bond (56.5 N per mm past a 2.0 lip: G/flex 650 at 12 MPa, x2), the side force's bearing (5.3 MPa across the layers) and the end moment's bearing on the resin (36.3 MPa). Wall: the collar as a tube carrying Me = M + V d / 2 at 0.27 of PCTG's crash strength along the socket, 2.55 to 4.5. Indices: load / capacity (under 1 holds). Printed = a socket in the chassis or the keel.</p><table><tr><th>node</th><th>socket</th><th>axial N</th><th>side N</th><th>moment N mm</th><th>depth</th><th>wall</th><th>floor from centre</th><th>bond</th><th>resin bearing</th><th>collar</th></tr>
 <tr><td>R0</td><td>R0-P1</td><td>208</td><td>1</td><td>32</td><td>7.0</td><td>2.55</td><td>9.5</td><td class=''>0.74</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>R0</td><td>RF-R0</td><td>166</td><td>2</td><td>89</td><td>7.0</td><td>2.55</td><td>8.5</td><td class=''>0.59</td><td class=''>0.11</td><td class=''>0.05</td></tr>
-<tr><td>R0</td><td>RS0-R0</td><td>178</td><td>1</td><td>46</td><td>7.0</td><td>2.55</td><td>9.5</td><td class=''>0.63</td><td class=''>0.06</td><td class=''>0.03</td></tr>
+<tr><td>R0</td><td>RS0-R0</td><td>177</td><td>1</td><td>46</td><td>7.0</td><td>2.55</td><td>9.5</td><td class=''>0.63</td><td class=''>0.06</td><td class=''>0.03</td></tr>
 <tr><td>R0</td><td>K4-R0</td><td>85</td><td>0</td><td>42</td><td>7.0</td><td>2.55</td><td>8.5</td><td class=''>0.30</td><td class=''>0.05</td><td class=''>0.03</td></tr>
 <tr><td>R0</td><td>W0-R0</td><td>65</td><td>2</td><td>75</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.23</td><td class=''>0.09</td><td class=''>0.07</td></tr>
 <tr><td>P1</td><td>R0-P1</td><td>208</td><td>1</td><td>34</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.74</td><td class=''>0.04</td><td class=''>0.02</td></tr>
@@ -204,7 +204,7 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>P1</td><td>S0-P1</td><td>85</td><td>0</td><td>37</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.30</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>P1</td><td>W0-P1</td><td>59</td><td>1</td><td>55</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.21</td><td class=''>0.07</td><td class=''>0.05</td></tr>
 <tr><td>P2</td><td>P2-P3</td><td>205</td><td>1</td><td>33</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.73</td><td class=''>0.04</td><td class=''>0.02</td></tr>
-<tr><td>P2</td><td>RS0-P2</td><td>310</td><td>2</td><td>84</td><td>7.5</td><td>2.55</td><td>12.5</td><td class=''>1.00</td><td class=''>0.09</td><td class=''>0.05</td></tr>
+<tr><td>P2</td><td>RS0-P2</td><td>309</td><td>2</td><td>84</td><td>7.5</td><td>2.55</td><td>12.5</td><td class=''>0.99</td><td class=''>0.09</td><td class=''>0.05</td></tr>
 <tr><td>P2</td><td>S0-P2</td><td>81</td><td>0</td><td>37</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.29</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>P2</td><td>W1-P2</td><td>63</td><td>1</td><td>54</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.22</td><td class=''>0.07</td><td class=''>0.05</td></tr>
 <tr><td>P3</td><td>P2-P3</td><td>205</td><td>1</td><td>29</td><td>7.0</td><td>2.55</td><td>9.5</td><td class=''>0.73</td><td class=''>0.04</td><td class=''>0.02</td></tr>
@@ -219,7 +219,7 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>P4</td><td>W2-P4</td><td>62</td><td>2</td><td>75</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.22</td><td class=''>0.09</td><td class=''>0.07</td></tr>
 <tr><td>P5</td><td>P4-P5</td><td>206</td><td>1</td><td>33</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.73</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>P5</td><td>RS1-P5</td><td>310</td><td>2</td><td>84</td><td>7.5</td><td>2.55</td><td>12.5</td><td class=''>1.00</td><td class=''>0.09</td><td class=''>0.05</td></tr>
-<tr><td>P5</td><td>S1-P5</td><td>81</td><td>0</td><td>37</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.29</td><td class=''>0.04</td><td class=''>0.02</td></tr>
+<tr><td>P5</td><td>S1-P5</td><td>80</td><td>0</td><td>37</td><td>7.0</td><td>2.55</td><td>12.5</td><td class=''>0.28</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>P5</td><td>W2-P5</td><td>63</td><td>1</td><td>54</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.22</td><td class=''>0.07</td><td class=''>0.05</td></tr>
 <tr><td>P6</td><td>P6-R7</td><td>208</td><td>1</td><td>34</td><td>7.0</td><td>2.55</td><td>6.5</td><td class=''>0.74</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>P6</td><td>RS1-P6</td><td>304</td><td>2</td><td>85</td><td>7.5</td><td>2.55</td><td>12.5</td><td class=''>0.98</td><td class=''>0.09</td><td class=''>0.05</td></tr>
@@ -246,10 +246,10 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>RB</td><td>RB-RS1</td><td>90</td><td>0</td><td>28</td><td>7.0</td><td>2.55</td><td>8.0</td><td class=''>0.32</td><td class=''>0.03</td><td class=''>0.02</td></tr>
 <tr><td>RS0</td><td>RM-RS0</td><td>32</td><td>1</td><td>31</td><td>7.0</td><td>2.55</td><td>8.0</td><td class=''>0.11</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>RS0</td><td>RS0-P1</td><td>304</td><td>2</td><td>94</td><td>7.5</td><td>2.55</td><td>16.0</td><td class=''>0.98</td><td class=''>0.10</td><td class=''>0.05</td></tr>
-<tr><td>RS0</td><td>RS0-P2</td><td>310</td><td>2</td><td>94</td><td>7.5</td><td>2.55</td><td>16.0</td><td class=''>1.00</td><td class=''>0.10</td><td class=''>0.05</td></tr>
+<tr><td>RS0</td><td>RS0-P2</td><td>309</td><td>2</td><td>94</td><td>7.5</td><td>2.55</td><td>16.0</td><td class=''>0.99</td><td class=''>0.10</td><td class=''>0.05</td></tr>
 <tr><td>RS0</td><td>RF-RS0</td><td>91</td><td>0</td><td>13</td><td>7.0</td><td>2.55</td><td>9.5</td><td class=''>0.32</td><td class=''>0.02</td><td class=''>0.01</td></tr>
 <tr><td>RS0</td><td>RB-RS0</td><td>90</td><td>0</td><td>13</td><td>7.0</td><td>2.55</td><td>9.5</td><td class=''>0.32</td><td class=''>0.02</td><td class=''>0.01</td></tr>
-<tr><td>RS0</td><td>RS0-R0</td><td>178</td><td>1</td><td>63</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.63</td><td class=''>0.07</td><td class=''>0.04</td></tr>
+<tr><td>RS0</td><td>RS0-R0</td><td>177</td><td>1</td><td>63</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.63</td><td class=''>0.07</td><td class=''>0.04</td></tr>
 <tr><td>RS0</td><td>RS0-P3</td><td>161</td><td>1</td><td>63</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.57</td><td class=''>0.07</td><td class=''>0.04</td></tr>
 <tr><td>RS1</td><td>RM-RS1</td><td>32</td><td>1</td><td>31</td><td>7.0</td><td>2.55</td><td>8.0</td><td class=''>0.11</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>RS1</td><td>RS1-P5</td><td>310</td><td>2</td><td>94</td><td>7.5</td><td>2.55</td><td>16.0</td><td class=''>1.00</td><td class=''>0.10</td><td class=''>0.05</td></tr>
@@ -275,8 +275,8 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>S0</td><td>K0-S0</td><td>101</td><td>1</td><td>53</td><td>7.0</td><td>2.55</td><td>11.0</td><td class=''>0.36</td><td class=''>0.07</td><td class=''>0.03</td></tr>
 <tr><td>S0</td><td>K1-S0</td><td>171</td><td>0</td><td>27</td><td>7.0</td><td>2.55</td><td>14.5</td><td class=''>0.61</td><td class=''>0.03</td><td class=''>0.02</td></tr>
 <tr><td>S1</td><td>S1-P6</td><td>85</td><td>0</td><td>29</td><td>7.0</td><td>2.55</td><td>13.0</td><td class=''>0.30</td><td class=''>0.04</td><td class=''>0.02</td></tr>
-<tr><td>S1</td><td>S1-P5</td><td>81</td><td>0</td><td>29</td><td>7.0</td><td>2.55</td><td>13.0</td><td class=''>0.29</td><td class=''>0.04</td><td class=''>0.02</td></tr>
-<tr><td>S1</td><td>SA1-S1</td><td>231</td><td>0</td><td>22</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.82</td><td class=''>0.03</td><td class=''>0.01</td></tr>
+<tr><td>S1</td><td>S1-P5</td><td>80</td><td>0</td><td>29</td><td>7.0</td><td>2.55</td><td>13.0</td><td class=''>0.28</td><td class=''>0.04</td><td class=''>0.02</td></tr>
+<tr><td>S1</td><td>SA1-S1</td><td>230</td><td>0</td><td>22</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.82</td><td class=''>0.03</td><td class=''>0.01</td></tr>
 <tr><td>S1</td><td>SB1-S1</td><td>100</td><td>0</td><td>22</td><td>7.0</td><td>2.55</td><td>16.0</td><td class=''>0.35</td><td class=''>0.03</td><td class=''>0.01</td></tr>
 <tr><td>S1</td><td>S1-W2</td><td>126</td><td>0</td><td>11</td><td>7.0</td><td>2.55</td><td>13.0</td><td class=''>0.44</td><td class=''>0.01</td><td class=''>0.01</td></tr>
 <tr><td>S1</td><td>S1-W3</td><td>184</td><td>0</td><td>15</td><td>7.0</td><td>2.55</td><td>13.0</td><td class=''>0.65</td><td class=''>0.02</td><td class=''>0.01</td></tr>
@@ -305,7 +305,7 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>BT0 (printed: chassis)</td><td>BT0-TB</td><td>110</td><td>0</td><td>24</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.39</td><td class=''>0.03</td><td class=''>0.01</td></tr>
 <tr><td>BT1 (printed: chassis)</td><td>BT1-TB</td><td>110</td><td>0</td><td>24</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.39</td><td class=''>0.03</td><td class=''>0.01</td></tr>
 <tr><td>SA0 (printed: chassis)</td><td>SA0-S0</td><td>231</td><td>0</td><td>30</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.82</td><td class=''>0.04</td><td class=''>0.02</td></tr>
-<tr><td>SA1 (printed: chassis)</td><td>SA1-S1</td><td>231</td><td>0</td><td>30</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.82</td><td class=''>0.04</td><td class=''>0.02</td></tr>
+<tr><td>SA1 (printed: chassis)</td><td>SA1-S1</td><td>230</td><td>0</td><td>30</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.82</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>SB0 (printed: chassis)</td><td>SB0-S0</td><td>100</td><td>0</td><td>32</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.35</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>SB1 (printed: chassis)</td><td>SB1-S1</td><td>100</td><td>0</td><td>32</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.35</td><td class=''>0.04</td><td class=''>0.02</td></tr>
 <tr><td>K0</td><td>BN0-K0</td><td>0</td><td>0</td><td>0</td><td>7.0</td><td>2.55</td><td>9.5</td><td class=''>0.00</td><td class=''>0.00</td><td class=''>0.00</td></tr>
@@ -336,13 +336,13 @@ the Scout lies on its waist, every prop still 12 inside the hull. The cost: four
 <tr><td>K4</td><td>K4-W0</td><td>171</td><td>0</td><td>18</td><td>7.0</td><td>2.55</td><td>13.5</td><td class=''>0.60</td><td class=''>0.02</td><td class=''>0.01</td></tr>
 <tr><td>K4</td><td>K0-K4</td><td>129</td><td>2</td><td>82</td><td>7.0</td><td>2.55</td><td>8.0</td><td class=''>0.46</td><td class=''>0.10</td><td class=''>0.05</td></tr>
 <tr><td>K4</td><td>K3-K4</td><td>129</td><td>2</td><td>82</td><td>7.0</td><td>2.55</td><td>8.0</td><td class=''>0.46</td><td class=''>0.10</td><td class=''>0.05</td></tr>
-<tr><td>BN0 (printed: keel)</td><td>BN0-K0</td><td>281</td><td>24</td><td>453</td><td>7.0</td><td>2.65</td><td>0.0</td><td class=''>0.99</td><td class=''>0.64</td><td class=''>0.27</td></tr>
+<tr><td>BN0 (printed: keel)</td><td>BN0-K0</td><td>281</td><td>24</td><td>452</td><td>7.0</td><td>2.65</td><td>0.0</td><td class=''>0.99</td><td class=''>0.63</td><td class=''>0.27</td></tr>
 <tr><td>BN1 (printed: keel)</td><td>BN1-K3</td><td>280</td><td>24</td><td>452</td><td>7.0</td><td>2.65</td><td>0.0</td><td class=''>0.99</td><td class=''>0.63</td><td class=''>0.27</td></tr>
 <tr><td>BQ0 (printed: keel)</td><td>BQ0-K0</td><td>160</td><td>3</td><td>117</td><td>7.0</td><td>2.55</td><td>0.0</td><td class=''>0.57</td><td class=''>0.15</td><td class=''>0.07</td></tr>
 <tr><td>BQ3 (printed: keel)</td><td>BQ3-K3</td><td>160</td><td>3</td><td>117</td><td>7.0</td><td>2.55</td><td>0.0</td><td class=''>0.57</td><td class=''>0.15</td><td class=''>0.07</td></tr>
 <tr><td>BQ1 (printed: keel)</td><td>BQ1-K1</td><td>157</td><td>2</td><td>56</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.56</td><td class=''>0.07</td><td class=''>0.03</td></tr>
 <tr><td>BQ2 (printed: keel)</td><td>BQ2-K2</td><td>157</td><td>2</td><td>56</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.55</td><td class=''>0.07</td><td class=''>0.03</td></tr>
-<tr><td>BL1 (printed: keel)</td><td>BL1-K1</td><td>194</td><td>4</td><td>101</td><td>7.0</td><td>2.55</td><td>0.0</td><td class=''>0.69</td><td class=''>0.14</td><td class=''>0.06</td></tr>
+<tr><td>BL1 (printed: keel)</td><td>BL1-K1</td><td>194</td><td>4</td><td>100</td><td>7.0</td><td>2.55</td><td>0.0</td><td class=''>0.69</td><td class=''>0.13</td><td class=''>0.06</td></tr>
 <tr><td>BL2 (printed: keel)</td><td>BL2-K2</td><td>195</td><td>4</td><td>101</td><td>7.0</td><td>2.55</td><td>0.0</td><td class=''>0.69</td><td class=''>0.14</td><td class=''>0.06</td></tr>
 <tr><td>HT0</td><td>HT0-KT0</td><td>73</td><td>0</td><td>24</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.26</td><td class=''>0.03</td><td class=''>0.01</td></tr>
 <tr><td>HT1</td><td>HT1-KT1</td><td>73</td><td>0</td><td>24</td><td>7.0</td><td>2.55</td><td>1.0</td><td class=''>0.26</td><td class=''>0.03</td><td class=''>0.01</td></tr>

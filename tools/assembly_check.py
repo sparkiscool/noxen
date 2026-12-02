@@ -456,6 +456,28 @@ def cables(A, M, MM, first, tol, bad):
     return crow, lrow, prow
 
 
+def windows(A):
+    """the leads rule (2 Dec): every lead that goes into an enclosure goes through a declared opening, and the leads through one opening must pack into it:
+    `windows`: [{name, w_mm, h_mm, leads: [{name, w, h}]}]; leads are laid in shelves (rows across the width, the rows stacked), the stack must be within h.
+    A lead named in `leads_needed` (the drone's list: [{lead, window}]) with no window, or a window it does not fit, FAILS."""
+    rows = []
+    byw = {w["name"]: w for w in A.get("windows", [])}
+    for w in A.get("windows", []):
+        shelf, used_w, stack, hmax = [], 0.0, 0.0, 0.0
+        for l in sorted(w.get("leads", []), key=lambda q: -q["h"]):
+            if used_w + l["w"] > w["w_mm"] + 1e-9:
+                stack += hmax; used_w, hmax = 0.0, 0.0
+            used_w += l["w"]; hmax = max(hmax, l["h"])
+        stack += hmax
+        rows.append(dict(name=w["name"], w_mm=w["w_mm"], h_mm=w["h_mm"], stack_mm=round(stack, 2), leads=[l["name"] for l in w.get("leads", [])],
+                         ok=bool(stack <= w["h_mm"] + 1e-9 and all(l["w"] <= w["w_mm"] for l in w.get("leads", [])))))
+    for n in A.get("leads_needed", []):
+        w = byw.get(n.get("window"))
+        if w is None or n["lead"] not in [l["name"] for l in w.get("leads", [])]:
+            rows.append(dict(name=f"lead '{n['lead']}'", ok=False, why="no route into its enclosure: no declared window carries it"))
+    return rows
+
+
 def rod_fit(A):
     """the rods rule: [(row)], gate. Each rod is `rods.list` {name, length_mm (floor to floor), depth_a, depth_b}: the strain of bowing it in"""
     R = A.get("rods")
@@ -531,7 +553,7 @@ def run(drone, log=print, _proto=None):
     A = dict(a.get("assembly") or {})
     for g in A.get("generate", []):
         extra = _fn(g)(a)
-        for k in ("paths", "contacts", "mates", "fasteners", "sweeps", "cables", "loops", "plugs"):
+        for k in ("paths", "contacts", "mates", "fasteners", "sweeps", "cables", "loops", "plugs", "windows", "leads_needed"):
             A[k] = list(A.get(k, [])) + list(extra.get(k, []))
         if extra.get("rods"):
             A["rods"] = extra["rods"]
@@ -718,15 +740,16 @@ def run(drone, log=print, _proto=None):
     swrows = sweeps(A, M, MM, tol, bad)
     crows, lrows, plrows = cables(A, M, MM, first, tol, bad)
     rodrows, rod_gate, rod_method = rod_fit(A)
+    winrows = windows(A)
     rods_ok = (not rodrows) or (not rod_gate) or all(r["springs_in"] for r in rodrows) or bool(rod_method)
 
-    ok = (all(r["ok"] for r in swrows) and all(r["ok"] for r in crows) and all(r["ok"] for r in lrows) and all(r["ok"] for r in plrows) and rods_ok
+    ok = (all(r["ok"] for r in swrows) and all(r["ok"] for r in crows) and all(r["ok"] for r in lrows) and all(r["ok"] for r in plrows) and all(r["ok"] for r in winrows) and rods_ok
           and all(r["ok"] for r in pairs) and all(r["ok"] for r in mrows) and all(r["ok"] for r in prow) and all(r["ok"] for r in rrows)
           and all(r["ok"] for r in frows))
     gate = not a.get("archived")                              # every live drone gates (design chat 15 Nov: project-wide); archived ones only report
     rep = dict(drone=drone, ok=bool(ok), gate=gate, fit_tol_mm3=tol, fit_table=FIT.table(), grow_mm=FIT.GROW, parts_checked=len(M), printed=sorted(printed),
                skipped=skipped, pairs=sorted(pairs, key=lambda r: (r["ok"], -r["mm3"])), mates=mrows, paths=prow, riders=rrows, fasteners=frows,
-               sweeps=swrows, cables=crows, loops=lrows, plugs=plrows, rods=dict(rows=rodrows, method=rod_method, gate=rod_gate, ok=rods_ok),
+               sweeps=swrows, cables=crows, loops=lrows, plugs=plrows, windows=winrows, rods=dict(rows=rodrows, method=rod_method, gate=rod_gate, ok=rods_ok),
                setup_room=rooms, tools_unchecked=bool(A.get("paths")) and not A.get("fasteners"),
                not_print_ready={k: v for k, v in sorted(blame.items())} if gate else {},
                would_block={} if gate else {k: v for k, v in sorted(blame.items())}, seconds=round(time.time() - t0, 1), placed=stage_of)
@@ -783,6 +806,9 @@ def summary(rep):
     for r in rep.get("plugs", []):
         for h in r["hits"]:
             L.append(f"  PLUG  '{r['name']}' blocked by {h['part']}: {h['mm3']} mm3 within {r['sweep_mm']} mm of its way out")
+    for r in rep.get("windows", []):
+        if not r["ok"]:
+            L.append(f"  LEADS {r['name']}: " + (r.get("why") or f"{', '.join(r['leads'])} stack {r['stack_mm']} mm in a {r['w_mm']} x {r['h_mm']} opening"))
     rd = rep.get("rods") or {}
     if rd.get("rows"):
         bad_ = [r for r in rd["rows"] if not r["springs_in"]]

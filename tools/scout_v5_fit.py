@@ -167,6 +167,29 @@ def loops():
                  blame=[CR, HF], up=[0, 0, 1], why="the lead leaves the camera's back (turns with the cradle) and is clipped to the head frame's block: its bend radius at the shortest chord over the nod must be 3 x its diameter")]
 
 
+def cables():
+    return [dict(name="camera USB lead over the lid to the Radxa", d_mm=3.0, route=usb_route(), order=62, ends=[CR, CAM, HF, "scout_v5_radxa"], blame=[LID],
+                 why="the lead runs outside the tub (the FC bay has 2.2 over the board and 2.0 beside it: no room for O3): over the lid, round the tail, plugged in from behind")]
+
+
+def plugs():
+    return [dict(name="USB-C plug into the Radxa's port (before the lid)", body={"box": [-93.5, -71.5, -18.0, -6.0, 9.6, 16.1]}, out=[-1, 0, 0], len_mm=6.5, ends=["scout_v5_radxa"],
+                 why="E: a USB-C plug's 8.4 x 2.6 shell 6.5 into the port on the Radxa's aft edge (port at y -12, E), its overmold 12 x 6.5 x 22 through the aft wall's window, then 5 mm of finger")]
+
+
+def windows():
+    import scout_v5_shape as S
+    lw = S.LEAD_WIN
+    return [dict(name="nose beam window", w_mm=lw["y"][1] - lw["y"][0], h_mm=lw["z"][1] - lw["z"][0],
+                 leads=[dict(name="SG90 lead", w=3.6, h=1.2), dict(name="light lead l", w=2.0, h=1.0), dict(name="light lead r", w=2.0, h=1.0)]),
+            dict(name="aft wall window (the Radxa's ports)", w_mm=54.0, h_mm=30.0, leads=[dict(name="camera USB lead", w=12.0, h=6.5)])]
+
+
+def leads_needed():
+    return [dict(lead="SG90 lead", window="nose beam window"), dict(lead="light lead l", window="nose beam window"), dict(lead="light lead r", window="nose beam window"),
+            dict(lead="camera USB lead", window="aft wall window (the Radxa's ports)")]
+
+
 def rods_rule():
     import scout_v5_shape as S
     L = json.load(open(os.path.join(ROOT, "systems", "scout_v5.cage_loads.json")))["node_loads"]
@@ -178,12 +201,22 @@ def rods_rule():
                 note="E: a 3.0 carbon rod's flexural strain at its 1.83 GPa strength / 120 GPa. Every rod goes between two bonded sockets; the cage is a closed frame, so the last rod of every loop is put in with both nodes fixed. Unproven: a coupon (three nodes, three rods, the shortest rod) decides the method (dry-fit expanded and squeezed home with the resin wet, or one deeper telescoping socket a rod).")
 
 
+def usb_route():
+    """the camera's USB lead (E: Arducam B0FLX58WKZ, listing not opened; a UVC camera's lead, O3.0 with its shield, a straight USB-C plug whose overmold is
+    12 x 6.5 x 22) from the clip on the head frame over the lid (z 19, 1.8 over its top) to the tail, down behind the aft wall, a U-turn in plan (R10) and
+    forward into the Radxa's port through the aft window; the plug goes in before the lid, the lid has a notch for its overmold"""
+    pts = [LEAD_CLIP, (40.0, -10.0, 19.0), (-60.0, -32.0, 19.0), (-80.0, -32.0, 19.0), (-100.0, -32.0, 12.9), (-107.07, -29.07, 12.9), (-110.0, -22.0, 12.9),
+           (-107.07, -14.93, 12.9), (-100.0, -12.0, 12.9), (PLUG_EXIT[0], -12.0, 12.9)]
+    return [R(p_) for p_ in pts]
+
+
+PLUG_EXIT = (-93.5, -12.0, 12.9)
 LEAD_CLIP = (84.5, 0.0, 15.0)                      # the clip on the head frame's block (E): the USB lead's fixed end
 LEAD_LOOP_MM = 55.0
 
 
 def generate(a):
-    return dict(paths=paths(), fasteners=fasteners(), sweeps=sweeps(), loops=loops(), rods=rods_rule(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20})
+    return dict(paths=paths(), fasteners=fasteners(), sweeps=sweeps(), loops=loops(), cables=cables(), plugs=plugs(), windows=windows(), leads_needed=leads_needed(), rods=rods_rule(), order={"scout_v5_node_*": 50, "scout_v5_prop_*": 200, "scout_v5_blades_*": 200, HF: 20})
 
 
 def timeline(a):

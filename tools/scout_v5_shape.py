@@ -970,8 +970,8 @@ def appendix(S, rec, chk, mass, cg, core):
 
 
 # what the drawn assembly has no mesh for, counted in the balance (E, 2 Dec: Spark "make sure the weight balance is perfect"): (g, point)
-EXTRAS = {"hook-and-loop strap (Apex RC 3020, 16 x 200)": (5.0, (PACK_X, 0.0, -20.0)), "the camera's USB lead, 230 along the boom to the Radxa (24 AWG)": (7.0, (40.0, 0.0, 9.0)),
-          "the SG90's lead": (1.5, (60.0, 0.0, 9.0)), "G/flex in 156 sockets (0.08 g each)": (12.5, (0.0, 0.0, 0.0)), "screws, inserts, tape": (9.0, (0.0, 0.0, 5.0))}
+EXTRAS = {"hook-and-loop strap (Apex RC 3020, 16 x 200)": (5.0, (PACK_X, 0.0, -20.0)), "the camera's USB lead and plug, 330 over the lid and round the tail to the Radxa (E)": (8.5, (-5.0, -22.0, 17.0)),
+          "the SG90's lead": (1.5, (40.0, -8.0, 9.0)), "G/flex in 156 sockets (0.08 g each)": (12.5, (0.0, 0.0, 0.0)), "screws, inserts, tape": (9.0, (0.0, 0.0, 5.0))}
 
 
 def mass_cg(rows, M, skip=()):
