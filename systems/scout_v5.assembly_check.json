@@ -85,7 +85,7 @@
   }
  ],
  "grow_mm": 0.1,
- "parts_checked": 59,
+ "parts_checked": 63,
  "printed": [
   "scout_v5_chassis",
   "scout_v5_cradle",
@@ -98,7 +98,7 @@
   "scout_v5_node_k1",
   "scout_v5_node_k2",
   "scout_v5_node_k3",
-  "scout_v5_node_nb",
+  "scout_v5_node_k4",
   "scout_v5_node_p1",
   "scout_v5_node_p2",
   "scout_v5_node_p3",
@@ -114,7 +114,11 @@
   "scout_v5_node_rs1",
   "scout_v5_node_s0",
   "scout_v5_node_s1",
-  "scout_v5_node_tb"
+  "scout_v5_node_tb",
+  "scout_v5_node_w0",
+  "scout_v5_node_w1",
+  "scout_v5_node_w2",
+  "scout_v5_node_w3"
  ],
  "skipped": [],
  "pairs": [
@@ -669,29 +673,6 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod NB-R0 out of R0",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     0.0,
-     -0.78,
-     -0.626
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_r0"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
    "name": "rod RS0-R0 out of R0",
    "part": "scout_v5_cage_rods",
    "order": 50,
@@ -715,7 +696,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K0-R0 out of R0",
+   "name": "rod K4-R0 out of R0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -723,9 +704,32 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.356,
-     0.118,
-     -0.927
+     0.0,
+     -0.776,
+     -0.63
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_r0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W0-R0 out of R0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.393,
+     0.398,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -807,7 +811,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K0-P1 out of P1",
+   "name": "rod W0-P1 out of P1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -815,9 +819,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.118,
-     -0.356,
-     -0.927
+     0.398,
+     -0.393,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -858,14 +862,14 @@
    "order": 50,
    "fit": "bond",
    "gap_mm": 0.0,
-   "steps": 17,
+   "steps": 18,
    "move": {
     "out": [
      0.974,
      -0.226,
      0.0
     ],
-    "length_mm": 8.0
+    "length_mm": 8.5
    },
    "into": [
     "scout_v5_node_p2"
@@ -899,7 +903,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K1-P2 out of P2",
+   "name": "rod W1-P2 out of P2",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -907,9 +911,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.118,
-     -0.356,
-     -0.927
+     -0.398,
+     -0.393,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -968,29 +972,6 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod TB-P3 out of P3",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     0.0,
-     -0.912,
-     -0.411
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_p3"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
    "name": "rod RS0-P3 out of P3",
    "part": "scout_v5_cage_rods",
    "order": 50,
@@ -1014,7 +995,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K1-P3 out of P3",
+   "name": "rod TB-P3 out of P3",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -1022,9 +1003,32 @@
    "steps": 17,
    "move": {
     "out": [
-     0.356,
-     0.118,
-     -0.927
+     0.0,
+     -0.912,
+     -0.411
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W1-P3 out of P3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.393,
+     0.398,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -1083,29 +1087,6 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod TB-P4 out of P4",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     0.0,
-     0.912,
-     -0.411
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_p4"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
    "name": "rod RS1-P4 out of P4",
    "part": "scout_v5_cage_rods",
    "order": 50,
@@ -1129,7 +1110,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K2-P4 out of P4",
+   "name": "rod TB-P4 out of P4",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -1137,9 +1118,32 @@
    "steps": 17,
    "move": {
     "out": [
-     0.356,
-     -0.118,
-     -0.927
+     0.0,
+     0.912,
+     -0.411
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_p4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W2-P4 out of P4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.393,
+     -0.398,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -1180,14 +1184,14 @@
    "order": 50,
    "fit": "bond",
    "gap_mm": 0.0,
-   "steps": 17,
+   "steps": 18,
    "move": {
     "out": [
      0.974,
      0.226,
      0.0
     ],
-    "length_mm": 8.0
+    "length_mm": 8.5
    },
    "into": [
     "scout_v5_node_p5"
@@ -1221,7 +1225,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K2-P5 out of P5",
+   "name": "rod W2-P5 out of P5",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -1229,9 +1233,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.118,
-     0.356,
-     -0.927
+     -0.398,
+     0.393,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -1313,7 +1317,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K3-P6 out of P6",
+   "name": "rod W3-P6 out of P6",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -1321,9 +1325,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.118,
-     0.356,
-     -0.927
+     0.398,
+     0.393,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -1382,29 +1386,6 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod NB-R7 out of R7",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     0.0,
-     0.78,
-     -0.626
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_r7"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
    "name": "rod RS1-R7 out of R7",
    "part": "scout_v5_cage_rods",
    "order": 50,
@@ -1428,7 +1409,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K3-R7 out of R7",
+   "name": "rod K4-R7 out of R7",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -1436,9 +1417,32 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.356,
-     -0.118,
-     -0.927
+     0.0,
+     0.776,
+     -0.63
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_r7"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W3-R7 out of R7",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.393,
+     -0.398,
+     -0.829
     ],
     "length_mm": 8.0
    },
@@ -1824,14 +1828,14 @@
    "order": 50,
    "fit": "bond",
    "gap_mm": 0.0,
-   "steps": 17,
+   "steps": 18,
    "move": {
     "out": [
      -0.974,
      0.226,
      0.0
     ],
-    "length_mm": 8.0
+    "length_mm": 8.5
    },
    "into": [
     "scout_v5_node_rs0"
@@ -1962,14 +1966,14 @@
    "order": 50,
    "fit": "bond",
    "gap_mm": 0.0,
-   "steps": 17,
+   "steps": 18,
    "move": {
     "out": [
      -0.974,
      -0.226,
      0.0
     ],
-    "length_mm": 8.0
+    "length_mm": 8.5
    },
    "into": [
     "scout_v5_node_rs1"
@@ -2187,7 +2191,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod TB-K1 out of TB",
+   "name": "rod TB-W1 out of TB",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2195,9 +2199,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.269,
-     0.904,
-     -0.333
+     0.176,
+     0.984,
+     -0.007
     ],
     "length_mm": 8.0
    },
@@ -2210,7 +2214,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod TB-K2 out of TB",
+   "name": "rod TB-W2 out of TB",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2218,9 +2222,55 @@
    "steps": 17,
    "move": {
     "out": [
-     0.269,
-     -0.904,
-     -0.333
+     0.176,
+     -0.984,
+     -0.007
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_tb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K1-TB out of TB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.88,
+     0.362,
+     -0.307
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_tb"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K2-TB out of TB",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.88,
+     -0.362,
+     -0.307
     ],
     "length_mm": 8.0
    },
@@ -2325,7 +2375,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S0-K0 out of S0",
+   "name": "rod S0-W0 out of S0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2333,9 +2383,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.904,
-     -0.269,
-     -0.333
+     0.984,
+     -0.176,
+     -0.007
     ],
     "length_mm": 8.0
    },
@@ -2348,7 +2398,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S0-K1 out of S0",
+   "name": "rod S0-W1 out of S0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2356,9 +2406,55 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.904,
-     -0.269,
-     -0.333
+     -0.984,
+     -0.176,
+     -0.007
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K0-S0 out of S0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.362,
+     -0.878,
+     -0.314
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_s0"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K1-S0 out of S0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.348,
+     -0.883,
+     -0.316
     ],
     "length_mm": 8.0
    },
@@ -2463,7 +2559,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S1-K2 out of S1",
+   "name": "rod S1-W2 out of S1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2471,9 +2567,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.904,
-     0.269,
-     -0.333
+     -0.984,
+     0.176,
+     -0.007
     ],
     "length_mm": 8.0
    },
@@ -2486,7 +2582,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S1-K3 out of S1",
+   "name": "rod S1-W3 out of S1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2494,9 +2590,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.904,
-     0.269,
-     -0.333
+     0.984,
+     0.176,
+     -0.007
     ],
     "length_mm": 8.0
    },
@@ -2509,7 +2605,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod NB-R0 out of NB",
+   "name": "rod K3-S1 out of S1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2517,14 +2613,14 @@
    "steps": 17,
    "move": {
     "out": [
-     0.0,
-     0.78,
-     0.626
+     0.362,
+     0.878,
+     -0.314
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_nb"
+    "scout_v5_node_s1"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2532,7 +2628,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod NB-R7 out of NB",
+   "name": "rod K2-S1 out of S1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2540,14 +2636,14 @@
    "steps": 17,
    "move": {
     "out": [
-     0.0,
-     -0.78,
-     0.626
+     -0.348,
+     0.883,
+     -0.316
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_nb"
+    "scout_v5_node_s1"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2555,7 +2651,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BN0-NB out of NB",
+   "name": "rod W0-R0 out of W0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2563,14 +2659,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.985,
-     0.168,
-     0.043
+     0.393,
+     -0.398,
+     0.829
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_nb"
+    "scout_v5_node_w0"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2578,7 +2674,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BN1-NB out of NB",
+   "name": "rod W0-P1 out of W0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2586,14 +2682,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.985,
-     -0.168,
-     0.043
+     -0.398,
+     0.393,
+     0.829
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_nb"
+    "scout_v5_node_w0"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2601,7 +2697,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod NB-K3 out of NB",
+   "name": "rod S0-W0 out of W0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2609,14 +2705,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.284,
-     -0.957,
-     -0.048
+     -0.984,
+     0.176,
+     0.007
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_nb"
+    "scout_v5_node_w0"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2624,7 +2720,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod NB-K0 out of NB",
+   "name": "rod K4-W0 out of W0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2632,14 +2728,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.284,
-     0.957,
-     -0.048
+     0.169,
+     -0.947,
+     -0.274
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_nb"
+    "scout_v5_node_w0"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2647,7 +2743,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BN0-NB out of BN0",
+   "name": "rod K0-W0 out of W0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2655,14 +2751,14 @@
    "steps": 17,
    "move": {
     "out": [
-     0.985,
-     -0.168,
-     -0.043
+     -0.679,
+     -0.671,
+     -0.298
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_keel"
+    "scout_v5_node_w0"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2670,7 +2766,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BN1-NB out of BN1",
+   "name": "rod W1-P2 out of W1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2678,14 +2774,336 @@
    "steps": 17,
    "move": {
     "out": [
-     0.985,
-     0.168,
-     -0.043
+     0.398,
+     0.393,
+     0.829
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_keel"
+    "scout_v5_node_w1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W1-P3 out of W1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.393,
+     -0.398,
+     0.829
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S0-W1 out of W1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.984,
+     0.176,
+     0.007
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod TB-W1 out of W1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.176,
+     -0.984,
+     0.007
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K1-W1 out of W1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.687,
+     -0.664,
+     -0.295
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w1"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W2-P4 out of W2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.393,
+     0.398,
+     0.829
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W2-P5 out of W2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.398,
+     -0.393,
+     0.829
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod TB-W2 out of W2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.176,
+     0.984,
+     0.007
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S1-W2 out of W2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.984,
+     -0.176,
+     0.007
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K2-W2 out of W2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.687,
+     0.664,
+     -0.295
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W3-P6 out of W3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.398,
+     -0.393,
+     0.829
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod W3-R7 out of W3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.393,
+     0.398,
+     0.829
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod S1-W3 out of W3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.984,
+     -0.176,
+     0.007
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K4-W3 out of W3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.169,
+     0.947,
+     -0.274
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K3-W3 out of W3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.679,
+     0.671,
+     -0.298
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_w3"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2831,7 +3249,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S0-K0 out of K0",
+   "name": "rod BN0-K0 out of K0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2839,78 +3257,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.904,
-     0.269,
-     0.333
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_k0"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
-   "name": "rod NB-K0 out of K0",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     0.284,
-     -0.957,
-     0.048
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_k0"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
-   "name": "rod K0-P1 out of K0",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     -0.118,
-     0.356,
-     0.927
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_k0"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
-   "name": "rod K0-R0 out of K0",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     0.356,
-     -0.118,
-     0.927
+     -0.56,
+     -0.8,
+     0.214
     ],
     "length_mm": 8.0
    },
@@ -2931,9 +3280,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.657,
-     -0.687,
-     0.309
+     -0.404,
+     -0.507,
+     0.762
     ],
     "length_mm": 8.0
    },
@@ -2946,7 +3295,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BL0-K0 out of K0",
+   "name": "rod K0-W0 out of K0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2954,9 +3303,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.71,
-     -0.7,
-     0.08
+     0.679,
+     0.671,
+     0.298
     ],
     "length_mm": 8.0
    },
@@ -2969,7 +3318,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S0-K1 out of K1",
+   "name": "rod K0-K4 out of K0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -2977,14 +3326,14 @@
    "steps": 17,
    "move": {
     "out": [
-     0.904,
-     0.269,
-     0.333
+     0.923,
+     -0.386,
+     0.0
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k1"
+    "scout_v5_node_k0"
    ],
    "blocked_by": [],
    "tight": [],
@@ -2992,7 +3341,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod TB-K1 out of K1",
+   "name": "rod K0-S0 out of K0",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3000,60 +3349,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.269,
-     -0.904,
-     0.333
+     -0.362,
+     0.878,
+     0.314
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k1"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
-   "name": "rod K1-P2 out of K1",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     0.118,
-     0.356,
-     0.927
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_k1"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
-   "name": "rod K1-P3 out of K1",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     -0.356,
-     -0.118,
-     0.927
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_node_k1"
+    "scout_v5_node_k0"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3069,9 +3372,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.572,
-     -0.748,
-     0.336
+     0.0,
+     -0.554,
+     0.833
     ],
     "length_mm": 8.0
    },
@@ -3084,7 +3387,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod TB-K2 out of K2",
+   "name": "rod BL1-K1 out of K1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3092,14 +3395,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.269,
-     0.904,
-     0.333
+     0.752,
+     -0.641,
+     0.157
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k2"
+    "scout_v5_node_k1"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3107,7 +3410,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S1-K2 out of K2",
+   "name": "rod K1-W1 out of K1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3115,14 +3418,14 @@
    "steps": 17,
    "move": {
     "out": [
-     0.904,
-     -0.269,
-     0.333
+     -0.687,
+     0.664,
+     0.295
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k2"
+    "scout_v5_node_k1"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3130,7 +3433,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K2-P4 out of K2",
+   "name": "rod K1-TB out of K1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3138,14 +3441,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.356,
-     0.118,
-     0.927
+     -0.88,
+     -0.362,
+     0.307
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k2"
+    "scout_v5_node_k1"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3153,7 +3456,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K2-P5 out of K2",
+   "name": "rod K1-S0 out of K1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3161,14 +3464,14 @@
    "steps": 17,
    "move": {
     "out": [
-     0.118,
-     -0.356,
-     0.927
+     0.348,
+     0.883,
+     0.316
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k2"
+    "scout_v5_node_k1"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3184,9 +3487,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.572,
-     0.748,
-     0.336
+     0.0,
+     0.554,
+     0.833
     ],
     "length_mm": 8.0
    },
@@ -3199,7 +3502,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod S1-K3 out of K3",
+   "name": "rod BL2-K2 out of K2",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3207,14 +3510,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.904,
-     -0.269,
-     0.333
+     0.752,
+     0.641,
+     0.157
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k3"
+    "scout_v5_node_k2"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3222,7 +3525,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod NB-K3 out of K3",
+   "name": "rod K2-W2 out of K2",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3230,14 +3533,14 @@
    "steps": 17,
    "move": {
     "out": [
-     0.284,
-     0.957,
-     0.048
+     -0.687,
+     -0.664,
+     0.295
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k3"
+    "scout_v5_node_k2"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3245,7 +3548,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K3-P6 out of K3",
+   "name": "rod K2-TB out of K2",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3253,14 +3556,14 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.118,
-     -0.356,
-     0.927
+     -0.88,
+     0.362,
+     0.307
     ],
     "length_mm": 8.0
    },
    "into": [
-    "scout_v5_node_k3"
+    "scout_v5_node_k2"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3268,7 +3571,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod K3-R7 out of K3",
+   "name": "rod K2-S1 out of K2",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3276,9 +3579,32 @@
    "steps": 17,
    "move": {
     "out": [
-     0.356,
-     0.118,
-     0.927
+     0.348,
+     -0.883,
+     0.316
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k2"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BN1-K3 out of K3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.56,
+     0.8,
+     0.214
     ],
     "length_mm": 8.0
    },
@@ -3299,9 +3625,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.657,
-     0.687,
-     0.309
+     -0.404,
+     0.507,
+     0.762
     ],
     "length_mm": 8.0
    },
@@ -3314,7 +3640,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BL3-K3 out of K3",
+   "name": "rod K3-W3 out of K3",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3322,14 +3648,244 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.71,
-     0.7,
-     0.08
+     0.679,
+     -0.671,
+     0.298
     ],
     "length_mm": 8.0
    },
    "into": [
     "scout_v5_node_k3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K3-K4 out of K3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.923,
+     0.386,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K3-S1 out of K3",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.362,
+     -0.878,
+     0.314
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k3"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K4-R0 out of K4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     0.776,
+     0.63
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K4-R7 out of K4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.0,
+     -0.776,
+     0.63
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K4-W3 out of K4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.169,
+     -0.947,
+     0.274
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K4-W0 out of K4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.169,
+     0.947,
+     0.274
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K0-K4 out of K4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.923,
+     0.386,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod K3-K4 out of K4",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.923,
+     -0.386,
+     0.0
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_node_k4"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BN0-K0 out of BN0",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.56,
+     0.8,
+     -0.214
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_keel"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BN1-K3 out of BN1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     0.56,
+     -0.8,
+     -0.214
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_keel"
    ],
    "blocked_by": [],
    "tight": [],
@@ -3345,55 +3901,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.657,
-     0.687,
-     -0.309
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_keel"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
-   "name": "rod BQ1-K1 out of BQ1",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     -0.572,
-     0.748,
-     -0.336
-    ],
-    "length_mm": 8.0
-   },
-   "into": [
-    "scout_v5_keel"
-   ],
-   "blocked_by": [],
-   "tight": [],
-   "ok": true,
-   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
-  },
-  {
-   "name": "rod BQ2-K2 out of BQ2",
-   "part": "scout_v5_cage_rods",
-   "order": 50,
-   "fit": "bond",
-   "gap_mm": 0.0,
-   "steps": 17,
-   "move": {
-    "out": [
-     -0.572,
-     -0.748,
-     -0.336
+     0.404,
+     0.507,
+     -0.762
     ],
     "length_mm": 8.0
    },
@@ -3414,9 +3924,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.657,
-     -0.687,
-     -0.309
+     0.404,
+     -0.507,
+     -0.762
     ],
     "length_mm": 8.0
    },
@@ -3429,7 +3939,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BL0-K0 out of BL0",
+   "name": "rod BQ1-K1 out of BQ1",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3437,9 +3947,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.71,
-     0.7,
-     -0.08
+     0.0,
+     0.554,
+     -0.833
     ],
     "length_mm": 8.0
    },
@@ -3452,7 +3962,7 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "rod BL3-K3 out of BL3",
+   "name": "rod BQ2-K2 out of BQ2",
    "part": "scout_v5_cage_rods",
    "order": 50,
    "fit": "bond",
@@ -3460,9 +3970,9 @@
    "steps": 17,
    "move": {
     "out": [
-     0.71,
-     -0.7,
-     -0.08
+     0.0,
+     -0.554,
+     -0.833
     ],
     "length_mm": 8.0
    },
@@ -3475,7 +3985,53 @@
    "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
   },
   {
-   "name": "light carrier l pushed onto its post from the front",
+   "name": "rod BL1-K1 out of BL1",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.752,
+     0.641,
+     -0.157
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_keel"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "rod BL2-K2 out of BL2",
+   "part": "scout_v5_cage_rods",
+   "order": 50,
+   "fit": "bond",
+   "gap_mm": 0.0,
+   "steps": 17,
+   "move": {
+    "out": [
+     -0.752,
+     -0.641,
+     -0.157
+    ],
+    "length_mm": 8.0
+   },
+   "into": [
+    "scout_v5_keel"
+   ],
+   "blocked_by": [],
+   "tight": [],
+   "ok": true,
+   "why": "the rod's end slides out of its socket along the rod: the bore open from its floor past the mouth"
+  },
+  {
+   "name": "light carrier l pushed onto its member from the front",
    "part": "scout_v5_led_carrier_l",
    "order": 60,
    "fit": "slide",
@@ -3483,9 +4039,9 @@
    "steps": 19,
    "move": {
     "out": [
-     0.935,
-     0.045,
-     -0.353
+     1.0,
+     0.0,
+     0.0
     ],
     "length_mm": 9.0
    },
@@ -3498,7 +4054,7 @@
    "why": "the strip already stuck in its channel on the bench; the saddles' slots over the 3.0 rod, a dab of G/flex in each"
   },
   {
-   "name": "light carrier r pushed onto its post from the front",
+   "name": "light carrier r pushed onto its member from the front",
    "part": "scout_v5_led_carrier_r",
    "order": 60,
    "fit": "slide",
@@ -3506,9 +4062,9 @@
    "steps": 19,
    "move": {
     "out": [
-     0.935,
-     -0.045,
-     -0.353
+     1.0,
+     0.0,
+     0.0
     ],
     "length_mm": 9.0
    },
@@ -3521,7 +4077,7 @@
    "why": "the strip already stuck in its channel on the bench; the saddles' slots over the 3.0 rod, a dab of G/flex in each"
   },
   {
-   "name": "light lead l laid on the post and the belly spoke",
+   "name": "light lead l laid on its member, the nose node's rod to the front hub and the hub's rod up to the keel",
    "part": "scout_v5_led_lead_l",
    "order": 61,
    "fit": "close",
@@ -3529,9 +4085,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.0,
-     -0.992,
-     -0.126
+     0,
+     0,
+     1
     ],
     "length_mm": 8.0
    },
@@ -3541,7 +4097,7 @@
    "blocked_by": [],
    "tight": [],
    "ok": true,
-   "why": "the two-wire lead from behind the carrier's lower end round the post and along the belly spoke, laid on from the inboard side and tied"
+   "why": "the two-wire lead from the strip's lower end round its member, down it, along the rod to the front hub and up the hub's rod to the keel: laid on top of each rod from above and tied"
   },
   {
    "name": "light lead l under the nose and in through the plug's slot",
@@ -3567,7 +4123,7 @@
    "why": "taped under the nose, up in front of the boom block and through the window in the nose beam beside the boom's socket: it draws back out forward"
   },
   {
-   "name": "light lead r laid on the post and the belly spoke",
+   "name": "light lead r laid on its member, the nose node's rod to the front hub and the hub's rod up to the keel",
    "part": "scout_v5_led_lead_r",
    "order": 61,
    "fit": "close",
@@ -3575,9 +4131,9 @@
    "steps": 17,
    "move": {
     "out": [
-     -0.0,
-     0.992,
-     -0.126
+     0,
+     0,
+     1
     ],
     "length_mm": 8.0
    },
@@ -3587,7 +4143,7 @@
    "blocked_by": [],
    "tight": [],
    "ok": true,
-   "why": "the two-wire lead from behind the carrier's lower end round the post and along the belly spoke, laid on from the inboard side and tied"
+   "why": "the two-wire lead from the strip's lower end round its member, down it, along the rod to the front hub and up the hub's rod to the keel: laid on top of each rod from above and tied"
   },
   {
    "name": "light lead r under the nose and in through the plug's slot",
@@ -3709,14 +4265,14 @@
   {
    "part": "scout_v5_led_strip_l",
    "on": "scout_v5_led_carrier_l",
-   "path": "light carrier l pushed onto its post from the front",
+   "path": "light carrier l pushed onto its member from the front",
    "ok": true,
    "by": "fixed: its own adhesive on the carrier's flat floor, on the bench"
   },
   {
    "part": "scout_v5_led_strip_r",
    "on": "scout_v5_led_carrier_r",
-   "path": "light carrier r pushed onto its post from the front",
+   "path": "light carrier r pushed onto its member from the front",
    "ok": true,
    "by": "fixed: its own adhesive on the carrier's flat floor, on the bench"
   },
@@ -4108,31 +4664,8 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 40.13,
-       "from_mm": 43.5,
-       "on": "swung arm",
-       "pieces": [
-        {
-         "mm3": 40.13,
-         "at": [
-          74.4,
-          -75.8,
-          -46.4
-         ],
-         "extent_mm": [
-          15.8,
-          17.1,
-          1.8
-         ],
-         "depth_mm": 1.77
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4150,23 +4683,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 106.14,
-       "from_mm": 42.1,
+       "mm3": 1.79,
+       "from_mm": 29.9,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 106.14,
+         "mm3": 1.79,
          "at": [
-          74.3,
-          -74.6,
-          -45.4
+          73.1,
+          -75.5,
+          -32.5
          ],
          "extent_mm": [
-          21.5,
-          21.4,
-          4.2
+          1.6,
+          1.6,
+          2.8
          ],
-         "depth_mm": 4.19
+         "depth_mm": 1.59
         }
        ]
       }
@@ -4202,53 +4735,8 @@
       0.301,
       -0.905
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 7.02,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 7.02,
-         "at": [
-          77.4,
-          -76.4,
-          -46.3
-         ],
-         "extent_mm": [
-          9.4,
-          8.2,
-          1.4
-         ],
-         "depth_mm": 1.39
-        }
-       ]
-      },
-      {
-       "part": "scout_v5_led_lead_r",
-       "mm3": 3.56,
-       "from_mm": 29.7,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 3.56,
-         "at": [
-          77.5,
-          -71.0,
-          -30.2
-         ],
-         "extent_mm": [
-          2.2,
-          2.0,
-          2.5
-         ],
-         "depth_mm": 2.05
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4267,7 +4755,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 1 screw 2",
@@ -4318,37 +4806,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 27.46,
-       "from_mm": 23.0,
+       "mm3": 6.94,
+       "from_mm": 31.1,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 25.62,
+         "mm3": 6.94,
          "at": [
-          72.7,
-          -73.4,
-          -44.7
+          68.3,
+          -68.3,
+          -34.9
          ],
          "extent_mm": [
-          12.4,
-          12.2,
-          4.2
+          1.8,
+          1.8,
+          3.6
          ],
-         "depth_mm": 4.2
-        },
-        {
-         "mm3": 1.84,
-         "at": [
-          68.5,
-          -68.1,
-          -26.5
-         ],
-         "extent_mm": [
-          1.4,
-          1.4,
-          2.9
-         ],
-         "depth_mm": 1.41
+         "depth_mm": 1.8
         }
        ]
       }
@@ -4368,31 +4842,8 @@
       0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_led_lead_r",
-       "mm3": 2.27,
-       "from_mm": 24.7,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 2.27,
-         "at": [
-          71.9,
-          -64.7,
-          -27.4
-         ],
-         "extent_mm": [
-          1.8,
-          1.7,
-          2.4
-         ],
-         "depth_mm": 1.74
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4443,7 +4894,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 1 screw 3",
@@ -4494,37 +4945,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 107.03,
-       "from_mm": 28.3,
+       "mm3": 7.16,
+       "from_mm": 25.8,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 103.37,
+         "mm3": 7.16,
          "at": [
-          80.2,
-          -80.7,
-          -46.1
+          80.3,
+          -80.3,
+          -29.6
          ],
          "extent_mm": [
-          21.6,
-          21.3,
-          4.2
+          1.8,
+          1.8,
+          3.7
          ],
-         "depth_mm": 4.2
-        },
-        {
-         "mm3": 3.66,
-         "at": [
-          80.4,
-          -80.2,
-          -32.0
-         ],
-         "extent_mm": [
-          1.7,
-          1.7,
-          3.3
-         ],
-         "depth_mm": 1.67
+         "depth_mm": 1.8
         }
        ]
       }
@@ -4544,31 +4981,8 @@
       0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 21.76,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 21.76,
-         "at": [
-          82.4,
-          -81.8,
-          -47.0
-         ],
-         "extent_mm": [
-          13.7,
-          12.1,
-          1.6
-         ],
-         "depth_mm": 1.64
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4583,31 +4997,8 @@
       -0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 29.77,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 29.77,
-         "at": [
-          80.7,
-          -82.3,
-          -47.0
-         ],
-         "extent_mm": [
-          14.4,
-          15.4,
-          1.8
-         ],
-         "depth_mm": 1.83
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4642,7 +5033,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 1 screw 4",
@@ -4690,31 +5081,8 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 37.76,
-       "from_mm": 43.5,
-       "on": "swung arm",
-       "pieces": [
-        {
-         "mm3": 37.76,
-         "at": [
-          75.0,
-          -74.8,
-          -46.4
-         ],
-         "extent_mm": [
-          17.0,
-          15.0,
-          1.7
-         ],
-         "depth_mm": 1.72
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4745,45 +5113,8 @@
       -0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 123.86,
-       "from_mm": 26.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 120.56,
-         "at": [
-          74.0,
-          -74.8,
-          -45.4
-         ],
-         "extent_mm": [
-          21.8,
-          21.4,
-          4.2
-         ],
-         "depth_mm": 4.2
-        },
-        {
-         "mm3": 3.3,
-         "at": [
-          76.1,
-          -72.5,
-          -29.4
-         ],
-         "extent_mm": [
-          1.8,
-          1.9,
-          3.2
-         ],
-         "depth_mm": 1.82
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4814,34 +5145,11 @@
       -0.301,
       -0.905
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 19.13,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 19.13,
-         "at": [
-          74.1,
-          -76.2,
-          -46.1
-         ],
-         "extent_mm": [
-          12.8,
-          13.8,
-          1.9
-         ],
-         "depth_mm": 1.85
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 2 screw 1",
@@ -4889,31 +5197,8 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 7.65,
-       "from_mm": 23.1,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 7.65,
-         "at": [
-          -80.3,
-          68.3,
-          -27.0
-         ],
-         "extent_mm": [
-          1.8,
-          1.8,
-          3.8
-         ],
-         "depth_mm": 1.8
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -4980,7 +5265,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 2 screw 2",
@@ -5028,8 +5313,31 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [],
-     "ok": true
+     "blocked_by": [
+      {
+       "part": "scout_v5_cage_rods",
+       "mm3": 3.63,
+       "from_mm": 25.7,
+       "on": "long arm",
+       "pieces": [
+        {
+         "mm3": 3.63,
+         "at": [
+          -80.2,
+          80.4,
+          -29.4
+         ],
+         "extent_mm": [
+          1.7,
+          1.7,
+          3.3
+         ],
+         "depth_mm": 1.68
+        }
+       ]
+      }
+     ],
+     "ok": false
     },
     {
      "tool": "hex1.5",
@@ -5044,31 +5352,8 @@
       -0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 2.52,
-       "from_mm": 27.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 2.52,
-         "at": [
-          -84.8,
-          75.9,
-          -30.3
-         ],
-         "extent_mm": [
-          1.7,
-          1.8,
-          3.0
-         ],
-         "depth_mm": 1.69
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -5119,7 +5404,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 2 screw 3",
@@ -5167,8 +5452,31 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [],
-     "ok": true
+     "blocked_by": [
+      {
+       "part": "scout_v5_cage_rods",
+       "mm3": 2.21,
+       "from_mm": 31.1,
+       "on": "long arm",
+       "pieces": [
+        {
+         "mm3": 2.21,
+         "at": [
+          -68.2,
+          68.5,
+          -34.6
+         ],
+         "extent_mm": [
+          1.5,
+          1.5,
+          3.0
+         ],
+         "depth_mm": 1.49
+        }
+       ]
+      }
+     ],
+     "ok": false
     },
     {
      "tool": "hex1.5",
@@ -5215,31 +5523,8 @@
       -0.301,
       -0.905
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 6.77,
-       "from_mm": 22.2,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 6.77,
-         "at": [
-          -75.4,
-          61.2,
-          -23.8
-         ],
-         "extent_mm": [
-          2.5,
-          2.4,
-          3.5
-         ],
-         "depth_mm": 2.42
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -5258,7 +5543,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 2 screw 4",
@@ -5322,8 +5607,31 @@
       -0.145,
       -0.979
      ],
-     "blocked_by": [],
-     "ok": true
+     "blocked_by": [
+      {
+       "part": "scout_v5_cage_rods",
+       "mm3": 5.9,
+       "from_mm": 29.1,
+       "on": "long arm",
+       "pieces": [
+        {
+         "mm3": 5.9,
+         "at": [
+          -72.8,
+          75.8,
+          -32.1
+         ],
+         "extent_mm": [
+          2.1,
+          2.1,
+          3.5
+         ],
+         "depth_mm": 2.05
+        }
+       ]
+      }
+     ],
+     "ok": false
     },
     {
      "tool": "hex1.5",
@@ -5374,7 +5682,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 3 screw 1",
@@ -5425,37 +5733,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 27.46,
-       "from_mm": 23.0,
+       "mm3": 6.94,
+       "from_mm": 31.1,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 25.62,
+         "mm3": 6.94,
          "at": [
-          72.7,
-          73.4,
-          -44.7
+          68.3,
+          68.3,
+          -34.9
          ],
          "extent_mm": [
-          12.4,
-          12.2,
-          4.2
+          1.8,
+          1.8,
+          3.6
          ],
-         "depth_mm": 4.2
-        },
-        {
-         "mm3": 1.84,
-         "at": [
-          68.5,
-          68.1,
-          -26.5
-         ],
-         "extent_mm": [
-          1.4,
-          1.4,
-          2.9
-         ],
-         "depth_mm": 1.41
+         "depth_mm": 1.8
         }
        ]
       }
@@ -5491,31 +5785,8 @@
       -0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_led_lead_l",
-       "mm3": 2.27,
-       "from_mm": 24.7,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 2.27,
-         "at": [
-          71.9,
-          64.7,
-          -27.4
-         ],
-         "extent_mm": [
-          1.8,
-          1.7,
-          2.4
-         ],
-         "depth_mm": 1.74
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -5550,7 +5821,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 3 screw 2",
@@ -5598,31 +5869,8 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 40.13,
-       "from_mm": 43.5,
-       "on": "swung arm",
-       "pieces": [
-        {
-         "mm3": 40.13,
-         "at": [
-          74.4,
-          75.8,
-          -46.4
-         ],
-         "extent_mm": [
-          15.8,
-          17.1,
-          1.8
-         ],
-         "depth_mm": 1.77
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -5656,23 +5904,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 106.14,
-       "from_mm": 42.1,
+       "mm3": 1.79,
+       "from_mm": 29.9,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 106.14,
+         "mm3": 1.79,
          "at": [
-          74.3,
-          74.6,
-          -45.4
+          73.1,
+          75.5,
+          -32.5
          ],
          "extent_mm": [
-          21.5,
-          21.4,
-          4.2
+          1.6,
+          1.6,
+          2.8
          ],
-         "depth_mm": 4.19
+         "depth_mm": 1.59
         }
        ]
       }
@@ -5708,56 +5956,11 @@
       -0.301,
       -0.905
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 7.02,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 7.02,
-         "at": [
-          77.4,
-          76.4,
-          -46.3
-         ],
-         "extent_mm": [
-          9.4,
-          8.2,
-          1.4
-         ],
-         "depth_mm": 1.39
-        }
-       ]
-      },
-      {
-       "part": "scout_v5_led_lead_l",
-       "mm3": 3.56,
-       "from_mm": 29.7,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 3.56,
-         "at": [
-          77.5,
-          71.0,
-          -30.2
-         ],
-         "extent_mm": [
-          2.2,
-          2.0,
-          2.5
-         ],
-         "depth_mm": 2.05
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 3 screw 3",
@@ -5805,31 +6008,8 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 37.76,
-       "from_mm": 43.5,
-       "on": "swung arm",
-       "pieces": [
-        {
-         "mm3": 37.76,
-         "at": [
-          75.0,
-          74.8,
-          -46.4
-         ],
-         "extent_mm": [
-          17.0,
-          15.0,
-          1.7
-         ],
-         "depth_mm": 1.72
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -5844,45 +6024,8 @@
       0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 123.86,
-       "from_mm": 26.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 120.56,
-         "at": [
-          74.0,
-          74.8,
-          -45.4
-         ],
-         "extent_mm": [
-          21.8,
-          21.4,
-          4.2
-         ],
-         "depth_mm": 4.2
-        },
-        {
-         "mm3": 3.3,
-         "at": [
-          76.1,
-          72.5,
-          -29.4
-         ],
-         "extent_mm": [
-          1.8,
-          1.9,
-          3.2
-         ],
-         "depth_mm": 1.82
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -5913,31 +6056,8 @@
       0.301,
       -0.905
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 19.13,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 19.13,
-         "at": [
-          74.1,
-          76.2,
-          -46.1
-         ],
-         "extent_mm": [
-          12.8,
-          13.8,
-          1.9
-         ],
-         "depth_mm": 1.85
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -5956,7 +6076,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 3 screw 4",
@@ -6007,37 +6127,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 107.03,
-       "from_mm": 28.3,
+       "mm3": 7.16,
+       "from_mm": 25.8,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 103.37,
+         "mm3": 7.16,
          "at": [
-          80.2,
-          80.7,
-          -46.1
+          80.3,
+          80.3,
+          -29.6
          ],
          "extent_mm": [
-          21.6,
-          21.3,
-          4.2
+          1.8,
+          1.8,
+          3.7
          ],
-         "depth_mm": 4.2
-        },
-        {
-         "mm3": 3.66,
-         "at": [
-          80.4,
-          80.2,
-          -32.0
-         ],
-         "extent_mm": [
-          1.7,
-          1.7,
-          3.3
-         ],
-         "depth_mm": 1.67
+         "depth_mm": 1.8
         }
        ]
       }
@@ -6057,31 +6163,8 @@
       0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 29.77,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 29.77,
-         "at": [
-          80.7,
-          82.3,
-          -47.0
-         ],
-         "extent_mm": [
-          14.4,
-          15.4,
-          1.8
-         ],
-         "depth_mm": 1.83
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -6096,31 +6179,8 @@
       -0.145,
       -0.979
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 21.76,
-       "from_mm": 43.5,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 21.76,
-         "at": [
-          82.4,
-          81.8,
-          -47.0
-         ],
-         "extent_mm": [
-          13.7,
-          12.1,
-          1.6
-         ],
-         "depth_mm": 1.64
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -6155,7 +6215,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 4 screw 1",
@@ -6203,63 +6263,63 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [],
-     "ok": true
-    },
-    {
-     "tool": "hex1.5",
-     "what": "1.5 mm hex key",
-     "at": [
-      -80.3,
-      -80.3,
-      -2.0
-     ],
-     "approach": [
-      0.145,
-      -0.145,
-      -0.979
-     ],
-     "blocked_by": [],
-     "ok": true
-    },
-    {
-     "tool": "hex1.5",
-     "what": "1.5 mm hex key",
-     "at": [
-      -80.3,
-      -80.3,
-      -2.0
-     ],
-     "approach": [
-      -0.145,
-      0.145,
-      -0.979
-     ],
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 2.52,
-       "from_mm": 27.5,
+       "mm3": 3.63,
+       "from_mm": 25.7,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 2.52,
+         "mm3": 3.63,
          "at": [
-          -84.8,
-          -75.9,
-          -30.3
+          -80.2,
+          -80.4,
+          -29.4
          ],
          "extent_mm": [
           1.7,
-          1.8,
-          3.0
+          1.7,
+          3.3
          ],
-         "depth_mm": 1.69
+         "depth_mm": 1.68
         }
        ]
       }
      ],
      "ok": false
+    },
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -80.3,
+      -80.3,
+      -2.0
+     ],
+     "approach": [
+      0.145,
+      -0.145,
+      -0.979
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -80.3,
+      -80.3,
+      -2.0
+     ],
+     "approach": [
+      -0.145,
+      0.145,
+      -0.979
+     ],
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -6294,7 +6354,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 4 screw 2",
@@ -6342,31 +6402,8 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 7.65,
-       "from_mm": 23.1,
-       "on": "long arm",
-       "pieces": [
-        {
-         "mm3": 7.65,
-         "at": [
-          -80.3,
-          -68.3,
-          -27.0
-         ],
-         "extent_mm": [
-          1.8,
-          1.8,
-          3.8
-         ],
-         "depth_mm": 1.8
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "hex1.5",
@@ -6433,7 +6470,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 4 screw 3",
@@ -6513,8 +6550,31 @@
       0.145,
       -0.979
      ],
-     "blocked_by": [],
-     "ok": true
+     "blocked_by": [
+      {
+       "part": "scout_v5_cage_rods",
+       "mm3": 5.9,
+       "from_mm": 29.1,
+       "on": "long arm",
+       "pieces": [
+        {
+         "mm3": 5.9,
+         "at": [
+          -72.8,
+          -75.8,
+          -32.1
+         ],
+         "extent_mm": [
+          2.1,
+          2.1,
+          3.5
+         ],
+         "depth_mm": 2.05
+        }
+       ]
+      }
+     ],
+     "ok": false
     },
     {
      "tool": "hex1.5",
@@ -6549,7 +6609,7 @@
      "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "motor 4 screw 4",
@@ -6597,98 +6657,98 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [],
-     "ok": true
-    },
-    {
-     "tool": "hex1.5",
-     "what": "1.5 mm hex key",
-     "at": [
-      -68.3,
-      -68.3,
-      -2.0
-     ],
-     "approach": [
-      0.145,
-      -0.145,
-      -0.979
-     ],
-     "blocked_by": [],
-     "ok": true
-    },
-    {
-     "tool": "hex1.5",
-     "what": "1.5 mm hex key",
-     "at": [
-      -68.3,
-      -68.3,
-      -2.0
-     ],
-     "approach": [
-      -0.145,
-      0.145,
-      -0.979
-     ],
-     "blocked_by": [],
-     "ok": true
-    },
-    {
-     "tool": "hex1.5",
-     "what": "1.5 mm hex key",
-     "at": [
-      -68.3,
-      -68.3,
-      -2.0
-     ],
-     "approach": [
-      0.301,
-      -0.301,
-      -0.905
-     ],
-     "blocked_by": [],
-     "ok": true
-    },
-    {
-     "tool": "hex1.5",
-     "what": "1.5 mm hex key",
-     "at": [
-      -68.3,
-      -68.3,
-      -2.0
-     ],
-     "approach": [
-      -0.301,
-      0.301,
-      -0.905
-     ],
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 6.77,
-       "from_mm": 22.2,
+       "mm3": 2.21,
+       "from_mm": 31.1,
        "on": "long arm",
        "pieces": [
         {
-         "mm3": 6.77,
+         "mm3": 2.21,
          "at": [
-          -75.4,
-          -61.2,
-          -23.8
+          -68.2,
+          -68.5,
+          -34.6
          ],
          "extent_mm": [
-          2.5,
-          2.4,
-          3.5
+          1.5,
+          1.5,
+          3.0
          ],
-         "depth_mm": 2.42
+         "depth_mm": 1.49
         }
        ]
       }
      ],
      "ok": false
+    },
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      0.145,
+      -0.145,
+      -0.979
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      -0.145,
+      0.145,
+      -0.979
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      0.301,
+      -0.301,
+      -0.905
+     ],
+     "blocked_by": [],
+     "ok": true
+    },
+    {
+     "tool": "hex1.5",
+     "what": "1.5 mm hex key",
+     "at": [
+      -68.3,
+      -68.3,
+      -2.0
+     ],
+     "approach": [
+      -0.301,
+      0.301,
+      -0.905
+     ],
+     "blocked_by": [],
+     "ok": true
     }
    ],
-   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the belly spokes (a ball-end key)"
+   "why": "the same screw with the whole cage built: the hex key up through the belly, straight, or 12 or 25 deg off beside the hub's rod to the tip node (a ball-end key)"
   },
   {
    "name": "FC screw 1",
@@ -7629,14 +7689,14 @@
      "tool": "finger",
      "what": "a finger",
      "at": [
-      146.689,
-      114.067,
-      -7.315
+      161.1,
+      53.864,
+      -1.25
      ],
      "approach": [
-      0.935,
-      0.045,
-      -0.353
+      1.0,
+      0.0,
+      0.0
      ],
      "blocked_by": [],
      "ok": true
@@ -7655,14 +7715,14 @@
      "tool": "finger",
      "what": "a finger",
      "at": [
-      146.689,
-      -114.067,
-      -7.315
+      161.1,
+      -53.864,
+      -1.25
      ],
      "approach": [
-      0.935,
-      -0.045,
-      -0.353
+      1.0,
+      0.0,
+      0.0
      ],
      "blocked_by": [],
      "ok": true
@@ -7928,23 +7988,23 @@
      "blocked_by": [
       {
        "part": "scout_v5_cage_rods",
-       "mm3": 58.85,
-       "from_mm": 60.4,
+       "mm3": 2.06,
+       "from_mm": 68.5,
        "on": "finger",
        "pieces": [
         {
-         "mm3": 58.85,
+         "mm3": 2.06,
          "at": [
-          97.2,
-          10.2,
-          -41.5
+          99.3,
+          22.6,
+          -44.5
          ],
          "extent_mm": [
-          13.2,
-          4.4,
-          3.4
+          2.7,
+          1.9,
+          2.0
          ],
-         "depth_mm": 3.42
+         "depth_mm": 1.93
         }
        ]
       }
@@ -7980,31 +8040,8 @@
       0.0,
       -1.0
      ],
-     "blocked_by": [
-      {
-       "part": "scout_v5_cage_rods",
-       "mm3": 109.36,
-       "from_mm": 45.3,
-       "on": "finger",
-       "pieces": [
-        {
-         "mm3": 109.36,
-         "at": [
-          52.8,
-          17.4,
-          -39.6
-         ],
-         "extent_mm": [
-          15.9,
-          5.6,
-          3.7
-         ],
-         "depth_mm": 3.67
-        }
-       ]
-      }
-     ],
-     "ok": false
+     "blocked_by": [],
+     "ok": true
     },
     {
      "tool": "finger",
@@ -8142,7 +8179,7 @@
      "tool": "finger",
      "what": "a finger",
      "at": [
-      -57.0,
+      -48.5,
       0.0,
       -36.4
      ],
@@ -8162,6 +8199,6 @@
  "tools_unchecked": false,
  "not_print_ready": {},
  "would_block": {},
- "seconds": 9.8,
+ "seconds": 14.5,
  "placed": {}
 }
