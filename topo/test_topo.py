@@ -877,6 +877,7 @@ def t_setup_sha():
             a = PS.setup_sha(py); cached = json.load(open(os.path.join(d, "setup.json")))
             open(py, "w").write(src % "-10.0" + "# a comment: the file changed, the setup did not\n")
             b = PS.setup_sha(py)
+            kept = json.load(open(os.path.join(d, "setup.json"))) == cached      # the same setup: a page build leaves the cache file alone (2 Dec: build_site rewrote 33 parts' caches)
             res_same = dict(part_sha="old", lib_sha="", setup_sha=a)
             res_other = dict(part_sha=PS.part_sha(py), lib_sha="", setup_sha="0000000000000000")
             res_old = dict(part_sha="old", lib_sha="")
@@ -894,9 +895,9 @@ def t_setup_sha():
             d2 = PS.setup_sha(py)
             data_stale = PS.stale(py, dict(part_sha=PS.part_sha(py), lib_sha="", setup_sha=d1))
             sysjson = any(f.endswith(os.path.join("inputs", "load.json")) for f in PS.data_files(py))      # the read file is in the key
-            ok = a == b and cached["setup_sha"] == a and not_stale and other_stale and old_rule and c != a and d1 == c and d2 != d1 and data_stale and sysjson
+            ok = a == b and kept and cached["setup_sha"] == a and not_stale and other_stale and old_rule and c != a and d1 == c and d2 != d1 and data_stale and sysjson
             check("setup sha: a comment keeps a result current, a changed load or data file makes it stale, old results use the file rule", ok,
-                  f"comment {a == b}, cache {cached['setup_sha'] == a}, current {not_stale}, other setup stale {other_stale}, old rule {old_rule}, load changed {c != a}, "
+                  f"comment {a == b}, cache file kept {kept}, cache {cached['setup_sha'] == a}, current {not_stale}, other setup stale {other_stale}, old rule {old_rule}, load changed {c != a}, "
                   f"data file: same {d1 == c}, changed {d2 != d1}, stale {data_stale}; the read file in the key {sysjson}")
         finally:
             shutil.rmtree(d, ignore_errors=True)

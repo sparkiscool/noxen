@@ -168,7 +168,7 @@ def affected(changed, pys=None):
     return out
 
 
-def setup_sha(py, log=None, refresh=False, _own=False):
+def setup_sha(py, log=None, refresh=False, _own=False, keep=False):
     """the sha of the setup part.py builds now (topo/run.py design_hash: masks, supports, loads, SPEC, thin_ok, solid_ok), cached in
     parts/<name>/setup.json against everything the setup reads: part_sha + lib_sha (the code) + data_sha (the files it read,
     recorded as setup.json "reads", and inputs/: 30 Oct, Spark lowered four hub ends in overseer.cage.json and nodes 3 and 4 read as current from a cache keyed on
@@ -183,7 +183,7 @@ def setup_sha(py, log=None, refresh=False, _own=False):
             return c["setup_sha"]
     if not _own:                                         # one fresh process per setup built: the engine keeps what it read (topo/fit's table) and a
         import subprocess                                # second part built in the same process recorded no read of it (25 Nov: the root's
-        r = subprocess.run([sys.executable, os.path.abspath(__file__), "--build", os.path.abspath(py)], capture_output=True, text=True)  # reads lost fit_table.json)
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), "--build", os.path.abspath(py)] + ([] if refresh else ["--keep"]), capture_output=True, text=True)  # reads lost fit_table.json)
         sh = _cached(py).get("setup_sha") if r.returncode == 0 else None
         if not sh:
             raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "setup did not build")
@@ -198,6 +198,11 @@ def setup_sha(py, log=None, refresh=False, _own=False):
         h, gen = spec["h"], spec["gen_cm3"]
         return design_hash(spec["setup"](h), h, gen, spec)
     sh, reads = record(build)
+    if keep:                                             # a page build or a staleness check (not --refresh): the cache is rewritten only when the setup itself changed (2 Dec: build_site rewrote lib_sha/data_sha/reads of ~33 parts it does not own, the same setup_sha); archive/ never
+        if os.sep + "archive" + os.sep in os.path.abspath(py) or _cached(py).get("setup_sha") == sh:
+            if log:
+                log(f"{os.path.basename(d)}: setup {sh}")
+            return sh
     json.dump(dict(part_sha=ps, lib_sha=ls, data_sha=data_sha(py, reads), setup_sha=sh, reads=reads), open(cache, "w"), indent=1)
     if log:
         log(f"{os.path.basename(d)}: setup {sh}")
@@ -223,7 +228,7 @@ if __name__ == "__main__":
             out = affected(sys.argv[2:] or sys.stdin.read().split())
         print(" ".join(out))
     elif sys.argv[1:2] == ["--build"]:                   # setup_sha's own fresh process: build one setup, write its setup.json
-        setup_sha(sys.argv[2], refresh=True, _own=True)
+        setup_sha(sys.argv[2], refresh=True, _own=True, keep="--keep" in sys.argv)
     elif sys.argv[1:2] == ["--refresh"]:                   # recompute the setup.json caches: the named parts, or every part with a part.py
         pys = [os.path.join(ROOT, "parts", p, "part.py") for p in sys.argv[2:]] or sorted(glob.glob(os.path.join(ROOT, "parts", "*", "part.py")))
         for py in pys:
