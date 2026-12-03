@@ -10,7 +10,9 @@ RUNS = os.path.join(ROOT, "runs_topo2")
 OUT = os.path.join(RUNS, "page")
 
 LABEL = {"motor_mount": "Motor mount", "overseer_arm_front_root": "Overseer front arm root",
-         "overseer_arm_rear": "Overseer rear arm", "overseer_cage_node_13": "Overseer cage node 13"}
+         "overseer_arm_rear": "Overseer rear arm", "overseer_cage_node_13": "Overseer cage node 13",
+         "bench_mbb_beam": "Benchmark: MBB beam", "bench_cantilever": "Benchmark: cantilever", "bench_l_bracket": "Benchmark: L-bracket",
+         "bench_bridge_3d": "Benchmark: 3D bridge", "bench_ge_bracket": "Benchmark: GE engine bracket"}
 NOTES = json.load(open(os.path.join(RUNS, "notes.json"))) if os.path.exists(os.path.join(RUNS, "notes.json")) else {}
 
 
@@ -33,16 +35,18 @@ def main():
         for s in ("yours", "topo2"):
             shutil.copy(os.path.join(RUNS, "img", f"{r['part']}_{s}.png"), os.path.join(OUT, "img", f"{r['part']}_{s}.png"))
     metrics = [("Stiffness", "flight and crash loads"), ("Any direction", "loads nobody listed"), ("Peak stress", "strength index"),
-               ("Support area", "overhang"), ("Run time", "same machine")]
+               ("Support area", "overhang"), ("Run time", "same machine"),
+               ("Smoothness", "bump height")]
     data = []
     for r in rows:
         y, t = r["yours"], r["topo2"]
         data.append(dict(part=r["part"], label=LABEL.get(r["part"], r["part"]),
                          mass=[y["mass_g"], t["mass_g"]],
                          vals=[round(100 * r["stiffness_gain"]), chg(t.get("any_direction"), y.get("any_direction")),
-                               chg(t["worst"], y["worst"]), chg(t["overhang_mm2"], y["overhang_mm2"]), chg(t["time_s"], y["time_s"])],
+                               chg(t["worst"], y["worst"]), chg(t["overhang_mm2"], y["overhang_mm2"]), chg(t["time_s"], y["time_s"]),
+                               chg(t.get("bumps_um"), y.get("bumps_um"))],
                          raw=[["p-mean of " + str(r["n_cases"]) + " cases", ""], [y.get("any_direction"), t.get("any_direction")],
-                              [y["worst"], t["worst"]], [round(y["overhang_mm2"]), round(t["overhang_mm2"])], [y["time_s"], t["time_s"]]],
+                              [y["worst"], t["worst"]], [round(y["overhang_mm2"]), round(t["overhang_mm2"])], [y["time_s"], t["time_s"]], [y.get("bumps_um"), t.get("bumps_um")]],
                          before=None if "before" not in r else dict(
                              stiff=round(100 * r["before"]["stiffness_gain"]),
                              anydir=chg(r["before"]["topo2"].get("any_direction"), y.get("any_direction")),

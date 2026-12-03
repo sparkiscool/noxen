@@ -25,7 +25,7 @@ p{margin:0 0 10px;max-width:68ch}
 .lede{font-size:17px;color:var(--ink)}
 .small{font-size:14px;color:var(--mute)}
 .board{background:var(--bg);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.brow{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(5,minmax(0,1fr));border-top:1px solid var(--rule)}
+.brow{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(6,minmax(0,1fr));border-top:1px solid var(--rule)}
 .brow:first-child{border-top:0}
 .brow>div{padding:12px 14px}
 .bhead>div{font-size:14px;font-weight:600;padding-block:10px}
@@ -157,6 +157,7 @@ document.getElementById("parts").innerHTML=D.rows.map(r=>{
   <tr><td>Peak stress index</td><td class="n">${esc(rr[2][0])}</td><td class="n">${esc(rr[2][1])}</td><td class="n">${fmt(r.vals[2])}</td></tr>
   <tr><td>Support area, mm²</td><td class="n">${esc(rr[3][0])}</td><td class="n">${esc(rr[3][1])}</td><td class="n">${fmt(r.vals[3])}</td></tr>
   <tr><td>Run time, s</td><td class="n">${esc(rr[4][0])}</td><td class="n">${esc(rr[4][1])}</td><td class="n">${fmt(r.vals[4])}</td></tr>
+  <tr><td>Surface bumps, µm (lower is smoother)</td><td class="n">${esc(rr[5][0])}</td><td class="n">${esc(rr[5][1])}</td><td class="n">${fmt(r.vals[5])}</td></tr>
   ${Object.entries(r.byclass).map(([k,v])=>`<tr><td>Stiffness, ${esc(nm[k]||k)} loads</td><td></td><td></td><td class="n">${fmt(Math.round(v*100))}</td></tr>`).join("")}
   </tbody></table></div></div></article>`}).join("");
 const ba=document.getElementById("ba");

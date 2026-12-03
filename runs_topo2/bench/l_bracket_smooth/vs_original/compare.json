@@ -1,0 +1,126 @@
+{
+ "name": "l_bracket",
+ "h": 1.25,
+ "gen_cm3": 21.4,
+ "max_worst": 1.0,
+ "a": {
+  "cases": [
+   "tip load 80 N down"
+  ],
+  "compliance": [
+   105.59788681384815
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "tip load 80 N down",
+     "cls": "flight",
+     "inlayer": 1.542,
+     "across": 0.728,
+     "at": [
+      39.4,
+      40.6,
+      1.9
+     ]
+    }
+   ],
+   "worst": 1.542,
+   "worst_case": "tip load 80 N down",
+   "worst_at": [
+    39.4,
+    40.6,
+    1.9
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 3.4374455619727446,
+   "max": 3.974425498026394,
+   "cases": [
+    "tie b2 fx",
+    "tie b2 fy",
+    "tie b2 fz",
+    "tie b2 mx",
+    "tie b2 my",
+    "tie b2 mz"
+   ],
+   "ratio_to_solid": [
+    2.573,
+    3.974,
+    2.351,
+    2.52,
+    2.277,
+    3.862
+   ]
+  },
+  "mass_g": 28.78,
+  "overhang_mm2": 553.4,
+  "height_mm": 80.5,
+  "contact_mm2": 400.0,
+  "mesh": "runs_topo2/bench/l_bracket/original/l_bracket.stl"
+ },
+ "b": {
+  "cases": [
+   "tip load 80 N down"
+  ],
+  "compliance": [
+   61.30584251025927
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "tip load 80 N down",
+     "cls": "flight",
+     "inlayer": 0.984,
+     "across": 0.406,
+     "at": [
+      39.4,
+      40.6,
+      4.4
+     ]
+    }
+   ],
+   "worst": 0.984,
+   "worst_case": "tip load 80 N down",
+   "worst_at": [
+    39.4,
+    40.6,
+    4.4
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 10.634687694480522,
+   "max": 13.296506775954887,
+   "cases": [
+    "tie b2 fx",
+    "tie b2 fy",
+    "tie b2 fz",
+    "tie b2 mx",
+    "tie b2 my",
+    "tie b2 mz"
+   ],
+   "ratio_to_solid": [
+    13.297,
+    2.304,
+    6.299,
+    5.356,
+    5.884,
+    3.591
+   ]
+  },
+  "mass_g": 28.39,
+  "overhang_mm2": 723.3,
+  "height_mm": 99.5,
+  "contact_mm2": 400.0,
+  "mesh": "runs_topo2/bench/l_bracket_smooth/l_bracket.stl"
+ },
+ "compliance_ratio_b_over_a": {
+  "pmean": 0.5805593687526291,
+  "per_case": [
+   0.581
+  ],
+  "max": 0.5805593687526291,
+  "min": 0.5805593687526291
+ }
+}

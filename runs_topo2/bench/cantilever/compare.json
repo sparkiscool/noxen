@@ -1,0 +1,126 @@
+{
+ "name": "cantilever",
+ "h": 1.5,
+ "gen_cm3": 21.4,
+ "max_worst": 1.0,
+ "a": {
+  "cases": [
+   "tip load 250 N down"
+  ],
+  "compliance": [
+   280.4519943752263
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "tip load 250 N down",
+     "cls": "flight",
+     "inlayer": 1.571,
+     "across": 1.177,
+     "at": [
+      7.2,
+      1.8,
+      16.8
+     ]
+    }
+   ],
+   "worst": 1.571,
+   "worst_case": "tip load 250 N down",
+   "worst_at": [
+    7.2,
+    1.8,
+    16.8
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 11.401484773953525,
+   "max": 13.43354745932382,
+   "cases": [
+    "tie b2 fx",
+    "tie b2 fy",
+    "tie b2 fz",
+    "tie b2 mx",
+    "tie b2 my",
+    "tie b2 mz"
+   ],
+   "ratio_to_solid": [
+    5.958,
+    7.623,
+    11.887,
+    13.434,
+    11.014,
+    8.392
+   ]
+  },
+  "mass_g": 31.31,
+  "overhang_mm2": 57.0,
+  "height_mm": 100.0,
+  "contact_mm2": 1000.0,
+  "mesh": "runs_topo2/bench/cantilever/original/cantilever.stl"
+ },
+ "b": {
+  "cases": [
+   "tip load 250 N down"
+  ],
+  "compliance": [
+   169.68049441280658
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "tip load 250 N down",
+     "cls": "flight",
+     "inlayer": 0.887,
+     "across": 0.598,
+     "at": [
+      5.8,
+      1.8,
+      10.8
+     ]
+    }
+   ],
+   "worst": 0.887,
+   "worst_case": "tip load 250 N down",
+   "worst_at": [
+    5.8,
+    1.8,
+    10.8
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 18.05117827243811,
+   "max": 21.23818543190212,
+   "cases": [
+    "tie b2 fx",
+    "tie b2 fy",
+    "tie b2 fz",
+    "tie b2 mx",
+    "tie b2 my",
+    "tie b2 mz"
+   ],
+   "ratio_to_solid": [
+    4.443,
+    4.704,
+    17.667,
+    21.238,
+    18.964,
+    8.407
+   ]
+  },
+  "mass_g": 31.1,
+  "overhang_mm2": 32.8,
+  "height_mm": 100.0,
+  "contact_mm2": 1000.0,
+  "mesh": "runs_topo2/bench/cantilever/cantilever.stl"
+ },
+ "compliance_ratio_b_over_a": {
+  "pmean": 0.6050250945471446,
+  "per_case": [
+   0.605
+  ],
+  "max": 0.6050250945471446,
+  "min": 0.6050250945471446
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "name": "mbb_beam",
+ "h": 1.25,
+ "gen_cm3": 20.700000000000003,
+ "max_worst": 1.0,
+ "a": {
+  "cases": [
+   "mid-span load 150 N down"
+  ],
+  "compliance": [
+   107.09851921900918
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "mid-span load 150 N down",
+     "cls": "flight",
+     "inlayer": 1.243,
+     "across": 0.249,
+     "at": [
+      11.9,
+      0.6,
+      6.9
+     ]
+    }
+   ],
+   "worst": 1.243,
+   "worst_case": "mid-span load 150 N down",
+   "worst_at": [
+    11.9,
+    0.6,
+    6.9
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 3.0117426644606704,
+   "max": 3.610850138285015,
+   "cases": [
+    "tie b2 fx",
+    "tie b2 fy",
+    "tie b2 fz",
+    "tie b2 mx",
+    "tie b2 my",
+    "tie b2 mz"
+   ],
+   "ratio_to_solid": [
+    2.518,
+    3.611,
+    2.544,
+    3.084,
+    1.785,
+    1.712
+   ]
+  },
+  "mass_g": 26.71,
+  "overhang_mm2": 59.6,
+  "height_mm": 180.0,
+  "contact_mm2": 35.8,
+  "mesh": "runs_topo2/bench/mbb_beam/original/mbb_beam.stl"
+ },
+ "b": {
+  "cases": [
+   "mid-span load 150 N down"
+  ],
+  "compliance": [
+   43.14081490068327
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "mid-span load 150 N down",
+     "cls": "flight",
+     "inlayer": 0.551,
+     "across": 0.199,
+     "at": [
+      11.9,
+      0.6,
+      8.1
+     ]
+    }
+   ],
+   "worst": 0.551,
+   "worst_case": "mid-span load 150 N down",
+   "worst_at": [
+    11.9,
+    0.6,
+    8.1
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 1.2643558580813785,
+   "max": 1.4545020658159857,
+   "cases": [
+    "tie b2 fx",
+    "tie b2 fy",
+    "tie b2 fz",
+    "tie b2 mx",
+    "tie b2 my",
+    "tie b2 mz"
+   ],
+   "ratio_to_solid": [
+    1.218,
+    1.455,
+    1.218,
+    1.225,
+    1.112,
+    1.097
+   ]
+  },
+  "mass_g": 44.86,
+  "overhang_mm2": 66.5,
+  "height_mm": 180.0,
+  "contact_mm2": 38.7,
+  "mesh": "runs_topo2/bench/mbb_beam_robust/mbb_beam.stl"
+ },
+ "compliance_ratio_b_over_a": {
+  "pmean": 0.4028142986035432,
+  "per_case": [
+   0.403
+  ],
+  "max": 0.4028142986035432,
+  "min": 0.4028142986035432
+ }
+}

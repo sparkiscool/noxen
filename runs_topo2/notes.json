@@ -1,7 +1,7 @@
 {
  "_page": {
-  "headline": "After the research pass: topo2 is stiffer than yours on every part",
-  "sub": "One fix from the studies, a worst-case cap on the softest direction at each mount, turned the rear arm from 15% softer to 14% stiffer. Cage node 13 is rerunning with the cap; its numbers here are from before it."
+  "headline": "topo2 wins the listed loads everywhere, but not every measure yet",
+  "sub": "On all 9 parts topo2 is stiffer on the listed loads, has lower peak stress, and now has smoother surfaces on 7 of 9 (tied on 1). The catch: on 4 of the 5 textbook benchmarks your engine is stiffer against pushes nobody listed, and a cap that forces topo2 to match costs a lot of weight. Cage node 13 now wins every measure but is 11% heavier; an equal-weight check is running."
  },
  "motor_mount": {
   "verdict": "Stiffer and stronger at the same weight, with a third less support area.",
@@ -17,8 +17,32 @@
   "flag": "Your solid block between the top and bottom pads is now one thick post. Check clamp preload on those pads."
  },
  "overseer_cage_node_13": {
-  "verdict": "13% stiffer on the listed crash loads and lower peak stress at the same weight, but 20% softer in its softest direction.",
-  "flag": "That softness is what the new cap fixes. The rerun with the cap is going now.",
-  "ba": "Rerun with the cap still running: it was 20% softer than yours in its softest direction."
+  "verdict": "With the cap: 42% stiffer on the crash loads, 28% stiffer in its softest direction, 28% lower peak stress. But 2.6 g (11%) heavier.",
+  "flag": "The full cap needed about 40% more material, so I used a halfway cap. Your engine is rerunning at this weight to check it's a fair win.",
+  "ba": ""
+ },
+ "bench_mbb_beam": {
+  "verdict": "Textbook test. topo2 makes the classic truss; yours makes a solid curved beam. 63% stiffer, 39% lower peak stress, smoother, same weight.",
+  "flag": "47% softer than yours against sideways pushes and twists on the load pad, and needs more support. A cap that forces it to match (tried on the MBB beam) overshot the weight by 68%, so that is not the fix.",
+  "ba": "The cap made it stiffer in every direction but 68% heavier (44.9 g vs 26.7 g), so it is not used."
+ },
+ "bench_cantilever": {
+  "verdict": "Textbook test. 65% stiffer, 44% lower peak stress, 44% less support, same weight.",
+  "flag": "56% softer than yours against loads out of the plate's plane.",
+  "ba": "Not capped: the MBB test showed the cap costs too much weight."
+ },
+ "bench_l_bracket": {
+  "verdict": "Textbook stress test. 72% stiffer and 36% lower peak stress at the same weight, smoother.",
+  "flag": "Much softer than yours against off-axis loads on the tip pad (3.1x), and needs more support.",
+  "ba": "Not capped, same reason as the cantilever."
+ },
+ "bench_bridge_3d": {
+  "verdict": "3D test. 75% stiffer and 37% lower peak stress at the same weight, smoothest of all.",
+  "flag": "39% softer than yours against loads nobody listed, and needs more support.",
+  "ba": "Not capped, same reason as the cantilever."
+ },
+ "bench_ge_bracket": {
+  "verdict": "The GE jet engine bracket challenge, scaled to PCTG. topo2 wins every measure: 52% stiffer, 18% stiffer in any direction, 35% lower peak stress, less support, smoother.",
+  "ba": "Already stiffer than yours in every direction, so no cap needed."
  }
 }
