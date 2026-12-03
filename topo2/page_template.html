@@ -25,7 +25,7 @@ p{margin:0 0 10px;max-width:68ch}
 .lede{font-size:17px;color:var(--ink)}
 .small{font-size:14px;color:var(--mute)}
 .board{background:var(--bg);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.brow{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.brow{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(5,minmax(0,1fr));border-top:1px solid var(--rule)}
 .brow:first-child{border-top:0}
 .brow>div{padding:12px 14px}
 .bhead>div{font-size:14px;font-weight:600;padding-block:10px}
@@ -54,6 +54,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule)}
 th{font-weight:600;font-size:14px;color:var(--mute)}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.badt{color:var(--bad);font-weight:600}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
 .spend{display:grid;gap:14px;margin-top:6px}
 .spend .lab{font-size:14px;font-weight:600;margin-bottom:4px}
@@ -79,6 +80,21 @@ li{margin-bottom:6px;max-width:72ch}
 
 <section class="band alt"><div class="wrap how">
   <div>
+    <h2>Research pass: the one fix that fits a drone part</h2>
+    <p>I went through recent work on five things: staying stiff under loads nobody listed, lightest part under a stress limit, overhang for printing, crash, and fatigue.</p>
+    <p>The gap topo2 had was the first one. It only got stiff for the listed loads, so on the rear arm it ended up softer than yours when pushed from an unlisted direction. The fix from the studies is a worst-case cap: the softest direction at each mount may be no softer than your part's.</p>
+    <p>Your tie loads already describe every direction at each mount, so topo2 now keeps them, but as that cap instead of as the goal. The listed flight and crash loads still get all the remaining material.</p>
+    <p class="small">Peak stress: your engine's built hold already caps it per load case, which is what the stress-limit papers do, so nothing changed there. Overhang for printing and fatigue are the next picks.</p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:8px">Before and after the cap</h3>
+    <p class="small">Change versus your part. Any direction is the softest direction at the mounts, so higher is better there too.</p>
+    <div class="scroll"><table id="ba"></table></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap how">
+  <div>
     <h2>One change: what the optimizer is asked to make stiff</h2>
     <p>Your engine adds "tie" loads (3 forces and 3 moments on every drawn body) so separate bodies get joined. Your own README says the ties carry 92 to 96% of the objective, so most of the material goes to loads the drone never sees.</p>
     <p>topo2 keeps only the real loads (thrust, yaw, crash, landing, vibration) and swaps the ties for one check that every drawn body has a solid path to the hub, done as a heat-flow test (the same trick your no-sealed-cavity row uses). Everything else is your engine, unchanged.</p>
@@ -91,7 +107,7 @@ li{margin-bottom:6px;max-width:72ch}
     </div>
     <h3 style="margin-top:28px;margin-bottom:8px">Risk to know</h3>
     <ul id="risks">
-      <li>topo2 only gets stiff for loads in the list. Your ties made parts stiffer in every direction, which also covered loads nobody wrote down. If a part sees something the SPEC misses (clamp preload, a weird crash angle), check it.</li>
+      <li>topo2 now holds every mount at least as stiff as yours in its softest direction, but the listed loads still decide most of the shape. If a part sees something big the SPEC misses, like clamp preload, add it as a load case.</li>
       <li>Support area here is overhang in the best flat pose at 40 degrees, from your prepare_part tool. Real slicer supports may differ.</li>
     </ul>
   </div>
@@ -100,11 +116,15 @@ li{margin-bottom:6px;max-width:72ch}
 <section class="band"><div class="wrap">
   <h2>Sources</h2>
   <ul class="small" style="color:var(--ink)">
+    <li>Takezawa, Nii, Kitamura, Kogiso 2011, Topology optimization for worst load conditions based on the eigenvalue analysis of an aggregated linear system, Comput Methods Appl Mech Eng 200:2268 (the worst-case cap).</li>
+    <li>Thore, Holmberg, Klarbring 2017, A general framework for robust topology optimization under load-uncertainty including stress constraints, Comput Methods Appl Mech Eng 319:1.</li>
+    <li>Alcazar, Oliveira, Senhora, Ramos, Paulino 2024, Struct Multidisc Optim 67:136 (recent robust compliance under load uncertainty).</li>
+    <li>Senhora, Giraldo-Londono, Menezes, Paulino 2020, Struct Multidisc Optim 62:1639, and da Silva, Aage, Beck, Sigmund 2021 (stress limits; your built hold already covers this).</li>
+    <li>Langelaar 2016, Addit Manuf 12:60, and Mirzendehdel, Rankouhi, Suresh 2018, Addit Manuf 19:104 (next: overhang filter and weak layer bonding in FDM).</li>
     <li>Li, Chen, Liu, Tong 2016, Structural topology optimization considering connectivity constraint, Struct Multidisc Optim 54:971 (heat-flow connectivity).</li>
     <li>Liu, Li, Chen, Tong, Cheng 2015, virtual temperature method for enclosed voids in additive manufacturing, Front Mech Eng 10:126.</li>
     <li>Wang, Lazarov, Sigmund 2011, robust three-field formulation (already in your engine).</li>
     <li>Yago, Cante, Lloberas-Valls, Oliver 2022, Topology optimization methods for 3D structural problems: a comparative study, Arch Comput Methods Eng 29:1525 (why topo2 stays on SIMP).</li>
-    <li>Giraldo-Londono, Paulino 2020, Proc R Soc A 476:20190861 and Langelaar 2016, Addit Manuf 12:60 (next steps: lightest part under a stress limit, and an overhang filter).</li>
   </ul>
   <p class="small" style="margin-top:14px" id="where">Code and numbers: branch claude/topo2 in noxen, folders topo2/ and runs_topo2/.</p>
 </div></section>
@@ -133,10 +153,17 @@ document.getElementById("parts").innerHTML=D.rows.map(r=>{
   ${n.flag?`<p class="flag">${esc(n.flag)}</p>`:""}
   <div class="scroll"><table><thead><tr><th></th><th>Yours</th><th>topo2</th><th>Change</th></tr></thead><tbody>
   <tr><td>Mass</td><td class="n">${esc(r.mass[0])} g</td><td class="n">${esc(r.mass[1])} g</td><td class="n"></td></tr>
-  <tr><td>Peak stress index</td><td class="n">${esc(rr[1][0])}</td><td class="n">${esc(rr[1][1])}</td><td class="n">${fmt(r.vals[1])}</td></tr>
-  <tr><td>Support area, mm²</td><td class="n">${esc(rr[2][0])}</td><td class="n">${esc(rr[2][1])}</td><td class="n">${fmt(r.vals[2])}</td></tr>
-  <tr><td>Run time, s</td><td class="n">${esc(rr[3][0])}</td><td class="n">${esc(rr[3][1])}</td><td class="n">${fmt(r.vals[3])}</td></tr>
+  <tr><td>Any direction, softest (lower is stiffer)</td><td class="n">${esc(rr[1][0])}</td><td class="n">${esc(rr[1][1])}</td><td class="n">${fmt(r.vals[1])}</td></tr>
+  <tr><td>Peak stress index</td><td class="n">${esc(rr[2][0])}</td><td class="n">${esc(rr[2][1])}</td><td class="n">${fmt(r.vals[2])}</td></tr>
+  <tr><td>Support area, mm²</td><td class="n">${esc(rr[3][0])}</td><td class="n">${esc(rr[3][1])}</td><td class="n">${fmt(r.vals[3])}</td></tr>
+  <tr><td>Run time, s</td><td class="n">${esc(rr[4][0])}</td><td class="n">${esc(rr[4][1])}</td><td class="n">${fmt(r.vals[4])}</td></tr>
   ${Object.entries(r.byclass).map(([k,v])=>`<tr><td>Stiffness, ${esc(nm[k]||k)} loads</td><td></td><td></td><td class="n">${fmt(Math.round(v*100))}</td></tr>`).join("")}
   </tbody></table></div></div></article>`}).join("");
+const ba=document.getElementById("ba");
+const cellv=v=>`<td class="n${v!=null&&v<0?" badt":""}">${fmt(v)}</td>`;
+ba.innerHTML=`<thead><tr><th>Part</th><th></th><th>Any direction</th><th>Listed loads</th><th>Peak stress</th></tr></thead><tbody>`+D.rows.map(r=>{
+  if(!r.before)return `<tr><td>${esc(r.label)}</td><td colspan="4" class="small">${esc((r.note||{}).ba||"Already stiffer than yours in every direction, so the cap never bound. Part unchanged.")}</td></tr>`;
+  const b=r.before;
+  return `<tr><td rowspan="2">${esc(r.label)}</td><td class="small">before</td>${cellv(b.anydir)}${cellv(b.stiff)}${cellv(b.worst)}</tr><tr><td class="small">after</td>${cellv(r.vals[1])}${cellv(r.vals[0])}${cellv(r.vals[2])}</tr>`}).join("")+`</tbody>`;
 }
 </script>

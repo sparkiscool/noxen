@@ -4,6 +4,8 @@
 
 For each part it reads runs_topo2/<p>/vs_original/compare.json (his engine rerun on this box
 against topo2, same SPEC) and both result.json files, and crops the iso view out of each preview.
+When runs_topo2/<p>_robust/vs_original/compare.json exists (topo2 with the worst-case row), that run is the
+topo2 part, and the plain topo2 run is kept under "before".
 """
 import argparse, json, os, sys
 import numpy as np
@@ -40,11 +42,17 @@ def crop_iso(src, dst):
     im.save(dst, optimize=True)
 
 
-def part_row(p):
-    cmp_path = os.path.join(RUNS, p, "vs_original", "compare.json")
+def anydir(X):
+    a = X.get("any_direction")
+    return round(a["pmean8"], 2) if a else None
+
+
+def part_row(p, tdir=None):
+    tdir = tdir or p
+    cmp_path = os.path.join(RUNS, tdir, "vs_original", "compare.json")
     d = json.load(open(cmp_path))
     ra = json.load(open(os.path.join(RUNS, p, "original", "result.json")))
-    rb = json.load(open(os.path.join(RUNS, p, "result.json")))
+    rb = json.load(open(os.path.join(RUNS, tdir, "result.json")))
     A, B = d["a"], d["b"]
     ca, cb = np.array(A["compliance"]), np.array(B["compliance"])
     cls = {r["case"]: r["cls"] for r in A["strength"]["rows"]}
@@ -54,11 +62,12 @@ def part_row(p):
     img = os.path.join(RUNS, "img")
     os.makedirs(img, exist_ok=True)
     crop_iso(os.path.join(RUNS, p, "original", "preview.png"), os.path.join(img, f"{p}_yours.png"))
-    crop_iso(os.path.join(RUNS, p, "preview.png"), os.path.join(img, f"{p}_topo2.png"))
+    crop_iso(os.path.join(RUNS, tdir, "preview.png"), os.path.join(img, f"{p}_topo2.png"))
     side = lambda X, r: dict(mass_g=X["mass_g"], worst=X["strength"]["worst"], worst_case=X["strength"]["worst_case"],
                              overhang_mm2=round(X["overhang_mm2"], 1), time_s=r.get("total_s"), iterations=_iters(r),
-                             solid_ok=r.get("solid_ok"))
-    return dict(part=p, max_worst=d["max_worst"], gen_cm3=d["gen_cm3"], h=d["h"],
+                             solid_ok=r.get("solid_ok"), any_direction=anydir(X))
+    return dict(part=p, run=tdir, robust_gamma=(rb.get("extra") or {}).get("robust_gamma") or rb.get("robust_gamma"),
+                max_worst=d["max_worst"], gen_cm3=d["gen_cm3"], h=d["h"],
                 yours=side(A, ra), topo2=side(B, rb),
                 stiffness_gain=round(1 / pmean([v for k, g in groups.items() if k != "bolt" for v in g]) - 1, 3),
                 stiffness_gain_all=round(1 / pmean(cb / ca) - 1, 3),
@@ -71,22 +80,42 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="+")
     a = ap.parse_args(argv)
-    rows = [part_row(p) for p in a.parts]
+    rows = []
+    for p in a.parts:
+        if os.path.exists(os.path.join(RUNS, f"{p}_robust", "vs_original", "compare.json")):
+            r = part_row(p, f"{p}_robust")
+            b = part_row(p)
+            r["before"] = dict(stiffness_gain=b["stiffness_gain"], stiffness_gain_by_class=b["stiffness_gain_by_class"],
+                               topo2=b["topo2"])
+        else:
+            r = part_row(p)
+        rows.append(r)
     json.dump(rows, open(os.path.join(RUNS, "results.json"), "w"), indent=1)
     pct = lambda x: f"{x * 100:+.0f}%"
     L = ["# topo2 vs your engine, same SPEC, same machine", "",
          "Your engine rerun here from each part's SPEC, then topo2 on the same SPEC. "
          "Stiffness gain is from compliance on the real load cases except local bolt cases (p-mean, P=6, worst case dominates), "
          "measured on the voxelised STLs with the same solver. Lower worst index = stronger.", "",
-         "| part | mass g (yours / topo2) | worst index | stiffness gain | overhang mm2 | time s |",
-         "|---|---|---|---|---|---|"]
+         "Any direction is the p-mean (8) of the compliance under your engine's tie loads (3 unit forces + 3 unit moments "
+         "on each free drawn body) over the all-solid value: lower = stiffer against loads nobody modelled.", "",
+         "| part | mass g (yours / topo2) | worst index | stiffness gain | any direction | overhang mm2 | time s |",
+         "|---|---|---|---|---|---|---|"]
     for r in rows:
         y, t = r["yours"], r["topo2"]
-        L.append(f"| {r['part']} | {y['mass_g']} / {t['mass_g']} | {y['worst']} / {t['worst']} | {pct(r['stiffness_gain'])} "
+        L.append(f"| {r['part']}{' (robust)' if 'before' in r else ''} | {y['mass_g']} / {t['mass_g']} | {y['worst']} / {t['worst']} "
+                 f"| {pct(r['stiffness_gain'])} | {y['any_direction']} / {t['any_direction']} "
                  f"| {y['overhang_mm2']:.0f} / {t['overhang_mm2']:.0f} | {y['time_s']} / {t['time_s']} |")
     L += ["", "Stiffness gain by load class:", ""]
     for r in rows:
         L.append(f"- {r['part']}: " + ", ".join(f"{k} {pct(v)}" for k, v in r["stiffness_gain_by_class"].items()))
+    bf = [r for r in rows if "before" in r]
+    if bf:
+        L += ["", "Before / after the worst-case row (topo2 without it vs with it):", ""]
+        for r in bf:
+            b = r["before"]
+            L.append(f"- {r['part']}: stiffness gain {pct(b['stiffness_gain'])} -> {pct(r['stiffness_gain'])}, any direction "
+                     f"{b['topo2']['any_direction']} -> {r['topo2']['any_direction']} (yours {r['yours']['any_direction']}), "
+                     f"worst index {b['topo2']['worst']} -> {r['topo2']['worst']}, mass {b['topo2']['mass_g']} -> {r['topo2']['mass_g']} g")
     open(os.path.join(RUNS, "RESULTS.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
     return 0

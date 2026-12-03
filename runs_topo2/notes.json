@@ -1,17 +1,24 @@
 {
  "_page": {
-  "headline": "Same weight: two parts clearly better, one mixed",
-  "sub": "Cage node 13 is still running and will be added here."
+  "headline": "After the research pass: topo2 is stiffer than yours on every part",
+  "sub": "One fix from the studies, a worst-case cap on the softest direction at each mount, turned the rear arm from 15% softer to 14% stiffer. Cage node 13 is rerunning with the cap; its numbers here are from before it."
  },
  "motor_mount": {
-  "verdict": "Stiffer and stronger at the same weight, with a third less support area."
+  "verdict": "Stiffer and stronger at the same weight, with a third less support area.",
+  "ba": "Already stiffer than yours in its softest direction, so the cap never binds. Part unchanged."
  },
  "overseer_arm_front_root": {
   "verdict": "About twice as stiff in flight and crash, half the peak stress, same weight.",
-  "flag": "It dropped your direct post between the top and bottom pads, so they now connect only through the arm body. Fine for the listed loads. Check nothing loads those pads against each other, like clamp preload. It also needs more support."
+  "flag": "It dropped your direct post between the top and bottom pads, so they now connect only through the arm body. Fine for the listed loads. Check nothing loads those pads against each other, like clamp preload. It also needs more support.",
+  "ba": "Already about 3x stiffer than yours in its softest direction, so the cap never binds. Part unchanged."
  },
  "overseer_arm_rear": {
-  "verdict": "Mixed. Lower peak stress, less support and a much faster run, but softer in side crashes.",
-  "flag": "Same as the front root: the solid block between your top and bottom pads became thin struts. Fine for the listed loads, but check clamp preload."
+  "verdict": "Fixed by the research pass: 14% stiffer in flight and crash, 31% stiffer in its softest direction, lower peak stress, less support. 1.1 g heavier.",
+  "flag": "Your solid block between the top and bottom pads is now one thick post. Check clamp preload on those pads."
+ },
+ "overseer_cage_node_13": {
+  "verdict": "13% stiffer on the listed crash loads and lower peak stress at the same weight, but 20% softer in its softest direction.",
+  "flag": "That softness is what the new cap fixes. The rerun with the cap is going now.",
+  "ba": "Rerun with the cap still running: it was 20% softer than yours in its softest direction."
  }
 }

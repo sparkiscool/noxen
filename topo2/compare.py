@@ -6,6 +6,9 @@ For each mesh, on the part's SPEC grid, every real load case at its nominal load
   mass_g        mesh volume x the material's density (inserts excluded, as the engine reports)
   compliance    F . u per real case, as built (lower = stiffer); the p-mean (6) over the cases relative to part A
   worst         topo.build.strength's worst index (in-layer von Mises / A_xy and across-layer), the gate's strength number
+  any_direction the original engine's tie loads (3 unit forces + 3 unit moments on each free drawn body, main support):
+                p-mean (8) of their compliance over the all-solid value, a smooth worst case over every load direction
+                (lower = stiffer against loads nobody modelled)
   overhang      tools/prepare_part.py: least overhang area (mm2, 40 deg) over every flat face down, the pose the printer queue uses
 Writes compare.json beside B.
 """
@@ -38,6 +41,7 @@ def as_built(L, mesh):
     A &= ~fl
     A |= L.solid & ~fl  # drawn regions are printed as drawn; a voxeliser miss on their boundary must not read as void
     real = [c for c in L.cases if not c.tie]
+    ties = [q for q, c in enumerate(L.cases) if c.tie and c.name.startswith("tie ")]
     E = np.where(ins, getattr(part, "stiff", np.ones(part.nel)), np.where(A, 1.0, 1e-9))
     sol = Solver(part.shape, part.h, L.C, part.supports, active=(A | L.solid) & ~fl, backend="auto", log=lambda s_: None)
     g = sol.grid
@@ -49,7 +53,14 @@ def as_built(L, mesh):
     U = sol.solve(E, F, [c.support for c in real], keys=[c.name for c in real])
     comp = np.einsum("ij,ij->j", F, U)
     st = strength(L, part_mesh=mesh, log=lambda s_: None)
-    return dict(cases=[c.name for c in real], compliance=[float(x) for x in comp], strength=st)
+    out = dict(cases=[c.name for c in real], compliance=[float(x) for x in comp], strength=st)
+    if ties:
+        Ft = np.stack([L.cases[q].F for q in ties], 1)
+        Ut = sol.solve(E, Ft, [L.cases[q].support for q in ties], keys=[L.cases[q].name for q in ties])
+        r = np.einsum("ij,ij->j", Ft, Ut) / L.c_ref[ties]
+        out["any_direction"] = dict(pmean8=pmean(r, 8.0), max=float(r.max()), cases=[L.cases[q].name for q in ties],
+                                    ratio_to_solid=[round(float(x), 3) for x in r])
+    return out
 
 
 def overhang(mesh):

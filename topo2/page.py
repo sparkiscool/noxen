@@ -32,17 +32,23 @@ def main():
     for r in rows:
         for s in ("yours", "topo2"):
             shutil.copy(os.path.join(RUNS, "img", f"{r['part']}_{s}.png"), os.path.join(OUT, "img", f"{r['part']}_{s}.png"))
-    metrics = [("Stiffness", "flight and crash loads"), ("Peak stress", "strength index"), ("Support area", "overhang"),
-               ("Run time", "same machine")]
+    metrics = [("Stiffness", "flight and crash loads"), ("Any direction", "loads nobody listed"), ("Peak stress", "strength index"),
+               ("Support area", "overhang"), ("Run time", "same machine")]
     data = []
     for r in rows:
         y, t = r["yours"], r["topo2"]
         data.append(dict(part=r["part"], label=LABEL.get(r["part"], r["part"]),
                          mass=[y["mass_g"], t["mass_g"]],
-                         vals=[round(100 * r["stiffness_gain"]), chg(t["worst"], y["worst"]),
-                               chg(t["overhang_mm2"], y["overhang_mm2"]), chg(t["time_s"], y["time_s"])],
-                         raw=[["p-mean of " + str(r["n_cases"]) + " cases", ""], [y["worst"], t["worst"]],
-                              [round(y["overhang_mm2"]), round(t["overhang_mm2"])], [y["time_s"], t["time_s"]]],
+                         vals=[round(100 * r["stiffness_gain"]), chg(t.get("any_direction"), y.get("any_direction")),
+                               chg(t["worst"], y["worst"]), chg(t["overhang_mm2"], y["overhang_mm2"]), chg(t["time_s"], y["time_s"])],
+                         raw=[["p-mean of " + str(r["n_cases"]) + " cases", ""], [y.get("any_direction"), t.get("any_direction")],
+                              [y["worst"], t["worst"]], [round(y["overhang_mm2"]), round(t["overhang_mm2"])], [y["time_s"], t["time_s"]]],
+                         before=None if "before" not in r else dict(
+                             stiff=round(100 * r["before"]["stiffness_gain"]),
+                             anydir=chg(r["before"]["topo2"].get("any_direction"), y.get("any_direction")),
+                             worst=chg(r["before"]["topo2"]["worst"], y["worst"]),
+                             support=chg(r["before"]["topo2"]["overhang_mm2"], y["overhang_mm2"]),
+                             mass=r["before"]["topo2"]["mass_g"]),
                          byclass=r["stiffness_gain_by_class"], note=NOTES.get(r["part"], {})))
     tpl = open(os.path.join(os.path.dirname(__file__), "page_template.html")).read()
     page = tpl.replace("/*DATA*/null", json.dumps(dict(rows=data, metrics=metrics, page=NOTES.get("_page", {}))))

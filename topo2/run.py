@@ -23,6 +23,7 @@ def main(argv=None):
     ap.add_argument("--h", type=float)
     ap.add_argument("--conn-ratio", type=float, default=Layout2.conn_ratio)
     ap.add_argument("--local-w", type=float, default=Layout2.local_w, help="objective weight of local bolt cases (1 = as his)")
+    ap.add_argument("--robust-gamma", type=float, help="worst-case row: p-mean of the tie compliances <= this x all-solid")
     ap.add_argument("--no-coarse", action="store_true")
     ap.add_argument("--time-limit", type=float, default=5.5 * 3600)
     ap.add_argument("--set", action="append", default=[])
@@ -41,9 +42,11 @@ def main(argv=None):
     if not a.baseline:
         Layout2.conn_ratio = a.conn_ratio
         Layout2.local_w = a.local_w
+        Layout2.robust_gamma = a.robust_gamma
         R.Layout = Layout2                        # the original pipeline, with the new layout
     res = R.optimise(spec["setup"], h, gen, out, name, settings=s, coarse=not a.no_coarse, git=False,
-                     extra=dict(engine2="original" if a.baseline else "topo2", conn_ratio=None if a.baseline else a.conn_ratio, local_w=None if a.baseline else a.local_w),
+                     extra=dict(engine2="original" if a.baseline else "topo2", conn_ratio=None if a.baseline else a.conn_ratio, local_w=None if a.baseline else a.local_w,
+                                robust_gamma=None if a.baseline else a.robust_gamma),
                      max_worst=float(spec.get("max_worst", 0.5)))
     print(json.dumps(dict(name=name, solid_ok=res.get("solid_ok"), mass_g=res.get("mass_g"),
                           worst=(res.get("strength") or {}).get("worst"), total_s=res.get("total_s")), indent=1))
