@@ -1,0 +1,405 @@
+[
+ {
+  "part": "motor_mount",
+  "run": "motor_mount",
+  "robust_gamma": null,
+  "max_worst": 0.5,
+  "gen_cm3": 7.0,
+  "h": 1.2,
+  "yours": {
+   "mass_g": 17.3,
+   "worst": 0.139,
+   "worst_case": "yaw torque 0.35 Nm",
+   "overhang_mm2": 333.6,
+   "time_s": 1720,
+   "iterations": 97,
+   "solid_ok": true,
+   "any_direction": 16.23,
+   "bumps_um": 4.1
+  },
+  "topo2": {
+   "mass_g": 17.41,
+   "worst": 0.118,
+   "worst_case": "yaw torque 0.35 Nm",
+   "overhang_mm2": 221.3,
+   "time_s": 1362,
+   "iterations": 155,
+   "solid_ok": true,
+   "any_direction": 13.41,
+   "bumps_um": 4.6
+  },
+  "stiffness_gain": 0.168,
+  "stiffness_gain_all": 0.168,
+  "stiffness_gain_by_class": {
+   "flight": 0.16,
+   "misuse": 0.137,
+   "crash": 0.196,
+   "vibration": 0.104
+  },
+  "case_ratio_range": [
+   0.615,
+   0.91
+  ],
+  "n_cases": 9
+ },
+ {
+  "part": "overseer_arm_front_root",
+  "run": "overseer_arm_front_root",
+  "robust_gamma": null,
+  "max_worst": 0.5,
+  "gen_cm3": 10.0,
+  "h": 1.5,
+  "yours": {
+   "mass_g": 26.22,
+   "worst": 0.271,
+   "worst_case": "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes 1.1 -225, 1.3 +228 N) (via the tubes)",
+   "overhang_mm2": 542.7,
+   "time_s": 1373,
+   "iterations": 122,
+   "solid_ok": true,
+   "any_direction": 18.94,
+   "bumps_um": 4.1
+  },
+  "topo2": {
+   "mass_g": 26.23,
+   "worst": 0.139,
+   "worst_case": "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes 1.1 -238, 1.3 +136 N) (via the tubes)",
+   "overhang_mm2": 843.4,
+   "time_s": 805,
+   "iterations": 87,
+   "solid_ok": true,
+   "any_direction": 5.32,
+   "bumps_um": 3.4
+  },
+  "stiffness_gain": 1.362,
+  "stiffness_gain_all": 0.205,
+  "stiffness_gain_by_class": {
+   "flight": 1.381,
+   "crash": 1.353,
+   "bolt": 0.006
+  },
+  "case_ratio_range": [
+   0.026,
+   1.121
+  ],
+  "n_cases": 24
+ },
+ {
+  "part": "overseer_arm_rear",
+  "run": "overseer_arm_rear_robust",
+  "robust_gamma": 12.96,
+  "max_worst": 0.2,
+  "gen_cm3": 46.0,
+  "h": 2.0,
+  "yours": {
+   "mass_g": 87.61,
+   "worst": 0.091,
+   "worst_case": "flight 4 g, thrust 21 N, motor torque -0.5 N m",
+   "overhang_mm2": 3548.1,
+   "time_s": 5071,
+   "iterations": 122,
+   "solid_ok": true,
+   "any_direction": 8.86,
+   "bumps_um": 8.1
+  },
+  "topo2": {
+   "mass_g": 88.7,
+   "worst": 0.07,
+   "worst_case": "flight 4 g, thrust 21 N, motor torque +0.5 N m",
+   "overhang_mm2": 2985.1,
+   "time_s": 4552,
+   "iterations": 117,
+   "solid_ok": true,
+   "any_direction": 6.14,
+   "bumps_um": 4.1
+  },
+  "stiffness_gain": 0.138,
+  "stiffness_gain_all": 0.046,
+  "stiffness_gain_by_class": {
+   "flight": 0.142,
+   "crash": 0.137,
+   "bolt": -0.052
+  },
+  "case_ratio_range": [
+   0.028,
+   1.233
+  ],
+  "n_cases": 24,
+  "before": {
+   "stiffness_gain": -0.15,
+   "stiffness_gain_by_class": {
+    "flight": -0.037,
+    "crash": -0.18,
+    "bolt": -0.032
+   },
+   "topo2": {
+    "mass_g": 87.61,
+    "worst": 0.07,
+    "worst_case": "flight 4 g, thrust 21 N, motor torque +0.5 N m",
+    "overhang_mm2": 2710.4,
+    "time_s": 2022,
+    "iterations": 52,
+    "solid_ok": true,
+    "any_direction": 10.18,
+    "bumps_um": 3.9
+   }
+  }
+ },
+ {
+  "part": "overseer_cage_node_13",
+  "run": "overseer_cage_node_13_robust",
+  "robust_gamma": 26.6,
+  "max_worst": 0.3,
+  "gen_cm3": 9.8,
+  "h": 1.25,
+  "yours": {
+   "mass_g": 24.09,
+   "worst": 0.205,
+   "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+   "overhang_mm2": 689.9,
+   "time_s": 6044,
+   "iterations": 65,
+   "solid_ok": true,
+   "any_direction": 17.39,
+   "bumps_um": 4.6
+  },
+  "topo2": {
+   "mass_g": 26.69,
+   "worst": 0.147,
+   "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+   "overhang_mm2": 673.1,
+   "time_s": 3819,
+   "iterations": 155,
+   "solid_ok": true,
+   "any_direction": 12.53,
+   "bumps_um": 4.1
+  },
+  "stiffness_gain": 0.42,
+  "stiffness_gain_all": 0.42,
+  "stiffness_gain_by_class": {
+   "crash": 0.42
+  },
+  "case_ratio_range": [
+   0.663,
+   0.737
+  ],
+  "n_cases": 12,
+  "before": {
+   "stiffness_gain": 0.13,
+   "stiffness_gain_by_class": {
+    "crash": 0.13
+   },
+   "topo2": {
+    "mass_g": 24.1,
+    "worst": 0.161,
+    "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+    "overhang_mm2": 676.0,
+    "time_s": 5633,
+    "iterations": 51,
+    "solid_ok": true,
+    "any_direction": 20.89,
+    "bumps_um": 4.4
+   }
+  }
+ },
+ {
+  "part": "bench_mbb_beam",
+  "run": "bench/mbb_beam_smooth",
+  "robust_gamma": null,
+  "max_worst": 1.0,
+  "gen_cm3": 20.700000000000003,
+  "h": 1.25,
+  "yours": {
+   "mass_g": 26.71,
+   "worst": 1.243,
+   "worst_case": "mid-span load 150 N down",
+   "overhang_mm2": 59.6,
+   "time_s": 1161,
+   "iterations": 101,
+   "solid_ok": true,
+   "any_direction": 3.01,
+   "bumps_um": 4.8
+  },
+  "topo2": {
+   "mass_g": 26.52,
+   "worst": 0.763,
+   "worst_case": "mid-span load 150 N down",
+   "overhang_mm2": 137.3,
+   "time_s": 66,
+   "iterations": 88,
+   "solid_ok": true,
+   "any_direction": 4.42,
+   "bumps_um": 3.8
+  },
+  "stiffness_gain": 0.633,
+  "stiffness_gain_all": 0.633,
+  "stiffness_gain_by_class": {
+   "flight": 0.633
+  },
+  "case_ratio_range": [
+   0.612,
+   0.612
+  ],
+  "n_cases": 1
+ },
+ {
+  "part": "bench_cantilever",
+  "run": "bench/cantilever_smooth",
+  "robust_gamma": null,
+  "max_worst": 1.0,
+  "gen_cm3": 21.4,
+  "h": 1.5,
+  "yours": {
+   "mass_g": 31.31,
+   "worst": 1.571,
+   "worst_case": "tip load 250 N down",
+   "overhang_mm2": 57.0,
+   "time_s": 1245,
+   "iterations": 112,
+   "solid_ok": true,
+   "any_direction": 11.4,
+   "bumps_um": 4.0
+  },
+  "topo2": {
+   "mass_g": 31.12,
+   "worst": 0.887,
+   "worst_case": "tip load 250 N down",
+   "overhang_mm2": 32.2,
+   "time_s": 66,
+   "iterations": 84,
+   "solid_ok": true,
+   "any_direction": 17.84,
+   "bumps_um": 4.0
+  },
+  "stiffness_gain": 0.653,
+  "stiffness_gain_all": 0.653,
+  "stiffness_gain_by_class": {
+   "flight": 0.653
+  },
+  "case_ratio_range": [
+   0.605,
+   0.605
+  ],
+  "n_cases": 1
+ },
+ {
+  "part": "bench_l_bracket",
+  "run": "bench/l_bracket_smooth",
+  "robust_gamma": null,
+  "max_worst": 1.0,
+  "gen_cm3": 21.4,
+  "h": 1.25,
+  "yours": {
+   "mass_g": 28.78,
+   "worst": 1.542,
+   "worst_case": "tip load 80 N down",
+   "overhang_mm2": 553.4,
+   "time_s": 1018,
+   "iterations": 93,
+   "solid_ok": true,
+   "any_direction": 3.44,
+   "bumps_um": 4.5
+  },
+  "topo2": {
+   "mass_g": 28.39,
+   "worst": 0.984,
+   "worst_case": "tip load 80 N down",
+   "overhang_mm2": 723.3,
+   "time_s": 83,
+   "iterations": 90,
+   "solid_ok": true,
+   "any_direction": 10.63,
+   "bumps_um": 3.7
+  },
+  "stiffness_gain": 0.722,
+  "stiffness_gain_all": 0.722,
+  "stiffness_gain_by_class": {
+   "flight": 0.722
+  },
+  "case_ratio_range": [
+   0.581,
+   0.581
+  ],
+  "n_cases": 1
+ },
+ {
+  "part": "bench_bridge_3d",
+  "run": "bench/bridge_3d_smooth",
+  "robust_gamma": null,
+  "max_worst": 1.0,
+  "gen_cm3": 28.416,
+  "h": 2.0,
+  "yours": {
+   "mass_g": 67.82,
+   "worst": 0.415,
+   "worst_case": "deck load 400 N down",
+   "overhang_mm2": 289.2,
+   "time_s": 1926,
+   "iterations": 96,
+   "solid_ok": true,
+   "any_direction": 27.65,
+   "bumps_um": 3.2
+  },
+  "topo2": {
+   "mass_g": 67.86,
+   "worst": 0.261,
+   "worst_case": "deck load 400 N down",
+   "overhang_mm2": 463.0,
+   "time_s": 170,
+   "iterations": 86,
+   "solid_ok": true,
+   "any_direction": 38.36,
+   "bumps_um": 2.1
+  },
+  "stiffness_gain": 0.748,
+  "stiffness_gain_all": 0.748,
+  "stiffness_gain_by_class": {
+   "flight": 0.748
+  },
+  "case_ratio_range": [
+   0.572,
+   0.572
+  ],
+  "n_cases": 1
+ },
+ {
+  "part": "bench_ge_bracket",
+  "run": "bench/ge_bracket_smooth",
+  "robust_gamma": null,
+  "max_worst": 1.0,
+  "gen_cm3": 75.0,
+  "h": 3.0,
+  "yours": {
+   "mass_g": 136.85,
+   "worst": 1.035,
+   "worst_case": "vertical 8000 lbf (scaled)",
+   "overhang_mm2": 4410.6,
+   "time_s": 2866,
+   "iterations": 86,
+   "solid_ok": true,
+   "any_direction": 18.34,
+   "bumps_um": 5.9
+  },
+  "topo2": {
+   "mass_g": 136.67,
+   "worst": 0.673,
+   "worst_case": "vertical 8000 lbf (scaled)",
+   "overhang_mm2": 3573.3,
+   "time_s": 429,
+   "iterations": 74,
+   "solid_ok": true,
+   "any_direction": 15.07,
+   "bumps_um": 4.0
+  },
+  "stiffness_gain": 0.521,
+  "stiffness_gain_all": 0.521,
+  "stiffness_gain_by_class": {
+   "flight": 0.521
+  },
+  "case_ratio_range": [
+   0.57,
+   0.689
+  ],
+  "n_cases": 4
+ }
+]

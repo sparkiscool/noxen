@@ -1,0 +1,771 @@
+{
+ "name": "overseer_arm_front_root",
+ "h": 1.5,
+ "gen_cm3": 10.0,
+ "max_worst": 0.5,
+ "a": {
+  "cases": [
+   "flight 4 g, thrust 21 N, motor torque +0.5 N m (via the tubes)",
+   "flight 4 g, thrust 21 N, motor torque -0.5 N m (via the tubes)",
+   "landing 6 g (via the tubes)",
+   "HANDLING arm on the tubes: motor 96 g at 2 g, no spokes (via the tubes)",
+   "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes 1.1 -1, 1.3 -29 N) (via the tubes)",
+   "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes 1.1 -110, 1.3 +207 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes 1.1 +67, 1.3 -82 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes 1.1 -13, 1.3 +16 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes 1.1 +68, 1.3 -226 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes 1.1 -225, 1.3 +228 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes 1.1 +75, 1.3 -270 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes 1.1 -95, 1.3 +116 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes 1.1 +14, 1.3 -185 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes 1.1 -238, 1.3 +136 N) (via the tubes)",
+   "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes 1.1 +117, 1.3 -54 N) (via the tubes)",
+   "cage landing 6 g on the base (spokes 1.1 -38, 1.3 +39 N) (via the tubes)",
+   "top bolt v+1 pull 18 N",
+   "top bolt v+1 shear 454 N",
+   "bottom bolt v+1 pull 13 N",
+   "bottom bolt v+1 shear 105 N",
+   "top bolt v-1 pull 18 N",
+   "top bolt v-1 shear 323 N",
+   "bottom bolt v-1 pull 4 N",
+   "bottom bolt v-1 shear 482 N"
+  ],
+  "compliance": [
+   0.0996672971385692,
+   0.0996672971385692,
+   0.011274140806922744,
+   0.0012526823118803058,
+   1.5956356545615598,
+   13.283147940802769,
+   5.399791873928853,
+   1.442855511571054,
+   8.096889392464558,
+   26.38558890354494,
+   14.547992435396552,
+   4.076529388127387,
+   8.87482171648656,
+   35.15171302402798,
+   10.585007350707397,
+   0.775031807123579,
+   0.0036747491408937252,
+   14.675846016419285,
+   0.00142558875479824,
+   0.6334034345936291,
+   0.004180965974710885,
+   6.136692040673675,
+   0.00016325445856166945,
+   11.595234562794607
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "flight 4 g, thrust 21 N, motor torque +0.5 N m (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.039,
+     "across": 0.057,
+     "at": [
+      54.5,
+      47.8,
+      6.0
+     ]
+    },
+    {
+     "case": "flight 4 g, thrust 21 N, motor torque -0.5 N m (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.039,
+     "across": 0.057,
+     "at": [
+      54.5,
+      47.8,
+      6.0
+     ]
+    },
+    {
+     "case": "landing 6 g (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.013,
+     "across": 0.012,
+     "at": [
+      50.0,
+      53.8,
+      42.0
+     ]
+    },
+    {
+     "case": "HANDLING arm on the tubes: motor 96 g at 2 g, no spokes (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.004,
+     "across": 0.007,
+     "at": [
+      54.5,
+      47.8,
+      6.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes 1.1 -1, 1.3 -29 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.053,
+     "across": 0.064,
+     "at": [
+      71.0,
+      58.3,
+      30.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes 1.1 -110, 1.3 +207 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.094,
+     "across": 0.2,
+     "at": [
+      56.0,
+      44.8,
+      24.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes 1.1 +67, 1.3 -82 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.082,
+     "across": 0.076,
+     "at": [
+      59.0,
+      46.3,
+      10.5
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes 1.1 -13, 1.3 +16 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.052,
+     "across": 0.048,
+     "at": [
+      59.0,
+      46.3,
+      39.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes 1.1 +68, 1.3 -226 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.091,
+     "across": 0.086,
+     "at": [
+      50.0,
+      55.3,
+      15.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes 1.1 -225, 1.3 +228 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.216,
+     "across": 0.271,
+     "at": [
+      56.0,
+      44.8,
+      24.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes 1.1 +75, 1.3 -270 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.122,
+     "across": 0.11,
+     "at": [
+      50.0,
+      55.3,
+      15.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes 1.1 -95, 1.3 +116 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.082,
+     "across": 0.111,
+     "at": [
+      56.0,
+      44.8,
+      24.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes 1.1 +14, 1.3 -185 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.108,
+     "across": 0.138,
+     "at": [
+      71.0,
+      58.3,
+      30.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes 1.1 -238, 1.3 +136 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.264,
+     "across": 0.266,
+     "at": [
+      54.5,
+      47.8,
+      6.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes 1.1 +117, 1.3 -54 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.136,
+     "across": 0.125,
+     "at": [
+      59.0,
+      46.3,
+      10.5
+     ]
+    },
+    {
+     "case": "cage landing 6 g on the base (spokes 1.1 -38, 1.3 +39 N) (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.135,
+     "across": 0.169,
+     "at": [
+      56.0,
+      44.8,
+      24.0
+     ]
+    },
+    {
+     "case": "top bolt v+1 pull 18 N",
+     "cls": "crash",
+     "inlayer": 0.001,
+     "across": 0.002,
+     "at": [
+      29.0,
+      55.3,
+      4.5
+     ]
+    },
+    {
+     "case": "top bolt v+1 shear 454 N",
+     "cls": "crash",
+     "inlayer": 0.119,
+     "across": 0.153,
+     "at": [
+      32.0,
+      50.8,
+      22.5
+     ]
+    },
+    {
+     "case": "bottom bolt v+1 pull 13 N",
+     "cls": "crash",
+     "inlayer": 0.001,
+     "across": 0.001,
+     "at": [
+      32.0,
+      50.8,
+      40.5
+     ]
+    },
+    {
+     "case": "bottom bolt v+1 shear 105 N",
+     "cls": "crash",
+     "inlayer": 0.023,
+     "across": 0.034,
+     "at": [
+      35.0,
+      47.8,
+      24.0
+     ]
+    },
+    {
+     "case": "top bolt v-1 pull 18 N",
+     "cls": "crash",
+     "inlayer": 0.001,
+     "across": 0.003,
+     "at": [
+      50.0,
+      32.8,
+      4.5
+     ]
+    },
+    {
+     "case": "top bolt v-1 shear 323 N",
+     "cls": "crash",
+     "inlayer": 0.068,
+     "across": 0.087,
+     "at": [
+      48.5,
+      32.8,
+      40.5
+     ]
+    },
+    {
+     "case": "bottom bolt v-1 pull 4 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.001,
+     "at": [
+      50.0,
+      32.8,
+      40.5
+     ]
+    },
+    {
+     "case": "bottom bolt v-1 shear 482 N",
+     "cls": "crash",
+     "inlayer": 0.083,
+     "across": 0.169,
+     "at": [
+      57.5,
+      41.8,
+      25.5
+     ]
+    }
+   ],
+   "worst": 0.271,
+   "worst_case": "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes 1.1 -225, 1.3 +228 N) (via the tubes)",
+   "worst_at": [
+    56.0,
+    44.8,
+    24.0
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 18.940129092095614,
+   "max": 24.191991602156804,
+   "cases": [
+    "tie b5 fx",
+    "tie b5 fy",
+    "tie b5 fz",
+    "tie b5 mx",
+    "tie b5 my",
+    "tie b5 mz",
+    "tie b6 fx",
+    "tie b6 fy",
+    "tie b6 fz",
+    "tie b6 mx",
+    "tie b6 my",
+    "tie b6 mz"
+   ],
+   "ratio_to_solid": [
+    6.841,
+    7.798,
+    8.358,
+    11.45,
+    9.759,
+    22.803,
+    7.887,
+    9.088,
+    9.325,
+    16.19,
+    15.324,
+    24.192
+   ]
+  },
+  "mass_g": 26.22,
+  "overhang_mm2": 542.7,
+  "height_mm": 46.5,
+  "contact_mm2": 444.1,
+  "mesh": "runs_topo2/overseer_arm_front_root/original/overseer_arm_front_root.stl"
+ },
+ "b": {
+  "cases": [
+   "flight 4 g, thrust 21 N, motor torque +0.5 N m (via the tubes)",
+   "flight 4 g, thrust 21 N, motor torque -0.5 N m (via the tubes)",
+   "landing 6 g (via the tubes)",
+   "HANDLING arm on the tubes: motor 96 g at 2 g, no spokes (via the tubes)",
+   "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes 1.1 -1, 1.3 -29 N) (via the tubes)",
+   "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes 1.1 -110, 1.3 +207 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes 1.1 +67, 1.3 -82 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes 1.1 -13, 1.3 +16 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes 1.1 +68, 1.3 -226 N) (via the tubes)",
+   "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes 1.1 -225, 1.3 +228 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes 1.1 +75, 1.3 -270 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes 1.1 -95, 1.3 +116 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes 1.1 +14, 1.3 -185 N) (via the tubes)",
+   "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes 1.1 -238, 1.3 +136 N) (via the tubes)",
+   "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes 1.1 +117, 1.3 -54 N) (via the tubes)",
+   "cage landing 6 g on the base (spokes 1.1 -38, 1.3 +39 N) (via the tubes)",
+   "top bolt v+1 pull 18 N",
+   "top bolt v+1 shear 454 N",
+   "bottom bolt v+1 pull 13 N",
+   "bottom bolt v+1 shear 105 N",
+   "top bolt v-1 pull 18 N",
+   "top bolt v-1 shear 323 N",
+   "bottom bolt v-1 pull 4 N",
+   "bottom bolt v-1 shear 482 N"
+  ],
+  "compliance": [
+   0.0415713041074476,
+   0.0415713041074476,
+   0.004840803237933228,
+   0.0005378670264370256,
+   0.5678646808939654,
+   6.255139184797607,
+   2.162700546452833,
+   0.5291475535464122,
+   4.0456765328839,
+   10.667908241131661,
+   7.096108508453972,
+   1.781510790223913,
+   3.3263001954769233,
+   11.567521626515244,
+   3.264900085802029,
+   0.31323743627767253,
+   0.004117945733003732,
+   0.3799054325315362,
+   0.0015893800071043658,
+   0.019860660173492427,
+   0.00467747347622053,
+   0.179014104660594,
+   0.00018129623168821961,
+   0.36995812262600686
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "flight 4 g, thrust 21 N, motor torque +0.5 N m (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.019,
+     "across": 0.018,
+     "at": [
+      56.0,
+      44.8,
+      43.5
+     ]
+    },
+    {
+     "case": "flight 4 g, thrust 21 N, motor torque -0.5 N m (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.019,
+     "across": 0.018,
+     "at": [
+      56.0,
+      44.8,
+      43.5
+     ]
+    },
+    {
+     "case": "landing 6 g (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.007,
+     "across": 0.005,
+     "at": [
+      56.0,
+      44.8,
+      43.5
+     ]
+    },
+    {
+     "case": "HANDLING arm on the tubes: motor 96 g at 2 g, no spokes (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.002,
+     "across": 0.002,
+     "at": [
+      56.0,
+      44.8,
+      43.5
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes 1.1 -1, 1.3 -29 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.023,
+     "across": 0.02,
+     "at": [
+      57.5,
+      56.8,
+      42.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes 1.1 -110, 1.3 +207 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.05,
+     "across": 0.097,
+     "at": [
+      65.0,
+      64.3,
+      18.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes 1.1 +67, 1.3 -82 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.037,
+     "across": 0.04,
+     "at": [
+      57.5,
+      46.3,
+      16.5
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes 1.1 -13, 1.3 +16 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.027,
+     "across": 0.023,
+     "at": [
+      65.0,
+      50.8,
+      40.5
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes 1.1 +68, 1.3 -226 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.045,
+     "across": 0.058,
+     "at": [
+      53.0,
+      49.3,
+      15.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes 1.1 -225, 1.3 +228 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.088,
+     "across": 0.136,
+     "at": [
+      65.0,
+      64.3,
+      18.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes 1.1 +75, 1.3 -270 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.061,
+     "across": 0.084,
+     "at": [
+      53.0,
+      49.3,
+      15.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes 1.1 -95, 1.3 +116 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.034,
+     "across": 0.052,
+     "at": [
+      65.0,
+      64.3,
+      18.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes 1.1 +14, 1.3 -185 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.047,
+     "across": 0.048,
+     "at": [
+      53.0,
+      49.3,
+      15.0
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes 1.1 -238, 1.3 +136 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.098,
+     "across": 0.139,
+     "at": [
+      60.5,
+      62.8,
+      13.5
+     ]
+    },
+    {
+     "case": "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes 1.1 +117, 1.3 -54 N) (via the tubes)",
+     "cls": "crash",
+     "inlayer": 0.049,
+     "across": 0.042,
+     "at": [
+      63.5,
+      41.8,
+      7.5
+     ]
+    },
+    {
+     "case": "cage landing 6 g on the base (spokes 1.1 -38, 1.3 +39 N) (via the tubes)",
+     "cls": "flight",
+     "inlayer": 0.055,
+     "across": 0.085,
+     "at": [
+      65.0,
+      64.3,
+      18.0
+     ]
+    },
+    {
+     "case": "top bolt v+1 pull 18 N",
+     "cls": "crash",
+     "inlayer": 0.001,
+     "across": 0.003,
+     "at": [
+      39.5,
+      56.8,
+      4.5
+     ]
+    },
+    {
+     "case": "top bolt v+1 shear 454 N",
+     "cls": "crash",
+     "inlayer": 0.02,
+     "across": 0.024,
+     "at": [
+      35.0,
+      59.8,
+      40.5
+     ]
+    },
+    {
+     "case": "bottom bolt v+1 pull 13 N",
+     "cls": "crash",
+     "inlayer": 0.001,
+     "across": 0.001,
+     "at": [
+      32.0,
+      50.8,
+      40.5
+     ]
+    },
+    {
+     "case": "bottom bolt v+1 shear 105 N",
+     "cls": "crash",
+     "inlayer": 0.005,
+     "across": 0.004,
+     "at": [
+      42.5,
+      53.8,
+      37.5
+     ]
+    },
+    {
+     "case": "top bolt v-1 pull 18 N",
+     "cls": "crash",
+     "inlayer": 0.002,
+     "across": 0.003,
+     "at": [
+      50.0,
+      32.8,
+      4.5
+     ]
+    },
+    {
+     "case": "top bolt v-1 shear 323 N",
+     "cls": "crash",
+     "inlayer": 0.015,
+     "across": 0.016,
+     "at": [
+      50.0,
+      32.8,
+      40.5
+     ]
+    },
+    {
+     "case": "bottom bolt v-1 pull 4 N",
+     "cls": "crash",
+     "inlayer": 0.0,
+     "across": 0.001,
+     "at": [
+      57.5,
+      38.8,
+      40.5
+     ]
+    },
+    {
+     "case": "bottom bolt v-1 shear 482 N",
+     "cls": "crash",
+     "inlayer": 0.021,
+     "across": 0.021,
+     "at": [
+      48.5,
+      34.3,
+      4.5
+     ]
+    }
+   ],
+   "worst": 0.139,
+   "worst_case": "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes 1.1 -238, 1.3 +136 N) (via the tubes)",
+   "worst_at": [
+    60.5,
+    62.8,
+    13.5
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 5.31837557458305,
+   "max": 7.172846370737887,
+   "cases": [
+    "tie b5 fx",
+    "tie b5 fy",
+    "tie b5 fz",
+    "tie b5 mx",
+    "tie b5 my",
+    "tie b5 mz",
+    "tie b6 fx",
+    "tie b6 fy",
+    "tie b6 fz",
+    "tie b6 mx",
+    "tie b6 my",
+    "tie b6 mz"
+   ],
+   "ratio_to_solid": [
+    2.846,
+    2.62,
+    2.444,
+    3.402,
+    3.346,
+    7.173,
+    2.944,
+    2.627,
+    2.317,
+    2.759,
+    2.912,
+    5.292
+   ]
+  },
+  "mass_g": 26.23,
+  "overhang_mm2": 843.4,
+  "height_mm": 46.5,
+  "contact_mm2": 474.3,
+  "mesh": "runs_topo2/overseer_arm_front_root/overseer_arm_front_root.stl"
+ },
+ "compliance_ratio_b_over_a": {
+  "pmean": 0.8296928082483789,
+  "per_case": [
+   0.417,
+   0.417,
+   0.429,
+   0.429,
+   0.356,
+   0.471,
+   0.401,
+   0.367,
+   0.5,
+   0.404,
+   0.488,
+   0.437,
+   0.375,
+   0.329,
+   0.308,
+   0.404,
+   1.121,
+   0.026,
+   1.115,
+   0.031,
+   1.119,
+   0.029,
+   1.111,
+   0.032
+  ],
+  "max": 1.1206059448189212,
+  "min": 0.025886441715625753
+ }
+}

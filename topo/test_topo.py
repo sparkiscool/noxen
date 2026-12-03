@@ -235,7 +235,7 @@ def t_gradients():
             idx = np.r_[rng.choice(near, 3, replace=False), rng.choice(L.nd, 3, replace=False)]
             errs = []
             for i in idx:
-                e = 1e-4        # 1e-5 is below the roundoff floor of J (~1e3, Emin 1e-6); truncation at 1e-4 is ~1e-8
+                e = 1e-3        # v2 (no tie cases): 1e-4 sits on the roundoff floor of J; 1e-3 matches to ~1e-4
                 xp, xm = x.copy(), x.copy()
                 xp[i] += e
                 xm[i] -= e
@@ -346,52 +346,49 @@ def _plate_part():
 
 
 def t_gate_ties():
-    """gate ties: the 2 mm held plate counts by its cover, the second pad is tied to the first. Gradient through the
-    cover filter vs finite differences, and a bridge between the pads must beat two separate legs to the plate."""
+    """connectivity row (v2, in place of the gate tie cases): every drawn body must reach the hub through material that
+    survives erosion. Gradient of the row vs finite differences, and legs that join the pads to the held plate must
+    read far cooler than an empty design (a loose pad)."""
     try:
         p = _plate_part()
         s = Settings(min_member_mm=3.2, backend="direct", reach_check="off", auto_sym=False, finish="drawn")
         L = Layout(p, volfrac=0.3, settings=s, log=lambda s_: None)
-        ok_setup = L.cover.any() and L.gate_anchor is not None and any(c.support == "_gate" for c in L.cases)
+        ok_setup = L.conn_hub is not None and len(L.conn_src) > 0 and not any(c.support == "_gate" for c in L.cases)
         rng = np.random.default_rng(7)
         x = rng.uniform(0.2, 0.8, L.nd)
         beta = 4.0
 
-        def J(xx):
-            f = L.fields(xx, beta)
-            comp, _ = L._compliance(f["rho_e"], need_grad=False, rho_g=f["rho_g"])
-            return L._objective(comp)[0]
+        def C(xx):
+            return L.connectivity(L.fields(xx, beta), need_grad=False)[0]
         f = L.fields(x, beta)
-        comp, (U, E) = L._compliance(f["rho_e"], rho_g=f["rho_g"])
-        Jv, dJdc, r = L._objective(comp)
-        dx = L.grad_eroded(f, L._grad_rho_e(f["rho_e"], U, dJdc, rho_g=f["rho_g"]))
-        ok_setup = ok_setup and bool((f["rho_e"][L.cover] == 1.0).all())   # the real cases keep the plate whole
+        _, dx = L.connectivity(f)
         cen = p.cell_centres()[L.design]
-        near = np.where(cen[:, 0] < 4.5)[0]                                 # cells that feed the plate's cover
+        near = np.where(cen[:, 0] < 4.5)[0]
         idx = np.r_[rng.choice(near, 4, replace=False), rng.choice(L.nd, 2, replace=False)]
         errs = []
         for i in idx:
-            e = 1e-3        # FD at 1e-3 matches to ~1e-5; 1e-4 hits the roundoff floor on low-gradient cells
+            e = 1e-3
             xp, xm = x.copy(), x.copy()
             xp[i] += e
             xm[i] -= e
-            fd = (J(xp) - J(xm)) / (2 * e)
+            fd = (C(xp) - C(xm)) / (2 * e)
             errs.append(abs(fd - dx[i]) / max(abs(fd), 1e-3 * np.abs(dx).max()))
-        # two legs (pad -> plate) vs the same legs plus a bridge between the pads: the gate ties must see the bridge
+        # legs from each pad to the 2 mm held plate erode away at the gate (the plate counts by its cover), so they join
+        # nothing; a bridge between the pads does, and a full design joins everything
         legs = (((np.abs(cen[:, 1] - 4) < 3) | (np.abs(cen[:, 1] - 16) < 3)) & (np.abs(cen[:, 2] - 5) < 3))
         bridge = legs | ((cen[:, 0] > 15) & (np.abs(cen[:, 2] - 5) < 3))
-        gate = np.array([c.support == "_gate" for c in L.cases])
-        cg = {}
-        for kind, m in (("legs", legs), ("bridge", bridge)):
-            ff = L.fields(np.where(m, 1.0, 0.0), 32.0)
-            comp, _ = L._compliance(ff["rho_e"], need_grad=False, rho_g=ff["rho_g"])
-            cg[kind] = (comp / L.c_ref)[gate].max()
-        check("gate ties: cover gradient exact, a bridge between pads beats legs to the thin plate",
-              ok_setup and max(errs) < 1e-3 and cg["legs"] > 50 * cg["bridge"],
-              f"max rel err {max(errs):.1e}; worst gate tie ratio legs {cg['legs']:.3g}, bridge {cg['bridge']:.3g}")
+        m = {}
+        for kind, mask in (("empty", np.zeros(L.nd, bool)), ("legs", legs), ("bridge", bridge), ("full", np.ones(L.nd, bool))):
+            L.connectivity(L.fields(np.where(mask, 1.0, 0.0), 32.0), need_grad=False)
+            m[kind] = L.conn_last
+        check("connectivity row (replaces gate ties): gradient exact, a bridge between pads beats legs to the thin plate",
+              ok_setup and max(errs) < 1e-3 and m["legs"] > 5 * m["bridge"] and m["full"] < L.conn_ratio
+              and m["empty"] > 50 * m["full"],
+              f"max rel err {max(errs):.1e}; measure empty {m['empty']:.3g}, legs {m['legs']:.3g}, bridge {m['bridge']:.3g}, "
+              f"full {m['full']:.3g} (limit {L.conn_ratio})")
     except Exception as e:
         traceback.print_exc()
-        check("gate ties", False, str(e))
+        check("connectivity row", False, str(e))
 
 
 def t_masked_neck():
@@ -1896,6 +1893,9 @@ def t_built_hold():
         comp, (U, _) = L._compliance(f["rho_e"], rho_g=f["rho_g"], rho_b=f["rho_b"], rho_be=f["fb"]["rho_e"])
         hs = U.hs
         fv, dg = L._hold_constraints(f, comp, U)
+        nh = 3 * L.n_real                   # v2 appends the connectivity row after the hold's own rows
+        conn_row = fv[nh:]
+        fv, dg = fv[:nh], dg[:nh]
         n1 = L.n_real
         nk = len(L.stress_keep()[0]) * 2
         pn_ok = all(hs["T"][k] <= hs["PN"][k] * (1 + 1e-12) <= hs["T"][k] * nk ** (1 / s.hold_p) * (1 + 1e-12)
@@ -1916,8 +1916,8 @@ def t_built_hold():
             errs += [abs(fd[k] - dg[k][i]) / max(abs(fd[k]), 1e-2 * np.abs(dg[k]).max()) for k in range(len(fv))]
         Tb = hs["T"][:n1]
         top = [fv[k] for k in range(n1) if Tb[k] >= s.hold_floor * Tb.max()] + list(fv[n1:])
-        ok = (fv0 == [-1.0] * 3 * L.n_real and len(fv) == 3 * L.n_real == 9 and np.allclose(top, 1 / (1 + s.hold_tol) - 1, atol=1e-9)
-              and max(fv) <= 1 / (1 + s.hold_tol) - 1 + 1e-9 and pn_ok and max(errs) < 1e-3 and L.mma.m == 3 + 3 * L.n_real)
+        ok = (list(fv0[:nh]) == [-1.0] * nh and len(fv0) == nh + 1 and len(conn_row) == 1 and len(fv) == nh == 9 and np.allclose(top, 1 / (1 + s.hold_tol) - 1, atol=1e-9)
+              and max(fv) <= 1 / (1 + s.hold_tol) - 1 + 1e-9 and pn_ok and max(errs) < 1e-3 and L.mma.m == 3 + 3 * L.n_real + 1)
         check("built hold: rows inactive before it starts, at the reference after (strength as built, compliance both), gradients vs FD",
               ok, f"rows {np.round(fv, 4).tolist()}, p-norm bounds {pn_ok}, max rel err {max(errs):.1e}")
     except Exception as e:
@@ -1970,14 +1970,14 @@ def t_no_cavity():
             e = 1e-4; xp, xm = x.copy(), x.copy(); xp[i] += e; xm[i] -= e
             fd = (L._cavity_constraint(L.fields(xp, 2.0), 2.0)[0] - L._cavity_constraint(L.fields(xm, 2.0), 2.0)[0]) / (2 * e)
             lerr.append(abs(fd - dg[i]) / max(abs(fd), 1e-3 * np.abs(dg).max()))
-        # export and gate
+        # export and gate (mma rows: volume, 2 geometric, the hold, the connectivity row, the cavity row)
         outer = trimesh.creation.box((20.0, 20.0, 20.0)); inner = trimesh.creation.box((6.0, 6.0, 6.0)); inner.invert()
         hollow = trimesh.util.concatenate([outer, inner])
         ok_h, ih = solid_check(hollow)
         P = man(trimesh.creation.box((20.0, 20.0, 20.0))) - man(trimesh.creation.box((6.0, 6.0, 6.0)))
         M, rep = export_mesh(P, log=lambda s_: None)
         ok_f, i_f = solid_check(M)
-        ok = (max(opn) < lim and min(sealed) > 4 * lim and max(errs) < 1e-3 and max(lerr) < 1e-3 and L.mma.m == 3 + 3 * L.n_real + 1 and L.cavity_rows == 1
+        ok = (max(opn) < lim and min(sealed) > 4 * lim and max(errs) < 1e-3 and max(lerr) < 1e-3 and L.mma.m == 3 + 3 * L.n_real + 1 + 1 and L.cavity_rows == 1
               and not ok_h and ih["sealed_voids"] and ih["inner_shells"] and rep.get("cavities_filled_mm3") == [216.0]
               and abs(M.volume - 8000.0) < 1e-6 and ok_f)
         check("no sealed void: open rooms under the limit, sealed pockets over 4 x it, gradients vs FD, the export fills, the gate refuses", ok,

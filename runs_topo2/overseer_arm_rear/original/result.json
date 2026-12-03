@@ -1,0 +1,1179 @@
+{
+ "name": "overseer_arm_rear",
+ "engine": "nox/topo",
+ "solid_ok": true,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   51522.7
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 13,
+  "ok": true
+ },
+ "function_check": {
+  "skin_mm3": 9669.6,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": -0.0,
+  "outside_env_mm3": -0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "flight 4 g, thrust 21 N, motor torque +0.5 N m",
+    "cls": "flight",
+    "inlayer": 0.08,
+    "across": 0.079,
+    "at": [
+     -35.6,
+     66.8,
+     14.2
+    ]
+   },
+   {
+    "case": "flight 4 g, thrust 21 N, motor torque -0.5 N m",
+    "cls": "flight",
+    "inlayer": 0.091,
+    "across": 0.076,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "landing 6 g",
+    "cls": "flight",
+    "inlayer": 0.029,
+    "across": 0.024,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.059,
+    "across": 0.048,
+    "at": [
+     -59.6,
+     58.8,
+     42.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.059,
+    "across": 0.056,
+    "at": [
+     -59.6,
+     58.8,
+     42.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.041,
+    "across": 0.035,
+    "at": [
+     -59.6,
+     134.8,
+     24.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.041,
+    "across": 0.041,
+    "at": [
+     -59.6,
+     134.8,
+     24.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.047,
+    "across": 0.045,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.047,
+    "across": 0.038,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.055,
+    "across": 0.042,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.063,
+    "across": 0.032,
+    "at": [
+     -35.6,
+     66.8,
+     14.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.048,
+    "across": 0.045,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.039,
+    "across": 0.03,
+    "at": [
+     -35.6,
+     66.8,
+     14.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.039,
+    "across": 0.022,
+    "at": [
+     -35.6,
+     66.8,
+     14.2
+    ]
+   },
+   {
+    "case": "cage landing 6 g on the base (spokes  N)",
+    "cls": "flight",
+    "inlayer": 0.029,
+    "across": 0.024,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "HANDLING arm alone: motor 96 g at 2 g, no spokes",
+    "cls": "flight",
+    "inlayer": 0.01,
+    "across": 0.009,
+    "at": [
+     -63.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "top bolt v+1 pull 7 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -57.6,
+     38.8,
+     8.2
+    ]
+   },
+   {
+    "case": "top bolt v+1 shear 76 N",
+    "cls": "crash",
+    "inlayer": 0.02,
+    "across": 0.012,
+    "at": [
+     -49.6,
+     38.8,
+     14.2
+    ]
+   },
+   {
+    "case": "bottom bolt v+1 pull 4 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -49.6,
+     36.8,
+     36.2
+    ]
+   },
+   {
+    "case": "bottom bolt v+1 shear 55 N",
+    "cls": "crash",
+    "inlayer": 0.014,
+    "across": 0.013,
+    "at": [
+     -49.6,
+     38.8,
+     14.2
+    ]
+   },
+   {
+    "case": "top bolt v-1 pull 17 N",
+    "cls": "crash",
+    "inlayer": 0.001,
+    "across": 0.001,
+    "at": [
+     -35.6,
+     48.8,
+     6.2
+    ]
+   },
+   {
+    "case": "top bolt v-1 shear 89 N",
+    "cls": "crash",
+    "inlayer": 0.01,
+    "across": 0.011,
+    "at": [
+     -49.6,
+     68.8,
+     20.2
+    ]
+   },
+   {
+    "case": "bottom bolt v-1 pull 14 N",
+    "cls": "crash",
+    "inlayer": 0.001,
+    "across": 0.001,
+    "at": [
+     -33.6,
+     48.8,
+     36.2
+    ]
+   },
+   {
+    "case": "bottom bolt v-1 shear 55 N",
+    "cls": "crash",
+    "inlayer": 0.006,
+    "across": 0.008,
+    "at": [
+     -45.6,
+     56.8,
+     14.2
+    ]
+   }
+  ],
+  "worst": 0.091,
+  "worst_case": "flight 4 g, thrust 21 N, motor torque -0.5 N m",
+  "worst_at": [
+   -63.6,
+   76.8,
+   22.2
+  ],
+  "ok": true
+ },
+ "mass_g": 87.62,
+ "watertight": true,
+ "export": {
+  "faces_in": 386664,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 0,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 386664,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 18,
+   "folded": 0,
+   "caps_split": 1,
+   "caps_left": 0,
+   "watertight": true,
+   "faces": 678230,
+   "n_dropped_shells": 0,
+   "dropped_shells": []
+  },
+  "volume_mm3": 71230.7,
+  "exact_mm3": 71231.8
+ },
+ "bodies": {
+  "bodies_raw": 1,
+  "dropped_specks_mm3": [],
+  "cavities_mm3": [],
+  "bodies": 1
+ },
+ "volume_mm3": 71231.8,
+ "drawn_g": 30.93,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.0
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 5.44,
+   "parts": {
+    "held": 0.73,
+    "gate": 1.14,
+    "mesh": 4.71
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 27292740,
+   "bounds_mm": [
+    66.1,
+    132.4,
+    46.5
+   ],
+   "faces": 842900,
+   "when": "before the export cleanup",
+   "cleanup_gb": 1.58,
+   "measured_gb": 2.27
+  },
+  {
+   "estimate_gb": 1.97,
+   "parts": {
+    "held": 0.83,
+    "gate": 1.14,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 27292740,
+   "bounds_mm": [
+    66.1,
+    132.4,
+    46.5
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 2.23
+  }
+ ],
+ "stl": "overseer_arm_rear.stl",
+ "view_stl": "overseer_arm_rear_view.stl",
+ "view_faces": 120000,
+ "preview": "preview.png",
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 10,
+   "max_stage": 35,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.5,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "raise",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "auto",
+   "early_beta": 4,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 50,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 19800.0,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 3.22128343706268,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.20481115766650063,
+  "nd": 34129,
+  "sym_axes": [],
+  "n_real": 24,
+  "n_ties": 30,
+  "backend": "direct",
+  "iterations": 122,
+  "stopped": "max_stage",
+  "checks": [
+   {
+    "it": 35,
+    "beta": 4.0,
+    "worst": 0.097,
+    "worst_case": "flight 4 g, thrust 21 N, motor torque -0.5 N m"
+   },
+   {
+    "it": 53,
+    "beta": 8.0,
+    "worst": 0.093,
+    "worst_case": "flight 4 g, thrust 21 N, motor torque +0.5 N m"
+   },
+   {
+    "it": 72,
+    "beta": 16.0,
+    "worst": 0.09,
+    "worst_case": "flight 4 g, thrust 21 N, motor torque -0.5 N m"
+   }
+  ],
+  "hold": {
+   "started_it": 35,
+   "beta": 4.0,
+   "index": 0.097,
+   "ref_built": 0.099,
+   "cases": {
+    "flight 4 g, thrust 21 N, motor torque +0.5 N m": 0.091,
+    "flight 4 g, thrust 21 N, motor torque -0.5 N m": 0.097,
+    "landing 6 g": 0.034,
+    "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes  N)": 0.066,
+    "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes  N)": 0.066,
+    "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes  N)": 0.035,
+    "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes  N)": 0.045,
+    "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes  N)": 0.055,
+    "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes  N)": 0.055,
+    "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes  N)": 0.056,
+    "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes  N)": 0.06,
+    "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes  N)": 0.051,
+    "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes  N)": 0.037,
+    "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes  N)": 0.037,
+    "cage landing 6 g on the base (spokes  N)": 0.034,
+    "HANDLING arm alone: motor 96 g at 2 g, no spokes": 0.011,
+    "top bolt v+1 pull 7 N": 0.0,
+    "top bolt v+1 shear 76 N": 0.012,
+    "bottom bolt v+1 pull 4 N": 0.0,
+    "bottom bolt v+1 shear 55 N": 0.011,
+    "top bolt v-1 pull 17 N": 0.001,
+    "top bolt v-1 shear 89 N": 0.015,
+    "bottom bolt v-1 pull 14 N": 0.001,
+    "bottom bolt v-1 shear 55 N": 0.01
+   }
+  },
+  "cavity": {
+   "last": 3.4004183598756987,
+   "ratio": 5.0,
+   "T0": 94.39579293040318,
+   "row": true
+  }
+ },
+ "grid": {
+  "name": "overseer_arm_rear",
+  "h": 2.0,
+  "shape": [
+   40,
+   80,
+   32
+  ],
+  "origin": [
+   -102.566,
+   15.8011,
+   -8.75
+  ],
+  "cells": 102400,
+  "design": 32889,
+  "drawn": 3123,
+  "cases": [
+   "flight 4 g, thrust 21 N, motor torque +0.5 N m",
+   "flight 4 g, thrust 21 N, motor torque -0.5 N m",
+   "landing 6 g",
+   "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes  N)",
+   "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes  N)",
+   "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes  N)",
+   "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes  N)",
+   "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes  N)",
+   "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes  N)",
+   "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes  N)",
+   "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes  N)",
+   "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes  N)",
+   "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes  N)",
+   "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes  N)",
+   "cage landing 6 g on the base (spokes  N)",
+   "HANDLING arm alone: motor 96 g at 2 g, no spokes",
+   "top bolt v+1 pull 7 N",
+   "top bolt v+1 shear 76 N",
+   "bottom bolt v+1 pull 4 N",
+   "bottom bolt v+1 shear 55 N",
+   "top bolt v-1 pull 17 N",
+   "top bolt v-1 shear 89 N",
+   "bottom bolt v-1 pull 14 N",
+   "bottom bolt v-1 shear 55 N"
+  ],
+  "supports": [
+   "plates",
+   "plates+spokes"
+  ]
+ },
+ "build_s": 362.2,
+ "layout_s": 4709,
+ "peak_gb": 2.377548,
+ "memory": {
+  "estimate_gb": 2.66,
+  "parts": {
+   "held": 0.56,
+   "factor": 1.08,
+   "assembly": 0.34,
+   "block": 0.55,
+   "energies": 0.12
+  },
+  "limit_gb": 14.0,
+  "cases": 54,
+  "active_dofs": 124692,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 1.94,
+   "parts": {
+    "held": 0.56,
+    "gate": 1.38,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 32923200,
+   "bounds_mm": [
+    74.9,
+    141.4,
+    46.5
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 2.22
+ },
+ "early": {
+  "rows": [
+   {
+    "case": "flight 4 g, thrust 21 N, motor torque +0.5 N m",
+    "cls": "flight",
+    "inlayer": 0.083,
+    "across": 0.091,
+    "at": [
+     -71.6,
+     144.8,
+     32.2
+    ]
+   },
+   {
+    "case": "flight 4 g, thrust 21 N, motor torque -0.5 N m",
+    "cls": "flight",
+    "inlayer": 0.097,
+    "across": 0.086,
+    "at": [
+     -61.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "landing 6 g",
+    "cls": "flight",
+    "inlayer": 0.034,
+    "across": 0.026,
+    "at": [
+     -61.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+1.00 +0.00 +0.00) on face 18-19-17 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.066,
+    "across": 0.053,
+    "at": [
+     -33.6,
+     62.8,
+     42.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.066,
+    "across": 0.065,
+    "at": [
+     -33.6,
+     62.8,
+     42.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 +1.00 +0.00) on face 6-11-18 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.034,
+    "across": 0.035,
+    "at": [
+     -61.6,
+     136.8,
+     24.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 -1.00 +0.00) on face 12-8-19 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.034,
+    "across": 0.045,
+    "at": [
+     -61.6,
+     136.8,
+     24.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 +0.00 +1.00) on face 7-9-10 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.055,
+    "across": 0.051,
+    "at": [
+     -61.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.00 +0.00 -1.00) on face 0-1-2-3-4-5 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.055,
+    "across": 0.042,
+    "at": [
+     -61.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 +0.58 +0.58) on face 7-10-15 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.056,
+    "across": 0.047,
+    "at": [
+     -33.6,
+     62.8,
+     42.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 +0.58 -0.58) on face 2-18-3 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.06,
+    "across": 0.038,
+    "at": [
+     -35.6,
+     68.8,
+     14.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 -0.58 +0.58) on face 7-9-16 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.051,
+    "across": 0.047,
+    "at": [
+     -61.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (+0.58 -0.58 -0.58) on face 2-19-1 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.037,
+    "across": 0.03,
+    "at": [
+     -35.6,
+     68.8,
+     14.2
+    ]
+   },
+   {
+    "case": "cage crash 35 g dir (-0.58 +0.58 +0.58) on face 13-14-10-9-20 (spokes  N)",
+    "cls": "crash",
+    "inlayer": 0.037,
+    "across": 0.019,
+    "at": [
+     -35.6,
+     68.8,
+     14.2
+    ]
+   },
+   {
+    "case": "cage landing 6 g on the base (spokes  N)",
+    "cls": "flight",
+    "inlayer": 0.034,
+    "across": 0.026,
+    "at": [
+     -61.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "HANDLING arm alone: motor 96 g at 2 g, no spokes",
+    "cls": "flight",
+    "inlayer": 0.011,
+    "across": 0.011,
+    "at": [
+     -61.6,
+     76.8,
+     22.2
+    ]
+   },
+   {
+    "case": "top bolt v+1 pull 7 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -57.6,
+     38.8,
+     8.2
+    ]
+   },
+   {
+    "case": "top bolt v+1 shear 76 N",
+    "cls": "crash",
+    "inlayer": 0.012,
+    "across": 0.01,
+    "at": [
+     -57.6,
+     28.8,
+     8.2
+    ]
+   },
+   {
+    "case": "bottom bolt v+1 pull 4 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -49.6,
+     36.8,
+     36.2
+    ]
+   },
+   {
+    "case": "bottom bolt v+1 shear 55 N",
+    "cls": "crash",
+    "inlayer": 0.011,
+    "across": 0.01,
+    "at": [
+     -49.6,
+     40.8,
+     12.2
+    ]
+   },
+   {
+    "case": "top bolt v-1 pull 17 N",
+    "cls": "crash",
+    "inlayer": 0.001,
+    "across": 0.001,
+    "at": [
+     -35.6,
+     48.8,
+     6.2
+    ]
+   },
+   {
+    "case": "top bolt v-1 shear 89 N",
+    "cls": "crash",
+    "inlayer": 0.011,
+    "across": 0.015,
+    "at": [
+     -45.6,
+     56.8,
+     12.2
+    ]
+   },
+   {
+    "case": "bottom bolt v-1 pull 14 N",
+    "cls": "crash",
+    "inlayer": 0.001,
+    "across": 0.001,
+    "at": [
+     -35.6,
+     48.8,
+     36.2
+    ]
+   },
+   {
+    "case": "bottom bolt v-1 shear 55 N",
+    "cls": "crash",
+    "inlayer": 0.007,
+    "across": 0.01,
+    "at": [
+     -45.6,
+     56.8,
+     12.2
+    ]
+   }
+  ],
+  "worst": 0.097,
+  "worst_case": "flight 4 g, thrust 21 N, motor torque -0.5 N m",
+  "worst_at": [
+   -61.6,
+   76.8,
+   22.2
+  ],
+  "ok": true,
+  "beta": 4.0,
+  "iteration": 35,
+  "max_worst": 0.2,
+  "k": 3.0
+ },
+ "field": {
+  "worst": 0.09,
+  "worst_case": "flight 4 g, thrust 21 N, motor torque -0.5 N m",
+  "worst_at": [
+   -63.6,
+   76.8,
+   22.2
+  ],
+  "beta": 32.0,
+  "iteration": 122
+ },
+ "gen_cm3": 46.0,
+ "h": 2.0,
+ "audit": {
+  "solid_ok": [
+   {
+    "mm3": 20700.9,
+    "cells": 2152,
+    "at": [
+     -73.0,
+     139.5,
+     34.0
+    ]
+   }
+  ],
+  "drawn_share": 0.087,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 2152,
+    "inscribed_mm": 12.4,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.87,
+    "room_depth_mm": 118.0,
+    "at": [
+     -73.0,
+     139.4,
+     35.5
+    ],
+    "core_mm": 0.0,
+    "free_cells": 0,
+    "solid_ok_cells": 2152,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "-z"
+    ]
+   },
+   {
+    "id": 2,
+    "cells": 244,
+    "inscribed_mm": 6.0,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.91,
+    "room_depth_mm": 44.0,
+    "at": [
+     -54.7,
+     36.9,
+     3.4
+    ],
+    "core_mm": 3.7,
+    "free_cells": 244
+   },
+   {
+    "id": 3,
+    "cells": 260,
+    "inscribed_mm": 6.0,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.91,
+    "room_depth_mm": 128.0,
+    "at": [
+     -54.5,
+     36.8,
+     41.2
+    ],
+    "core_mm": 6.0,
+    "free_cells": 260,
+    "share_of_drawn": 0.27
+   },
+   {
+    "id": 4,
+    "cells": 226,
+    "inscribed_mm": 6.0,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.79,
+    "room_depth_mm": 52.0,
+    "at": [
+     -37.3,
+     54.5,
+     3.4
+    ],
+    "core_mm": 3.7,
+    "free_cells": 226
+   },
+   {
+    "id": 5,
+    "cells": 241,
+    "inscribed_mm": 6.0,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.93,
+    "room_depth_mm": 100.0,
+    "at": [
+     -37.1,
+     54.3,
+     41.3
+    ],
+    "core_mm": 6.0,
+    "free_cells": 241
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 142.2,
+   "W_mm": 56.3,
+   "H_mm": 48.0,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+x",
+   "drawn_mm2": 0.0,
+   "room_mm2": 68.4,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [
+   {
+    "drone": "overseer",
+    "line": "overseer_arm_rear",
+    "with": "pi_5_active_cooler",
+    "mm3": 0.01,
+    "limit_mm3": 0.5,
+    "ok": true,
+    "at": [
+     -54.9,
+     26.8,
+     16.6
+    ],
+    "extent_mm": [
+     3.2,
+     2.5,
+     17.2
+    ]
+   },
+   {
+    "drone": "overseer",
+    "line": "overseer_arm_rear",
+    "with": "overseer_top_cover",
+    "mm3": 0.01,
+    "limit_mm3": 0.5,
+    "ok": true,
+    "at": [
+     -46.1,
+     49.9,
+     45.0
+    ],
+    "extent_mm": [
+     40.6,
+     33.1,
+     0.0
+    ]
+   },
+   {
+    "drone": "overseer",
+    "line": "arm_3",
+    "with": "overseer_top_cover",
+    "mm3": 0.01,
+    "limit_mm3": 0.5,
+    "ok": true,
+    "at": [
+     -45.7,
+     46.1,
+     45.0
+    ],
+    "extent_mm": [
+     40.3,
+     41.7,
+     0.0
+    ]
+   }
+  ],
+  "fit_sizes": {
+   "recorded": true,
+   "declared": [
+    {
+     "shape": "round",
+     "nominal": 2.11,
+     "kinds": [
+      "port"
+     ],
+     "window": [
+      2.35,
+      2.65
+     ]
+    },
+    {
+     "shape": "round",
+     "nominal": 3.0,
+     "kinds": [
+      "bond",
+      "close"
+     ],
+     "window": [
+      3.05,
+      3.35
+     ]
+    },
+    {
+     "shape": "round",
+     "nominal": 6.0,
+     "kinds": [
+      "bond"
+     ],
+     "window": [
+      6.05,
+      6.35
+     ]
+    },
+    {
+     "shape": "box",
+     "nominal": 5.5,
+     "kinds": [
+      "nut"
+     ],
+     "window": [
+      5.55,
+      5.85
+     ]
+    }
+   ],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 24,
+  "supports": 2,
+  "fails": [],
+  "room_full": {
+   "worst": 0.057,
+   "worst_case": "cage crash 35 g dir (-1.00 +0.00 +0.00) on face 13-14-5 (spokes  N)",
+   "worst_at": [
+    -41.6,
+    60.8,
+    44.2
+   ],
+   "budget_share": 0.205,
+   "thinned": 0.28,
+   "max_worst": 0.2,
+   "fin_cells": 118,
+   "worst_in_fin": false
+  }
+ },
+ "engine2": "original",
+ "conn_ratio": null,
+ "total_s": 5071
+}

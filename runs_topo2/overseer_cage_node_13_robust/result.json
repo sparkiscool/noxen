@@ -1,0 +1,642 @@
+{
+ "name": "overseer_cage_node_13",
+ "engine": "nox/topo",
+ "solid_ok": true,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 17,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   14809.2
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 2,
+  "ok": true
+ },
+ "function_check": {
+  "skin_mm3": 3967.2,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": 0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "frame tube 5-13 axial 91 N (pull-out)",
+    "cls": "crash",
+    "inlayer": 0.053,
+    "across": 0.058,
+    "at": [
+     -306.3,
+     146.8,
+     74.4
+    ]
+   },
+   {
+    "case": "frame tube 5-13 side 2.9 N",
+    "cls": "crash",
+    "inlayer": 0.002,
+    "across": 0.002,
+    "at": [
+     -300.0,
+     140.5,
+     69.4
+    ]
+   },
+   {
+    "case": "frame tube 13-14 axial 179 N (pull-out)",
+    "cls": "crash",
+    "inlayer": 0.103,
+    "across": 0.05,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   },
+   {
+    "case": "frame tube 13-14 side 0.1 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -307.5,
+     126.8,
+     83.2
+    ]
+   },
+   {
+    "case": "frame tube 13-20 axial 125 N (pull-out)",
+    "cls": "crash",
+    "inlayer": 0.075,
+    "across": 0.035,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   },
+   {
+    "case": "frame tube 13-20 side 2.8 N",
+    "cls": "crash",
+    "inlayer": 0.001,
+    "across": 0.001,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   },
+   {
+    "case": "frame core tie rear.1 axial 251 N (pull-out)",
+    "cls": "crash",
+    "inlayer": 0.147,
+    "across": 0.135,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   },
+   {
+    "case": "frame core tie rear.1 side 0.2 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   },
+   {
+    "case": "frame core tie left.2 axial 259 N (pull-out)",
+    "cls": "crash",
+    "inlayer": 0.124,
+    "across": 0.094,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   },
+   {
+    "case": "frame core tie left.2 side 0.1 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -282.5,
+     148.0,
+     78.2
+    ]
+   },
+   {
+    "case": "frame camera rod 13 axial 13 N (pull-out)",
+    "cls": "crash",
+    "inlayer": 0.008,
+    "across": 0.004,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   },
+   {
+    "case": "frame camera rod 13 side 0.2 N",
+    "cls": "crash",
+    "inlayer": 0.0,
+    "across": 0.0,
+    "at": [
+     -282.5,
+     159.3,
+     81.9
+    ]
+   }
+  ],
+  "worst": 0.147,
+  "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+  "worst_at": [
+   -282.5,
+   159.3,
+   81.9
+  ],
+  "ok": true
+ },
+ "mass_g": 26.69,
+ "watertight": true,
+ "export": {
+  "faces_in": 149438,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 0,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 149438,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 180,
+   "folded": 6,
+   "caps_split": 54,
+   "caps_left": 4,
+   "watertight": true,
+   "faces": 211166,
+   "n_dropped_shells": 0,
+   "dropped_shells": []
+  },
+  "volume_mm3": 21695.9,
+  "exact_mm3": 21696.2
+ },
+ "bodies": {
+  "bodies_raw": 1,
+  "dropped_specks_mm3": [],
+  "cavities_mm3": [],
+  "bodies": 1
+ },
+ "volume_mm3": 21696.2,
+ "drawn_g": 12.28,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [
+   0.031,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016
+  ],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.0,
+  "specks": 16
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 2.59,
+   "parts": {
+    "held": 1.3,
+    "gate": 0.3,
+    "mesh": 1.3
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 7085936,
+   "bounds_mm": [
+    43.0,
+    60.6,
+    39.7
+   ],
+   "faces": 231918,
+   "when": "before the export cleanup",
+   "cleanup_gb": 1.79,
+   "measured_gb": 1.96
+  },
+  {
+   "estimate_gb": 1.63,
+   "parts": {
+    "held": 1.34,
+    "gate": 0.3,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 7085936,
+   "bounds_mm": [
+    43.0,
+    60.6,
+    39.7
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 2.2
+  }
+ ],
+ "stl": "overseer_cage_node_13.stl",
+ "view_stl": "overseer_cage_node_13_view.stl",
+ "view_faces": 120000,
+ "preview": "preview.png",
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 10,
+   "max_stage": 35,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.5,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "raise",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "auto",
+   "early_beta": 4,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 50,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 19800.0,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 5.1540534993002876,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.050267463199406504,
+  "nd": 102444,
+  "sym_axes": [],
+  "n_real": 12,
+  "n_ties": 6,
+  "backend": "direct",
+  "iterations": 155,
+  "stopped": "grey",
+  "checks": [
+   {
+    "it": 35,
+    "beta": 4.0,
+    "worst": 0.131,
+    "worst_case": "frame core tie rear.1 axial 251 N (pull-out)"
+   },
+   {
+    "it": 70,
+    "beta": 8.0,
+    "worst": 0.166,
+    "worst_case": "frame core tie rear.1 axial 251 N (pull-out)"
+   },
+   {
+    "it": 105,
+    "beta": 16.0,
+    "worst": 0.138,
+    "worst_case": "frame core tie rear.1 axial 251 N (pull-out)"
+   }
+  ],
+  "hold": {
+   "started_it": 35,
+   "beta": 4.0,
+   "index": 0.131,
+   "ref_built": 0.126,
+   "cases": {
+    "frame tube 5-13 axial 91 N (pull-out)": 0.049,
+    "frame tube 5-13 side 2.9 N": 0.003,
+    "frame tube 13-14 axial 179 N (pull-out)": 0.095,
+    "frame tube 13-14 side 0.1 N": 0.0,
+    "frame tube 13-20 axial 125 N (pull-out)": 0.073,
+    "frame tube 13-20 side 2.8 N": 0.001,
+    "frame core tie rear.1 axial 251 N (pull-out)": 0.131,
+    "frame core tie rear.1 side 0.2 N": 0.0,
+    "frame core tie left.2 axial 259 N (pull-out)": 0.113,
+    "frame core tie left.2 side 0.1 N": 0.0,
+    "frame camera rod 13 axial 13 N (pull-out)": 0.007,
+    "frame camera rod 13 side 0.2 N": 0.0
+   }
+  },
+  "cavity": {
+   "last": 0.8933834610415887,
+   "ratio": 5.0,
+   "T0": 108.41997711355732,
+   "row": false
+  },
+  "engine2": "topo2",
+  "conn_ratio": 20.0,
+  "conn_last": 6.795026010714126,
+  "conn_bodies": 1,
+  "conn_hub": 1,
+  "robust_gamma": 26.6,
+  "robust_last": 26.599378509518573,
+  "robust_cases": 6
+ },
+ "grid": {
+  "name": "overseer_cage_node_13",
+  "h": 1.25,
+  "shape": [
+   56,
+   64,
+   48
+  ],
+  "origin": [
+   -331.8787,
+   108.628,
+   48.7849
+  ],
+  "cells": 172032,
+  "design": 102312,
+  "drawn": 5012,
+  "cases": [
+   "frame tube 5-13 axial 91 N (pull-out)",
+   "frame tube 5-13 side 2.9 N",
+   "frame tube 13-14 axial 179 N (pull-out)",
+   "frame tube 13-14 side 0.1 N",
+   "frame tube 13-20 axial 125 N (pull-out)",
+   "frame tube 13-20 side 2.8 N",
+   "frame core tie rear.1 axial 251 N (pull-out)",
+   "frame core tie rear.1 side 0.2 N",
+   "frame core tie left.2 axial 259 N (pull-out)",
+   "frame core tie left.2 side 0.1 N",
+   "frame camera rod 13 axial 13 N (pull-out)",
+   "frame camera rod 13 side 0.2 N"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "build_s": 118.1,
+ "layout_s": 3701,
+ "peak_gb": 7.361172,
+ "memory": {
+  "estimate_gb": 7.47,
+  "parts": {
+   "held": 0.95,
+   "factor": 4.32,
+   "assembly": 1.0,
+   "block": 1.13,
+   "energies": 0.07
+  },
+  "limit_gb": 14.0,
+  "cases": 18,
+  "active_dofs": 351471,
+  "backend": "direct",
+  "block": 61,
+  "build": {
+   "estimate_gb": 1.65,
+   "parts": {
+    "held": 0.95,
+    "gate": 0.7,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 16708164,
+   "bounds_mm": [
+    59.4,
+    76.7,
+    54.4
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  }
+ },
+ "early": null,
+ "field": {
+  "worst": 0.137,
+  "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+  "worst_at": [
+   -290.0,
+   134.3,
+   81.9
+  ],
+  "beta": 32.0,
+  "iteration": 155
+ },
+ "gen_cm3": 9.8,
+ "h": 1.25,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.047,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 3441,
+    "inscribed_mm": 4.3,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.93,
+    "room_depth_mm": 67.5,
+    "at": [
+     -300.7,
+     134.0,
+     81.5
+    ],
+    "core_mm": 2.3,
+    "free_cells": 3441,
+    "share_of_drawn": 0.69,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 2,
+    "cells": 1571,
+    "inscribed_mm": 3.8,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": false,
+    "room": 0.93,
+    "room_depth_mm": 60.0,
+    "at": [
+     -286.7,
+     168.8,
+     85.1
+    ],
+    "core_mm": 2.3,
+    "free_cells": 1571
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 77.5,
+   "W_mm": 60.0,
+   "H_mm": 55.0,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 2488.8,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": true,
+   "declared": [
+    {
+     "shape": "round",
+     "nominal": 2.11,
+     "kinds": [
+      "port"
+     ],
+     "window": [
+      2.35,
+      2.65
+     ]
+    },
+    {
+     "shape": "round",
+     "nominal": 3.0,
+     "kinds": [
+      "bond"
+     ],
+     "window": [
+      3.05,
+      3.35
+     ]
+    },
+    {
+     "shape": "round",
+     "nominal": 6.0,
+     "kinds": [
+      "bond"
+     ],
+     "window": [
+      6.05,
+      6.35
+     ]
+    }
+   ],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 12,
+  "supports": 1,
+  "fails": [],
+  "room_full": {
+   "worst": 0.044,
+   "worst_case": "frame core tie rear.1 axial 251 N (pull-out)",
+   "worst_at": [
+    -296.3,
+    163.0,
+    93.2
+   ],
+   "budget_share": 0.05,
+   "thinned": 0.88,
+   "max_worst": 0.3,
+   "fin_cells": 209,
+   "worst_in_fin": false
+  }
+ },
+ "engine2": "topo2",
+ "conn_ratio": 20.0,
+ "local_w": 0.0,
+ "robust_gamma": 26.6,
+ "total_s": 3819
+}

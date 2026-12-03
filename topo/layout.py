@@ -61,7 +61,11 @@ class Settings:
     penal: float = 3.0
     emin: float = 1e-6
     pmean: float = 6.0                  # p-mean exponent over the load cases (worst cases dominate)
-    tie_weight: float = 0.5
+    tie_weight: float = 0.5             # unused since v2: the tie cases left the objective (see Layout below)
+    conn_ratio: float = 20.0            # connectivity row limit, x the all-solid measure (topo/connect.py)
+    robust_gamma: float = 0.0           # > 0: worst-case row, p-mean of the tie compliances <= this x all-solid; 0 = off
+    local_w: float = 0.0                # objective weight of local bolt cases (strength still held by the built hold)
+    smooth_cells: float = 0.6           # organic finish: Gaussian sigma (grid cells) on the generated distance field
     tie_moments: bool = True
     tie_min_cells: int = 4
     move: float = 0.1
@@ -307,7 +311,7 @@ def floating_cells(active3, fixed_n3):
 
 
 # ------------------------------------------------------------------------------------------------------ layout
-class Layout:
+class _LayoutCore:
     def __init__(self, part, gen_cm3=None, volfrac=None, settings=None, log=print):
         self.s = s = settings or Settings()
         self.part = part
@@ -1530,3 +1534,138 @@ class _Case:
     def add_Fe(self, col):
         n, nz, v = self._Fe
         col[nz] += v
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# v2 (Dec 2026, replaced the tie objective): the objective is the p-mean of the REAL load cases only. The tie cases
+# (3 forces + 3 moments per drawn body) carried 92-96 % of the old objective and spent the mass on loads the part never
+# sees. Their job, joining every drawn body to the part through material that survives erosion, is now one constraint
+# row: virtual-temperature connectivity (topo/connect.py; Liu et al. 2015, Li et al. 2016) on the eroded design.
+# Optional robust_gamma keeps the tie cases with zero objective weight as a worst-case stiffness row (Takezawa et al.
+# 2011; Thore, Holmberg, Klarbring 2017): the p-mean of their compliance over all-solid stays under robust_gamma.
+# Same machinery as before (_LayoutCore: filters, robust three-field SIMP, MMA, built hold, cavity row).
+# Tested against the tie formulation on 4 drone parts and 5 benchmarks (bench/: MBB beam, cantilever, L-bracket,
+# 3D bridge, GE bracket) at equal mass: 14-136 % stiffer on the listed loads, 15-49 % lower peak stress.
+
+class Layout(_LayoutCore):
+    conn_ks = 1e-3
+    conn_p = 8.0
+    local_key = "bolt"
+    robust_p = 8.0
+    conn_ratio = property(lambda self: self.s.conn_ratio)
+    local_w = property(lambda self: self.s.local_w)
+    robust_gamma = property(lambda self: self.s.robust_gamma or None)
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        # the tie cases' all-solid compliance, fixed here: case_norm "frame" and a checkpoint load move c_ref later
+        self._tie_ref = self.c_ref[self.robust_idx].copy() if len(self.robust_idx) else None
+        self.robust_last = None
+
+    # ---------------------------------------------------------------- cases: real only, bodies kept for connectivity
+    def _cases(self):
+        super()._cases()
+        nb = self.nbody
+        sizes = {b: int((self.body_lab == b).sum()) for b in range(1, nb + 1)}
+        bodies = [b for b in sizes if sizes[b] >= self.s.tie_min_cells]
+        n_tie = len(self.cases) - self.n_real
+        keep = []
+        if self.robust_gamma is not None:     # main-support ties of the free bodies stay, as a constraint only
+            keep = [c for c in self.cases[self.n_real:] if c.tie and c.name.startswith("tie ")]
+            for c in keep:
+                c.w = 0.0
+        self.cases = self.cases[:self.n_real] + keep
+        self.robust_idx = np.arange(self.n_real, self.n_real + len(keep))
+        for k in ("_gate", "_hub"):
+            self.supports.pop(k, None)
+        main = max({c.support for c in self.cases}, key=lambda s_: sum(c.support == s_ for c in self.cases))
+        fixed_n = self.part.supports[main].any(1).reshape(self.part.nshape)
+        held = [b for b in bodies if (self._node_mask(self.body_lab == b) & fixed_n).any()]
+        free = [b for b in bodies if b not in held]
+        self.conn_hub = max(free, key=sizes.get) if free else (max(held, key=sizes.get) if held else None)
+        self.conn_src = [b for b in bodies if b != self.conn_hub]
+        self.connect = None
+        self.conn_last = None
+        # local fastener cases (a bolt's pull or shear) are tiny loads on a few cells: their solid compliance is so
+        # small that, once the ties are gone, they lead the normalised p-mean and the part goes soft in flight and
+        # crash. Their strength is still held by the built hold's strength rows; only their stiffness weight drops.
+        loc = [c for c in self.cases if self.local_key in c.name.lower()]
+        if loc and len(loc) < len(self.cases) and self.local_w != 1.0:
+            for c in loc:
+                c.w = c.w * self.local_w
+            self.log(f"layout: {len(loc)} local '{self.local_key}' cases weighted x{self.local_w} in the objective "
+                     f"(strength rows unchanged)")
+        self.log(f"layout: {n_tie} tie cases dropped; {len(self.conn_src)} drawn bodies held to body {self.conn_hub} by the "
+                 f"connectivity row instead (limit {self.conn_ratio} x the all-solid measure)"
+                 + (f"; {len(keep)} kept as the robust row (p-mean <= {self.robust_gamma} x solid)" if keep else ""))
+
+    # ---------------------------------------------------------------- one more MMA row: connectivity
+    def _hold_rows(self):
+        return super()._hold_rows() + 1 + (len(self.robust_idx) > 0)
+
+    def robust(self, f, comp, U):
+        """(value, d value / dx) of the row Phi / robust_gamma - 1 <= 0, Phi the p-mean of the tie compliances over their
+        all-solid value, on the same field and solve as the objective"""
+        q = self.robust_idx
+        p = self.robust_p
+        r = comp[q] / self._tie_ref
+        phi = float(np.mean(r ** p) ** (1.0 / p))
+        self.robust_last = phi
+        dc = np.zeros(len(self.cases))
+        dc[q] = phi ** (1.0 - p) * r ** (p - 1.0) / len(q) / self._tie_ref / self.robust_gamma
+        g = self._grad_rho_e(f["rho_e"], U, dc, rho_g=f["rho_g"])
+        return phi / self.robust_gamma - 1.0, self.grad_eroded(f, g)
+
+    def _conn_setup(self):
+        from .connect import Connect
+        ins = getattr(self.part, "insert_cells", np.zeros(self.nel, bool))
+        active = ~self.void
+        self.connect = Connect(self.shape, self.h, active, [self.body_lab == b for b in self.conn_src],
+                               self.body_lab == self.conn_hub, ks=self.conn_ks, p=self.conn_p, log=self.log)
+        self._conn_ins = ins
+
+    def connectivity(self, f, need_grad=True):
+        """(value, d value / dx) of the row measure / conn_ratio - 1 <= 0 on the eroded design (the gate realization where
+        thin held bodies count by their cover)"""
+        if not self.conn_src:
+            return -1.0, np.zeros(self.nd)
+        if self.connect is None:
+            self._conn_setup()
+        use_g = f.get("rho_g") is not None
+        rho = (f["rho_g"] if use_g else f["rho_e"]).copy()
+        rho[self._conn_ins] = 0.0                       # rods are bonded in after printing: they join nothing
+        val, d = self.connect.measure(rho, need_grad=need_grad)
+        self.conn_last = float(val)
+        self._conn_n = getattr(self, "_conn_n", 0) + 1
+        if self._conn_n % 5 == 1:
+            worst = int(np.argmax(self.connect.last_bodies))
+            self.log(f"layout: connectivity {val:.2f} (limit {self.conn_ratio}); hottest body {self.conn_src[worst]} at "
+                     f"{self.connect.last_bodies[worst]:.2f}")
+        if not need_grad:
+            return float(val / self.conn_ratio - 1.0), None
+        d[self._conn_ins] = 0.0
+        g = (np.zeros(self.nel), d) if use_g else d
+        return float(val / self.conn_ratio - 1.0), self.grad_eroded(f, g) / self.conn_ratio
+
+    def _hold_constraints(self, f, comp, U):
+        fv, dg = super()._hold_constraints(f, comp, U)
+        nb = _LayoutCore._hold_rows(self)                     # before the hold starts the base pads to _hold_rows(), ours included
+        fv, dg = list(fv)[:nb], list(dg)[:nb]
+        v, d = self.connectivity(f)
+        fv, dg = list(fv) + [v], list(dg) + [d]
+        if len(self.robust_idx):
+            v, d = self.robust(f, comp, U)
+            fv, dg = fv + [v], dg + [d]
+        return fv, dg
+
+    def _hold_log(self):
+        base = super()._hold_log() if self.hold is not None else ""
+        out = f"{base} conn {self.conn_last:.2f}" if self.conn_last is not None else base
+        return out + (f" robust {self.robust_last:.2f}/{self.robust_gamma}" if self.robust_last is not None else "")
+
+    def meta(self):
+        m = super().meta()
+        m.update(formulation="v2: real loads + connectivity row", conn_ratio=self.conn_ratio, conn_last=self.conn_last, conn_bodies=len(self.conn_src),
+                 conn_hub=self.conn_hub, robust_gamma=self.robust_gamma, robust_last=self.robust_last,
+                 robust_cases=len(self.robust_idx))
+        return m

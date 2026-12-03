@@ -1,0 +1,231 @@
+{
+ "name": "ge_bracket",
+ "h": 3.0,
+ "gen_cm3": 75.0,
+ "max_worst": 1.0,
+ "a": {
+  "cases": [
+   "vertical 8000 lbf (scaled)",
+   "horizontal 8500 lbf (scaled)",
+   "42 deg 9500 lbf (scaled)",
+   "torsion 5000 lbf-in (scaled)"
+  ],
+  "compliance": [
+   159.33573807562715,
+   105.4330028059726,
+   36.06526951000089,
+   43.87476054842376
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "vertical 8000 lbf (scaled)",
+     "cls": "flight",
+     "inlayer": 0.865,
+     "across": 1.035,
+     "at": [
+      111.5,
+      19.5,
+      3.0
+     ]
+    },
+    {
+     "case": "horizontal 8500 lbf (scaled)",
+     "cls": "flight",
+     "inlayer": 0.588,
+     "across": 0.62,
+     "at": [
+      81.5,
+      28.5,
+      36.0
+     ]
+    },
+    {
+     "case": "42 deg 9500 lbf (scaled)",
+     "cls": "flight",
+     "inlayer": 0.481,
+     "across": 0.537,
+     "at": [
+      111.5,
+      19.5,
+      3.0
+     ]
+    },
+    {
+     "case": "torsion 5000 lbf-in (scaled)",
+     "cls": "flight",
+     "inlayer": 0.386,
+     "across": 0.502,
+     "at": [
+      111.5,
+      31.5,
+      30.0
+     ]
+    }
+   ],
+   "worst": 1.035,
+   "worst_case": "vertical 8000 lbf (scaled)",
+   "worst_at": [
+    111.5,
+    19.5,
+    3.0
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 18.33584277007013,
+   "max": 19.411818026301713,
+   "cases": [
+    "tie b5 fx",
+    "tie b5 fy",
+    "tie b5 fz",
+    "tie b5 mx",
+    "tie b5 my",
+    "tie b5 mz",
+    "tie b6 fx",
+    "tie b6 fy",
+    "tie b6 fz",
+    "tie b6 mx",
+    "tie b6 my",
+    "tie b6 mz"
+   ],
+   "ratio_to_solid": [
+    19.257,
+    19.412,
+    14.467,
+    18.636,
+    13.611,
+    19.375,
+    19.276,
+    19.412,
+    14.473,
+    18.636,
+    13.622,
+    19.374
+   ]
+  },
+  "mass_g": 136.85,
+  "overhang_mm2": 4410.6,
+  "height_mm": 61.7,
+  "contact_mm2": 1645.0,
+  "mesh": "runs_topo2/bench/ge_bracket/original/ge_bracket.stl"
+ },
+ "b": {
+  "cases": [
+   "vertical 8000 lbf (scaled)",
+   "horizontal 8500 lbf (scaled)",
+   "42 deg 9500 lbf (scaled)",
+   "torsion 5000 lbf-in (scaled)"
+  ],
+  "compliance": [
+   106.82631642433414,
+   70.81911007004332,
+   24.84296510701835,
+   24.98925300033278
+  ],
+  "strength": {
+   "rows": [
+    {
+     "case": "vertical 8000 lbf (scaled)",
+     "cls": "flight",
+     "inlayer": 0.491,
+     "across": 0.673,
+     "at": [
+      108.5,
+      85.5,
+      6.0
+     ]
+    },
+    {
+     "case": "horizontal 8500 lbf (scaled)",
+     "cls": "flight",
+     "inlayer": 0.304,
+     "across": 0.367,
+     "at": [
+      102.5,
+      25.5,
+      9.0
+     ]
+    },
+    {
+     "case": "42 deg 9500 lbf (scaled)",
+     "cls": "flight",
+     "inlayer": 0.26,
+     "across": 0.369,
+     "at": [
+      108.5,
+      85.5,
+      6.0
+     ]
+    },
+    {
+     "case": "torsion 5000 lbf-in (scaled)",
+     "cls": "flight",
+     "inlayer": 0.201,
+     "across": 0.364,
+     "at": [
+      153.5,
+      37.5,
+      24.0
+     ]
+    }
+   ],
+   "worst": 0.673,
+   "worst_case": "vertical 8000 lbf (scaled)",
+   "worst_at": [
+    108.5,
+    85.5,
+    6.0
+   ],
+   "ok": true
+  },
+  "any_direction": {
+   "pmean8": 15.066054537414708,
+   "max": 16.931911597626442,
+   "cases": [
+    "tie b5 fx",
+    "tie b5 fy",
+    "tie b5 fz",
+    "tie b5 mx",
+    "tie b5 my",
+    "tie b5 mz",
+    "tie b6 fx",
+    "tie b6 fy",
+    "tie b6 fz",
+    "tie b6 mx",
+    "tie b6 my",
+    "tie b6 mz"
+   ],
+   "ratio_to_solid": [
+    12.214,
+    14.178,
+    9.129,
+    16.888,
+    11.791,
+    16.932,
+    12.22,
+    14.176,
+    9.135,
+    16.892,
+    11.793,
+    16.931
+   ]
+  },
+  "mass_g": 136.68,
+  "overhang_mm2": 3577.0,
+  "height_mm": 61.7,
+  "contact_mm2": 1610.0,
+  "mesh": "runs_topo2/bench/ge_bracket/ge_bracket.stl"
+ },
+ "compliance_ratio_b_over_a": {
+  "pmean": 0.6576549448207518,
+  "per_case": [
+   0.67,
+   0.672,
+   0.689,
+   0.57
+  ],
+  "max": 0.6888334800916822,
+  "min": 0.5695587323548491
+ }
+}
