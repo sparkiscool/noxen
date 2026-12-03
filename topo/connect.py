@@ -7,7 +7,7 @@ about 1 / ks more. The measure is the p-mean over the source bodies of each body
 with the whole design solid (T0), so the limit is scale free.
 
 This is the structural-connectivity use of the virtual temperature method (Liu et al. 2015, Li, Wang, Wang & Chen 2016,
-the review Cool, Aage & Sigmund 2025). The original engine's cavity.py uses the same machinery the other way round (void
+the review Cool, Aage & Sigmund 2025). cavity.py uses the same machinery the other way round (void
 conducts) for sealed voids.
 
 One scalar dof per node, one right-hand side for all bodies together: far cheaper than the 6 load cases (3 forces + 3

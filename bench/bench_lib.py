@@ -1,4 +1,4 @@
-"""Shared shapes for the standard benchmark problems in bench/ (topo2 vs topo on textbook cases, not drone parts).
+"""Shared shapes for the standard benchmark problems in bench/ (textbook cases for judging the engine, not drone parts).
 
 Every benchmark is the textbook problem built at a printable mm scale in PCTG, with small drawn pads where the textbook
 puts a point load or a pin (a point load on a voxel grid is a stress singularity, and both engines see the same pads).

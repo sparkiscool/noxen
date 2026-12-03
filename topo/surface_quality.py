@@ -1,39 +1,16 @@
-"""Surface quality of a built part: how lumpy its free (generated) skin is, one number per mesh (lower = smoother).
+"""Surface quality of a built part: bump height on its free (generated) skin, one number per mesh (lower = smoother).
 
-    python -m topo2.surface_quality part.stl [more.stl ...]
+    python -m topo.surface_quality --part parts/<name> part.stl [more.stl ...]
 
-lumpiness: the area-weighted RMS of how much the mean curvature H wobbles about its own average over r_mm (4 mm), seen at fine_mm (1 mm),
-in 1/m (1000 x 1/mm). A smooth bone-like surface bends slowly: a tube, a fillet or a saddle has an H that drifts
-gently, so it reads near 0 however curved it is. A lump, dimple, ridge or voxel step a grid cell wide flips H up and
-down within a few mm and reads high. H is the cotangent-Laplacian mean curvature. Given the part (compare.py), the
-surface within 1.5 mm of a drawn body or a cut (exact holes, contact faces and their edges) is left out, so only
-the surface the engine shaped counts. lumpy_pct: the share of that area where the wobble is over 0.05 /mm.
+The mesh is low-passed twice with Taubin's filter (no shrink): 3 passes drop the triangle facet noise, 60 more also
+iron out lumps a few mm across. Each vertex's bump is how far the first sits off the second along the normal; the
+score is the area-weighted RMS in micrometres. Given the part, the surface within 1.5 mm + h/2 of a drawn body, a cut
+or the envelope is left out (flat on purpose), so only the surface the engine shaped counts.
 """
 import sys
 import numpy as np
-import scipy.sparse as sp
 import trimesh
 from scipy import ndimage as ndi
-
-
-def _cotan_H(v, f):
-    """signed mean curvature per vertex (1/mm) from the cotangent Laplacian with mixed (barycentric) areas"""
-    n = len(v)
-    L = sp.csr_matrix((n, n))
-    rows, cols, vals = [], [], []
-    for k in range(3):
-        i, j, o = f[:, k], f[:, (k + 1) % 3], f[:, (k + 2) % 3]
-        e1, e2 = v[i] - v[o], v[j] - v[o]
-        cot = (e1 * e2).sum(1) / (np.linalg.norm(np.cross(e1, e2), axis=1) + 1e-12)
-        cot = np.clip(cot, -50, 50)
-        rows += [i, j]; cols += [j, i]; vals += [0.5 * cot, 0.5 * cot]
-    W = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(n, n))
-    L = W - sp.diags(np.asarray(W.sum(1)).ravel())
-    A = np.zeros(n)
-    fa = 0.5 * np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1)
-    np.add.at(A, f.ravel(), np.repeat(fa / 3.0, 3))
-    Hn = (L @ v) / (2.0 * A[:, None] + 1e-12)
-    return Hn, A
 
 
 def lumpiness(mesh, part=None, passes=60, pre=3, edge_mm=1.5, lump_um=20.0):
